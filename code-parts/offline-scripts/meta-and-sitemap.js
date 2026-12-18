@@ -7,6 +7,9 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "../../");
 const BASE_ORIGIN = "https://csgobroker.cc";
+// The .cc source site stays live but must not be indexed by Google.
+// This file is also copied to .com: its rewritten BASE_ORIGIN disables this flag there.
+const GOOGLEBOT_NOINDEX = new URL(BASE_ORIGIN).hostname.endsWith(".cc");
 
 const LANGS = ["en", "ru", "pt", "es", "hi", "tr"];
 const ALT_ORDER = ["en", "ru", "pt", "es", "hi", "tr"];
@@ -335,6 +338,7 @@ function upsertCoreSeoHeadTags(html, canonicalHref, lang) {
   // чтобы не появлялись дубли.
   const removeRes = [
     /^\s*<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*\/?>\s*$/i,
+    /^\s*<meta\b[^>]*\bname\s*=\s*["']?googlebot\b[^>]*\/?>\s*$/i,
     /^\s*<meta\b[^>]*\bproperty\s*=\s*["']og:url["'][^>]*\/?>\s*$/i,
     /^\s*<meta\b[^>]*\bproperty\s*=\s*["']og:locale["'][^>]*\/?>\s*$/i,
   ];
@@ -368,6 +372,25 @@ function upsertCoreSeoHeadTags(html, canonicalHref, lang) {
   );
 
   const canonicalLineIdx = baseInsertIdx;
+
+  // A Googlebot-only noindex belongs on .cc, never on .com.
+  // Normal robots tags are preserved for other search engines.
+  if (GOOGLEBOT_NOINDEX) {
+    const robotsIdx = findFirstIndex(
+      lines,
+      /^\s*<meta\b[^>]*\bname\s*=\s*["']?robots\b/i,
+    );
+    const gbIdx = robotsIdx !== -1 ? robotsIdx + 1 : canonicalLineIdx + 1;
+    const indentGb =
+      gbIdx < lines.length
+        ? getLineIndent(lines[gbIdx], indentSeo)
+        : indentSeo;
+    lines.splice(
+      gbIdx,
+      0,
+      `${indentGb}<meta name="googlebot" content="noindex">`,
+    );
+  }
 
   // OG-блок: og:url + og:locale рядом с остальными OG.
   const ogTypeIdx = findFirstIndex(
