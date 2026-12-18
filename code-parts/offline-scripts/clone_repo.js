@@ -244,23 +244,17 @@ function stripYandexMetrica(content) {
 // Keep ordinary <meta name="robots"> directives (for example 404 noindex)
 // and any bot-specific rules that do not block indexing.
 function stripIndexBlockingBotMeta(content) {
-  return content.replace(
-    /(^[ \t]*<meta\b[^>]*>)[ \t]*(?:\r?\n)?/gim,
-    (full, tag) => {
-      const matchName = tag.match(/\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
-      const matchContent = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
-      const attr = (m) => (m && (m[1] ?? m[2] ?? m[3])) || "";
-      const bot = attr(matchName).toLowerCase();
-      const rule = attr(matchContent).toLowerCase();
-      if (
-        (bot === "googlebot" || bot === "yandex") &&
-        /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/.test(rule)
-      ) {
-        return "";
-      }
-      return full;
-    },
-  );
+  return content.replace(/<meta\b[^>]*>/gi, (tag) => {
+    const matchName = tag.match(/\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const matchContent = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const attr = (m) => (m && (m[1] ?? m[2] ?? m[3])) || "";
+    const bot = attr(matchName).toLowerCase();
+    const rule = attr(matchContent).toLowerCase();
+    return (
+      (bot === "googlebot" || bot === "yandex") &&
+      /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/.test(rule)
+    ) ? "" : tag;
+  });
 }
 
 function rewriteDomainAndTokensEverywhere(content, relPosix, opts) {
