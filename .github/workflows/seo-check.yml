@@ -1,0 +1,29 @@
+name: Check static SEO output
+on:
+  pull_request:
+    paths:
+      - "code-parts/offline-scripts/**"
+      - ".github/workflows/seo-check.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run generator tests
+        run: node --test code-parts/offline-scripts/seo-snapshot.test.js
+      - name: Check repeatability on all pages without publishing
+        run: |
+          node code-parts/offline-scripts/meta-and-sitemap.js
+          git add -f -- sitemap*.xml code-parts/offline-scripts/page-revisions.json
+          git add -u -- '*.html'
+          git diff --cached --shortstat
+          node code-parts/offline-scripts/meta-and-sitemap.js
+          git diff --exit-code --stat -- '*.html' 'sitemap*.xml' code-parts/offline-scripts/page-revisions.json
