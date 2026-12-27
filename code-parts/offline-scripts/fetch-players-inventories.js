@@ -625,46 +625,6 @@ async function checkSteamProfilePrivacy(steamid64, { verbose = false } = {}) {
   return result;
 }
 
-async function fetchText(url, extraHeaders = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
-  const { signal, clear } = withTimeoutSignal(timeoutMs);
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; CS2InventoryFetcherWorkflow/1.0; +https://example.local)",
-        Accept: "text/html, text/plain, */*",
-        "Cache-Control": "no-cache",
-        Pragma: "no-cache",
-        ...extraHeaders,
-      },
-      signal,
-    });
-
-    const text = await res.text();
-
-    return {
-      ok: res.ok,
-      status: res.status,
-      text,
-      networkError: false,
-    };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 0,
-      text: "",
-      networkError: true,
-      errorMessage:
-        err?.name === "AbortError"
-          ? "Request timeout"
-          : String(err?.message || err),
-    };
-  } finally {
-    clear();
-  }
-}
-
 function decodeJsEscapes(input) {
   return String(input || "")
     .replace(/\\u0026/g, "&")
