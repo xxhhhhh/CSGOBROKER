@@ -62,35 +62,50 @@ async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCo
     for(const team of data.teams) for(const member of team.roster||[]) rows.push({...member,club:team.name});
     if(page>=data.total_pages) break;
   }
-  const targets=[];
+  const targets=[], lookup=[];
   for(const p of selected) {
     if(p.lockPhoto) continue;
     const info=record(p);
     const matches=rows.filter(r=>info.bo3Id ? r.id===info.bo3Id :
       nameCount(p)===1 && nick(p)===String(r.nickname).toLowerCase() &&
       p.team && teamKey(r.club)===teamKey(p.team));
-    if(matches.length!==1 || !Number.isSafeInteger(matches[0].id)) continue;
-    const member=matches[0];
-    info.bo3Id=member.id;
-    if(member.image_url) targets.push({p,info,member});
+    const member=matches.length===1 ? matches[0] : null;
+    if(Number.isSafeInteger(member?.id)) {
+      info.bo3Id=member.id;
+      info.bo3Slug=member.slug;
+      if(member.image_url) targets.push({p,info,member});
+    }
+    // Free agents and players outside the top 300 may still have a profile.
+    if(!member?.image_url || !p.twitch) lookup.push({p,info,member});
   }
-  // The ranking has no social links. Rotate a few BO3 lookups for missing Twitch handles.
-  const missing=targets.filter(t=>!t.p.twitch && t.member.slug)
-    .sort((a,b)=>(a.info.socialCheck||0)-(b.info.socialCheck||0));
-  for(const {p,info,member} of missing.slice(0,3)) {
-    const profile=await get('bo3/player?game=cs2&slug='+encodeURIComponent(member.slug));
+  lookup.sort((a,b)=>(a.info.socialCheck||0)-(b.info.socialCheck||0));
+  for(const {p,info,member} of lookup.slice(0,3)) {
+    const slug=info.bo3Slug || nick(p);
+    const profile=await get('bo3/player?game=cs2&slug='+encodeURIComponent(slug));
     info.socialCheck=Date.now();
+    if(!Number.isSafeInteger(profile?.id)) continue;
+    if(!info.bo3Id) {
+      const birthday=String(profile.birthday||'').split('-').reverse().join('.');
+      if(!p.born || birthday!==p.born || nameCount(p)!==1 ||
+         String(profile.nickname).toLowerCase()!==nick(p)) continue;
+      info.bo3Id=profile.id;
+      info.bo3Slug=profile.slug;
+    }
+    if(profile.id!==info.bo3Id) continue;
+    if(!member?.image_url && profile.image_url) targets.push({p,info,member:profile});
     const handle=String(profile?.links?.twitch||'').match(/^(?:https?:\/\/(?:www\.)?twitch\.tv\/)?([\w]{2,30})\/?$/i);
-    if(profile?.id===info.bo3Id && handle) p.twitch=handle[1];
+    if(!p.twitch && handle) p.twitch=handle[1];
   }
   // Poll changed URLs first. Also revisit unchanged URLs to detect replacements in place.
-  const priority=t=>t.info.photo?.url!==t.member.image_url ? 0 : t.info.photoCheck||0;
+  const priority=t=>t.info.photo?.url!==t.member.image_url && !t.info.photoError ? 0 : t.info.photoCheck||0;
   targets.sort((a,b)=>priority(a)-priority(b) || (a.info.photoCheck||0)-(b.info.photoCheck||0));
   let errors=0;
   for(const {p,info,member} of targets.slice(0,80)) {
-    try {await refresh(dir,safeSlug(p.nickname),member.image_url,info);}
+    try {await refresh(dir,safeSlug(p.nickname),member.image_url,info); delete info.photoError;}
     catch(e) {
       console.warn('[portrait]',p.nickname,e.message.slice(0,160));
+      info.photoCheck=Date.now();
+      info.photoError=true;
       if(++errors>=5) break;
     }
     info.photoCheck=Date.now();
