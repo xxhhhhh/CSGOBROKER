@@ -3,8 +3,8 @@ name: Fetch players data
 on:
   workflow_dispatch:
     inputs:
-      run_liquipedia:
-        description: "Run Liquipedia sync"
+      run_crawlora:
+        description: "Sync HLTV profiles and check BO3 portraits"
         required: false
         default: false
         type: boolean
@@ -67,61 +67,12 @@ concurrency:
 permissions:
   contents: write
 
+env:
+  ONLY_PLAYERS: ${{ inputs.only_players }}
+
 jobs:
-  liquipedia:
-    if: ${{ inputs.run_liquipedia }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-
-      - name: Run Liquipedia sync
-        env:
-          PROXY_ENABLED: "0"
-          ONLY_PLAYERS: ${{ inputs.only_players }}
-        run: |
-          ARGS=(
-            --refetch-liquipedia
-            --liquipedia-only
-            --verbose
-          )
-
-          if [ -n "$ONLY_PLAYERS" ]; then
-            ARGS+=(--only "$ONLY_PLAYERS")
-          fi
-
-          node code-parts/offline-scripts/fetch-players-inventories.js "${ARGS[@]}"
-
-      - name: Upload Liquipedia base artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: liquipedia-base
-          path: |
-            code-parts/topics/players-data/players-list/fetch-players.json
-            code-parts/topics/players-data/players-list/teams.json
-          if-no-files-found: error
-
-      - name: Commit Liquipedia data
-        if: ${{ !inputs.run_inventories }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add code-parts/topics/players-data/players-list/fetch-players.json
-          git add code-parts/topics/players-data/players-list/teams.json
-          git diff --cached --quiet || git commit -m "chore: update Liquipedia player data"
-          git push
-
   inventory-shards:
     if: ${{ always() && (inputs.run_inventories || github.event_name == 'schedule') }}
-    needs: [liquipedia]
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
@@ -133,20 +84,13 @@ jobs:
 
     steps:
       - name: Skip unused shard indexes
-        if: ${{ matrix.shard_index >= fromJSON(inputs.shard_total || '2') }}
+        if: ${{ matrix.shard_index >= fromJSON(inputs.shard_total || '1') }}
         run: |
           echo "Skipping shard ${{ matrix.shard_index }} because shard_total=${{ inputs.shard_total || '1' }}"
           exit 0
 
       - uses: actions/checkout@v4
-        if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '2') }}
-
-      - name: Download Liquipedia artifact
-        if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') && inputs.run_liquipedia }}
-        uses: actions/download-artifact@v4
-        with:
-          name: liquipedia-base
-          path: .
+        if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') }}
 
       - uses: actions/setup-node@v4
         if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') }}
@@ -166,13 +110,13 @@ jobs:
           FETCH_INSPECT_FOR_ALL_ITEMS: ${{ github.event_name == 'schedule' && '0' || (inputs.fetch_inspect_for_all_items && '1' || '0') }}
           PRESERVE_EXISTING_FLOAT_SEED_FOR_ALL_ITEMS: "1"
         run: |
-          ONLY_ARGS=""
-          if [ -n "${{ inputs.only_players }}" ]; then
-            ONLY_ARGS="--only ${{ inputs.only_players }}"
+          ONLY_ARGS=()
+          if [ -n "$ONLY_PLAYERS" ]; then
+            ONLY_ARGS=(--only "$ONLY_PLAYERS")
           fi
 
           EFFECTIVE_SHARD_TOTAL="${{ inputs.shard_total || '1' }}"
-          if [ -n "${{ inputs.only_players }}" ]; then
+          if [ -n "$ONLY_PLAYERS" ]; then
             EFFECTIVE_SHARD_TOTAL="1"
           fi
 
@@ -182,20 +126,19 @@ jobs:
           fi
 
           node code-parts/offline-scripts/fetch-players-inventories.js \
-            --skip-liquipedia \
             --delay ${{ inputs.delay_ms || '200' }} \
             --shard-index ${{ matrix.shard_index }} \
             --shard-total $EFFECTIVE_SHARD_TOTAL \
             --verbose \
-            $ONLY_ARGS
+            "${ONLY_ARGS[@]}"
 
       - name: Collect changed inventory files
         if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') }}
         run: |
           mkdir -p _artifact/code-parts/topics/players-data/players-inventories
 
-          if [ -n "${{ inputs.only_players }}" ]; then
-            IFS=',' read -ra NICKS <<< "${{ inputs.only_players }}"
+          if [ -n "$ONLY_PLAYERS" ]; then
+            IFS=',' read -ra NICKS <<< "$ONLY_PLAYERS"
             for nick in "${NICKS[@]}"; do
               slug=$(echo "$nick" | tr '[:upper:]' '[:lower:]' | sed "s/['\"\` ]//g" | sed 's/[^a-z0-9]/-/g' | sed 's/-\+/-/g' | sed 's/^-//' | sed 's/-$//')
               if [ -f "code-parts/topics/players-data/players-inventories/${slug}.json" ]; then
@@ -217,7 +160,7 @@ jobs:
           if-no-files-found: error
 
   merge:
-    if: ${{ always() && (inputs.run_inventories || github.event_name == 'schedule') }}
+    if: ${{ !cancelled() && (inputs.run_crawlora || needs.inventory-shards.result == 'success' || github.event_name == 'schedule') }}
     needs: [inventory-shards]
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -226,6 +169,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/download-artifact@v4
+        if: needs.inventory-shards.result == 'success'
         with:
           path: _downloaded
 
@@ -234,20 +178,44 @@ jobs:
           node-version: 20
 
       - name: Merge shard results
+        if: needs.inventory-shards.result == 'success'
         run: |
           node code-parts/topics/players-data/players-list/merge-fetch-results.js
 
+      - name: Test profile matching and image updates
+        id: profile_tests
+        continue-on-error: true
+        if: inputs.run_crawlora || github.event_name == 'schedule'
+        run: |
+          python3 -m pip install --quiet Pillow==11.3.0
+          node --test code-parts/offline-scripts/sync-crawlora.test.cjs
+
+      - name: Refresh player metadata once outside Steam shards
+        id: profiles
+        if: steps.profile_tests.outcome == 'success'
+        continue-on-error: true
+        env:
+          CRAWLORA_API_KEY: ${{ secrets.CRAWLORA_API_KEY }}
+        run: |
+          # Keep the Steam merge even if the metadata step fails halfway through.
+          git add code-parts/topics/players-data
+          if ! node code-parts/offline-scripts/fetch-players-inventories.js --crawlora-only --only "$ONLY_PLAYERS"; then
+            git restore --worktree -- code-parts/topics/players-data img/skins/players
+            git clean -f -d -- code-parts/topics/players-data img/skins/players
+            exit 1
+          fi
+
       - name: Generate player pages
         run: |
-          ONLY_ARGS=""
-          if [ -n "${{ inputs.only_players }}" ]; then
-            ONLY_ARGS="--only ${{ inputs.only_players }}"
+          ONLY_ARGS=()
+          if [ -n "$ONLY_PLAYERS" ]; then
+            ONLY_ARGS=(--only "$ONLY_PLAYERS")
           fi
 
           node code-parts/offline-scripts/static-players-fill.js \
             --root . \
             --verbose \
-            $ONLY_ARGS
+            "${ONLY_ARGS[@]}"
 
       - name: Update skin owners
         run: node code-parts/offline-scripts/build-skin-owners.mjs
@@ -260,7 +228,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add code-parts/topics/players-data
+          git add code-parts/topics/players-data img/skins/players
           git add code-parts/offline-scripts/page-revisions.json sitemap*.xml
           git add -u -- '*.html' ':!code-parts/**' ':!go/**'
           git add ru/topic/players/inventories
@@ -268,4 +236,9 @@ jobs:
           git add ru/topic/players/inventories.html
           git add topic/players/inventories.html
           git diff --cached --quiet || git commit -m "chore: update player data"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           git push
+
+      - name: Report profile failure after preserving Steam updates
+        if: steps.profiles.outcome == 'failure' || steps.profile_tests.outcome == 'failure'
+        run: exit 1
