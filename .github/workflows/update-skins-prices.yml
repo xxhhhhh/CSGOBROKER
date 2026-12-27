@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
+    inputs:
+      import_wear:
+        description: Fill missing wear images again
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +30,11 @@ jobs:
           node-version: 20
 
       - name: Test price calculation
-        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs
+        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/offline-scripts/skin-wear.test.cjs
+
+      - name: Enable initial or requested wear import
+        if: inputs.import_wear || hashFiles('code-parts/topics/skins-data/wear-images.meta.json') == ''
+        run: echo "SKINS_WEAR_CATALOG=$RUNNER_TEMP/wear-icons.json" >> "$GITHUB_ENV"
 
       - name: Build SkinsTrack prices
         env:
@@ -46,3 +55,27 @@ jobs:
             git commit -m "Update skins prices"
             git push
           fi
+
+      - name: Import missing wear images once
+        if: env.SKINS_WEAR_CATALOG != ''
+        env:
+          NODE_PATH: ${{ runner.temp }}/wear/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wear" --no-audit --no-fund sharp@0.34.5
+          report=code-parts/topics/skins-data/wear-images.meta.json
+          status=0
+          node code-parts/offline-scripts/import-wear-images.cjs "$SKINS_WEAR_CATALOG" "$report" || status=$?
+          # Keep successful downloads even if a few icons failed. Re-run manually to fill gaps.
+          test -f "$report" || exit 1
+          git add code-parts/topics/skins-list img/skins "$report"
+          # Rebuild from existing inventory JSON without querying Steam inventory endpoints.
+          if ! git diff --cached --quiet -- code-parts/topics/skins-list img/skins; then
+            node code-parts/offline-scripts/static-players-fill.js --root .
+            git add -u -- ru/topic/players/inventories topic/players/inventories
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Import Steam wear images for existing skins"
+            git pull --rebase
+            git push
+          fi
+          exit "$status"

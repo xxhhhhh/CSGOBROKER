@@ -249,6 +249,9 @@ jobs:
             --verbose \
             $ONLY_ARGS
 
+      - name: Update skin owners
+        run: node code-parts/offline-scripts/build-skin-owners.mjs
+
       - name: Refresh meta and sitemaps
         run: |
           node code-parts/offline-scripts/meta-and-sitemap.js

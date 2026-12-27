@@ -188,6 +188,12 @@ async function main(request = fetch) {
   const nowIso = now.toISOString();
 
   const offers = collect(items);
+  // Optional one-time export for the offline image importer. No extra API call.
+  if (process.env.SKINS_WEAR_CATALOG) {
+    const icons = items.filter(row => row?.icon_url)
+      .map(({ market_hash_name, slug, icon_url }) => ({ market_hash_name, slug, icon_url }));
+    await fs.writeFile(process.env.SKINS_WEAR_CATALOG, JSON.stringify(icons));
+  }
   const stickerOffers = collect(stickers);
   if (offers.size < 10000 || stickerOffers.size < 5000) {
     throw new Error("Insufficient active SkinsTrack prices; keeping previous files");
