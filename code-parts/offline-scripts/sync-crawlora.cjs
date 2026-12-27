@@ -23,7 +23,7 @@ function sameName(a,b) {
 function born(value) {
   const raw = String(value || '').trim();
   if (!/^(\d{1,2} [a-z]+ \d{4}|\d{4}-\d\d-\d\d)$/i.test(raw)) return '';
-  const d = new Date(raw);
+  const d = new Date(raw.includes(' ') ? raw+' UTC' : raw);
   return d.getUTCFullYear() >= 1950 && d < new Date() ? d.toISOString().slice(0,10).split('-').reverse().join('.') : '';
 }
 function makeClient(key, {fetcher=fetch, pause=wait, limit=52}={}) {
@@ -78,6 +78,7 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
   const feed=await get('hltv/transfers?page=0');
   const rows=ranked.entries.flatMap(e=>(e.players||[]).map(p=>({...p,team:e.team})));
   const knownTeams=new Map(doc.players.filter(p=>p.team).map(p=>[teamKey(p.team),p.team]));
+  state.players=Object.assign(Object.create(null),state.players);
   const record=p=>state.players[safeSlug(p.nickname)] ??= {};
   const code=p=>Number(p.hltvId || record(p).id);
   const validId=id=>Number.isSafeInteger(id) && id>0;
@@ -96,11 +97,17 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
     return true;
   }
   const candidates=new Map(), active=new Set(), hot=new Set();
+  const rankingTeams=new Map();
+  state.teamIds ??= {};
   for(const p of selected) {
     const match=unique(rows.filter(r=>code(p)?r.id===code(p):lower(r.nickname)===nick(p)));
-    if(match?.team?.id) {
+    if(validId(match?.id) && match.team?.name) {
       candidates.set(p,match.id);
-      active.add(match.team.id);
+      // HLTV often omits team.id from the ranking. Learn it from a player.
+      const key=teamKey(match.team.name);
+      rankingTeams.set(p,key);
+      const teamId=match.team.id || state.teamIds[key];
+      if(validId(teamId)) active.add(teamId);
       if(nameCount(p)===1 && !code(p) && teamKey(p.team)===teamKey(match.team.name)) bind(p,match.id);
     }
     const move=feed?.transfers?.find(m=>m.player?.id===code(p) || (!code(p)&&lower(m.player?.nickname)===nick(p)));
@@ -109,7 +116,8 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
       hot.add(p);
       record(p).pending=move.date;
     }
-    if(record(p).pending) hot.add(p);
+    if(record(p).pending && Date.parse(record(p).pending)>Date.now()-14*86400000) hot.add(p);
+    else delete record(p).pending;
   }
   function update(p,member,team) {
     if (!member || !validId(member.id)) return false;
@@ -121,9 +129,12 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
     }
     if(!bind(p,member.id)) return false;
     if(typeof member.real_name==='string' && member.real_name.trim().includes(' ')) p.name=member.real_name.trim();
-    if(team?.name && validId(team.id) && !/^(unknown|n\/a|-)$/i.test(team.name)) {
+    if(typeof team?.name==='string' && team.name.trim() && !/^(unknown|n\/a|-)$/i.test(team.name)) {
       p.team=knownTeams.get(teamKey(team.name)) || team.name.trim();
-      record(p).teamId=team.id;
+      if(validId(team.id)) {
+        record(p).teamId=team.id;
+        state.teamIds[teamKey(team.name)]=team.id;
+      }
     }
     return true;
   }
@@ -146,8 +157,15 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
       /\/player\/\d+\//.test(i.url) && lower(i.name)===nick(p)));
     if(found) {candidates.set(p,found.id);hot.add(p);}
   }
+  // Sample one representative per unmapped team before filling regular slots.
+  const first=new Set(), seen=new Set();
+  for(const [p,key] of rankingTeams) {
+    if(!state.teamIds[key] && !seen.has(key) && !record(p).checked && code(p)) {
+      first.add(p);seen.add(key);
+    }
+  }
   const queue=selected.filter(p=>validId(code(p)||candidates.get(p)))
-    .sort((a,b)=>Number(hot.has(b))-Number(hot.has(a)) || (record(a).checked||0)-(record(b).checked||0));
+    .sort((a,b)=>Number(hot.has(b))-Number(hot.has(a)) || Number(first.has(b))-Number(first.has(a)) || (record(a).checked||0)-(record(b).checked||0));
   for(const p of queue.slice(0,6)) {
     const id=code(p)||candidates.get(p);
     const profile=await get('hltv/player?id='+id);
