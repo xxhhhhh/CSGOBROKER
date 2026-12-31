@@ -1,36 +1,50 @@
-// Item pages share one menu bundle per language. Use the same AK-47 source
-// for full item builds and regular static menu updates.
+// Item pages and topic pages share a menu built from the two AK-47 source pages.
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const seo = require('../../../offline-scripts/seo-snapshot.js');
+
+// Serialized into the language bundle. Already published detail pages still
+// request "mobile". Ignore it and use the desktop slot at every viewport.
+function mountMenu(fragments) {
+  const script = document.currentScript;
+  const part = script.dataset.part;
+  const previous = script.previousElementSibling;
+  if (part === 'categories' && previous?.classList.contains('category-selector')) previous.remove();
+  if (part === 'desktop' && previous?.classList.contains('topic-nav-fallback')) previous.remove();
+  if (part === 'categories' || part === 'desktop') script.insertAdjacentHTML('beforebegin', fragments[part]);
+  script.remove();
+}
 
 function buildShell(source, lang) {
   const fragments = {};
   const name = 'skin-nav-' + lang + '.js';
   function shared(key, body) {
     fragments[key] = seo.lazyMenu(body.trim()).replace(/>\s+</g, '><');
-    return '<script src="/code-parts/topics/' + name + '" data-part="' + key + '"></script>';
+    return '<script src="/code-parts/topics/' + name + '?v=2" data-part="' + key + '"></script>';
   }
   const html = source.replace(/\r/g, '')
-    .replace(/<!-- AUTO:topic-nav-(mobile|desktop):start -->([\s\S]*?)<!-- AUTO:topic-nav-\1:end -->/g,
-      (_, key, body) => shared(key, body))
+    .replace(/<!-- AUTO:topic-nav-desktop:start -->([\s\S]*?)<!-- AUTO:topic-nav-desktop:end -->/,
+      (_, body) => shared('desktop', body))
     .replace(/<div class="category-selector">[\s\S]*?(?=<div class="siteleftpannel">)/,
       body => shared('categories', body));
-  if (Object.keys(fragments).length !== 3) throw Error('Incomplete navigation template: ' + lang);
-  // Older static builds also placed a category-selector immediately before the script.
-  const js = '(()=>{const s=document.currentScript;if(s.dataset.part==="categories"&&s.previousElementSibling?.classList.contains("category-selector"))s.previousElementSibling.remove();s.insertAdjacentHTML("beforebegin",'
-    + JSON.stringify(fragments) + '[s.dataset.part]);s.remove()})();\n';
+  if (!fragments.categories || !fragments.desktop?.includes('<nav class="topic-nav-menu"')) {
+    throw Error('Run static-topics-fill.js to build the shared navigation for ' + lang);
+  }
+  const js = '(' + mountMenu.toString().replace(/\r/g, '') + ')(' + JSON.stringify(fragments) + ');\n';
   return { html, name, js };
 }
 
 async function refreshSkinNav(root, urlPath, source) {
   if (!/^\/(?:ru\/)?topic\/items\/ak-47(?:\.html)?$/.test(urlPath)) return;
   const lang = urlPath.startsWith('/ru/') ? 'ru' : 'en';
-  const file = path.join(root, 'code-parts/topics/skin-nav-' + lang + '.js');
-  let previous;
+  const { js, name } = buildShell(source, lang);
+  const file = path.join(root, 'code-parts/topics', name);
+  let previous = '';
   try { previous = await fs.readFile(file, 'utf8'); }
-  catch (err) { if (err.code === 'ENOENT') return; throw err; }
-  const { js } = buildShell(source, lang);
-  if (previous.replace(/\r/g, '') !== js) await fs.writeFile(file, js, 'utf8');
+  catch (err) { if (err.code !== 'ENOENT') throw err; }
+  if (previous.replace(/\r/g, '') !== js) {
+    await fs.mkdir(path.dirname(file), {recursive: true});
+    await fs.writeFile(file, js, 'utf8');
+  }
 }
 module.exports = { buildShell, refreshSkinNav };

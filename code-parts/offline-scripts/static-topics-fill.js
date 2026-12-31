@@ -2305,30 +2305,16 @@ async function buildTopicNavDataOffline(root){
   return out;
 }
 
-function renderTopicNavCategory(category, { indent, nl, isRu, isMobileView }){
+function renderTopicNavCategory(category, { indent, nl, isRu }){
   const lines = [];
-
-  const currentName =
-    isMobileView && isRu
-      ? (category["name-ru"] || category.name || "")
-      : (category.name || "");
-
+  const name = (isRu && category["name-ru"]) || category.name || "";
   lines.push(`${indent}<div class="weapon-container">`);
-  lines.push(`${indent}  <div class="weapon-current">`);
-
-  if (isMobileView) {
-    lines.push(`${indent}    <span>${escapeHtml(currentName)}</span>`);
-    lines.push(`${indent}    <i class="officon oldcarret"></i>`);
-  } else {
-    if (isNonEmptyString(category.image)) {
-      const alt = category.alt || currentName || "";
-      lines.push(`${indent}    <img src="${escapeAttrDblNoApos(category.image)}" draggable="false" alt="${escapeAttrDblNoApos(alt)}">`);
-    } else {
-      lines.push(`${indent}    <span>${escapeHtml(currentName)}</span>`);
-    }
+  lines.push(`${indent}  <button type="button" class="weapon-current" aria-expanded="false">`);
+  if (isNonEmptyString(category.image)) {
+    lines.push(`${indent}    <img src="${escapeAttrDblNoApos(category.image)}" draggable="false" alt="">`);
   }
-
-  lines.push(`${indent}  </div>`);
+  lines.push(`${indent}    <span>${escapeHtml(name)}</span>`);
+  lines.push(`${indent}  </button>`);
   lines.push(`${indent}  <ul class="weapon-selection">`);
 
   for (const item of category.items || []){
@@ -2357,61 +2343,12 @@ function renderTopicNavCategory(category, { indent, nl, isRu, isMobileView }){
   return lines.join(nl);
 }
 
-function renderTopicNavDesktopHtml(categories, { indent, nl, isRu }){
-  return categories
-    .map((category) => renderTopicNavCategory(category, {
-      indent,
-      nl,
-      isRu,
-      isMobileView: false,
-    }))
-    .join(nl);
-}
-
-function renderTopicNavMobileHtml(categories, { indent, nl, isRu }){
-  const lines = [];
-  lines.push(`${indent}<div class="topic-nav-selector">`);
-  lines.push(`${indent}  <div class="topic-nav-menu">`);
-
-  for (const category of categories){
-    lines.push(renderTopicNavCategory(category, {
-      indent: indent + "    ",
-      nl,
-      isRu,
-      isMobileView: true,
-    }));
-  }
-
-  lines.push(`${indent}    <div class="topic-nav-close"></div>`);
-  lines.push(`${indent}  </div>`);
-  lines.push(`${indent}</div>`);
-  return lines.join(nl);
-}
-
-function findAllDesktopTopicNavPanels(html){
-  const masked = maskSegments(html);
-  return findAllTagsByClass(masked, "sitetoppannel", ["div", "section"]);
-}
-
-function getInnerHtmlByTagRange(html, tagRange){
-  return html.slice(tagRange.openEnd, tagRange.closeStart);
-}
-
-function normalizeHtmlForCompare(s){
-  return String(s || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/\r/g, "\n")
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
-function isManagedDesktopTopicNavPanel(panelInnerHtml){
-  const s = String(panelInnerHtml || "");
-  return (
-    s.includes("<!-- AUTO:topic-nav-desktop:start -->") ||
-    s.includes("<!-- AUTO:topic-nav-desktop:end -->")
-  );
+function renderTopicNav(categories, { indent, nl, isRu }){
+  return [
+    indent + '<nav class="topic-nav-menu" aria-label="' + (isRu ? "Предметы CS2" : "CS2 items") + '">',
+    ...categories.map(category => renderTopicNavCategory(category, { indent: indent + "  ", nl, isRu })),
+    indent + "</nav>",
+  ].join(nl);
 }
 
 function removeRangesFromHtml(html, ranges){
@@ -2428,236 +2365,43 @@ function removeRangesFromHtml(html, ranges){
   return out;
 }
 
-function findDesktopTopicNavContainer(html){
-  const masked = maskSegments(html);
-  const centralizers = findAllTagsByClass(masked, "topic-centralizer", ["div", "section"]);
-  return centralizers.length ? centralizers[0] : null;
-}
+// One menu for both viewports. Keep the two link lists in source HTML for crawlers.
+const sourcePages = new Set(["/topic/items/ak-47", "/ru/topic/items/ak-47"]);
+const mobileBlock = /[ \t]*<!-- AUTO:topic-nav-mobile:start -->[\s\S]*?<!-- AUTO:topic-nav-mobile:end -->/g;
+const desktopBlock = /<!-- AUTO:topic-nav-desktop:start -->[\s\S]*?<!-- AUTO:topic-nav-desktop:end -->/g;
 
-// Rendering the identical menu hundreds of times dominates large inventory batches.
-const navMarkup = new WeakMap();
-function cachedNav(categories, type, options, render){
-  let cache = navMarkup.get(categories);
-  if (!cache) navMarkup.set(categories, cache = new Map());
-  const key = JSON.stringify([type, options.indent, options.nl, options.isRu]);
-  if (!cache.has(key)) cache.set(key, render());
-  return cache.get(key);
-}
-
-function renderDesktopTopicNavPanel({ categories, indent, nl, isRu }){
-  const navIndent = indent + "  ";
-
-  const built = renderTopicNavDesktopHtml(categories, {
-    indent: navIndent + "  ",
-    nl,
-    isRu,
-  });
-
-  const inner = replaceAutoBlock("", "topic-nav-desktop", built, nl, navIndent);
-
-  return [
-    `${indent}<div class="sitetoppannel">`,
-    inner,
-    `${indent}</div>`
-  ].join(nl);
-}
-
-function findMobileTopicNavTarget(html){
-  const masked = maskSegments(html);
-  const pages = findAllTagsByClass(masked, "topicpage", ["div", "section"]);
-  return pages.length ? pages[0] : null;
-}
-
-async function processTopicNavStaticFill({ root, file, html, verbose }){
-  const urlPath = fileToUrlPath(root, file);
-  const normalizedPath = urlPath.toLowerCase();
-
-  const shouldInjectNav =
-    normalizedPath.includes("/items/") ||
-    normalizedPath.includes("/cases/") ||
-    normalizedPath.includes("/charms/") ||
-    normalizedPath.includes("/stickers/") ||
-    normalizedPath.includes("/tournament-stickers/") ||
-    normalizedPath.includes("/collections/") ||
-    normalizedPath.includes("/players/inventories/") ||
-    normalizedPath.includes("/skins/");
-
-  if (!shouldInjectNav) return { html, changed:false };
-
-  const categories = await buildTopicNavDataOffline(root);
-  if (!categories.length) return { html, changed:false };
-
-  const isRu = urlPath.startsWith("/ru/");
+async function processTopicNavStaticFill({ root, file, html }){
+  const url = fileToUrlPath(root, file).toLowerCase();
+  if (!/^\/(?:ru\/)?topic\/(?:items|cases|charms|stickers|tournament-stickers|collections|players\/inventories|skins)\//.test(url)) {
+    return { html, changed: false };
+  }
   const nl = html.includes("\r\n") ? "\r\n" : "\n";
-  let out = html;
-  let changed = false;
-
-  // ================= DESKTOP =================
-  {
-    let container = findDesktopTopicNavContainer(out);
-
-    if (container){
-      const options = { indent: indentBefore(out, container.openStart, nl) + "  ", nl, isRu };
-      const desiredPanelHtml = cachedNav(categories, "desktop", options,
-        () => renderDesktopTopicNavPanel({ categories, ...options }));
-
-      // 1) Удаляем управляемые desktop-nav панели вне .topic-centralizer
-      {
-        const allPanels = findAllDesktopTopicNavPanels(out);
-        const rangesToRemove = [];
-
-        for (const panel of allPanels){
-          const insideContainer =
-            panel.openStart >= container.openEnd &&
-            panel.closeEnd <= container.closeStart;
-
-          if (insideContainer) continue;
-
-          const panelInner = getInnerHtmlByTagRange(out, panel);
-          if (isManagedDesktopTopicNavPanel(panelInner)){
-            rangesToRemove.push({
-              start: panel.openStart,
-              end: panel.closeEnd,
-            });
-          }
-        }
-
-        if (rangesToRemove.length){
-          out = removeRangesFromHtml(out, rangesToRemove);
-          changed = true;
-
-          if (verbose){
-            console.log(
-              `[OK] ${path.relative(root, file)} :: removed legacy desktop topic nav panels outside .topic-centralizer (${rangesToRemove.length})`
-            );
-          }
-
-          container = findDesktopTopicNavContainer(out);
-        }
-      }
-
-      // 2) Работаем только с панелями внутри .topic-centralizer
-      if (container){
-        const containerInnerMasked = maskSegments(out.slice(container.openEnd, container.closeStart));
-        const innerPanelsRel = findAllTagsByClass(containerInnerMasked, "sitetoppannel", ["div", "section"]);
-        const innerPanels = innerPanelsRel.map(p => ({
-          ...p,
-          openStart: p.openStart + container.openEnd,
-          openEnd: p.openEnd + container.openEnd,
-          closeStart: p.closeStart + container.openEnd,
-          closeEnd: p.closeEnd + container.openEnd,
-        }));
-
-        const managedPanels = innerPanels.filter(panel => {
-          const panelInner = getInnerHtmlByTagRange(out, panel);
-          return isManagedDesktopTopicNavPanel(panelInner);
-        });
-
-        // 2a) Если managed-панелей несколько - оставляем первую, остальные удаляем
-        if (managedPanels.length > 1){
-          const dupRanges = managedPanels.slice(1).map(panel => ({
-            start: panel.openStart,
-            end: panel.closeEnd,
-          }));
-
-          out = removeRangesFromHtml(out, dupRanges);
-          changed = true;
-
-          if (verbose){
-            console.log(
-              `[OK] ${path.relative(root, file)} :: removed duplicate desktop topic nav panels in .topic-centralizer (${dupRanges.length})`
-            );
-          }
-
-          container = findDesktopTopicNavContainer(out);
-        }
-
-        // Only later duplicates were removed. The first panel keeps its offsets.
-        if (container){
-          const currentManaged = managedPanels[0];
-          // 2b) Если панели нет - вставляем первой
-          if (!currentManaged){
-            const openEnd = container.openEnd;
-            const closeStart = container.closeStart;
-            const baseIndent = indentBefore(out, openEnd, nl);
-
-            const inner = out.slice(openEnd, closeStart).replace(/^(?:[ \t]*\r?\n)+/, "");
-            const replacementInner = inner
-              ? (nl + desiredPanelHtml + nl + inner.replace(/^\r?\n+/, ""))
-              : (nl + desiredPanelHtml + nl + baseIndent);
-
-            const next = out.slice(0, openEnd) + replacementInner + out.slice(closeStart);
-
-            if (next !== out){
-              out = next;
-              changed = true;
-
-              if (verbose){
-                console.log(
-                  `[OK] ${path.relative(root, file)} :: desktop topic nav inserted into .topic-centralizer`
-                );
-              }
-            }
-          } else {
-            // 2c) Панель уже есть - сравниваем и заменяем только если отличается
-            const currentHtml = out.slice(currentManaged.openStart, currentManaged.closeEnd);
-
-            if (
-              normalizeHtmlForCompare(currentHtml) !==
-              normalizeHtmlForCompare(desiredPanelHtml)
-            ){
-              const next =
-                out.slice(0, currentManaged.openStart) +
-                desiredPanelHtml.trimStart() +
-                out.slice(currentManaged.closeEnd);
-
-              if (next !== out){
-                out = next;
-                changed = true;
-
-                if (verbose){
-                  console.log(
-                    `[OK] ${path.relative(root, file)} :: desktop topic nav updated in .topic-centralizer (content changed)`
-                  );
-                }
-              }
-            } else if (verbose) {
-              console.log(
-                `[SKIP] ${path.relative(root, file)} :: desktop topic nav already up to date`
-              );
-            }
-          }
-        }
-      }
-    }
+  const isRu = url.startsWith("/ru/");
+  const lang = isRu ? "ru" : "en";
+  const prefix = isRu ? "/ru" : "";
+  const source = sourcePages.has(url);
+  const categories = await buildTopicNavDataOffline(root);
+  if (!categories.length) return { html, changed: false };
+  let out = html.replace(mobileBlock, "");
+  const marker = "<!-- AUTO:topic-nav-desktop:start -->";
+  const start = out.indexOf(marker);
+  const container = start < 0 && findAllTagsByClass(maskSegments(out), "topic-centralizer", ["div", "section"])[0];
+  if (start < 0 && !container) return { html, changed: false };
+  const indent = start >= 0 ? indentBefore(out, start, nl) : indentBefore(out, container.openStart, nl) + "    ";
+  const body = source ? renderTopicNav(categories, { indent: indent + "  ", nl, isRu }) : [
+    indent + `  <a class="topic-nav-fallback" href="${prefix}/topic/items">${isRu ? "Все предметы" : "All items"}</a>`,
+    indent + `  <script src="/code-parts/topics/skin-nav-${lang}.js?v=2" data-part="desktop"></script>`,
+  ].join(nl);
+  const panel = [marker, body, indent + "<!-- AUTO:topic-nav-desktop:end -->"].join(nl);
+  if (start >= 0){
+    if (!out.includes("<!-- AUTO:topic-nav-desktop:end -->", start)) throw Error("Incomplete navigation markers");
+    out = out.replace(desktopBlock, () => panel);
+  } else {
+    const pad = indent.slice(2);
+    const block = [pad + '<div class="sitetoppannel">', indent + panel, pad + "</div>"].join(nl);
+    out = out.slice(0, container.openEnd) + nl + block + nl + out.slice(container.openEnd).replace(/^(?:[ \t]*\r?\n)+/, "");
   }
-
-  // ================= MOBILE =================
-  {
-    const target = findMobileTopicNavTarget(out);
-
-    if (target){
-      const openEnd = target.openEnd;
-      const closeStart = target.closeStart;
-      const baseIndent = indentBefore(out, openEnd, nl);
-      const innerIndent = baseIndent + "  ";
-
-      const options = { indent: innerIndent, nl, isRu };
-      const built = cachedNav(categories, "mobile", options, () => renderTopicNavMobileHtml(categories, options));
-
-      const inner = out.slice(openEnd, closeStart);
-      const rebuiltInner = replaceAutoBlock(inner, "topic-nav-mobile", built, nl, baseIndent);
-      const next = out.slice(0, openEnd) + rebuiltInner + out.slice(closeStart);
-
-      if (next !== out){
-        out = next;
-        changed = true;
-        if (verbose) console.log(`[OK] ${path.relative(root, file)} :: mobile topic nav safe`);
-      }
-    }
-  }
-
-  return { html: out, changed };
+  return { html: out, changed: out !== html };
 }
 
 function addSkinTypesFromHtmlFragment(fragmentHtml, out){
@@ -4638,8 +4382,10 @@ function getStage2Processors(ctx){
   return out;
 }
 
+module.exports = { processTopicNavStaticFill };
+
 // ---------------- MAIN ----------------
-(async function main(){
+if (require.main === module) (async function main(){
   const { root, dry, verbose, prices, paths } = parseArgs(process.argv.slice(2));
 
   // Individual item pages have their own header, related cards and navigation.

@@ -3217,59 +3217,105 @@ function findMatches(name, priceData, skinEl = null) {
   }
 });
 
-// ------------------- topics-nav и пр. (без изменений функционала) -------------------
+// One set of item links, moved into a modal accordion on small screens.
+(function initTopicNav() {
+  const panel = document.querySelector('.sitetoppannel');
+  const menu = panel?.querySelector('.topic-nav-menu');
+  if (!menu) return;
 
-(function initTopicNavClickOnly() {
-  if (document.__topicNavBound) return;
-  document.__topicNavBound = true;
+  const mobile = window.matchMedia('(max-width: 1280px)');
+  const ru = document.documentElement.lang === 'ru' || location.pathname.startsWith('/ru/');
+  const previous = document.querySelector('.topic-nav-box');
+  const trigger = previous instanceof HTMLButtonElement ? previous : document.createElement('button');
+  trigger.classList.add('topic-nav-box');
+  trigger.type = 'button';
+  trigger.textContent = ru ? 'Другие Предметы' : 'Change item';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-expanded', 'false');
+  if (!previous) panel.before(trigger);
+  else if (previous !== trigger) previous.replaceWith(trigger);
 
-  const mq = window.matchMedia("(max-width: 1364px)");
+  const dialog = document.createElement('dialog');
+  dialog.className = 'topic-nav-dialog';
+  dialog.setAttribute('aria-labelledby', 'topic-nav-title');
+  dialog.innerHTML = '<div class="topic-nav-heading"><span id="topic-nav-title"></span>' +
+    '<button type="button" class="topic-nav-close"></button></div>';
+  dialog.querySelector('#topic-nav-title').textContent = ru ? 'Предметы' : 'Items';
+  const close = dialog.querySelector('.topic-nav-close');
+  close.textContent = ru ? 'Закрыть' : 'Close';
+  document.body.append(dialog);
 
-  document.addEventListener("click", (e) => {
-    if (!mq.matches) return;
+  let expanded = null;
+  function expand(button) {
+    if (expanded === button) return;
+    expanded?.setAttribute('aria-expanded', 'false');
+    expanded = button;
+    expanded?.setAttribute('aria-expanded', 'true');
+    // Collapsing a long section above the next one can move its toggle offscreen.
+    if (expanded && dialog.open) expanded.scrollIntoView({ block: 'start' });
+  }
 
-    const currentBtn = e.target.closest(".weapon-current");
-    if (currentBtn) {
-      const container = currentBtn.closest(".weapon-container");
-      if (!container) return;
-
-      const isActive = container.classList.contains("active");
-      document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-
-      if (!isActive) container.classList.add("active");
-      return;
-    }
-
-    if (e.target.closest(".topic-nav-close")) {
-      document.querySelector(".topic-nav-selector")?.classList.remove("active");
-      document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-      document.querySelector(".topic-nav-box")?.classList.remove("active");
-      document.querySelector(".pages")?.classList.remove("hardhidden");
-      return;
-    }
-
-    const navBox = e.target.closest(".topic-nav-box");
-    if (navBox) {
-      const navSelector = document.querySelector(".topic-nav-selector");
-      const nowActive = !navBox.classList.contains("active");
-
-      navBox.classList.toggle("active", nowActive);
-      navSelector?.classList.toggle("active", nowActive);
-      document.querySelector(".pages")?.classList.toggle("hardhidden", nowActive);
-
-      if (!nowActive) {
-        document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-      }
-    }
+  menu.querySelectorAll('.weapon-current').forEach((button, index) => {
+    const group = button.parentElement;
+    const list = group.querySelector('.weapon-selection');
+    if (!list) return;
+    if (!list.id) list.id = 'topic-weapons-' + index;
+    button.setAttribute('aria-controls', list.id);
+    button.addEventListener('click', event => {
+      // A mouse click can follow pointerenter on an already-open desktop menu.
+      if (!mobile.matches && event.pointerType === 'mouse') expand(button);
+      else expand(expanded === button ? null : button);
+    });
+    group.addEventListener('pointerenter', event => {
+      if (!mobile.matches && event.pointerType === 'mouse') expand(button);
+    });
+    group.addEventListener('pointerleave', () => {
+      if (!mobile.matches && expanded === button && !list.contains(document.activeElement)) expand(null);
+    });
+    group.addEventListener('focusout', event => {
+      if (!mobile.matches && expanded === button && !group.contains(event.relatedTarget)) expand(null);
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      expand(button);
+      list.querySelector(event.key === 'ArrowDown' ? 'a' : 'li:last-child a')?.focus();
+    });
+  });
+  document.addEventListener('pointerdown', event => {
+    if (expanded && !mobile.matches && !menu.contains(event.target)) expand(null);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !expanded || mobile.matches) return;
+    if (menu.contains(document.activeElement)) expanded.focus();
+    expand(null);
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 1365) {
-      document.querySelector(".topic-nav-selector")?.classList.remove("active");
-      document.querySelector(".topic-nav-box")?.classList.remove("active");
-      document.querySelector(".pages")?.classList.remove("hardhidden");
-      document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-    }
+  trigger.addEventListener('click', () => {
+    if (!mobile.matches || dialog.open) return;
+    expand(null);
+    dialog.append(menu);
+    dialog.showModal();
+    menu.scrollTop = 0;
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    expand(null);
+    panel.append(menu);
+    trigger.setAttribute('aria-expanded', 'false');
+    if (mobile.matches) trigger.focus({ preventScroll: true });
+  });
+  mobile.addEventListener('change', () => {
+    expand(null);
+    if (dialog.open) dialog.close();
   });
 })();
 
