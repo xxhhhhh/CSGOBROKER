@@ -34,6 +34,7 @@
 const fs = require("fs/promises");
 const { refreshSkinNav } = require("../topics/skins-data/pages/skin-navigation.cjs");
 const path = require("path");
+const { playerStatus } = require("../topics/players-data/team-logos.cjs");
 
 const TOPIC_NAV_ITEMS_FILE = "/code-parts/topics/topics-nav-items.json";
 const ITEMS_NAV_FILE = "/code-parts/topics/items-nav.json";
@@ -3717,37 +3718,6 @@ function resolveTopicHomePlayerTeam(data){
   return "";
 }
 
-async function resolveTopicHomePlayerStatusMeta(root, data, team){
-  const rawTeam = String(data?.team || "").trim();
-  const isContentCreator =
-    data?.isContentCreator === true ||
-    data?.is_content_creator === true;
-
-  // Полностью повторяем special-case из static-players-fill.js:
-  // content creator без реальной команды.
-  if (!rawTeam && isContentCreator){
-    return {
-      wrapperClassName: "player-status",
-      className: "content-creator",
-      src: "/img/skins/teams/content-creator.webp",
-      alt: "Content Creator",
-    };
-  }
-
-  if (!team) return null;
-
-  const teamSlug = topicHomeSlugify(team);
-  const src = `/img/skins/teams/${teamSlug}.webp`;
-  const exists = await existsPath(abs(root, src));
-
-  return {
-    wrapperClassName: exists ? "player-status" : "player-status unknown",
-    className: exists ? teamSlug : `${teamSlug} unknown`,
-    src,
-    alt: team,
-  };
-}
-
 async function loadTopicHomePlayer(root, urlToFile, slug, isRu){
   const cleanSlug = topicHomeSlugify(slug);
   const invJsonFile = abs(root, `${TOPIC_HOME_PLAYERS_INV_DIR}/${cleanSlug}.json`);
@@ -3777,7 +3747,7 @@ async function loadTopicHomePlayer(root, urlToFile, slug, isRu){
     .slice(0, Math.max(1, Number(TOPIC_HOME_CONFIG.inventoryLimit) || 14))
     .map(x => x.html);
 
-  const statusMeta = await resolveTopicHomePlayerStatusMeta(root, data, team);
+  const statusMeta = await playerStatus(root, team);
 
   return {
     slug: cleanSlug,
@@ -3797,7 +3767,7 @@ function renderTopicHomePlayerThumbnail(player, active, indent, nl){
   const status = player.statusMeta || {};
 
   return [
-    `${indent}<a class="player${active ? " active" : ""}" href="${escapeAttrDblNoApos(player.href)}" data-title="${escapeAttrDblNoApos(player.nickname)}" data-player-slug="${escapeAttrDblNoApos(player.slug)}" data-player-nickname="${escapeAttrDblNoApos(player.nickname)}" data-player-name="${escapeAttrDblNoApos(player.realName)}" data-player-team="${escapeAttrDblNoApos(player.team)}" data-player-image="${escapeAttrDblNoApos(player.image)}" data-player-status-wrapper="${escapeAttrDblNoApos(status.wrapperClassName || "player-status")}" data-player-status-class="${escapeAttrDblNoApos(status.className || "")}" data-player-status-src="${escapeAttrDblNoApos(status.src || "")}" data-player-status-alt="${escapeAttrDblNoApos(status.alt || "")}" data-player-href="${escapeAttrDblNoApos(player.href)}">`,
+    `${indent}<a class="player${active ? " active" : ""}" href="${escapeAttrDblNoApos(player.href)}" data-title="${escapeAttrDblNoApos(player.nickname)}" data-player-slug="${escapeAttrDblNoApos(player.slug)}" data-player-nickname="${escapeAttrDblNoApos(player.nickname)}" data-player-name="${escapeAttrDblNoApos(player.realName)}" data-player-team="${escapeAttrDblNoApos(player.team)}" data-player-image="${escapeAttrDblNoApos(player.image)}" data-player-status-wrapper="${escapeAttrDblNoApos(status.wrapperClassName || "player-status")}"${status.className ? ` data-player-status-class="${status.className}"` : ""} data-player-status-src="${escapeAttrDblNoApos(status.src || "")}" data-player-status-alt="${escapeAttrDblNoApos(status.alt || "")}" data-player-href="${escapeAttrDblNoApos(player.href)}">`,
     `${indent}  <div class="player-photo"${activeStyle}><img src="${escapeAttrDblNoApos(player.cropImage)}" alt="${escapeAttrDblNoApos(player.nickname)} Photo"></div>`,
     `${indent}</a>`,
   ].join(nl);
@@ -4098,7 +4068,7 @@ async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl }){
 
   if (defaultPlayer.statusMeta?.src){
     lines.push(
-      `${indent}          <img class="${escapeAttrDblNoApos(defaultPlayer.statusMeta.className || "")}" src="${escapeAttrDblNoApos(defaultPlayer.statusMeta.src)}" alt="${escapeAttrDblNoApos(defaultPlayer.statusMeta.alt || defaultPlayer.team)}">`
+      `${indent}          <img${defaultPlayer.statusMeta.className ? ` class="${defaultPlayer.statusMeta.className}"` : ""} src="${escapeAttrDblNoApos(defaultPlayer.statusMeta.src)}" alt="${escapeAttrDblNoApos(defaultPlayer.statusMeta.alt || defaultPlayer.team)}">`
     );
   }
 

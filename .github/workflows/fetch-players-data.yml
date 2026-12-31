@@ -135,7 +135,7 @@ jobs:
             exit 0
           fi
 
-          node code-parts/offline-scripts/fetch-players-inventories.js \
+          node code-parts/topics/players-data/fetch-players-inventories.js \
             --delay "$DELAY_MS" \
             --shard-index ${{ matrix.shard_index }} \
             --shard-total $EFFECTIVE_SHARD_TOTAL \
@@ -198,7 +198,7 @@ jobs:
       - name: Merge shard results
         if: inputs.inventory_run_id || needs.inventory-shards.result == 'success'
         run: |
-          node --test code-parts/offline-scripts/player-shards.test.cjs
+          node --test code-parts/topics/players-data/player-shards.test.cjs
           node code-parts/topics/players-data/players-list/merge-fetch-results.js
 
       - name: Test profile matching and image updates
@@ -207,7 +207,9 @@ jobs:
         if: inputs.run_crawlora || github.event_name == 'schedule'
         run: |
           python3 -m pip install --quiet Pillow==11.3.0
-          node --test code-parts/offline-scripts/sync-crawlora.test.cjs
+          npm install --prefix "$RUNNER_TEMP/images" --no-audit --no-fund sharp@0.34.5
+          export NODE_PATH="$RUNNER_TEMP/images/node_modules"
+          node --test code-parts/topics/players-data/sync-crawlora.test.cjs
 
       - name: Refresh player metadata once outside Steam shards
         id: profiles
@@ -216,11 +218,12 @@ jobs:
         env:
           CRAWLORA_API_KEY: ${{ secrets.CRAWLORA_API_KEY }}
         run: |
+          export NODE_PATH="$RUNNER_TEMP/images/node_modules"
           # Keep the Steam merge even if the metadata step fails halfway through.
           git add code-parts/topics/players-data
-          if ! node code-parts/offline-scripts/fetch-players-inventories.js --crawlora-only --only "$ONLY_PLAYERS"; then
-            git restore --worktree -- code-parts/topics/players-data img/skins/players
-            git clean -f -d -- code-parts/topics/players-data img/skins/players
+          if ! node code-parts/topics/players-data/fetch-players-inventories.js --crawlora-only --only "$ONLY_PLAYERS"; then
+            git restore --worktree -- code-parts/topics/players-data img/skins/players img/skins/teams
+            git clean -f -d -- code-parts/topics/players-data img/skins/players img/skins/teams
             exit 1
           fi
 
@@ -228,8 +231,8 @@ jobs:
         run: |
           FILE=code-parts/topics/skins-data/pages/import-slabs.mjs
           if [ "$(node "$FILE" --check)" = "yes" ]; then
-            npm install --prefix "$RUNNER_TEMP/slabs" --no-audit --no-fund sharp@0.34.5
-            export NODE_PATH="$RUNNER_TEMP/slabs/node_modules"
+            [ -d "$RUNNER_TEMP/images/node_modules/sharp" ] || npm install --prefix "$RUNNER_TEMP/images" --no-audit --no-fund sharp@0.34.5
+            export NODE_PATH="$RUNNER_TEMP/images/node_modules"
           fi
           node "$FILE"
 

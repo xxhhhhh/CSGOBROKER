@@ -52,13 +52,17 @@ async function refresh(dir,slug,url,info,fetcher=fetch) {
     info.photo={url,hash:digest};
   } finally {await fs.rm(tmp,{recursive:true,force:true});}
 }
-async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCount}) {
+async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCount,logoTeams=[]}) {
   const dir=path.join(root,'img/skins/players');
   await fs.mkdir(path.join(dir,'crop'),{recursive:true});
   const rows=[];
+  let bo3Errors=0;
   for(let page=1;page<=3;page++) {
+    if(get.remaining && get.remaining()<1) break;
     const data=await get('bo3/team-rankings?game=cs2&per_page=100&page='+page);
-    if(!data?.teams?.length) break;
+    if(!Array.isArray(data?.teams)) {bo3Errors++; break;}
+    if(!data.teams.length) break;
+    logoTeams.push(...data.teams);
     for(const team of data.teams) for(const member of team.roster||[]) rows.push({...member,club:team.name});
     if(page>=data.total_pages) break;
   }
@@ -83,9 +87,10 @@ async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCo
   for(const {p,info,member} of lookup.slice(0,3)) {
     if(get.remaining && get.remaining()<1) break;
     const slug=info.bo3Slug || nick(p);
-    const profile=await get('bo3/player?game=cs2&slug='+encodeURIComponent(slug));
+    const profile=await get('bo3/player?game=cs2&slug='+encodeURIComponent(slug),
+      {nickname:p.nickname,slug:safeSlug(p.nickname)});
     info.socialAttempt=Date.now();
-    if(!Number.isSafeInteger(profile?.id)) continue;
+    if(!Number.isSafeInteger(profile?.id)) {bo3Errors++; continue;}
     if(!info.bo3Id) {
       const birthday=String(profile.birthday||'').split('-').reverse().join('.');
       if(!p.born || birthday!==p.born || nameCount(p)!==1 ||
@@ -115,5 +120,6 @@ async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCo
     await wait(300);
   }
   console.log('[portrait] matched',targets.length,'errors',errors);
+  return {bo3Errors};
 }
 module.exports={syncPhotos,refresh};

@@ -6,7 +6,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 
 const fetcher = path.join(__dirname, "fetch-players-inventories.js");
-const merger = path.resolve(__dirname, "../topics/players-data/players-list/merge-fetch-results.js");
+const merger = path.resolve(__dirname, "./players-list/merge-fetch-results.js");
 const data = "code-parts/topics/players-data/";
 const source = data + "players-list/fetch-players.json";
 const index = data + "players-list/players.json";

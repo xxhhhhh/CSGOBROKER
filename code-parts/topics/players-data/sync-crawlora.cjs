@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {setTimeout: wait} = require('node:timers/promises');
 const {syncPhotos} = require('./sync-player-photos.cjs');
+const {syncTeamLogos} = require('./team-logos.cjs');
 const lower = v => String(v ?? '').trim().toLowerCase();
 const nick = p => lower(p.real_nickname || p.nickname);
 const fold = v => lower(v).normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]/g,'');
@@ -40,29 +41,62 @@ function born(value) {
   const d = new Date(raw.includes(' ') ? raw+' UTC' : raw);
   return d.getUTCFullYear() >= 1950 && d < new Date() ? d.toISOString().slice(0,10).split('-').reverse().join('.') : '';
 }
+// Keep external messages on one line and never print headers or raw request URLs.
+function logText(value, key) {
+  return String(value ?? '').replaceAll(key,'[redacted]')
+    .replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g,' ')
+    .replace(/((?:x-api-key|api_key|authorization)\s*[:=]\s*(?:bearer\s+)?)[^\s,;]+/gi,'$1[redacted]')
+    .replace(/::/g,': :').replace(/##\[/g,'# #[').trim().slice(0,320);
+}
+function requestLabel(route, player, key) {
+  const [endpoint,query]=route.split('?');
+  const params=new URLSearchParams(query);
+  const fields=[endpoint];
+  if(player) {
+    fields.push('nickname='+player.nickname,'slug='+(params.get('slug') || player.slug));
+    if(params.has('slug') && params.get('slug')!==player.slug) fields.push('localSlug='+player.slug);
+  }
+  for(const name of ['id','query','page']) if(params.has(name)) fields.push(name+'='+params.get(name));
+  return logText(fields.join(' '),key);
+}
+function apiError(body) {
+  const detail=[body?.msg,body?.message,body?.error?.message,body?.error?.msg,body?.error,
+    body?.detail,body?.detail?.[0]?.msg,body?.errors?.[0]?.message,body].find(v=>typeof v==='string' && v.trim());
+  const code=body?.error_code || (body?.code && 'code='+body.code);
+  return [code,detail?.trim()].filter(Boolean).join(' ') || 'Invalid response';
+}
 function makeClient(key, {fetcher=fetch, pause=wait, limit=52}={}) {
   if (!key) throw Error('Missing CRAWLORA_API_KEY');
   let spent=0, next=0, stopped=false;
-  const request = async route => {
+  const request = async (route,player) => {
     const reserve = route.startsWith('hltv/player?') ? 5 : 1;
     if (stopped || spent+reserve > limit) return null;
     if (next>Date.now()) await pause(next-Date.now());
     next=Date.now()+13000;
     spent+=reserve;
+    const label=requestLabel(route,player,key);
+    let status='';
     try {
       const r=await fetcher('https://api.crawlora.net/api/v1/'+route,{
         headers:{'x-api-key':key},redirect:'error',signal:AbortSignal.timeout(45000)
       });
       if ([401,402,403,429].includes(r.status)) stopped=true;
-      if (!r.ok) throw Error('HTTP '+r.status);
+      status='HTTP '+r.status;
+      if (!r.ok) {
+        const text=await r.text();
+        let body;
+        try { body=JSON.parse(text); }
+        catch { body=/^\s*(?:<|\{|\[)/.test(text) ? null : text; }
+        throw Error(apiError(body));
+      }
       const cost=Number(r.headers.get('x-credit-cost'));
       if (Number.isFinite(cost) && cost>0) spent+=cost-reserve;
-      const body=await r.json();
-      if (!body.data || body.code && Number(body.code)!==200) throw Error('Invalid response');
-      console.log('[Crawlora]',route.split('?')[0],'budget used:',spent);
+      const body=await r.json().catch(()=>null);
+      if (!body?.data || body.code && Number(body.code)!==200) throw Error(apiError(body));
+      console.log('[Crawlora]',label,'budget used:',spent);
       return body.data;
     } catch (e) {
-      console.warn('[Crawlora]',route.split('?')[0],e.message);
+      console.warn('[Crawlora]',label,status,logText(e.message,key));
       return null;
     }
   };
@@ -77,7 +111,7 @@ async function write(file, data) {
   await fs.writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');
   await fs.rename(file+'.tmp',file);
 }
-async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.env.CRAWLORA_API_KEY),photos=syncPhotos}) {
+async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.env.CRAWLORA_API_KEY),photos=syncPhotos,logoFetcher=fetch}) {
   const base=path.join(root,'code-parts/topics/players-data');
   const source=path.join(base,'players-list/fetch-players.json');
   const list=path.join(base,'players-list/players.json');
@@ -92,11 +126,13 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
   const ranked=await get('hltv/rankings');
   if (!ranked?.entries?.length) throw Error('HLTV rankings unavailable, keeping previous data');
   const feed=await get('hltv/transfers?page=0');
+  const logoTeams=ranked.entries.map(e=>e.team);
   const rows=ranked.entries.flatMap(e=>(e.players||[]).map(p=>({...p,team:e.team})));
   const knownTeams=new Map(doc.players.filter(p=>p.team).map(p=>[teamKey(p.team),p.team]));
   state.players=Object.assign(Object.create(null),state.players);
   const record=p=>state.players[safeSlug(p.nickname)] ??= {};
   const code=p=>Number(p.hltvId || record(p).id);
+  const context=p=>({nickname:p.nickname,slug:safeSlug(p.nickname)});
   const validId=id=>Number.isSafeInteger(id) && id>0;
   const nameCount=p=>doc.players.filter(q=>nick(p)===nick(q)).length;
   const pinned=new Map();
@@ -170,6 +206,7 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
       stats.errors++;
       continue;
     }
+    logoTeams.push(team);
     state.teams[id]=Date.now();
     stats.rosters++;
     for(const p of selected) {
@@ -188,7 +225,7 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     .sort((a,b)=>searchOrder(a)-searchOrder(b));
   for(const p of unknown.slice(0,8)) {
     if(get.remaining && get.remaining()<1) break;
-    const result=await get('hltv/search?query='+encodeURIComponent(p.real_nickname||p.nickname));
+    const result=await get('hltv/search?query='+encodeURIComponent(p.real_nickname||p.nickname),context(p));
     record(p).searchAttempt=Date.now();
     if(!Array.isArray(result?.groups)) {stats.errors++;continue;}
     stats.searches++;
@@ -223,7 +260,7 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     // Five credits worst case for a profile, six reserved for BO3.
     if(get.remaining && get.remaining()<11) break;
     const id=code(p)||candidates.get(p);
-    const profile=await get('hltv/player?id='+id);
+    const profile=await get('hltv/player?id='+id,context(p));
     const info=record(p);
     info.profileAttempt=Date.now();
     if(profile?.id!==id) {stats.errors++;continue;}
@@ -233,6 +270,7 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
       continue;
     }
     info.checked=Date.now();
+    if(profile.team) logoTeams.push(profile.team);
     stats.profiles++;
     if(info.pending) {
       const move=feed?.transfers?.find(m=>m.player?.id===id && m.date===info.pending);
@@ -244,7 +282,11 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     if(profile.country && typeof profile.country==='string') p.nationality=profile.country;
     p.born=born(profile.date_of_birth)||p.born;
   }
-  await photos({root,selected,get,record,safeSlug,nick,teamKey,nameCount});
+  const photoStats=await photos({root,selected,get,record,safeSlug,nick,teamKey,nameCount,logoTeams});
+  stats.bo3Errors=photoStats?.bo3Errors || 0;
+  stats.errors+=stats.bo3Errors;
+  Object.assign(stats,await syncTeamLogos({root,players:selected,teams:logoTeams,teamKey,
+    teamIds:state.teamIds,fetcher:logoFetcher}));
   let changed=false;
   for(const p of selected) {
     const slug=safeSlug(p.nickname);

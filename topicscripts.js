@@ -185,6 +185,21 @@ $(document).ready(function () {
     }
     addMoreCraftsLink();
 
+// An inventory may predate the team logo. Use the actual image once it loads.
+function watchPlayerLogo(img) {
+  const update = () => {
+    const status = img.parentElement;
+    if (status?.classList.contains("player-status")) {
+      status.classList.toggle("unknown", !img.naturalWidth);
+    }
+  };
+  if (img.complete) update();
+  else {
+    img.addEventListener("load", update, { once: true });
+    img.addEventListener("error", update, { once: true });
+  }
+}
+
 const REC_JSON_PATH = "/code-parts/topics/topics-recs.json";
 const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba only
 
@@ -492,6 +507,14 @@ const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba 
   }
 
   runAfterDomReady(insertRandomRecBox);
+  runAfterDomReady(() => {
+    if (!/\/topic\/players\/inventories(?:\/|\.|$)/i.test(location.pathname)) return;
+    for (const img of document.querySelectorAll(".player-status > img")) {
+      // Old inventory pages stored the team slug and "unknown" on the image.
+      if (img.className && !img.matches(".content-creator, .free-agent, .retired")) img.removeAttribute("class");
+      watchPlayerLogo(img);
+    }
+  });
 })();
 
 (() => {
@@ -5378,9 +5401,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       image = `/img/skins/teams/${labelSlug}.webp`;
     }
 
-    const className =
-      button.getAttribute("data-player-status-class") ||
-      labelSlug;
+    const className = ["content-creator", "free-agent", "retired"].includes(labelSlug) ? labelSlug : "";
 
     const wrapperClassName =
       button.getAttribute("data-player-status-wrapper") ||
@@ -5435,22 +5456,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (statusMeta.label && statusMeta.image) {
         const img = document.createElement("img");
 
-        img.src = statusMeta.image;
         img.alt = statusMeta.label;
-        img.className = statusMeta.className || normalizePlayerStatusSlug(statusMeta.label);
-
-        // Как на inventory-страницах: если файл статуса/команды отсутствует,
-        // помечаем и wrapper, и img классом unknown.
-        img.addEventListener(
-          "error",
-          () => {
-            statusEl.classList.add("unknown");
-            img.classList.add("unknown");
-          },
-          { once: true }
-        );
-
+        if (statusMeta.className) img.className = statusMeta.className;
+        img.src = statusMeta.image;
         statusEl.appendChild(img);
+        watchPlayerLogo(img);
       }
     }
 

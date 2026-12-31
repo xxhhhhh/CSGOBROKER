@@ -99,7 +99,7 @@ test('Unranked player needs a matching birthday before linking BO3', async t=>{
   const info={};
   const p={nickname:'star',born:'01.02.1995'};
   let birthday='1995-02-02';
-  const opts={root,selected:[p],record:()=>info,nick:p=>p.nickname,nameCount:()=>1,
+  const opts={root,selected:[p],record:()=>info,nick:p=>p.nickname,safeSlug:s=>s.toLowerCase(),nameCount:()=>1,
     get:async route=>route.startsWith('bo3/player?')?{nickname:'star',id:222,birthday,links:{twitch:'https://twitch.tv/player'}}:null};
   await syncPhotos(opts);
   assert.equal(info.bo3Id,undefined);
@@ -192,4 +192,137 @@ test('The profile queue leaves credits for BO3, even with full browser pricing',
   await sync(opts);
   assert.equal(profiles,2);
   assert.equal(opts.get.remaining(),6);
+});
+
+test('BO3 invalid slug logs the requested and local identifiers and counts the API error',async t=>{
+  const {opts,read}=await fixture(t,[{nickname:'ryu',team:'Astralis',hltvId:33}],{});
+  const warnings=[];
+  t.mock.method(console,'warn',(...parts)=>warnings.push(parts.join(' ')));
+  opts.photos=require('./sync-player-photos.cjs').syncPhotos;
+  opts.get=makeClient('hidden-key',{pause:async()=>{},fetcher:async url=>{
+    const route=new URL(url).pathname.split('/').slice(-2).join('/');
+    if(route==='bo3/player') return Response.json({
+      error_code:'invalid_params',msg:'Invalid player slug\n::error::hidden-key',debug:'private'
+    },{status:400});
+    const data={
+      'hltv/rankings':{entries:[{players:[]}]},'hltv/transfers':{transfers:[]},'hltv/player':{id:33},
+      'bo3/team-rankings':{teams:[{name:'Astralis',roster:[{nickname:'ryu',id:55,slug:'ryu_g'}]}],total_pages:1}
+    }[route];
+    return Response.json({data});
+  }});
+  const summary=await sync(opts);
+  assert.equal(summary.bo3Errors,1);
+  assert.equal(summary.errors,1);
+  assert.equal(warnings.length,1);
+  assert.match(warnings[0],/bo3\/player nickname=ryu slug=ryu_g localSlug=ryu HTTP 400 invalid_params Invalid player slug/);
+  assert.doesNotMatch(warnings[0],/hidden-key|private|[\r\n]|::/);
+  assert.equal((await read('crawlora-state.json')).players.ryu.socialCheck,undefined);
+});
+
+test('HLTV warnings identify player or team, limit plain text and avoid raw URLs and headers',async t=>{
+  const warnings=[];
+  t.mock.method(console,'warn',(...parts)=>warnings.push(parts.join(' ')));
+  const get=makeClient('secret-key',{pause:async()=>{},fetcher:async url=>{
+    if(url.includes('player?')) return new Response('Temporary failure '+'x'.repeat(1000),{status:503});
+    if(url.includes('team?')) return new Response('<html>internal error</html>',{status:502});
+    return Response.json({code:400,message:'Invalid query',headers:{token:'not-for-logs'}});
+  }});
+  const player={nickname:'Test',slug:'test'};
+  await get('hltv/player?id=42',player);
+  await get('hltv/search?query=Test&unused=ignore-me',player);
+  await get('hltv/team?id=12');
+  assert.match(warnings[0],/hltv\/player nickname=Test slug=test id=42 HTTP 503 Temporary failure/);
+  assert.ok(warnings[0].length<420);
+  assert.match(warnings[1],/hltv\/search nickname=Test slug=test query=Test HTTP 200 code=400 Invalid query/);
+  assert.match(warnings[2],/hltv\/team id=12 HTTP 502/);
+  assert.doesNotMatch(warnings.join(' '),/ignore-me|not-for-logs|internal error|https:/);
+});
+
+const {playerStatus,squareLogo,syncTeamLogos}=require('./team-logos.cjs');
+const {teamKey}=require('./sync-crawlora.cjs');
+test('A missing image only hides its wrapper; real team names are never CSS classes',async t=>{
+  const root=await sandbox(t);
+  const old=await playerStatus(root,'GenOne');
+  assert.equal(old.wrapperClassName,'player-status unknown');
+  assert.equal(old.className,'');
+  await fs.mkdir(path.join(root,'img/skins/teams'),{recursive:true});
+  await fs.writeFile(path.join(root,old.src),'local');
+  assert.deepEqual(await playerStatus(root,'GenOne'),{
+    wrapperClassName:'player-status',className:'',alt:'GenOne',src:'/img/skins/teams/genone.webp'
+  });
+  assert.equal((await playerStatus(root,'M80')).className,'');
+  assert.equal((await playerStatus(root,'Content Creator')).className,'content-creator');
+  assert.equal((await playerStatus(root,'Free Agent')).className,'free-agent');
+  assert.equal(await playerStatus(root,''),null);
+});
+
+test('Reject placeholder links, foreign hosts, wrong IDs, portraits and invalid responses',async t=>{
+  const root=await sandbox(t);
+  const teams=[
+    {logo_url:'https://www.hltv.org/dynamic-svg/teamplaceholder?letter=T'},
+    {logo_url:'https://img-cdn.hltv.org.evil.invalid/teamlogo/a.svg'},
+    {logo_url:'https://files.bo3.gg/uploads/player/1/image/test.webp'},
+    {logo_url:'https://files.bo3.gg/uploads/team/1/logo/test.webp',team_id:22},
+    {logo_url:'https://img-cdn.hltv.org/teamlogo/wrong.svg',id:55},
+    {logo_url:'https://img-cdn.hltv.org/teamlogo/valid.svg',id:11},
+  ].map(item=>({...item,name:'TBO'}));
+  const calls=[];
+  const result=await syncTeamLogos({root,players:[{team:'TBO'}],teams,teamKey,teamIds:{tbo:11},
+    fetcher:async url=>{calls.push(url);return new Response('<html>error</html>');}});
+  assert.deepEqual(calls,['https://img-cdn.hltv.org/teamlogo/valid.svg']);
+  assert.equal(result.teamLogoErrors,1);
+  assert.equal(result.teamLogosMissing,1);
+  await assert.rejects(fs.access(path.join(root,'img/skins/teams/tbo.webp')), {code:'ENOENT'});
+});
+
+test('A confirmed transfer installs a square transparent logo from BO3 when HLTV fails; do not overwrite',async t=>{
+  const sharp=require('sharp');
+  const hltv='https://img-cdn.hltv.org/teamlogo/mark.png';
+  const bo3='https://files.bo3.gg/uploads/team/44/logo/mark.webp';
+  const responses={
+    'hltv/rankings':{entries:[{players:[]}]},
+    'hltv/transfers?page=0':{transfers:[]},
+    'hltv/player?id=630':{id:630,team:{id:10567,name:'SAW',logo_url:hltv}},
+    'bo3/team-rankings?game=cs2&per_page=100&page=1':{teams:[
+      {name:'SAW',team_id:44,logo_url:bo3,roster:[]}
+    ],total_pages:1},
+  };
+  const {opts,read}=await fixture(t,[{nickname:'MUTiRiS',team:'BC.Game Esports',hltvId:630,lockPhoto:true}],responses);
+  const requests=[];
+  opts.photos=require('./sync-player-photos.cjs').syncPhotos;
+  opts.logoFetcher=async (url,options)=>{
+    requests.push([url,options.redirect,options.headers]);
+    if(url===hltv) return new Response('blocked',{status:403});
+    const bytes=await sharp({create:{width:120,height:80,channels:4,background:'#00000000'}})
+      .composite([{input:{create:{width:60,height:30,channels:4,background:'red'}},left:5,top:15}])
+      .webp({lossless:true}).toBuffer();
+    return new Response(bytes,{headers:{'content-type':'image/webp'}});
+  };
+  const result=await sync(opts);
+  assert.equal(result.teamLogos,1);
+  assert.equal(result.teamLogoErrors,0);
+  assert.equal((await read('players-list/players.json')).players[0].team,'SAW');
+  const file=path.join(opts.root,'img/skins/teams/saw.webp');
+  const {data,info}=await sharp(await fs.readFile(file)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  assert.deepEqual([info.width,info.height],[100,100]);
+  const alpha=(x,y)=>data[(y*info.width+x)*4+3];
+  assert.deepEqual([alpha(0,24),alpha(0,25),alpha(99,74),alpha(99,75)],[0,255,255,0]);
+  await fs.writeFile(file,'manual');
+  await sync(opts);
+  assert.equal(await fs.readFile(file,'utf8'),'manual');
+  assert.deepEqual(requests,[[hltv,'error',undefined],[bo3,'error',undefined]]);
+});
+
+test('SVG trim removes edge background but retains enclosed white shapes and aspect ratio',async()=>{
+  const sharp=require('sharp');
+  const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'+
+    '<rect width="100" height="100" fill="white"/><rect x="25" y="5" width="40" height="80" fill="red"/>'+
+    '<rect x="38" y="30" width="16" height="30" fill="white"/></svg>');
+  const data=await sharp(await squareLogo(svg)).ensureAlpha().raw().toBuffer();
+  const rgba=(x,y)=>[...data.subarray((100*y+x)*4,(100*y+x)*4+4)];
+  assert.deepEqual(rgba(50,50),[255,255,255,255]);
+  assert.deepEqual(rgba(30,50),[255,0,0,255]);
+  assert.equal(rgba(20,50)[3],0);
+  assert.equal(rgba(78,50)[3],0);
+  await assert.rejects(squareLogo(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"/>')),/Empty logo/);
 });

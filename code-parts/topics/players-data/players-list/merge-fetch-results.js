@@ -6,7 +6,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const {
   safeSlug, loadPlayersSource, buildTeamsDocument, teamsListsAreEqual,
-} = require("../../../offline-scripts/fetch-players-inventories.js");
+} = require("../fetch-players-inventories.js");
 
 const root = process.cwd();
 const downloads = path.join(root, "_downloaded");

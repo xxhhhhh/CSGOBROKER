@@ -15,6 +15,7 @@
 
 const fs = require("fs/promises");
 const path = require("path");
+const { playerStatus } = require("../topics/players-data/team-logos.cjs");
 const seo = require("./seo-snapshot");
 const { inventoryImage } = require("../topics/skins-data/pages/skin-wear.cjs");
 
@@ -2287,42 +2288,13 @@ function resolvePlayerTeam(player){
   return "";
 }
 
-async function resolvePlayerStatusMeta(root, player){
-  const isContentCreator = player?.isContentCreator === true;
-  const team = String(player?.team || "").trim();
-
-  if (!team && isContentCreator) {
-    const src = "/img/skins/teams/content-creator.webp";
-
-    return {
-      wrapperClassName: "player-status",
-      className: "content-creator",
-      src,
-      alt: "Content Creator",
-    };
-  }
-
-  if (!team) return null;
-
-  const teamSlug = toSlug(team);
-  const src = `/img/skins/teams/${teamSlug}.webp`;
-  const exists = await fileExists(abs(root, src));
-
-  return {
-    wrapperClassName: exists ? "player-status" : "player-status unknown",
-    className: exists ? teamSlug : `${teamSlug} unknown`,
-    src,
-    alt: team,
-  };
-}
-
 async function resolvePlayerStatus(root, player, indent, nl){
-  const meta = await resolvePlayerStatusMeta(root, player);
+  const meta = await playerStatus(root, resolvePlayerTeam(player));
   if (!meta) return "";
 
   return [
     `${indent}<div class="${escapeAttrDblNoApos(meta.wrapperClassName)}">`,
-    `${indent}  <img class="${escapeAttrDblNoApos(meta.className)}" src="${escapeAttrDblNoApos(meta.src)}" alt="${escapeAttrDblNoApos(meta.alt)}">`,
+    `${indent}  <img${meta.className ? ` class="${meta.className}"` : ""} src="${escapeAttrDblNoApos(meta.src)}" alt="${escapeAttrDblNoApos(meta.alt)}">`,
     `${indent}</div>`
   ].join(nl);
 }
@@ -2518,20 +2490,26 @@ async function generatePlayerPagesForVersion({
     const inventory = Array.isArray(inventoryDoc?.items) ? inventoryDoc.items : null;
     const inventoryUpdatedAt = String(inventoryDoc?.updatedAt || "").trim();
 
-    if (!inventory || !inventory.length){
-      if (verbose) console.warn(`[WARN] inventory missing/empty for ${slug}`);
-      skipped++;
-      continue;
-    }
-
-    if (!hasRenderableInventoryItems(inventory)){
-      if (verbose) console.warn(`[WARN] no renderable items for ${slug}, html skipped`);
-      skipped++;
-      continue;
-    }
-
     const outFile = path.join(outputDir, `${slug}.html`);
     const existsAlready = await fileExists(outFile);
+
+    if (!hasRenderableInventoryItems(inventory)){
+      // A private or empty inventory should not freeze an existing player's bio.
+      // Keep every inventory item and the last Steam timestamp intact.
+      if (existsAlready) {
+        const previous = await readText(outFile);
+        const bio = await updateLogobgBlock(root, previous, player);
+        if (bio.changed) {
+          if (!dry) await writeText(outFile, bio.html);
+          if (verbose) console.log(`[OK] ${slug} :: bio only`);
+          created++;
+          continue;
+        }
+      }
+      if (verbose) console.warn(`[WARN] no renderable items for ${slug}, inventory skipped`);
+      skipped++;
+      continue;
+    }
 
     let prevHtml = null;
     let existingUpdatedAt = "";

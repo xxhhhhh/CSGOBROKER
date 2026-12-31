@@ -1,6 +1,6 @@
 // ============================================================================
 // Steam inventory runner. Use --shard-index / --shard-total for CI.
-// Metadata: CRAWLORA_API_KEY=... node code-parts/offline-scripts/fetch-players-inventories.js --crawlora-only [--only apEX,ropz]
+// Metadata: CRAWLORA_API_KEY=... node code-parts/topics/players-data/fetch-players-inventories.js --crawlora-only [--only apEX,ropz]
 // --with-crawlora updates profiles before a local Steam run. CI syncs once after merge.
 //
 // ВАЖНЫЕ ENV
@@ -36,6 +36,7 @@
 
 const fs = require("fs/promises");
 const path = require("path");
+const { safeSlug } = require("./team-logos.cjs");
 
 const DEFAULT_OFFLINE_PROXY_ENABLED = "1";
 const DEFAULT_OFFLINE_PROXY_SCHEME = "http";
@@ -183,17 +184,6 @@ function parseArgs(argv) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function safeSlug(input) {
-  return (
-    String(input || "")
-      .trim()
-      .toLowerCase()
-      .replace(/[\'"`]/g, "")
-      .replace(/[^a-z0-9]+/gi, "-")
-      .replace(/^-+|-+$/g, "") || "player"
-  );
 }
 
 function pickShard(players, shardIndex, shardTotal) {

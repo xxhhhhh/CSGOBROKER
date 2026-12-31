@@ -9,7 +9,7 @@ git check-ref-format "$branch"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-git add code-parts/topics/players-data img/skins/players
+git add code-parts/topics/players-data img/skins/players img/skins/teams
 git add code-parts/topics/skins-data/sticker-slabs.json img/skins/stickers/slabs
 git add -u -- code-parts/topics/skins-list
 git diff --quiet || { echo "Unexpected unstaged changes"; exit 1; }
