@@ -1,37 +1,44 @@
 name: IndexNow
 
 on:
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Optional UTC end date to retry the previous two-day window (YYYY-MM-DD)"
+        required: false
+        type: string
   workflow_run:
     workflows: [pages-build-deployment]
     types: [completed]
 
+permissions:
+  contents: read
+
 jobs:
   submit-sitemap:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
+      # Run code from the default branch. The deployed revision supplies only XML.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          sparse-checkout: /sitemap.xml
+          sparse-checkout: |
+            /.github/scripts/indexnow.py
+            /.github/scripts/test_indexnow.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - name: Read deployed sitemap index
-        id: maps
-        shell: python
-        run: |
-          import os, re, xml.etree.ElementTree as ET
-          urls = [e.text for e in ET.parse("sitemap.xml").findall(".//{*}loc")]
-          if not urls or not all(re.fullmatch(r"https://csgobroker[.]cc/sitemap_[a-z_]+[.]xml", url or "") for url in urls):
-              raise ValueError("Invalid sitemap index")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              print("urls=" + " ".join(urls), file=out)
-      - name: IndexNow
-        uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v1
+      - name: Check IndexNow batching
+        run: python3 -B -m unittest discover -s .github/scripts -p test_indexnow.py -b
+      - name: Read deployed sitemaps
+        uses: actions/checkout@v4
         with:
-          host: csgobroker.cc
-          api_key: ${{ secrets.INDEX_NOW_API_KEY }}
-          api_key_location: https://csgobroker.cc/${{ secrets.INDEX_NOW_API_KEY }}.txt
-          endpoint: indexnow
-          sitemap_locations: ${{ steps.maps.outputs.urls }}
-          sitemap_days_ago: 1
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          path: deployed
+          sparse-checkout: /sitemap*.xml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Submit recent URLs to IndexNow
+        env:
+          INDEX_NOW_API_KEY: ${{ secrets.INDEX_NOW_API_KEY }}
+          AS_OF: ${{ inputs.as_of }}
+        run: python3 -u .github/scripts/indexnow.py deployed --as-of "$AS_OF"

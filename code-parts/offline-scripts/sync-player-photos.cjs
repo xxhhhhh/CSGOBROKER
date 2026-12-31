@@ -78,11 +78,13 @@ async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCo
     // Free agents and players outside the top 300 may still have a profile.
     if(!member?.image_url || !p.twitch) lookup.push({p,info,member});
   }
-  lookup.sort((a,b)=>(a.info.socialCheck||0)-(b.info.socialCheck||0));
+  const lastLookup=info=>info.socialAttempt||info.socialCheck||0;
+  lookup.sort((a,b)=>lastLookup(a.info)-lastLookup(b.info));
   for(const {p,info,member} of lookup.slice(0,3)) {
+    if(get.remaining && get.remaining()<1) break;
     const slug=info.bo3Slug || nick(p);
     const profile=await get('bo3/player?game=cs2&slug='+encodeURIComponent(slug));
-    info.socialCheck=Date.now();
+    info.socialAttempt=Date.now();
     if(!Number.isSafeInteger(profile?.id)) continue;
     if(!info.bo3Id) {
       const birthday=String(profile.birthday||'').split('-').reverse().join('.');
@@ -92,6 +94,7 @@ async function syncPhotos({root,selected,get,record,safeSlug,nick,teamKey,nameCo
       info.bo3Slug=profile.slug;
     }
     if(profile.id!==info.bo3Id) continue;
+    info.socialCheck=info.socialAttempt;
     if(!member?.image_url && profile.image_url) targets.push({p,info,member:profile});
     const handle=String(profile?.links?.twitch||'').match(/^(?:https?:\/\/(?:www\.)?twitch\.tv\/)?([\w]{2,30})\/?$/i);
     if(!p.twitch && handle) p.twitch=handle[1];

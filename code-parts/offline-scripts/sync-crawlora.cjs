@@ -20,6 +20,20 @@ function sameName(a,b) {
   const x = parts(a), y = parts(b);
   return x.length >= 2 && y.length >= 2 && x[0] === y[0] && x.at(-1) === y.at(-1);
 }
+// Search labels commonly contain First 'Nick' Last. An ID is only a
+// candidate until the player's full profile or team roster confirms it.
+function searchPlayer(groups, nickname) {
+  const matches=new Set();
+  for(const group of groups) for(const item of group.items || []) {
+    if(!Number.isSafeInteger(item.id) || item.id<=0) continue;
+    const urlId=item.url?.match(/\/player\/(\d+)(?:\/|$)/)?.[1];
+    if(item.type && lower(item.type)!=='player' || urlId && Number(urlId)!==item.id) continue;
+    if(!urlId && lower(item.type)!=='player') continue;
+    const quoted=String(item.name || '').match(/['‘’"]([^'‘’"]+)['‘’"]/)?.[1];
+    if([item.nickname, quoted, item.slug, item.name].some(v=>lower(v)===nickname)) matches.add(item.id);
+  }
+  return unique([...matches]);
+}
 function born(value) {
   const raw = String(value || '').trim();
   if (!/^(\d{1,2} [a-z]+ \d{4}|\d{4}-\d\d-\d\d)$/i.test(raw)) return '';
@@ -29,7 +43,7 @@ function born(value) {
 function makeClient(key, {fetcher=fetch, pause=wait, limit=52}={}) {
   if (!key) throw Error('Missing CRAWLORA_API_KEY');
   let spent=0, next=0, stopped=false;
-  return async route => {
+  const request = async route => {
     const reserve = route.startsWith('hltv/player?') ? 5 : 1;
     if (stopped || spent+reserve > limit) return null;
     if (next>Date.now()) await pause(next-Date.now());
@@ -52,6 +66,8 @@ function makeClient(key, {fetcher=fetch, pause=wait, limit=52}={}) {
       return null;
     }
   };
+  request.remaining = () => stopped ? 0 : limit-spent;
+  return request;
 }
 async function read(file, fallback) {
   try {return JSON.parse(await fs.readFile(file,'utf8'));}
@@ -61,7 +77,7 @@ async function write(file, data) {
   await fs.writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');
   await fs.rename(file+'.tmp',file);
 }
-async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_API_KEY),photos=syncPhotos}) {
+async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.env.CRAWLORA_API_KEY),photos=syncPhotos}) {
   const base=path.join(root,'code-parts/topics/players-data');
   const source=path.join(base,'players-list/fetch-players.json');
   const list=path.join(base,'players-list/players.json');
@@ -94,12 +110,17 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
   function bind(p,id) {
     if (!validId(id) || pinned.has(id) && pinned.get(id)!==p) return false;
     pinned.set(id,p);record(p).id=id;
+    delete record(p).candidateId;
     return true;
   }
   const candidates=new Map(), active=new Set(), hot=new Set();
+  const stats={rosters:0, searches:0, candidates:0, profiles:0, errors:feed ? 0 : 1, rejected:0, moves:0};
   const rankingTeams=new Map();
   state.teamIds ??= {};
   for(const p of selected) {
+    const info=record(p);
+    if(!code(p) && validId(info.candidateId)) candidates.set(p,info.candidateId);
+    else delete info.candidateId;
     const match=unique(rows.filter(r=>code(p)?r.id===code(p):lower(r.nickname)===nick(p)));
     if(validId(match?.id) && match.team?.name) {
       candidates.set(p,match.id);
@@ -108,7 +129,7 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
       rankingTeams.set(p,key);
       const teamId=match.team.id || state.teamIds[key];
       if(validId(teamId)) active.add(teamId);
-      if(nameCount(p)===1 && !code(p) && teamKey(p.team)===teamKey(match.team.name)) bind(p,match.id);
+      if(nameCount(p)===1 && !code(p) && teamKey(p.team)===key) bind(p,match.id);
     }
     const move=feed?.transfers?.find(m=>m.player?.id===code(p) || (!code(p)&&lower(m.player?.nickname)===nick(p)));
     if(move && move.date && move.date!==record(p).transfer && Date.parse(move.date)>Date.now()-14*86400000) {
@@ -130,7 +151,10 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
     if(!bind(p,member.id)) return false;
     if(typeof member.real_name==='string' && member.real_name.trim().includes(' ')) p.name=member.real_name.trim();
     if(typeof team?.name==='string' && team.name.trim() && !/^(unknown|n\/a|-)$/i.test(team.name)) {
-      p.team=knownTeams.get(teamKey(team.name)) || team.name.trim();
+      const name=knownTeams.get(teamKey(team.name)) || team.name.trim();
+      if(p.team!==name) console.log('[Crawlora] team',p.nickname,p.team,'->',name);
+      p.team=name;
+      record(p).teamChecked=Date.now();
       if(validId(team.id)) {
         record(p).teamId=team.id;
         state.teamIds[teamKey(team.name)]=team.id;
@@ -140,42 +164,80 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
   }
   const teamIds=[...active].filter(validId).sort((a,b)=>(state.teams[a]||0)-(state.teams[b]||0));
   for (const id of teamIds.slice(0,12)) {
+    if(get.remaining && get.remaining()<1) break;
     const team=await get('hltv/team?id='+id);
+    if(team?.id!==id || !Array.isArray(team.roster) || !team.roster.length) {
+      stats.errors++;
+      continue;
+    }
     state.teams[id]=Date.now();
-    if(team?.id!==id || !Array.isArray(team.roster)) continue;
+    stats.rosters++;
     for(const p of selected) {
-      const member=team.roster.find(r=>r.id===(code(p)||candidates.get(p)));
-      if(member && !hot.has(p)) update(p,member,team);
+      if(hot.has(p)) continue;
+      const key=rankingTeams.get(p);
+      if(key && key!==teamKey(team.name)) continue;
+      const target=code(p)||candidates.get(p);
+      const member=target ? team.roster.find(r=>r.id===target) :
+        unique(team.roster.filter(r=>lower(r.nickname)===nick(p) && sameName(p.name,r.real_name)));
+      if(member) update(p,member,team);
     }
   }
+  // Revisit old lookups made before full-name search labels were supported.
+  const searchOrder=p=>record(p).searchAttempt ?? (record(p).searched ? -1 : 0);
   const unknown=selected.filter(p=>!code(p)&&!candidates.has(p))
-    .sort((a,b)=>(record(a).searched||0)-(record(b).searched||0));
-  for(const p of unknown.slice(0,2)) {
+    .sort((a,b)=>searchOrder(a)-searchOrder(b));
+  for(const p of unknown.slice(0,8)) {
+    if(get.remaining && get.remaining()<1) break;
     const result=await get('hltv/search?query='+encodeURIComponent(p.real_nickname||p.nickname));
+    record(p).searchAttempt=Date.now();
+    if(!Array.isArray(result?.groups)) {stats.errors++;continue;}
+    stats.searches++;
     record(p).searched=Date.now();
-    const found=unique((result?.groups||[]).flatMap(g=>g.items||[]).filter(i=>
-      /\/player\/\d+\//.test(i.url) && lower(i.name)===nick(p)));
-    if(found) {candidates.set(p,found.id);hot.add(p);}
+    const id=searchPlayer(result.groups,nick(p));
+    if(id && !pinned.has(id)) {
+      record(p).candidateId=id;
+      candidates.set(p,id);
+      stats.candidates++;
+    }
   }
   // Sample one representative per unmapped team before filling regular slots.
   const first=new Set(), seen=new Set();
   for(const [p,key] of rankingTeams) {
-    if(!state.teamIds[key] && !seen.has(key) && !record(p).checked && code(p)) {
+    if(!state.teamIds[key] && !seen.has(key) && !record(p).profileAttempt && !record(p).checked && code(p)) {
       first.add(p);seen.add(key);
     }
   }
-  const queue=selected.filter(p=>validId(code(p)||candidates.get(p)))
-    .sort((a,b)=>Number(hot.has(b))-Number(hot.has(a)) || Number(first.has(b))-Number(first.has(a)) || (record(a).checked||0)-(record(b).checked||0));
-  for(const p of queue.slice(0,6)) {
+  // Keep a few regular slots even while new search candidates are coming in.
+  const oldest=(a,b)=>(record(a).profileAttempt||record(a).checked||0)-(record(b).profileAttempt||record(b).checked||0);
+  const known=selected.filter(p=>validId(code(p)||candidates.get(p)));
+  const urgent=known.filter(p=>hot.has(p)).sort(oldest);
+  const unlinked=known.filter(p=>!hot.has(p) && !code(p)).sort(oldest);
+  const linked=known.filter(p=>!hot.has(p) && code(p)).sort((a,b)=>
+    Number(first.has(b))-Number(first.has(a)) || oldest(a,b));
+  const queue=[...urgent];
+  for(let i=0;i<Math.max(unlinked.length,linked.length);i++) {
+    if(unlinked[i]) queue.push(unlinked[i]);
+    if(linked[i]) queue.push(linked[i]);
+  }
+  for(const p of queue.slice(0,18)) {
+    // Five credits worst case for a profile, six reserved for BO3.
+    if(get.remaining && get.remaining()<11) break;
     const id=code(p)||candidates.get(p);
     const profile=await get('hltv/player?id='+id);
     const info=record(p);
+    info.profileAttempt=Date.now();
+    if(profile?.id!==id) {stats.errors++;continue;}
+    if(!update(p,profile,profile.team)) {
+      delete info.candidateId;
+      stats.rejected++;
+      continue;
+    }
     info.checked=Date.now();
-    if(profile?.id!==id || !update(p,profile,profile.team)) continue;
+    stats.profiles++;
     if(info.pending) {
       const move=feed?.transfers?.find(m=>m.player?.id===id && m.date===info.pending);
       if(move?.to?.no_team && !profile.team && !move.to.status) {
-        p.team='Free Agent';delete info.teamId;
+        p.team='Free Agent';delete info.teamId;info.teamChecked=Date.now();
       }
       info.transfer=info.pending;delete info.pending;
     }
@@ -194,9 +256,18 @@ async function sync({root,only=[],safeSlug,get=makeClient(process.env.CRAWLORA_A
     const patch=Object.fromEntries(['team','name','nationality','born','twitch','faceit'].filter(k=>p[k] && inv[k]!==p[k]).map(k=>[k,p[k]]));
     if(Object.keys(patch).length) await write(file,{...inv,...patch});
   }
+  const previous=JSON.parse(before);
+  stats.moves=doc.players.filter((p,i)=>p.team!==previous[i].team).length;
   if(changed) await write(list,index);
   if(before!==JSON.stringify(doc.players)) await write(source,{...doc,updatedAt:new Date().toISOString()});
   await write(cache,state);
-  console.log('[Crawlora] selected:',selected.length,'linked:',selected.filter(p=>code(p)).length);
+  const linkedCount=selected.filter(p=>validId(code(p))).length;
+  const summary={selected:selected.length, linked:linkedCount, unlinked:selected.length-linkedCount, ...stats};
+  console.log('[Crawlora]',JSON.stringify(summary));
+  if(summaryFile) {
+    await fs.appendFile(summaryFile,
+      '### Crawlora\n\n'+Object.entries(summary).map(([k,v])=>'- '+k+' '+v).join('\n')+'\n');
+  }
+  return summary;
 }
 module.exports={sync,makeClient,teamKey,born};

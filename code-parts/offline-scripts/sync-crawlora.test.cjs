@@ -108,3 +108,88 @@ test('Unranked player needs a matching birthday before linking BO3', async t=>{
   assert.equal(info.bo3Id,222);
   assert.equal(p.twitch,'player');
 });
+
+async function fixture(t, players, responses) {
+  const root=await sandbox(t);
+  const base=path.join(root,'code-parts/topics/players-data');
+  const list=path.join(base,'players-list');
+  await fs.mkdir(list,{recursive:true});
+  await fs.mkdir(path.join(base,'players-inventories'));
+  await fs.writeFile(path.join(list,'fetch-players.json'),JSON.stringify({players}));
+  await fs.writeFile(path.join(list,'players.json'),JSON.stringify({players:players.map(p=>({
+    slug:p.nickname.toLowerCase(),team:p.team,updatedAt:'steam'
+  }))}));
+  const read=async name=>JSON.parse(await fs.readFile(path.join(base,name),'utf8'));
+  const opts={root, safeSlug:s=>s.toLowerCase(), photos:async()=>{},
+    get:async r=>responses[r]};
+  return {base,opts,read};
+}
+test('Search resolves quoted nickname in a full name. Retry after a failed profile without rebinding by nickname alone',async t=>{
+  const player={nickname:'Nick',team:'Previous',name:'First Last',steamid64:'100'};
+  const responses={
+    'hltv/rankings':{entries:[{players:[]}]},
+    'hltv/search?query=Nick':{groups:[{items:[
+      {type:'team',id:111,slug:'nick',name:'Nick'},
+      {type:'player',id:112,name:"First 'Nick' Last",slug:'nick',url:'https://www.hltv.org/player/112/nick'}
+    ]}]}
+  };
+  const {opts,base,read}=await fixture(t,[player],responses);
+  const inv='players-inventories/nick.json';
+  await fs.writeFile(path.join(base,inv),JSON.stringify({...player,updatedAt:'steam',items:[1]}));
+  const first=await sync(opts);
+  assert.equal(first.profiles,0);
+  const before=(await read('crawlora-state.json')).players.nick;
+  assert.equal(before.id,undefined);
+  assert.equal(before.checked,undefined);
+  assert.equal(before.candidateId,112);
+  delete responses['hltv/search?query=Nick'];
+  responses['hltv/player?id=112']={id:112,nickname:'Nick',real_name:'First Last',team:{id:5,name:'New'}};
+  const second=await sync(opts);
+  assert.equal(second.moves,1);
+  assert.equal(second.linked,1);
+  assert.equal((await read('players-list/fetch-players.json')).players[0].team,'New');
+  assert.deepEqual((await read('players-list/players.json')).players[0],{slug:'nick',updatedAt:'steam',team:'New'});
+  assert.deepEqual(await read(inv),{...player,team:'New',updatedAt:'steam',items:[1]});
+});
+test('Reject duplicate search results, wrong names and unconfirmed lookups',async t=>{
+  const players=['Twin','Other','Fail'].map(nickname=>({nickname,team:'Current',name:'One Player'}));
+  const responses={
+    'hltv/rankings':{entries:[{players:[]}]},
+    'hltv/search?query=Twin':{groups:[{items:[1,2].map(id=>({id,slug:'twin',type:'player'}))}]},
+    'hltv/search?query=Other':{groups:[{items:[{id:3,name:"One 'Other' Name",type:'player'}]}]},
+    'hltv/player?id=3':{id:3,nickname:'Other',real_name:'One Name',team:{id:7,name:'Wrong'}}
+  };
+  const {opts,read}=await fixture(t,players,responses);
+  const summary=await sync(opts);
+  assert.equal(summary.candidates,1);
+  assert.equal(summary.rejected,1);
+  assert.equal(summary.linked,0);
+  assert.equal((await read('crawlora-state.json')).players.fail.searched,undefined);
+  assert.deepEqual((await read('players-list/fetch-players.json')).players,players);
+});
+test('A confirmed roster can identify an unranked player. Failed rosters do not advance the success timestamp',async t=>{
+  const players=[{nickname:'New',team:'Old',name:'One Player'},{nickname:'Known',team:'Club',hltvId:33}];
+  const responses={'hltv/rankings':{entries:[{team:{name:'Club',id:77},players:[{id:33,nickname:'Known'}]}]}};
+  const {opts,read}=await fixture(t,players,responses);
+  await sync(opts);
+  assert.equal((await read('crawlora-state.json')).teams[77],undefined);
+  responses['hltv/team?id=77']={id:77,name:'Club',roster:[{id:99,nickname:'New',real_name:'One Player'}]};
+  await sync(opts);
+  assert.equal((await read('crawlora-state.json')).players.new.id,99);
+  assert.equal((await read('players-list/fetch-players.json')).players[0].team,'Club');
+});
+test('The profile queue leaves credits for BO3, even with full browser pricing',async t=>{
+  const players=Array.from({length:10},(_,i)=>({nickname:'P'+i,hltvId:i+1}));
+  const {opts}=await fixture(t,players,{});
+  let profiles=0;
+  opts.get=makeClient('fixture',{limit:18,pause:async()=>{},fetcher:async url=>{
+    const route=new URL(url);
+    const profile=route.pathname.endsWith('/player');
+    const data=profile ? {id:Number(route.searchParams.get('id'))} : {entries:[{players:[]}]};
+    if(profile) profiles++;
+    return Response.json({data},{headers:{'x-credit-cost':profile?'5':'1'}});
+  }});
+  await sync(opts);
+  assert.equal(profiles,2);
+  assert.equal(opts.get.remaining(),6);
+});

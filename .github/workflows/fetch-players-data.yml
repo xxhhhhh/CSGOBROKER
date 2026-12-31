@@ -9,6 +9,12 @@ on:
         default: false
         type: boolean
 
+      inventory_run_id:
+        description: "Optional failed run ID to reuse its Steam results instead of fetching again"
+        required: false
+        default: ""
+        type: string
+
       run_inventories:
         description: "Run Steam inventory fetch"
         required: false
@@ -25,13 +31,15 @@ on:
         description: "How many shards to use for inventory fetch (1-6)"
         required: false
         default: "1"
-        type: string
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6"]
 
       max_parallel:
         description: "Max parallel shard jobs"
         required: false
         default: "2"
-        type: string
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6"]
 
       delay_ms:
         description: "Delay between players"
@@ -62,17 +70,18 @@ on:
     
 concurrency:
   group: fetch-players-data-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
+  actions: read
 
 env:
   ONLY_PLAYERS: ${{ inputs.only_players }}
 
 jobs:
   inventory-shards:
-    if: ${{ always() && (inputs.run_inventories || github.event_name == 'schedule') }}
+    if: ${{ !inputs.inventory_run_id && (inputs.run_inventories || github.event_name == 'schedule') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
@@ -104,6 +113,7 @@ jobs:
       - name: Run inventory shard
         if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') }}
         env:
+          DELAY_MS: ${{ inputs.delay_ms || '200' }}
           PROXY_ENABLED: "0"
           CSFLOAT_CHECKER_ENABLED: ${{ github.event_name == 'schedule' && '1' || (inputs.resolve_doppler_phase && '1' || '0') }}
           USE_STEAM_UI_FALLBACK: ${{ github.event_name == 'schedule' && '1' || (inputs.use_browser_fallback && '1' || '0') }}
@@ -126,31 +136,14 @@ jobs:
           fi
 
           node code-parts/offline-scripts/fetch-players-inventories.js \
-            --delay ${{ inputs.delay_ms || '200' }} \
+            --delay "$DELAY_MS" \
             --shard-index ${{ matrix.shard_index }} \
             --shard-total $EFFECTIVE_SHARD_TOTAL \
             --verbose \
             "${ONLY_ARGS[@]}"
 
-      - name: Collect changed inventory files
-        if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') }}
-        run: |
-          mkdir -p _artifact/code-parts/topics/players-data/players-inventories
-
-          if [ -n "$ONLY_PLAYERS" ]; then
-            IFS=',' read -ra NICKS <<< "$ONLY_PLAYERS"
-            for nick in "${NICKS[@]}"; do
-              slug=$(echo "$nick" | tr '[:upper:]' '[:lower:]' | sed "s/['\"\` ]//g" | sed 's/[^a-z0-9]/-/g' | sed 's/-\+/-/g' | sed 's/^-//' | sed 's/-$//')
-              if [ -f "code-parts/topics/players-data/players-inventories/${slug}.json" ]; then
-                cp "code-parts/topics/players-data/players-inventories/${slug}.json" "_artifact/code-parts/topics/players-data/players-inventories/"
-              fi
-            done
-          else
-            cp -r code-parts/topics/players-data/players-inventories/* _artifact/code-parts/topics/players-data/players-inventories/ || true
-          fi
-
       - name: Upload shard artifact
-        if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') }}
+        if: ${{ matrix.shard_index < fromJSON(inputs.shard_total || '1') && (!inputs.only_players || matrix.shard_index == 0) }}
         uses: actions/upload-artifact@v4
         with:
           name: shard-${{ matrix.shard_index }}
@@ -160,26 +153,52 @@ jobs:
           if-no-files-found: error
 
   merge:
-    if: ${{ !cancelled() && (inputs.run_crawlora || needs.inventory-shards.result == 'success' || github.event_name == 'schedule') }}
+    if: ${{ !cancelled() && (inputs.inventory_run_id || inputs.run_crawlora || needs.inventory-shards.result == 'success' || github.event_name == 'schedule') }}
     needs: [inventory-shards]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
 
     steps:
+      # Shards can take hours. Start the merge on the latest branch revision.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Verify the previous inventory run
+        if: inputs.inventory_run_id
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_RUN: ${{ inputs.inventory_run_id }}
+        run: |
+          [[ "$PRIOR_RUN" =~ ^[0-9]+$ && -z "$ONLY_PLAYERS" ]] || {
+            echo "::error::Use a numeric run ID and leave only_players blank when recovering a run."
+            exit 1
+          }
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_RUN" |
+            jq -e --arg branch "$GITHUB_REF_NAME" --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and .head_branch == $branch and
+              .path == ".github/workflows/fetch-players-data.yml" and
+              (.event == "schedule" or .event == "workflow_dispatch") and .conclusion == "failure"'
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_RUN/jobs?per_page=100" |
+            jq -se '[.[].jobs[] | select(.name | startswith("inventory-shards ("))] |
+                    length > 0 and all(.conclusion == "success")'
 
       - uses: actions/download-artifact@v4
-        if: needs.inventory-shards.result == 'success'
+        if: inputs.inventory_run_id || needs.inventory-shards.result == 'success'
         with:
           path: _downloaded
+          pattern: shard-*
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.inventory_run_id || github.run_id }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: Merge shard results
-        if: needs.inventory-shards.result == 'success'
+        if: inputs.inventory_run_id || needs.inventory-shards.result == 'success'
         run: |
+          node --test code-parts/offline-scripts/player-shards.test.cjs
           node code-parts/topics/players-data/players-list/merge-fetch-results.js
 
       - name: Test profile matching and image updates
@@ -214,41 +233,11 @@ jobs:
           fi
           node "$FILE"
 
-      - name: Generate player pages
-        run: |
-          ONLY_ARGS=()
-          if [ -n "$ONLY_PLAYERS" ]; then
-            ONLY_ARGS=(--only "$ONLY_PLAYERS")
-          fi
-
-          node code-parts/offline-scripts/static-players-fill.js \
-            --root . \
-            --verbose \
-            "${ONLY_ARGS[@]}"
-
-      - name: Update skin owners
-        run: node code-parts/topics/skins-data/pages/build-skin-owners.mjs
-
-      - name: Refresh meta and sitemaps
-        run: |
-          node code-parts/offline-scripts/meta-and-sitemap.js
-          
-      - name: Commit generated data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add code-parts/topics/players-data img/skins/players
-          git add code-parts/topics/skins-data/sticker-slabs.json img/skins/stickers/slabs
-          git add -u -- code-parts/topics/skins-list
-          git add code-parts/offline-scripts/page-revisions.json sitemap*.xml
-          git add -u -- '*.html' ':!code-parts/**' ':!go/**'
-          git add ru/topic/players/inventories
-          git add topic/players/inventories
-          git add ru/topic/players/inventories.html
-          git add topic/players/inventories.html
-          git diff --cached --quiet || git commit -m "chore: update player data"
-          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
-          git push
+      - name: Generate player pages, skin owners and sitemaps and publish together
+        # A transfer also changes the other players on the previous and current teams.
+        env:
+          ONLY_PLAYERS: ${{ steps.profiles.outcome != 'success' && inputs.only_players || '' }}
+        run: bash .github/scripts/publish-player-data.sh
 
       - name: Report profile failure after preserving Steam updates
         if: steps.profiles.outcome == 'failure' || steps.profile_tests.outcome == 'failure'

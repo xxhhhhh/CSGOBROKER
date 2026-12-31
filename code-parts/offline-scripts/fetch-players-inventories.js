@@ -28,7 +28,7 @@
 // ПОВЕДЕНИЕ ПО УМОЛЧАНИЮ
 //
 // - shard runner пишет per-player inventory json
-// - shard runner пишет manifests в _workflow/shards
+// - shard runner пишет только свои JSON в _artifact и свой список в _workflow/shards
 // - shard runner НЕ обязан писать общий players.json / teams.json
 //
 // Это нужно, чтобы итоговый merge делался отдельным job.
@@ -394,33 +394,6 @@ function mergePlayersList(existingPlayers, updatedPlayers) {
       numeric: true,
     });
   });
-
-  return merged;
-}
-
-function mergeTeamsList(existingTeams, updatedTeams) {
-  const bySlug = new Map();
-
-  for (const t of Array.isArray(existingTeams) ? existingTeams : []) {
-    const slug = String(t?.slug || safeSlug(t?.team || ""));
-    if (!slug) continue;
-    bySlug.set(slug, t);
-  }
-
-  for (const t of Array.isArray(updatedTeams) ? updatedTeams : []) {
-    const slug = String(t?.slug || safeSlug(t?.team || ""));
-    if (!slug) continue;
-    bySlug.set(slug, t);
-  }
-
-  const merged = [...bySlug.values()];
-
-  merged.sort((a, b) =>
-    String(a?.team || "").localeCompare(String(b?.team || ""), "en", {
-      sensitivity: "base",
-      numeric: true,
-    })
-  );
 
   return merged;
 }
@@ -2664,42 +2637,22 @@ async function buildTeamsDocument(
 }
 
 async function writeWorkflowShardOutputs({
-  workflowShardsDir,
-  shardIndex,
-  shardTotal,
-  playersListDoc,
-  teamsDoc,
-  mode,
+  root, workflowShardsDir, shardIndex, shardTotal, players, baseUpdatedAt,
 }) {
-  await ensureDir(workflowShardsDir);
-
-  const shardSuffix = `shard-${shardIndex}-of-${shardTotal}`;
-
-  const playersShardFile = path.join(
-    workflowShardsDir,
-    `players-${shardSuffix}.json`
-  );
-
-  await writeJson(playersShardFile, {
-    mode,
+  const output = path.join(root, "_artifact", PLAYERS_INV_DIR);
+  await ensureDir(output);
+  for (const { slug } of players) {
+    await fs.copyFile(path.join(root, PLAYERS_INV_DIR, slug + ".json"),
+                      path.join(output, slug + ".json"));
+  }
+  // The merge job rebuilds rosters once from the latest profile source.
+  await writeJson(path.join(workflowShardsDir, `players-shard-${shardIndex}-of-${shardTotal}.json`), {
+    format: 2,
+    baseUpdatedAt,
     shardIndex,
     shardTotal,
-    ...playersListDoc,
+    players,
   });
-
-  if (teamsDoc) {
-    const teamsShardFile = path.join(
-      workflowShardsDir,
-      `teams-${shardSuffix}.json`
-    );
-
-    await writeJson(teamsShardFile, {
-      mode,
-      shardIndex,
-      shardTotal,
-      ...teamsDoc,
-    });
-  }
 }
 
 // ============================================================================
@@ -2766,7 +2719,7 @@ async function main() {
       selection = failed.filter(p => !only.length || only.includes(p.nickname) || only.includes(safeSlug(p.nickname))).map(p => p.nickname);
       if (!selection.length) return;
     }
-    await sync({root, only: selection, safeSlug});
+    await sync({root, only: selection, safeSlug, summaryFile:process.env.GITHUB_STEP_SUMMARY});
     FULL_PLAYERS_SOURCE = await loadPlayersSource(playersSourceFile);
   }
 
@@ -2802,30 +2755,13 @@ async function main() {
     });
   }
 
-  const touchedTeamsPlayers = FULL_PLAYERS_SOURCE;
-
-  if (inventoryPlayers.length === 0) {
-    const emptyPlayersDoc = {
-      updatedAt: new Date().toISOString(),
-      count: 0,
-      successCount: 0,
-      failedCount: 0,
-      players: [],
-    };
-
-  if (workflowMode) {
-    await writeWorkflowShardOutputs({
-      workflowShardsDir,
-      shardIndex,
-      shardTotal,
-      playersListDoc: emptyPlayersDoc,
-      teamsDoc: null,
-      mode: "inventory-empty",
-    });
+  if (!Number.isInteger(shardTotal) || !Number.isInteger(shardIndex) || shardIndex >= shardTotal) {
+    throw Error("Invalid inventory shard index or total");
   }
+  inventoryPlayers = pickShard(inventoryPlayers, shardIndex, shardTotal);
 
-    console.log(`\nDone. No players in this shard.`);
-    console.log(`Workflow shard outputs written: ${workflowShardsDir}`);
+  if (!inventoryPlayers.length && !workflowMode) {
+    console.log("No matching players.");
     return;
   }
 
@@ -2900,8 +2836,8 @@ async function main() {
         isContentCreator: Boolean(player.isContentCreator),
 
         inventoryJson: `/code-parts/topics/players-data/players-inventories/${slug}.json`,
-        updatedAt: inventoryDoc.updatedAt,
-        inventoryVisible: inventoryDoc.inventoryVisible,
+        updatedAt: finalInventoryDoc.updatedAt,
+        inventoryVisible: finalInventoryDoc.inventoryVisible,
         fetchOk: inventoryDoc.fetchOk,
         fetchStatus: inventoryDoc.fetchStatus,
         fetchError: inventoryDoc.fetchError,
@@ -2984,79 +2920,33 @@ async function main() {
     }
   }
 
-  const shouldMergePlayersList =
-    only.length ||
-    onlyFailedFetch ||
-    shardTotal > 1 ||
-    workflowMode;
-
-  const finalPlayers = shouldMergePlayersList
-    ? mergePlayersList(existingPlayersListDoc.players, playersListOutput)
-    : playersListOutput;
-
-  const finalSuccessCount = finalPlayers.filter((p) => p?.fetchOk).length;
-  const finalFailedCount = finalPlayers.filter((p) => !p?.fetchOk).length;
-
-  const playersListDoc = {
-    updatedAt: String(existingPlayersListDoc?.updatedAt || ""),
-    count: finalPlayers.length,
-    successCount: finalSuccessCount,
-    failedCount: finalFailedCount,
-    players: finalPlayers,
-  };
-
-  let shardTeamsDoc = null;
-  if (touchedTeamsPlayers.length > 0) {
-    shardTeamsDoc = await buildTeamsDocument(touchedTeamsPlayers, root, {
-      verbose,
-      existingTeamsDoc,
-      mergeWithExisting: only.length || onlyFailedFetch ? true : false,
-    });
-  }
-
   if (workflowMode) {
     await writeWorkflowShardOutputs({
-      workflowShardsDir,
-      shardIndex,
-      shardTotal,
-      playersListDoc,
-      teamsDoc: shardTeamsDoc,
-      mode: "inventory",
+      root, workflowShardsDir, shardIndex, shardTotal,
+      players: playersListOutput,
+      baseUpdatedAt: existingPlayersListDoc.updatedAt,
     });
   }
 
-if (!workflowMode || writeFinalLists) {
-  await writeJson(playersListFile, playersListDoc);
-
-  if (shardTeamsDoc?.teams?.length) {
-    const teamsToWrite =
-      only.length || onlyFailedFetch || shardTotal > 1
-        ? mergeTeamsList(existingTeamsDoc?.teams || [], shardTeamsDoc.teams || [])
-        : (shardTeamsDoc.teams || []);
-
-    const existingTeamsForCompare = existingTeamsDoc?.teams || [];
-
-    if (teamsListsAreEqual(existingTeamsForCompare, teamsToWrite)) {
-      if (verbose) {
-        console.log(`[TEAMS SKIP] No actual changes in teams.json`);
-      }
-    } else {
-      const teamsDoc = {
-        updatedAt: new Date().toISOString(),
-        count: teamsToWrite.length,
-        teams: teamsToWrite,
-      };
-
+  if (!workflowMode || writeFinalLists) {
+    const finalPlayers = only.length || onlyFailedFetch || workflowMode
+      ? mergePlayersList(existingPlayersListDoc.players, playersListOutput)
+      : playersListOutput;
+    const finalSuccessCount = finalPlayers.filter((p) => p?.fetchOk).length;
+    await writeJson(playersListFile, {
+      updatedAt: existingPlayersListDoc.updatedAt,
+      count: finalPlayers.length,
+      successCount: finalSuccessCount,
+      failedCount: finalPlayers.length - finalSuccessCount,
+      players: finalPlayers,
+    });
+    const teamsDoc = await buildTeamsDocument(FULL_PLAYERS_SOURCE, root, {
+      verbose, existingTeamsDoc, mergeWithExisting: false,
+    });
+    if (!teamsListsAreEqual(existingTeamsDoc.teams, teamsDoc.teams)) {
       await writeJson(teamsListFile, teamsDoc);
-
-      if (verbose) {
-        console.log(`[TEAMS WRITE] wrote ${teamsDoc.count} teams`);
-      }
     }
-  } else if (verbose) {
-    console.log(`[TEAMS SKIP] No affected teams, teams.json unchanged`);
   }
-}
 
   console.log(
     `\nDone. Players in shard: ${playersListOutput.length}, success: ${successCount}, failed: ${failedCount}`
@@ -3086,7 +2976,9 @@ async function run() {
   }
 }
 
-run().catch((err) => {
+module.exports = { safeSlug, loadPlayersSource, buildTeamsDocument, teamsListsAreEqual };
+
+if (require.main === module) run().catch((err) => {
   console.error("[FATAL]", err);
   process.exitCode = 1;
 });
