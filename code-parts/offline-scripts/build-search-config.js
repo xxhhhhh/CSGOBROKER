@@ -172,7 +172,8 @@ function isSkinPage(key) {
   return /^\/topic\/skin\/[^/]+$/.test(key);
 }
 function skinSearchName(html, loc) {
-  const name = html.match(/<div\b[^>]*class=["'][^"']*\brd-name\b[^"']*["'][^>]*>\s*<h2\b[^>]*>([^<]+)<\/h2>/i)?.[1]
+  const name = html.match(/<div\b[^>]*class="[^"]*\brd-name\b[^"]*"[^>]*>\s*<h2\b[^>]*aria-label="([^"]+)"/i)?.[1]
+    || html.match(/<div\b[^>]*class=["'][^"']*\brd-name\b[^"']*["'][^>]*>\s*<h2\b[^>]*>([^<]+)<\/h2>/i)?.[1]
     || h1From(html)?.replace(/\s+(?:in|в) CS2$/i, '')
     || html.match(/\bdata-market-name="([^"]+)"/i)?.[1] || '';
   const label = name.trim().replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');

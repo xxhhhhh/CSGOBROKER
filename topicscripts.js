@@ -1,10 +1,11 @@
 // Autograph capsules and tournament cards can omit the market prefix.
 function accessoryPriceName(el, visible) {
+  if (visible === 'Sticker Slab') return visible;
   visible = visible.replace(/ \| Sticker$/, "");
-  if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(visible)) return visible;
+  if (/^(?:Sticker(?: Slab)?|(?:Souvenir )?Charm) \| /.test(visible)) return visible;
   const image = el?.querySelector("img");
   const alt = image?.getAttribute("alt")?.trim().replace(/ \| Sticker$/, "") || "";
-  if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(alt)) return alt;
+  if (/^(?:Sticker(?: Slab)?|(?:Souvenir )?Charm) \| /.test(alt)) return alt;
   const src = image?.getAttribute("src") || "";
   const weapon = el?.getAttribute("weapon") || "";
   if (/\/skins\/stickers\//i.test(src) || /sticker|autograph-capsule/i.test(weapon)) return "Sticker | " + visible;
@@ -1038,7 +1039,7 @@ async function updateTopicTotalValue(totalValue) {
         if (!Number.isFinite(entry.min) || entry.min <= 0) continue;
 
         exactMap.set(entry.lookupName, entry);
-        if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(name)) accessories.set(name, entry);
+        if (name === 'Sticker Slab' || /^(?:Sticker(?: Slab)?|(?:Souvenir )?Charm) \| /.test(name)) accessories.set(name, entry);
 
         if (name.includes("|")) {
           partialList.push(entry);
@@ -1577,6 +1578,11 @@ function findMatches(name, priceData, skinEl = null) {
 
   const accessory = accessoryPriceName(skinEl, normalizedName);
   if (accessory) {
+    if (isPlayersInventoryTopicPath() && accessory === "Sticker Slab") return [{name: accessory, min: 0.49}];
+    if (isPlayersInventoryTopicPath() && accessory.startsWith("Sticker Slab | ")) {
+      const base = priceData.accessories.get(normalizePriceName(accessory.replace(/^Sticker Slab /, "Sticker ")));
+      if (base) return [{ ...base, name: accessory, min: (Math.round(base.min * 100) + 49) / 100, isStickerSlab: true }];
+    }
     const exact = priceData.accessories.get(normalizePriceName(accessory));
     return exact ? [exact] : [];
   }
@@ -2392,7 +2398,11 @@ function findMatches(name, priceData, skinEl = null) {
 
       if (skinData) {
         const imgElement = previewContent.find("img");
-        if (skinData.imageOG && imgElement.length) {
+        if (element.dataset.slab || /^Sticker Slab(?: \||$)/.test(itemName)) {
+          // Keep the slab from the inventory card when the collection only has a sticker.
+          const slabImage = skinData["image-slab"] || element.querySelector("img")?.getAttribute("src");
+          if (slabImage) imgElement.attr("src", slabImage);
+        } else if (skinData.imageOG && imgElement.length) {
           imgElement.stop(true, true).fadeOut(150, function () {
             imgElement.attr("src", skinData.image).fadeIn(150);
           });
@@ -2640,7 +2650,7 @@ function findMatches(name, priceData, skinEl = null) {
         if (link && inspect && link.pathname.replace(/\.html$/, '') === target) return;
         const anchor = link || document.createElement('a');
         anchor.className = 'skin-page-link';
-        anchor.href = target;
+        anchor.href = target + (card.dataset.slab ? '#slab' : '');
         const name = card.querySelector('.skin-desc-name')?.textContent.trim() || id;
         anchor.setAttribute('aria-label', name);
         const button = inspect || document.createElement('button');
@@ -5752,13 +5762,33 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   const labels = ['', 'StatTrak™ ', 'Souvenir '];
   const knife = marketName.startsWith('★ ');
-  const names = labels.flatMap((p) => variants.map((v) =>
+  const sticker = root.dataset.sticker;
+  // The initial caption is already rendered. Swap nodes only when switching variants.
+  const title = $('.rd-name h2');
+  const originalName = title.getAttribute('aria-label') || title.textContent;
+  const alternateCaption = $('.rd-name [data-slab-caption]');
+  let slabCaptionActive = false;
+  function showCaption(slab) {
+    if (slab === slabCaptionActive) return;
+    const label = slab ? root.dataset.slabTitle : originalName;
+    if (alternateCaption) {
+      const current = [...title.childNodes];
+      title.replaceChildren(alternateCaption.content);
+      alternateCaption.content.append(...current);
+    } else title.textContent = label;
+    title.title = label;
+    title.setAttribute('aria-label', label);
+    slabCaptionActive = slab;
+  }
+  let timestamps = [], currentSlabImage = "";
+  const names = sticker ? [marketName, sticker] : labels.flatMap((p) => variants.map((v) =>
     (knife ? '★ ' + p + marketName.slice(2) : p + marketName) + (v[2] ? ' (' + v[2] + ')' : '')
   ));
   let wear = 0,
-    st = 0,
+    st = sticker && location.hash === '#slab' ? 1 : 0,
     days = 7,
     fullName,
+    itemStats = {},
     quotes = [];
   const shortDate = (d) => (ru ? d.slice(8) + '.' + d.slice(5, 7) : d.slice(5, 7) + '/' + d.slice(8));
   const longDate = (d) => shortDate(d) + (ru ? '.' : '/') + d.slice(0, 4);
@@ -5766,6 +5796,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (data.currency !== 'USD' || !data.history?.length || !data.names.every((v, i) => v === names[i]))
       throw Error('Invalid skin data');
     historyData = data.history;
+    itemStats = data.stats || {};
     showUpdateTime(data.generated_at);
     quotes = names.map((name) => {
       const list = Object.entries(data.prices[name] || {})
@@ -5783,6 +5814,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         stats: data.stats?.[name],
       };
     });
+    if (!sticker && !st && !quotes.slice(0,variants.length).some(Boolean)) {
+      const first = quotes.findIndex(Boolean);
+      if (first >= 0) {
+        st = Math.floor(first / variants.length);
+        all('.rd-versions button').forEach((el,i) => el.classList.toggle('active', i===st));
+      }
+    }
     render();
   }
   function shopUrl(id) {
@@ -5878,6 +5916,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function showOffers(quote) {
     const prices = quote?.prices || {};
     const ids = Object.keys(prices);
+    if (!ids.length) { $('#offers').textContent = ru ? 'Нет активных предложений' : 'No active offers'; return; }
     $('#offers').innerHTML = ids
       .map((id) => {
         const [name, logo = id, ext = 'webp'] = markets[id],
@@ -5917,13 +5956,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         );
       })
       .join('');
+    if (sticker) for (const el of all('#offers .rd-count')) {
+      if (el.textContent === '—') el.style.visibility = 'hidden';
+    }
     $('#offers').scrollTop = 0;
   }
+  let steamHistory = {};
+  const historySource = document.createElement('select');
+  historySource.className = 'rd-history-source';
+  historySource.setAttribute('aria-label', ru ? 'Источник истории цен' : 'Price history source');
+  historySource.add(new Option(ru ? 'Минимум площадок' : 'Market minimum', 'minimum'));
+  historySource.add(new Option('Steam', 'steam'));
+  historySource.hidden = true;
+  $('.rd-values').append(historySource);
+  historySource.onchange = chart;
   function chart() {
     if (!historyData.length) return;
-    const col = wear + st * variants.length + 1,
-      cutoff = days ? Date.parse(historyData.at(-1)[0]) - days * 86400000 : 0;
-    const points = historyData.filter((row) => row[col] != null && Date.parse(row[0]) >= cutoff);
+    const col = wear + st * variants.length + 1;
+    const steam = steamHistory[names[col-1]];
+    historySource.hidden = !steam?.length;
+    if (historySource.hidden) historySource.value = 'minimum';
+    const source = historySource.value === 'steam' ? steam : historyData;
+    $('.chart').setAttribute('aria-label', source === steam ? (ru ? 'История цен Steam в USD' : 'Steam price history in USD') : (ru ? 'История минимальных цен в USD' : 'Lowest prices in USD'));
+    const column = source === steam ? 1 : col;
+    const day = sticker && st ? timestamps[1] : timestamps[0];
+    const cutoff = days ? Date.parse(day.slice(0,10)) - days * 86400000 : 0;
+    const points = source.filter(row => Number.isFinite(row[column]) && Date.parse(row[0]) >= cutoff);
     const svg = $('.chart'),
       n = points.length,
       w = svg.clientWidth;
@@ -5935,7 +5993,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       $('#date').textContent = '';
       return;
     }
-    const values = points.map((a) => a[col]),
+    const values = points.map((a) => a[column]),
       lo = Math.min(...values),
       hi = Math.max(...values);
     const times = points.map((p) => Date.parse(p[0])),
@@ -5983,6 +6041,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const previewGun = $('.rd-preview .gun');
   const defaultGun = previewGun.getAttribute('src');
   previewGun.addEventListener('error', () => {
+    if (sticker && st) { previewGun.style.display = 'none'; return; }
     if (previewGun.getAttribute('src') !== defaultGun) previewGun.src = defaultGun;
   });
   function showWearImage(variant) {
@@ -6000,7 +6059,29 @@ document.addEventListener('DOMContentLoaded', async () => {
       quote = quotes[idx];
     fullName = names[idx];
     $('#copy').setAttribute('code', fullName);
-    showWearImage(v);
+    if (sticker) {
+      const src = st ? (root.dataset.slabImage || currentSlabImage) : defaultGun;
+      previewGun.hidden = !src;
+      previewGun.style.display = src ? "" : "none";
+      if (src) previewGun.src = src;
+      let missing = previewGun.parentElement.querySelector("[data-no-slab]");
+      if (!src && !missing) {
+        missing = document.createElement("small");
+        missing.dataset.noSlab = "1";
+        missing.textContent = ru ? "Изображение слэба пока недоступно" : "Slab image unavailable";
+        previewGun.after(missing);
+      }
+      if (missing) missing.hidden = !!src;
+      previewGun.alt = fullName;
+      showCaption(Boolean(st));
+      all('.rd-sticker-description span').forEach((el,i) => el.hidden = i !== st);
+      all('.rd-versions button').forEach((el,i) => {
+        el.classList.toggle('active', i === st);
+        el.setAttribute('aria-pressed', String(i === st));
+      });
+      if (timestamps[st]) showUpdateTime(timestamps[st]);
+      showOwners();
+    } else showWearImage(v);
     wearButtons.forEach((button, i) => {
       const price = quotes[st * variants.length + i]?.min_price;
       button.disabled = !price;
@@ -6014,7 +6095,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       caret.style.left = (v[3] + v[4]) / 2 + '%';
       caret.style.setProperty('--marker', 'var(--' + v[0] + ')');
     }
-    const liquidity = quote?.stats?.liquidity;
+    const liquidity = itemStats[fullName]?.liquidity;
     const hasLiquidity = Number.isFinite(liquidity) && liquidity >= 0 && liquidity <= 100;
     $('#liquidityScore').textContent = hasLiquidity ? liquidity + '/100' : '—';
     $('#liquidityBar').hidden = !hasLiquidity;
@@ -6033,6 +6114,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   group('.rd-versions button', (i) => {
     st = i;
+    if (sticker) history.replaceState(null, '', location.pathname + location.search + (i ? '#slab' : ''));
     render();
   });
   group('.period button', (i) => {
@@ -6041,7 +6123,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   function showOwners() {
     const section = $('.rd-owners');
-    const players = JSON.parse(section.querySelector('[data-skin-owners]').textContent);
+    section.querySelectorAll('.player').forEach(el => el.remove());
+    const players = JSON.parse(section.querySelectorAll('[data-skin-owners]')[st] ?.textContent || '[]');
     for (let i = players.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [players[i], players[j]] = [players[j], players[i]];
@@ -6097,13 +6180,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   function updateSimilar(prices) {
     const byName = new Map();
     for (const [name, offers] of Object.entries(prices)) {
-      const key = name.replace(/ \([^(]+\)$/, '');
+      const key = sticker || root.dataset.charm || root.dataset.agent ? name : name.replace(/ \([^(]+\)$/, '');
       if (!byName.has(key)) byName.set(key, []);
       const min = Math.min(...Object.values(offers).filter((v) => Number.isFinite(v) && v > 0));
       byName.get(key).push({ name, min });
     }
     for (const card of similar.querySelectorAll('.skin')) {
-      const name = card.querySelector('.skin-desc-name').textContent;
+      const text = card.querySelector(".skin-desc-name").textContent;
+      const name = sticker ? "Sticker | " + text.replace(/^Sticker \| /,"").replace(/ \| Sticker$/,"") : text;
       const info = card.querySelector('.skin-price-info');
       info.replaceChildren();
       delete card.dataset.priceValue;
@@ -6140,6 +6224,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   const versions = all('.rd-versions button');
   function loadQuotes(data, archive) {
+    currentSlabImage = data.images?.[sticker] || "";
+    timestamps = [data.generated_at, data.slab_at || data.generated_at];
+    steamHistory = archive?.steam || {};
     const day = data.generated_at.slice(0, 10);
     const columns = names.map((name) => archive?.names.indexOf(name) ?? -1);
     const series = (archive?.rows || [])
@@ -6151,10 +6238,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       );
       return offers.length ? Math.min(...offers.map(([, p]) => p)) : null;
     });
-    series.push([day, ...values]);
+    const slabDay = timestamps[1].slice(0,10);
+    if (sticker && slabDay > day) {
+      series.push([day,values[0],columns[1]<0 ? null : archive?.rows.find(r=>r[0]===day)?.[columns[1]+1] ?? null]);
+      series.push([slabDay,null,values[1]]);
+    } else series.push([day, ...values]);
     applyDetail({ ...data, names, history: series });
     versions.forEach((button, i) => {
-      button.hidden = i !== 0 && !quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean);
+      button.hidden = !sticker && (i !== 0 || quotes.some(Boolean)) && !quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean);
     });
   }
   const archive = load('history/' + weapon).catch(() => null);

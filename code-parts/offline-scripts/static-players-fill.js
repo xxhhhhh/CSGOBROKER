@@ -16,7 +16,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const seo = require("./seo-snapshot");
-const { inventoryImage } = require("./skin-wear.cjs");
+const { inventoryImage } = require("../topics/skins-data/pages/skin-wear.cjs");
 
 // ---------------- PATHS ----------------
 const PLAYERS_LIST_DIR = "/code-parts/topics/players-data/players-list";
@@ -783,10 +783,6 @@ function shouldSkipPlayerInventoryItem(item){
     type === "base grade pass" ||
     type === "base grade graffiti" ||
 
-    // ❌ sticker slab
-    rawName === "sticker slab" ||
-    rawName.startsWith("sticker slab |") ||
-
     // ❌ music kit (нетрейдабельный)
     rawName === "music kit | valve, cs:go" ||
 
@@ -1389,7 +1385,7 @@ function isRenderableSkinLikeItem(item){
   const rawName = String(item?.market_hash_name || item?.name || "").trim();
   const normalized = normalizeInventoryMarketName(rawName);
 
-  return normalized.includes(" | ") || /\bsticker$/i.test(item?.type || "") || isPlainVanillaKnife(item);
+  return rawName === "Sticker Slab" || normalized.includes(" | ") || /\bsticker$/i.test(item?.type || "") || isPlainVanillaKnife(item);
 }
 
 function renderSkinBlock({
@@ -1410,7 +1406,7 @@ function renderSkinBlock({
   const name = skinData.name || (skinId === "Vanilla" ? "Vanilla" : "");
 
   const lines = [];
-  lines.push(`${indent}<${tag} class="${classAttr}" skin-id="${escapeAttrDblNoApos(skinId)}" weapon="${escapeAttrDblNoApos(weapon)}">`);
+  lines.push(`${indent}<${tag} class="${classAttr}"${skinData.slab ? ' data-slab="1"' : ""} skin-id="${escapeAttrDblNoApos(skinId)}" weapon="${escapeAttrDblNoApos(weapon)}">`);
   lines.push(`${innerIndent}<img src="${escapeAttrDblNoApos(img)}" draggable="false" alt="${escapeAttrDblNoApos(name)}">`);
 
   if (Number(amount || 1) > 1) {
@@ -1441,7 +1437,7 @@ function isStickerOrCapsuleRenderData(renderData){
 function buildRenderItemKey(renderData){
   const weapon = String(renderData?.weapon || "").trim().toLowerCase();
   const skinId = String(renderData?.skinId || "").trim();
-  return `${weapon}:::${skinId}`;
+  return `${weapon}:::${skinId}${renderData.skinData?.slab ? "::slab" : ""}`;
 }
 
 async function buildResolvedInventoryEntries(root, items){
@@ -1498,6 +1494,21 @@ async function buildResolvedInventoryEntries(root, items){
 async function buildPlayerSkinRenderData(root, item){
   const rawMarketName = String(item?.market_hash_name || item?.name || "").trim();
   const type = String(item?.type || "").toLowerCase();
+
+  if (/^Sticker Slab(?: \||$)/.test(rawMarketName)) {
+    const images = await safeJsonCached(path.join(root, 'code-parts/topics/skins-data/sticker-slabs.json'));
+    const key = rawMarketName.replace(/^Sticker Slab \| /, '');
+    const match = (await stickerIndex(root)).get(key);
+    return {
+      weapon: match?.weapon || 'sticker-slabs',
+      skinId: match?.skinId || key,
+      skinData: {
+        name: rawMarketName, slab: true,
+        image: match?.row['image-slab'] || images?.[rawMarketName] || images?.['Sticker Slab'] || '',
+        class: match?.row.class || detectItemClass(item),
+      },
+    };
+  }
 
   // 1) stickers
   if (/^Sticker\s*\|/i.test(rawMarketName) || /\bsticker$/i.test(type) || !type){

@@ -30,7 +30,7 @@ jobs:
           node-version: 20
 
       - name: Test price calculation
-        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/offline-scripts/skin-wear.test.cjs
+        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/topics/skins-data/pages/skin-wear.test.cjs
 
       - name: Enable initial or requested wear import
         if: inputs.import_wear || hashFiles('code-parts/topics/skins-data/wear-images.meta.json') == ''
@@ -41,9 +41,12 @@ jobs:
           SKINSTRACK_API_KEY: ${{ secrets.SKINSTRACK_API_KEY }}
         run: node code-parts/topics/skins-data/build-skins-prices.mjs
 
+      - name: Build sticker page prices
+        run: node code-parts/topics/skins-data/pages/build-sticker-prices.mjs
+
       - name: Render sticker craft totals
         timeout-minutes: 2
-        run: node code-parts/offline-scripts/build-craft-totals.mjs
+        run: node code-parts/topics/skins-data/pages/build-craft-totals.mjs
 
       - name: Commit and push changes if any
         run: |
@@ -69,7 +72,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/wear" --no-audit --no-fund sharp@0.34.5
           report=code-parts/topics/skins-data/wear-images.meta.json
           status=0
-          node code-parts/offline-scripts/import-wear-images.cjs "$SKINS_WEAR_CATALOG" "$report" || status=$?
+          node code-parts/topics/skins-data/pages/import-wear-images.cjs "$SKINS_WEAR_CATALOG" "$report" || status=$?
           # Keep successful downloads even if a few icons failed. Re-run manually to fill gaps.
           test -f "$report" || exit 1
           git add code-parts/topics/skins-list img/skins "$report"

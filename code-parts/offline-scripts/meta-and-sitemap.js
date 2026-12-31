@@ -615,6 +615,7 @@ function buildAlternatesByKeyForOrigin(presentLangsByKey, origin) {
 // ---------- main ----------
 
 function main() {
+  const skinsOnly = process.argv.includes("--skins-only");
   const files = collectHtmlFiles(ROOT_DIR).sort();
 
   /**
@@ -692,6 +693,7 @@ function main() {
 
     const canonicalHref = absoluteUrlNormalized(p.urlPath);
 
+    if (skinsOnly && !p.key.startsWith("/topic/skin/")) continue;
     const before = readFile(p.filePath);
     let html = seo.normalizeRobots(before);
     if (isTopicPath(p.urlPath)) html = seo.lazyMenu(html);
@@ -743,6 +745,7 @@ function main() {
     let changed = 0;
 
     for (const [bucket, name] of Object.entries(rootNames)) {
+      if (skinsOnly && !["topics","topics_ru"].includes(bucket)) continue;
       const includeAlternates = true;
 
       const sourceEntries = buckets[bucket] || [];
@@ -781,8 +784,9 @@ function main() {
       '  <sitemap><loc>' + BASE_ORIGIN + '/' + name + '</loc></sitemap>'),
     '</sitemapindex>', '',
   ].join("\n");
-  writeFileIfChanged(path.join(ROOT_DIR, "sitemap.xml"), index);
-  writeFileIfChanged(stateFile, JSON.stringify(revisions, null, 2) + "\n");
+  if (!skinsOnly) writeFileIfChanged(path.join(ROOT_DIR, "sitemap.xml"), index);
+  const state = skinsOnly ? { ...previous, ...Object.fromEntries(Object.entries(revisions).filter(([url]) => /^\/(ru\/)?topic\/skin\//.test(url))) } : revisions;
+  writeFileIfChanged(stateFile, JSON.stringify(state, null, 2) + "\n");
 
   console.log(
     `🏁 Done. HTML changed: ${changedHtmlCount}, sitemaps changed: ${changedSitemaps}.`,

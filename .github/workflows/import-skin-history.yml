@@ -1,0 +1,42 @@
+name: Import Steam history via SkinsTrack
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'all (resume across groups), ak-47, agents or a group from skins-data/history without .json'
+        type: string
+        default: ak-47
+        required: true
+      limit:
+        description: Maximum API requests for this run (1–1000)
+        type: number
+        default: 10
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: update-skins-prices
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch missing Steam series
+        env:
+          SKINSTRACK_API_KEY: ${{ secrets.SKINSTRACK_API_KEY }}
+          HISTORY_GROUP: ${{ inputs.group }}
+          HISTORY_LIMIT: ${{ inputs.limit }}
+        run: node code-parts/topics/skins-data/pages/import-history.mjs
+      - name: Save archive
+        run: |
+          git add code-parts/topics/skins-data/history/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import Steam price history"
+          git pull --rebase
+          git push

@@ -205,6 +205,15 @@ jobs:
             exit 1
           fi
 
+      - name: Import missing Steam slab icons
+        run: |
+          FILE=code-parts/topics/skins-data/pages/import-slabs.mjs
+          if [ "$(node "$FILE" --check)" = "yes" ]; then
+            npm install --prefix "$RUNNER_TEMP/slabs" --no-audit --no-fund sharp@0.34.5
+            export NODE_PATH="$RUNNER_TEMP/slabs/node_modules"
+          fi
+          node "$FILE"
+
       - name: Generate player pages
         run: |
           ONLY_ARGS=()
@@ -218,7 +227,7 @@ jobs:
             "${ONLY_ARGS[@]}"
 
       - name: Update skin owners
-        run: node code-parts/offline-scripts/build-skin-owners.mjs
+        run: node code-parts/topics/skins-data/pages/build-skin-owners.mjs
 
       - name: Refresh meta and sitemaps
         run: |
@@ -229,6 +238,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add code-parts/topics/players-data img/skins/players
+          git add code-parts/topics/skins-data/sticker-slabs.json img/skins/stickers/slabs
+          git add -u -- code-parts/topics/skins-list
           git add code-parts/offline-scripts/page-revisions.json sitemap*.xml
           git add -u -- '*.html' ':!code-parts/**' ':!go/**'
           git add ru/topic/players/inventories
