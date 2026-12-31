@@ -261,6 +261,7 @@ function normalizePlayer(player) {
     real_nickname: String(player?.real_nickname || "").trim(),
 
     steamid64: String(player?.steamid64 || "").trim(),
+    awaitingSteamId: player?.awaitingSteamId === true,
     team: String(player?.team || "").trim(),
 
     isContentCreator: Boolean(
@@ -2709,7 +2710,9 @@ async function main() {
       selection = failed.filter(p => !only.length || only.includes(p.nickname) || only.includes(safeSlug(p.nickname))).map(p => p.nickname);
       if (!selection.length) return;
     }
-    await sync({root, only: selection, safeSlug, summaryFile:process.env.GITHUB_STEP_SUMMARY});
+    const topTeams = Number(process.env.CRAWLORA_TOP_TEAMS ?? 40);
+    if (!Number.isSafeInteger(topTeams) || topTeams < 0) throw Error("Invalid CRAWLORA_TOP_TEAMS");
+    await sync({root, only: selection, safeSlug, topTeams, summaryFile:process.env.GITHUB_STEP_SUMMARY});
     FULL_PLAYERS_SOURCE = await loadPlayersSource(playersSourceFile);
   }
 
@@ -2748,6 +2751,8 @@ async function main() {
   if (!Number.isInteger(shardTotal) || !Number.isInteger(shardIndex) || shardIndex >= shardTotal) {
     throw Error("Invalid inventory shard index or total");
   }
+  // Confirmed roster members without a verified Steam account are not failed inventories.
+  inventoryPlayers = inventoryPlayers.filter(p => !p.awaitingSteamId || hasSteamId64(p));
   inventoryPlayers = pickShard(inventoryPlayers, shardIndex, shardTotal);
 
   if (!inventoryPlayers.length && !workflowMode) {

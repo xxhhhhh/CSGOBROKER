@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       run_crawlora:
-        description: "Sync HLTV profiles and check BO3 portraits"
+        description: "Sync HLTV and BO3. Full runs also discover new players and top-40 teams."
         required: false
         default: false
         type: boolean
@@ -209,13 +209,17 @@ jobs:
           python3 -m pip install --quiet Pillow==11.3.0
           npm install --prefix "$RUNNER_TEMP/images" --no-audit --no-fund sharp@0.34.5
           export NODE_PATH="$RUNNER_TEMP/images/node_modules"
-          node --test code-parts/topics/players-data/sync-crawlora.test.cjs
+          node --test code-parts/topics/players-data/sync-crawlora.test.cjs \
+            code-parts/topics/players-data/discover-players.test.cjs \
+            code-parts/topics/players-data/steam-registry.test.cjs
 
       - name: Refresh player metadata once outside Steam shards
         id: profiles
         if: steps.profile_tests.outcome == 'success'
         continue-on-error: true
         env:
+          # Discovery is skipped for only_players. Set to 0 to disable it on full runs.
+          CRAWLORA_TOP_TEAMS: "40"
           CRAWLORA_API_KEY: ${{ secrets.CRAWLORA_API_KEY }}
         run: |
           export NODE_PATH="$RUNNER_TEMP/images/node_modules"

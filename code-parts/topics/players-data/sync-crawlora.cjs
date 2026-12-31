@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {setTimeout: wait} = require('node:timers/promises');
 const {syncPhotos} = require('./sync-player-photos.cjs');
+const {planTeams,addPlayers,attachSteamIds,hltvName} = require('./discover-players.cjs');
 const {syncTeamLogos} = require('./team-logos.cjs');
 const lower = v => String(v ?? '').trim().toLowerCase();
 const nick = p => lower(p.real_nickname || p.nickname);
@@ -111,7 +112,8 @@ async function write(file, data) {
   await fs.writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');
   await fs.rename(file+'.tmp',file);
 }
-async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.env.CRAWLORA_API_KEY),photos=syncPhotos,logoFetcher=fetch}) {
+async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.env.CRAWLORA_API_KEY),photos=syncPhotos,logoFetcher=fetch,
+  topTeams=40,loadRegistry=()=>require("./steam-registry.cjs").loadRegistry()}) {
   const base=path.join(root,'code-parts/topics/players-data');
   const source=path.join(base,'players-list/fetch-players.json');
   const list=path.join(base,'players-list/players.json');
@@ -122,7 +124,8 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
   const names=new Set(only.map(lower));
   const selected=doc.players.filter(p=>eligible(p) && (!only.length ||
     [lower(p.nickname),nick(p),safeSlug(p.nickname)].some(n=>names.has(n))));
-  if (!selected.length) return;
+  const discover=!only.length && topTeams>0;
+  if (!selected.length && !discover) return;
   const ranked=await get('hltv/rankings');
   if (!ranked?.entries?.length) throw Error('HLTV rankings unavailable, keeping previous data');
   const feed=await get('hltv/transfers?page=0');
@@ -152,6 +155,9 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
   const candidates=new Map(), active=new Set(), hot=new Set();
   const stats={rosters:0, searches:0, candidates:0, profiles:0, errors:feed ? 0 : 1, rejected:0, moves:0};
   const rankingTeams=new Map();
+  const rosters=[];
+  Object.assign(stats,{discoveryProfiles:0,newPlayers:0,newTeams:0,steamIdsAdded:0,
+    awaitingSteamId:0,discoverySkipped:0,registryErrors:0});
   state.teamIds ??= {};
   for(const p of selected) {
     const info=record(p);
@@ -176,16 +182,43 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     if(record(p).pending && Date.parse(record(p).pending)>Date.now()-14*86400000) hot.add(p);
     else delete record(p).pending;
   }
-  function update(p,member,team) {
-    if (!member || !validId(member.id)) return false;
-    if (code(p)) {
-      if(code(p)!==member.id) return false;
-    } else {
-      if(lower(member.nickname)!==nick(p) || !sameName(p.name,member.real_name)) return false;
-      if(nameCount(p)>1 && doc.players.filter(q=>nick(q)===nick(p)&&sameName(q.name,member.real_name)).length!==1) return false;
+  // Reuse a single download for roster identity checks and new Steam accounts.
+  let registryPromise;
+  function registry() {
+    return registryPromise ??= Promise.resolve().then(loadRegistry).catch(err=>{
+      console.warn("[Crawlora] Steam registry unavailable, retrying on next sync:",String(err.message).split("\n")[0].slice(0,120));
+      stats.registryErrors++;
+      return ()=>null;
+    });
+  }
+  // A local name may be out of date or transliterated differently. It is
+  // supporting evidence, never a veto on an independently verified HLTV ID.
+  async function identify(p,member,team) {
+    if(code(p)) return code(p)===member.id;
+    if(lower(member.nickname)!==nick(p)) return false;
+    const birthday=born(member.date_of_birth);
+    const peers=doc.players.filter(q=>nick(q)===nick(p));
+    if(birthday && p.born) {
+      if(birthday!==p.born) return false;
+      if(peers.filter(q=>q.born===birthday).length===1) return true;
     }
-    if(!bind(p,member.id)) return false;
-    if(typeof member.real_name==='string' && member.real_name.trim().includes(' ')) p.name=member.real_name.trim();
+    if(sameName(p.name,member.real_name) &&
+       peers.filter(q=>sameName(q.name,member.real_name)).length===1) return true;
+    if(peers.length!==1) return false;
+    if(teamKey(team?.name) && teamKey(team.name)===teamKey(p.team) &&
+       !/^(?:free agent|unknown|retired|content creator)$/i.test(p.team)) return true;
+    if(!/^765\d{14}$/.test(p.steamid64) || !member.real_name) return false;
+    const lookup=await registry();
+    const evidence=lookup({...p,name:member.real_name});
+    if(evidence?.steamid64!==p.steamid64) return false;
+    record(p).steamSource=evidence.provenance;
+    return true;
+  }
+  async function update(p,member,team) {
+    if (!member || !validId(member.id) || pinned.has(member.id) && pinned.get(member.id)!==p) return false;
+    if (!(await identify(p,member,team)) || !bind(p,member.id)) return false;
+    const fullName=hltvName(member);
+    if(fullName) p.name=fullName;
     if(typeof team?.name==='string' && team.name.trim() && !/^(unknown|n\/a|-)$/i.test(team.name)) {
       const name=knownTeams.get(teamKey(team.name)) || team.name.trim();
       if(p.team!==name) console.log('[Crawlora] team',p.nickname,p.team,'->',name);
@@ -198,14 +231,22 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     }
     return true;
   }
-  const teamIds=[...active].filter(validId).sort((a,b)=>(state.teams[a]||0)-(state.teams[b]||0));
+  const sampled=new Map();
+  const targets=discover ? await planTeams({entries:ranked.entries,limit:topTeams,players:selected,
+    state,teamKey,active,get,stats,logoTeams,sampled}) : new Map();
+  const lastTeamCheck=id=>state.teamFailures?.[id] || state.teams[id] || 0;
+  const teamIds=[...active].filter(validId).sort((a,b)=>lastTeamCheck(a)-lastTeamCheck(b));
   for (const id of teamIds.slice(0,12)) {
     if(get.remaining && get.remaining()<1) break;
     const team=await get('hltv/team?id='+id);
-    if(team?.id!==id || !Array.isArray(team.roster) || !team.roster.length) {
+    if(team?.id!==id || !Array.isArray(team.roster) || !team.roster.length ||
+       targets.has(id) && teamKey(team.name)!==targets.get(id)) {
+      (state.teamFailures ??= {})[id]=Date.now();
       stats.errors++;
       continue;
     }
+    if(state.teamFailures) delete state.teamFailures[id];
+    if(discover) rosters.push(team);
     logoTeams.push(team);
     state.teams[id]=Date.now();
     stats.rosters++;
@@ -215,8 +256,8 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
       if(key && key!==teamKey(team.name)) continue;
       const target=code(p)||candidates.get(p);
       const member=target ? team.roster.find(r=>r.id===target) :
-        unique(team.roster.filter(r=>lower(r.nickname)===nick(p) && sameName(p.name,r.real_name)));
-      if(member) update(p,member,team);
+        unique(team.roster.filter(r=>lower(r.nickname)===nick(p)));
+      if(member) await update(p,member,team);
     }
   }
   // Revisit old lookups made before full-name search labels were supported.
@@ -256,15 +297,20 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     if(unlinked[i]) queue.push(unlinked[i]);
     if(linked[i]) queue.push(linked[i]);
   }
-  for(const p of queue.slice(0,18)) {
-    // Five credits worst case for a profile, six reserved for BO3.
-    if(get.remaining && get.remaining()<11) break;
+  // A representative can also be one of our regular players. Reuse that request.
+  const profiles=new Map(sampled);
+  for(const p of queue) {
     const id=code(p)||candidates.get(p);
-    const profile=await get('hltv/player?id='+id,context(p));
+    if(!profiles.has(id)) {
+      // Five credits worst case for a profile, six reserved for BO3.
+      if(profiles.size>=18 || get.remaining && get.remaining()<11) continue;
+      profiles.set(id,await get('hltv/player?id='+id,context(p)));
+    }
+    const profile=profiles.get(id);
     const info=record(p);
     info.profileAttempt=Date.now();
-    if(profile?.id!==id) {stats.errors++;continue;}
-    if(!update(p,profile,profile.team)) {
+    if(profile?.id!==id) {if(!sampled.has(id)) stats.errors++;continue;}
+    if(!(await update(p,profile,profile.team))) {
       delete info.candidateId;
       stats.rejected++;
       continue;
@@ -281,6 +327,10 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     }
     if(profile.country && typeof profile.country==='string') p.nationality=profile.country;
     p.born=born(profile.date_of_birth)||p.born;
+  }
+  if(discover) {
+    await addPlayers({root,players:doc.players,index,selected,rosters,state,knownTeams,teamKey,stats,sampled,born});
+    await attachSteamIds({players:doc.players,selected,index,state,loadRegistry:registry,stats});
   }
   const photoStats=await photos({root,selected,get,record,safeSlug,nick,teamKey,nameCount,logoTeams});
   stats.bo3Errors=photoStats?.bo3Errors || 0;
@@ -299,9 +349,10 @@ async function sync({root,only=[],safeSlug,summaryFile,get=makeClient(process.en
     if(Object.keys(patch).length) await write(file,{...inv,...patch});
   }
   const previous=JSON.parse(before);
-  stats.moves=doc.players.filter((p,i)=>p.team!==previous[i].team).length;
+  stats.namesUpdated=previous.filter((p,i)=>p.name!==doc.players[i].name).length;
+  stats.moves=previous.filter((p,i)=>p.team!==doc.players[i].team).length;
   if(changed) await write(list,index);
-  if(before!==JSON.stringify(doc.players)) await write(source,{...doc,updatedAt:new Date().toISOString()});
+  if(before!==JSON.stringify(doc.players)) await write(source,{...doc,count:doc.players.length,updatedAt:new Date().toISOString()});
   await write(cache,state);
   const linkedCount=selected.filter(p=>validId(code(p))).length;
   const summary={selected:selected.length, linked:linkedCount, unlinked:selected.length-linkedCount, ...stats};
