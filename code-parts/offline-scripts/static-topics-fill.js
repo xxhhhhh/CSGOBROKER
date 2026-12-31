@@ -32,6 +32,7 @@
 // ============================================================================
 
 const fs = require("fs/promises");
+const { refreshSkinNav } = require("../topics/skins-data/pages/skin-navigation.cjs");
 const path = require("path");
 
 const TOPIC_NAV_ITEMS_FILE = "/code-parts/topics/topics-nav-items.json";
@@ -176,7 +177,7 @@ function isPlayersInventoryPage(urlPath){
 async function safeJsonCached(file){
   if (jsonCache.has(file)) return jsonCache.get(file);
   try {
-    const parsed = JSON.parse(await readTextCached(file));
+    const parsed = JSON.parse(await fs.readFile(file, "utf8"));
     jsonCache.set(file, parsed);
     return parsed;
   } catch {
@@ -221,6 +222,7 @@ async function walkHtmlFiles(startDir, out = []){
         continue;
       }
 
+      if (low === "skin" && path.basename(startDir).toLowerCase() === "topic") continue;
       await walkHtmlFiles(p, out);
       continue;
     }
@@ -410,21 +412,16 @@ function findMatchingClose(masked, from, tag){
 
 function findAllTagsByClass(masked, clsName, tags = ["div"], from = 0, to = masked.length){
   const out = [];
+  if (!tags.length || !masked.includes(clsName)) return out;
+  // One forward scan. Do not lowercase the whole document for every candidate tag.
+  const startTag = new RegExp("<(" + tags.join("|") + ")", "ig");
   let idx = from;
-
-  while (true){
-    let nextPos = -1;
-    let nextTag = null;
-
-    for (const t of tags){
-      const pos = masked.toLowerCase().indexOf(`<${t}`, idx);
-      if (pos !== -1 && (nextPos === -1 || pos < nextPos)) {
-        nextPos = pos;
-        nextTag = t;
-      }
-    }
-
-    if (nextPos === -1 || nextPos >= to) break;
+  while (idx < to){
+    startTag.lastIndex = idx;
+    const hit = startTag.exec(masked);
+    if (!hit || hit.index >= to) break;
+    const nextPos = hit.index;
+    const nextTag = hit[1].toLowerCase();
 
     const { end, attrs } = readTag(masked, nextPos);
     const cls = parseClassAttr(attrs);
@@ -2346,7 +2343,7 @@ function renderTopicNavCategory(category, { indent, nl, isRu, isMobileView }){
     lines.push(`${indent}      <a href="${escapeAttrDblNoApos(localizedHref)}" class="weapon-selection-redir">`);
 
     if (isNonEmptyString(item.image)) {
-      lines.push(`${indent}        <img src="${escapeAttrDblNoApos(item.image)}" draggable="false" alt="${escapeAttrDblNoApos(item.name || "")}">`);
+      lines.push(`${indent}        <img loading="lazy" decoding="async" src="${escapeAttrDblNoApos(item.image)}" draggable="false" alt="${escapeAttrDblNoApos(item.name || "")}">`);
     }
 
     lines.push(`${indent}        <span>${escapeHtml(item.name || "")}</span>`);
@@ -2437,6 +2434,16 @@ function findDesktopTopicNavContainer(html){
   return centralizers.length ? centralizers[0] : null;
 }
 
+// Rendering the identical menu hundreds of times dominates large inventory batches.
+const navMarkup = new WeakMap();
+function cachedNav(categories, type, options, render){
+  let cache = navMarkup.get(categories);
+  if (!cache) navMarkup.set(categories, cache = new Map());
+  const key = JSON.stringify([type, options.indent, options.nl, options.isRu]);
+  if (!cache.has(key)) cache.set(key, render());
+  return cache.get(key);
+}
+
 function renderDesktopTopicNavPanel({ categories, indent, nl, isRu }){
   const navIndent = indent + "  ";
 
@@ -2490,12 +2497,9 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
     let container = findDesktopTopicNavContainer(out);
 
     if (container){
-      const desiredPanelHtml = renderDesktopTopicNavPanel({
-        categories,
-        indent: indentBefore(out, container.openStart, nl) + "  ",
-        nl,
-        isRu,
-      });
+      const options = { indent: indentBefore(out, container.openStart, nl) + "  ", nl, isRu };
+      const desiredPanelHtml = cachedNav(categories, "desktop", options,
+        () => renderDesktopTopicNavPanel({ categories, ...options }));
 
       // 1) Удаляем управляемые desktop-nav панели вне .topic-centralizer
       {
@@ -2568,23 +2572,9 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
           container = findDesktopTopicNavContainer(out);
         }
 
-        // перечитываем после удаления дублей
+        // Only later duplicates were removed. The first panel keeps its offsets.
         if (container){
-          const refreshedInnerMasked = maskSegments(out.slice(container.openEnd, container.closeStart));
-          const refreshedPanelsRel = findAllTagsByClass(refreshedInnerMasked, "sitetoppannel", ["div", "section"]);
-          const refreshedPanels = refreshedPanelsRel.map(p => ({
-            ...p,
-            openStart: p.openStart + container.openEnd,
-            openEnd: p.openEnd + container.openEnd,
-            closeStart: p.closeStart + container.openEnd,
-            closeEnd: p.closeEnd + container.openEnd,
-          }));
-
-          const currentManaged = refreshedPanels.find(panel => {
-            const panelInner = getInnerHtmlByTagRange(out, panel);
-            return isManagedDesktopTopicNavPanel(panelInner);
-          });
-
+          const currentManaged = managedPanels[0];
           // 2b) Если панели нет - вставляем первой
           if (!currentManaged){
             const openEnd = container.openEnd;
@@ -2618,7 +2608,7 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
             ){
               const next =
                 out.slice(0, currentManaged.openStart) +
-                desiredPanelHtml +
+                desiredPanelHtml.trimStart() +
                 out.slice(currentManaged.closeEnd);
 
               if (next !== out){
@@ -2652,11 +2642,8 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
       const baseIndent = indentBefore(out, openEnd, nl);
       const innerIndent = baseIndent + "  ";
 
-      const built = renderTopicNavMobileHtml(categories, {
-        indent: innerIndent,
-        nl,
-        isRu,
-      });
+      const options = { indent: innerIndent, nl, isRu };
+      const built = cachedNav(categories, "mobile", options, () => renderTopicNavMobileHtml(categories, options));
 
       const inner = out.slice(openEnd, closeStart);
       const rebuiltInner = replaceAutoBlock(inner, "topic-nav-mobile", built, nl, baseIndent);
@@ -3434,10 +3421,11 @@ function stripBackButtonBlocks(inner){
 
 function findFirstTagInRange(masked, tag, from = 0, to = masked.length){
   const needle = `<${String(tag).toLowerCase()}`;
+  const lower = masked.toLowerCase();
   let idx = from;
 
   while (idx < to){
-    const pos = masked.toLowerCase().indexOf(needle, idx);
+    const pos = lower.indexOf(needle, idx);
     if (pos === -1 || pos >= to) return null;
 
     const { end } = readTag(masked, pos);
@@ -3546,7 +3534,6 @@ function createPageContext({ root, file, html, urlToFile, pricesState, verbose }
 
   let currentHtml = html;
   let masked = null;
-  let index = null;
 
   const classCache = new Map();
 
@@ -3557,29 +3544,6 @@ function createPageContext({ root, file, html, urlToFile, pricesState, verbose }
   function getMasked(){
     if (masked == null) masked = maskSegments(currentHtml);
     return masked;
-  }
-
-  function buildIndex(){
-    const m = getMasked();
-
-    return {
-      boxSkinsList: findAllTagsByClass(m, "box-skins-list", ["div", "ul", "section"]),
-      boxSkins: findAllTagsByClass(m, "box-skins", ["div", "section"]),
-      skins: findAllTagsByClass(m, "skin", ["div", "span", "a"]),
-      topicBoxesHolder: findAllTagsByClass(m, "topic-boxes-holder", ["div", "section"]),
-      topicGrandboxes: findAllTagsByClass(m, "topic-grandbox", ["div", "section"]),
-      topicPages: findAllTagsByClass(m, "topicpage", ["div", "section"]),
-      sitePages: findAllTagsByClass(m, "sitepage", ["div", "section"]),
-      navWeaponTypes: findAllTagsByClass(m, "navigation-weapon-type", ["div", "a", "span"]),
-      siteTopPanels: findAllTagsByClass(m, "sitetoppannel", ["div", "section"]),
-      siteLeftPanels: findAllTagsByClass(m, "siteleftpannel", ["div", "section"]),
-      siteBlocks: findAllTagsByClass(m, "siteblock", ["div", "section"]),
-    };
-  }
-
-  function getIndex(){
-    if (index == null) index = buildIndex();
-    return index;
   }
 
   function findByClass(cls, tags = ["div"], from = 0, to = null){
@@ -3595,7 +3559,6 @@ function createPageContext({ root, file, html, urlToFile, pricesState, verbose }
     if (nextHtml === currentHtml) return false;
     currentHtml = nextHtml;
     masked = null;
-    index = null;
     classCache.clear();
     return true;
   }
@@ -3657,7 +3620,6 @@ function createPageContext({ root, file, html, urlToFile, pricesState, verbose }
 
     getHtml,
     getMasked,
-    getIndex,
     findByClass,
     replaceHtml,
     applyBatch,
@@ -3685,7 +3647,7 @@ async function processSkinsPriceSorterCtx(ctx){
   const pageCtx = detectSkinsPriceSorterContext(ctx.urlPath);
   if (!pageCtx) return false;
 
-  const lists = ctx.getIndex().boxSkinsList;
+  const lists = ctx.findByClass("box-skins-list", ["div", "ul", "section"]);
   if (!lists.length) return false;
 
   const html = ctx.html;
@@ -3788,7 +3750,7 @@ async function processTopicFiltersCtx(ctx){
   if (!ctx.flags.isTopicPage) return false;
   if (!ctx.flags.hasTopicBoxesHolder) return false;
 
-  const holders = ctx.getIndex().topicBoxesHolder;
+  const holders = ctx.findByClass("topic-boxes-holder", ["div", "section"]);
   if (!holders.length) return false;
 
   const nav = await loadTopicNav(ctx.root);
@@ -4459,7 +4421,7 @@ async function processTopicLandingBoxesCtx(ctx){
   if (!isTopicLandingPath(ctx.urlPath)) return false;
   if (!ctx.flags.hasTopicBoxesHolder) return false;
 
-  const holders = ctx.getIndex().topicBoxesHolder;
+  const holders = ctx.findByClass("topic-boxes-holder", ["div", "section"]);
   if (!holders.length) return false;
 
   const h = holders[0];
@@ -4680,7 +4642,10 @@ function getStage2Processors(ctx){
 (async function main(){
   const { root, dry, verbose, prices, paths } = parseArgs(process.argv.slice(2));
 
-  const files = await collectHtmlFilesBySelectors(root, paths);
+  // Individual item pages have their own header, related cards and navigation.
+  // Keep the plural /topic/skins/ collections in the normal pipeline.
+  const files = (await collectHtmlFilesBySelectors(root, paths))
+    .filter(file => !/^\/(?:ru\/)?topic\/skin\//i.test(fileToUrlPath(root, file)));
   const urlToFile = new Map(files.map(f => [fileToUrlPath(root, f), f]));
 
   const pricesArr = await loadPrices(prices);
@@ -4695,97 +4660,46 @@ function getStage2Processors(ctx){
   const CPU = os.availableParallelism?.() ?? os.cpus().length ?? 8;
   const CONCURRENCY = Math.max(4, Math.min(12, Math.floor(CPU * 0.75)));
 
-  // ---------- STAGE 1: local page transforms ----------
-  await mapLimit(files, CONCURRENCY, async (file) => {
-  const urlPath = fileToUrlPath(root, file);
-
-    try {
-      const origHtml = await readTextCached(file);
-
-      const ctx = createPageContext({
-        root,
-        file,
-        html: origHtml,
-        urlToFile,
-        pricesState,
-        verbose,
-      });
-
-      const processors = getStage1Processors(ctx);
-
-      for (const processor of processors){
-        await runProcessor(
-          ctx,
-          processor.name || "anonymous",
-          processor
-        );
-      }
-
-      processedHtmlByFile.set(file, {
-        origHtml,
-        html: ctx.html,
-        allowed: true,
-      });
-    } catch (e){
-      console.error(`[ERR] ${path.relative(root, file)}:`, e.message);
-      processedHtmlByFile.set(file, {
-        origHtml: null,
-        html: null,
-        allowed: true,
-        error: true,
-      });
-    }
-  });
-
-  updated = 0;
-  skipped = 0;
-
-  async function runProcessor(ctx, name, fn){
-    return await fn(ctx);
+  // Landing pages read the original inventories and crafts. RU mirrors need the
+  // EN version after local transforms, before navigation is injected.
+  const landing = [], regular = [], mirrors = [], sources = new Set();
+  for (const file of files){
+    const url = fileToUrlPath(root, file);
+    if (isTopicLandingPath(url)) landing.push(file);
+    else if (/^\/ru\/topic\/(?:items|skins)(?:\/|$)/i.test(url)){
+      mirrors.push(file);
+      const source = urlToFile.get(url.slice(3));
+      if (source) sources.add(source);
+    } else regular.push(file);
   }
 
-  // ---------- STAGE 2: dependent transforms ----------
-  await mapLimit(files, CONCURRENCY, async (file) => {
-    const saved = processedHtmlByFile.get(file);
-
-    if (!saved?.allowed || saved?.error || typeof saved.html !== "string"){
-      skipped++;
-      return;
-    }
-
+  async function processPage(file){
     try {
-      const ctx = createPageContext({
-        root,
-        file,
-        html: saved.html,
-        urlToFile,
-        pricesState,
-        verbose,
-      });
+      const origHtml = await readTextCached(file);
+      const options = { root, file, urlToFile, pricesState, verbose };
+      const local = createPageContext({ ...options, html: origHtml });
+      for (const transform of getStage1Processors(local)) await transform(local);
+      if (sources.has(file)) processedHtmlByFile.set(file, { html: local.html });
 
-      const processors = getStage2Processors(ctx);
-
-      for (const processor of processors){
-        if (processor === "ru-mirror"){
-          await processRuMirrorPagesCtx(ctx, processedHtmlByFile);
-        } else {
-          await runProcessor(ctx, processor.name || "anonymous", processor);
-        }
+      const ctx = createPageContext({ ...options, html: local.html });
+      for (const transform of getStage2Processors(ctx)){
+        if (transform === "ru-mirror") await processRuMirrorPagesCtx(ctx, processedHtmlByFile);
+        else await transform(ctx);
       }
-
-      const finalChanged = ctx.html !== saved.origHtml;
-
-      if (finalChanged){
+      if (!dry) await refreshSkinNav(root, ctx.urlPath, ctx.html);
+      if (ctx.html !== origHtml){
         if (!dry) await writeTextCached(file, ctx.html);
         updated++;
-      } else {
-        skipped++;
-      }
+      } else skipped++;
     } catch (e){
-      console.error(`[ERR] ${path.relative(root, file)}:`, e.message);
+      console.error("[ERR]", path.relative(root, file), e.message);
       skipped++;
+      process.exitCode = 1;
+    } finally {
+      textCache.delete(file);
     }
-  });
+  }
+  for (const batch of [landing, regular, mirrors]) await mapLimit(batch, CONCURRENCY, processPage);
 
   console.log(`\nDone. Updated: ${updated}, skipped: ${skipped}, total: ${files.length}`);
 })().catch(e => {

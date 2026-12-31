@@ -215,7 +215,6 @@ function parseArgs(argv){
 // ---------------- CACHES ----------------
 const weaponCache = new Map();
 const jsonCache = new Map();
-const textCache = new Map();
 const listWeaponJsonFilesCache = new Map();
 
 async function listWeaponJsonFiles(root){
@@ -571,14 +570,14 @@ function abs(root, p){
   return p && p.startsWith("/") ? path.join(root, "." + p) : path.join(root, p);
 }
 
-async function readTextCached(file){
-  if (textCache.has(file)) return textCache.get(file);
-  const txt = await fs.readFile(file, "utf8");
-  textCache.set(file, txt);
-  return txt;
-}
+function readText(file){ return fs.readFile(file, "utf8"); }
 
+const imageExists = new Map();
 async function fileExists(file){
+  if (/\.(?:webp|png|jpe?g|svg)$/i.test(file)) {
+    if (!imageExists.has(file)) imageExists.set(file, fs.access(file).then(() => true, () => false));
+    return imageExists.get(file);
+  }
   try {
     await fs.access(file);
     return true;
@@ -587,10 +586,9 @@ async function fileExists(file){
   }
 }
 
-async function writeTextCached(file, content){
+async function writeText(file, content){
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, content, "utf8");
-  textCache.set(file, content);
 }
 
 async function loadWeaponJson(root, weapon){
@@ -604,7 +602,7 @@ async function loadWeaponJson(root, weapon){
 async function safeJsonCached(file){
   if (jsonCache.has(file)) return jsonCache.get(file);
   try {
-    const parsed = JSON.parse(await readTextCached(file));
+    const parsed = JSON.parse(await readText(file));
     jsonCache.set(file, parsed);
     return parsed;
   } catch {
@@ -681,21 +679,16 @@ function findMatchingClose(masked, from, tag){
 
 function findAllTagsByClass(masked, clsName, tags = ["div"], from = 0, to = masked.length){
   const out = [];
+  if (!tags.length || !masked.includes(clsName)) return out;
+  // One forward scan. Do not lowercase the whole document for every candidate tag.
+  const startTag = new RegExp("<(" + tags.join("|") + ")", "ig");
   let idx = from;
-
-  while (true){
-    let nextPos = -1;
-    let nextTag = null;
-
-    for (const t of tags){
-      const pos = masked.toLowerCase().indexOf(`<${t}`, idx);
-      if (pos !== -1 && (nextPos === -1 || pos < nextPos)) {
-        nextPos = pos;
-        nextTag = t;
-      }
-    }
-
-    if (nextPos === -1 || nextPos >= to) break;
+  while (idx < to){
+    startTag.lastIndex = idx;
+    const hit = startTag.exec(masked);
+    if (!hit || hit.index >= to) break;
+    const nextPos = hit.index;
+    const nextTag = hit[1].toLowerCase();
 
     const { end, attrs } = readTag(masked, nextPos);
     const cls = parseClassAttr(attrs);
@@ -1440,7 +1433,11 @@ function buildRenderItemKey(renderData){
   return `${weapon}:::${skinId}${renderData.skinData?.slab ? "::slab" : ""}`;
 }
 
+// The two locales and inventory totals share the same source array.
+const resolvedInventories = new WeakMap();
+const inventoryOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 async function buildResolvedInventoryEntries(root, items){
+  if (resolvedInventories.has(items)) return resolvedInventories.get(items);
   const aggregatedMap = new Map();
   const regularEntries = [];
 
@@ -1485,10 +1482,9 @@ async function buildResolvedInventoryEntries(root, items){
     regularEntries.push(entry);
   }
 
-  return [
-    ...regularEntries,
-    ...aggregatedMap.values(),
-  ];
+  const entries = [...regularEntries, ...aggregatedMap.values()];
+  resolvedInventories.set(items, entries);
+  return entries;
 }
 
 async function buildPlayerSkinRenderData(root, item){
@@ -1686,7 +1682,7 @@ async function buildPlayerSkinsHtml(root, items, nl, baseIndent){
   const indent = baseIndent + "  ";
   const resolved = await buildResolvedInventoryEntries(root, items);
 
-  resolved.sort((a, b) => {
+  const sorted = resolved.slice().sort((a, b) => {
     if (a.rarityRank !== b.rarityRank) {
       return b.rarityRank - a.rarityRank;
     }
@@ -1697,10 +1693,10 @@ async function buildPlayerSkinsHtml(root, items, nl, baseIndent){
 
     const na = String(a.renderData?.skinData?.name || "");
     const nb = String(b.renderData?.skinData?.name || "");
-    return na.localeCompare(nb, "en", { numeric: true, sensitivity: "base" });
+    return inventoryOrder.compare(na, nb);
   });
 
-  return resolved.map(({ renderData, amount }) =>
+  return sorted.map(({ renderData, amount }) =>
     renderSkinBlock({
       tag: "div",
       indent,
@@ -2148,7 +2144,7 @@ async function updatePlayersIndexPage({
     return { updated: 0, skipped: 1 };
   }
 
-  let html = await readTextCached(fullPath);
+  let html = await readText(fullPath);
   const prevHtml = html;
 
   const currentUpdatedAt = String(playersUpdatedAt || "").trim();
@@ -2168,7 +2164,7 @@ async function updatePlayersIndexPage({
   }
 
   if (!dry) {
-    await writeTextCached(fullPath, html);
+    await writeText(fullPath, html);
   }
 
   if (verbose) {
@@ -2480,6 +2476,7 @@ function buildTopicExtraInfoHtml({ totalItems, updatedAt, lang = "ru" }){
   ].join("\n");
 }
 
+let sharedPrices;
 async function generatePlayerPagesForVersion({
   root,
   dry,
@@ -2493,11 +2490,11 @@ async function generatePlayerPagesForVersion({
   outputDirPath,
   lang,
 }) {
-  const prices = seo.loadPrices(root);
+  const prices = (sharedPrices ??= seo.loadPrices(root));
   const templateFile = abs(root, templatePath);
   const outputDir = abs(root, outputDirPath);
 
-  const templateHtml = await readTextCached(templateFile);
+  const templateHtml = await readText(templateFile);
 
   const templateBaseName = path.basename(templateFile, ".html");
   const templateNicknameMatch = templateHtml.match(/ZywOo/);
@@ -2540,7 +2537,7 @@ async function generatePlayerPagesForVersion({
     let existingUpdatedAt = "";
 
     if (existsAlready) {
-      prevHtml = await readTextCached(outFile);
+      prevHtml = await readText(outFile);
       existingUpdatedAt = extractInventoryUpdatedMarker(prevHtml);
     }
 
@@ -2630,7 +2627,7 @@ async function generatePlayerPagesForVersion({
     }
 
     html = seo.renderInventory(html, prices);
-    const finalPrevHtml = normalizeComparableHtml(prevHtml || "");
+    const finalPrevHtml = existsAlready ? normalizedPrevHtml : "";
     const finalHtml = normalizeComparableHtml(html);
 
     if (existsAlready && finalPrevHtml === finalHtml) {
@@ -2646,7 +2643,7 @@ async function generatePlayerPagesForVersion({
     }
 
     if (!dry) {
-      await writeTextCached(outFile, html);
+      await writeText(outFile, html);
     }
 
     created++;

@@ -1,6 +1,7 @@
 import {sources} from './sticker-sources.mjs';
 // Run from the repository root: node code-parts/topics/skins-data/pages/build-skin-pages.mjs [slug or weapon]
 import fs from 'node:fs';
+import navigation from './skin-navigation.cjs';
 import meta from '../../../offline-scripts/meta-and-sitemap.js';
 import schema from '../../../offline-scripts/schema-inject.js';
 import { fileURLToPath } from 'node:url';
@@ -456,17 +457,8 @@ for(const cat of catalogs.values())for(const item of Object.values(cat))if(item.
 const shells=new Map();
 function commonShell(prefix){
  if(shells.has(prefix))return shells.get(prefix);
- let html=read(prefix+'topic/items/ak-47.html');
- const fragments={};
- function shared(key,body){
-   fragments[key]=body.trim().replace(/>\s+</g,'><');
-   return '<script src="/code-parts/topics/skin-nav-'+(prefix?'ru':'en')+'.js" data-part="'+key+'"></script>';
- }
- html=html.replace(/<!-- AUTO:topic-nav-(mobile|desktop):start -->([\s\S]*?)<!-- AUTO:topic-nav-\1:end -->/g,(_,key,body)=>shared(key,body))
- .replace(/<div class="category-selector">[\s\S]*?(?=<div class="siteleftpannel">)/,body=>shared('categories',body));
- if(Object.keys(fragments).length!==3)throw Error('Navigation template');
- const file=base+'skin-nav-'+(prefix?'ru':'en')+'.js';
- const js='(()=>{const s=document.currentScript;s.insertAdjacentHTML("beforebegin",'+JSON.stringify(fragments)+'[s.dataset.part]);s.remove()})();\n';
+ const {html,js,name}=navigation.buildShell(read(prefix+'topic/items/ak-47.html'),prefix?'ru':'en');
+ const file=base+name;
  if(!fs.existsSync(file)||read(file)!==js)fs.writeFileSync(file,js);
  shells.set(prefix,html);return html;
 }

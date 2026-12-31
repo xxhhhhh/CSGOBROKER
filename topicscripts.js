@@ -13,6 +13,30 @@ function accessoryPriceName(el, visible) {
   return "";
 }
 
+// For a substring containing "xx |", every match must contain that same fragment.
+// Keep every separator (e.g. tournament stickers) and preserve the original row order.
+function createSkinPriceCandidates(entries, keyOf) {
+  let buckets;
+  return function candidates(key) {
+    const pipe = key.indexOf('|');
+    if (pipe < 3) return entries;
+    if (!buckets) {
+      buckets = new Map();
+      for (const entry of entries) {
+        const name = keyOf(entry);
+        for (let i = name.indexOf('|'); i >= 0; i = name.indexOf('|', i + 1)) {
+          if (i < 3) continue;
+          const token = name.slice(i - 3, i + 1);
+          if (!buckets.has(token)) buckets.set(token, []);
+          const group = buckets.get(token);
+          if (group[group.length - 1] !== entry) group.push(entry);
+        }
+      }
+    }
+    return buckets.get(key.slice(pipe - 3, pipe + 1)) || [];
+  };
+}
+
 // Each entry is the cheapest offer for a single exterior, within one edition.
 function skinWearPriceRange(entries) {
   const order = ["factory new", "minimal wear", "field-tested", "well-worn", "battle-scarred"];
@@ -537,7 +561,7 @@ function findInventoryPriceMatches(skinEl, visibleName, priceData) {
     }
 
     // Потом old-script partial, но только по ПОЛНОМУ имени карточки
-    for (const item of priceData.partialList) {
+    for (const item of priceData.partialFor(candidateKey)) {
       if (item.isStickerSlab) continue;
       if (item.lookupName.includes(candidateKey)) {
         out.push(item);
@@ -1046,7 +1070,7 @@ async function updateTopicTotalValue(totalValue) {
         }
       }
 
-      const indexed = { exactMap, partialList, accessories };
+      const indexed = { exactMap, partialFor: createSkinPriceCandidates(partialList, row => row.lookupName), accessories };
       _skinCache.data = indexed;
       _skinCache.ts = now;
       return indexed;
@@ -1622,7 +1646,7 @@ function findMatches(name, priceData, skinEl = null) {
       }
     }
 
-    for (const item of priceData.partialList) {
+    for (const item of priceData.partialFor(candidateKey)) {
       if (item.isStickerSlab) continue;
       if (item.lookupName.includes(candidateKey)) {
         out.push(item);
@@ -5046,7 +5070,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (name.includes("|")) partial.push(entry);
         }
 
-        return { exact, partial };
+        return { exact, partialFor: createSkinPriceCandidates(partial, row => row.key) };
       } catch {
         return null;
       }
@@ -5088,7 +5112,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         continue;
       }
 
-      for (const row of index.partial) {
+      for (const row of index.partialFor(key)) {
         if (row.isStickerSlab) continue;
         if (row.key.includes(key)) matches.push(row);
       }
