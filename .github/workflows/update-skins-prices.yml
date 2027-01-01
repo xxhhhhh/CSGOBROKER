@@ -48,10 +48,14 @@ jobs:
         timeout-minutes: 2
         run: node code-parts/topics/skins-data/pages/build-craft-totals.mjs
 
+      - name: Refresh wiki inventory rankings
+        run: node code-parts/offline-scripts/static-topics-fill.js --root . --paths '/topic.html,/ru/topic.html'
+
       - name: Commit and push changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add topic.html ru/topic.html
           git add ru/topic/sticker-crafts.html topic/sticker-crafts.html code-parts/topics/skins-data/craft-totals.json
           git add code-parts/topics/skins-data/skins-prices.json
           git add code-parts/topics/skins-data/skins-prices.fallback.json
@@ -79,7 +83,8 @@ jobs:
           # Rebuild from existing inventory JSON without querying Steam inventory endpoints.
           if ! git diff --cached --quiet -- code-parts/topics/skins-list img/skins; then
             node code-parts/offline-scripts/static-players-fill.js --root .
-            git add -u -- ru/topic/players/inventories topic/players/inventories
+            node code-parts/offline-scripts/static-topics-fill.js --root . --paths '/topic.html,/ru/topic.html'
+            git add -u -- ru/topic/players/inventories topic/players/inventories topic.html ru/topic.html
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Import Steam wear images for existing skins"

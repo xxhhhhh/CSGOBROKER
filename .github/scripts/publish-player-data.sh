@@ -41,8 +41,9 @@ for attempt in 1 2 3; do
     fi
   fi
 
-  echo "Rendering player pages, owners and sitemaps at $tip (attempt $attempt)"
+  echo "Rendering player pages, wiki homepages, owners and sitemaps at $tip (attempt $attempt)"
   node code-parts/offline-scripts/static-players-fill.js --root . --verbose "${only_args[@]}"
+  node code-parts/offline-scripts/static-topics-fill.js --root . --paths '/topic.html,/ru/topic.html'
   node code-parts/topics/skins-data/pages/build-skin-owners.mjs
   node code-parts/offline-scripts/meta-and-sitemap.js
 
