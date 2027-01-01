@@ -277,18 +277,48 @@ export function groupWeapons(offers, slugs, agents = new Set(), cases) {
 // Append one UTC sample per day. New columns never reorder earlier observations.
 export function appendDay(previous, prices, day) {
   const { names = [], rows = [] } = previous;
-  if (rows.length && rows.at(-1)[0] >= day) return previous;
-  const columns = [...new Set([...names, ...Object.keys(prices).sort()])];
-  const values = columns.map(name => prices[name] ? Math.min(...Object.values(prices[name])) : null);
-  const next = { ...previous, currency: "USD", names: columns, rows: [...rows, [day, ...values]] };
-  if (previous.steam) {
-    next.steam = { ...previous.steam };
-    for (const [name, points] of Object.entries(previous.steam)) {
-      const ask = prices[name]?.steam;
-      if (Number.isFinite(ask) && ask > 0 && (!points.length || points.at(-1)[0] < day))
-        next.steam[name] = [...points, [day, ask]];
+  const last = rows.at(-1);
+  if (last && last[0] > day) return previous;
+  const sameDay = last?.[0] === day;
+  // Later runs may be the first to see a rare item. Keep the day's first
+  // quote for each market name and fill only the columns still missing.
+  const columns = [...names];
+  const known = new Set(names);
+  const row = sameDay ? last.slice() : [day, ...names.map(() => null)];
+  let changed = !sameDay;
+  const minimum = offers => {
+    if (!offers) return null;
+    const value = Math.min(...Object.values(offers));
+    return Number.isFinite(value) && value > 0 ? value : null;
+  };
+  for (let i = 0; i < names.length; i++) {
+    if (row[i+1] != null) continue;
+    const value = minimum(prices[names[i]]);
+    if (value !== null) {
+      row[i+1] = value;
+      changed = true;
     }
   }
+  for (const name of Object.keys(prices).filter(n => !known.has(n)).sort()) {
+    const value = minimum(prices[name]);
+    if (value === null) continue;
+    columns.push(name);
+    row[columns.length] = value;
+    changed = true;
+  }
+  let steam = previous.steam;
+  for (const [name, points] of Object.entries(previous.steam || {})) {
+    const ask = prices[name]?.steam;
+    if (Number.isFinite(ask) && ask > 0 && (!points.length || points.at(-1)[0] < day)) {
+      if (steam === previous.steam) steam = { ...steam };
+      steam[name] = [...points, [day, ask]];
+      changed = true;
+    }
+  }
+  if (!changed) return previous;
+  const next = { ...previous, currency: "USD", names: columns,
+    rows: sameDay ? [...rows.slice(0, -1), row] : [...rows, row] };
+  if (steam) next.steam = steam;
   return next;
 }
 

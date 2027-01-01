@@ -292,3 +292,21 @@ test("Case pages use exact names, live offers, daily lows and last known liquidi
   assert.deepEqual(missing.stats[name], {liquidity:42,liquidity_at:iso()});
   assert.deepEqual((await get("history")).rows.at(-1), ["2026-12-27",null]);
 });
+
+test("Same UTC day fills late quotes and new names, keeping the first observation per item", () => {
+  const d = "2027-01-01";
+  const prev = {currency:"USD", names:["Fever Case","Chroma Case"],
+    rows:[["2026-12-31",0.6], [d,0.53,null]], steam:{"Fever Case":[[d,0.9]],"Chroma Case":[]}};
+  const before = structuredClone(prev);
+  const quotes = {"Fever Case":{steam:0.99,dmarket:0.5}, "Chroma Case":{steam:4,dmarket:3.5},
+    "Gallery Case":{dmarket:0.57}, "Empty Case":{}};
+  const next = appendDay(prev, quotes, d);
+  assert.deepEqual(prev, before);
+  assert.deepEqual(next.names, ["Fever Case","Chroma Case","Gallery Case"]);
+  assert.deepEqual(next.rows, [["2026-12-31",0.6], [d,0.53,3.5,0.57]]);
+  assert.deepEqual(next.steam, {"Fever Case":[[d,0.9]],"Chroma Case":[[d,4]]});
+  assert.equal(appendDay(next, quotes, d), next);
+  assert.equal(appendDay(next, quotes, "2026-12-31"), next);
+  assert.deepEqual(appendDay(next, {"Gallery Case":{steam:0.77}}, "2027-01-02").rows.at(-1),
+    ["2027-01-02",null,null,0.77]);
+});
