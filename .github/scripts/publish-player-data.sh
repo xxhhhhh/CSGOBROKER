@@ -43,10 +43,13 @@ for attempt in 1 2 3; do
 
   echo "Rendering player pages, wiki homepages, owners and sitemaps at $tip (attempt $attempt)"
   node code-parts/offline-scripts/static-players-fill.js --root . --verbose "${only_args[@]}"
+  # Recompute sticker subtotals before rendering both wiki homepages on each attempt.
+  node code-parts/topics/skins-data/pages/build-craft-totals.mjs
   node code-parts/offline-scripts/static-topics-fill.js --root . --paths '/topic.html,/ru/topic.html'
   node code-parts/topics/skins-data/pages/build-skin-owners.mjs
   node code-parts/offline-scripts/meta-and-sitemap.js
 
+  git add code-parts/topics/skins-data/craft-totals.json
   git add code-parts/offline-scripts/page-revisions.json sitemap*.xml
   git add -u -- '*.html' ':!code-parts/**' ':!go/**'
   git add ru/topic/players/inventories topic/players/inventories
