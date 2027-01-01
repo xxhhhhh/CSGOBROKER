@@ -3512,7 +3512,7 @@ async function processTopicFiltersCtx(ctx){
 
     // items-type страницы, которые полностью перестраиваются через
     // processItemsTypeTopicBoxesPages, уже получают свежий topic-filter там.
-    // Остальные items-type страницы, например /topic/items-type/knives,
+    // Остальные items-type страницы, например /topic/items-type/rifles,
     // должны обновлять topic-filter здесь из TOPIC_NAV_FILE.
     if (
       classes.has("items-type") &&
@@ -3747,7 +3747,7 @@ async function loadTopicHomeCovers(root){
 // vanilla knives (no separator or exterior). Special editions only count as owners.
 const exterior = / \((?:Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/;
 const special = /^(?:StatTrak™?|Souvenir)\s+/;
-function weaponOffers(prices, index){
+function weaponOffers(prices, index, modelKeys){
   const offers = new Map();
   for (const {name, min_price, price_status} of prices.values()){
     if (price_status !== "live") continue;
@@ -3757,7 +3757,9 @@ function weaponOffers(prices, index){
     const [weapon, id = "Vanilla"] = base.split(" | ");
     const key = weapon.toLowerCase().replace(/ +/g, "-");
     const knife = Boolean(index?.[key]?.Vanilla);
-    if (!knife && (name.startsWith("★") || base === standard || id === "Vanilla")) continue;
+    if (modelKeys) {
+      if (!modelKeys.has(key)) continue;
+    } else if (!knife && (name.startsWith("★") || base === standard || id === "Vanilla")) continue;
     const cents = Math.round(min_price * 100);
     if (!id || cents <= 0 || offers.get(base)?.cents <= cents) continue;
     offers.set(base, { key, weapon, id, knife, cents, owners: 0 });
@@ -3917,6 +3919,112 @@ async function collectTopicHomeCrafts(root, urlToFile, isRu){
   return selected;
 }
 
+const ACCESSORY_INDEXES = ["sticker-capsules", "autograph-capsules", "tournament-stickers", "charms"];
+const ITEM_CATALOGS = new Map(Object.entries({
+  ...Object.fromEntries(ACCESSORY_INDEXES.map(id => [id, id])),
+  cases:"cases", collections:"collections", knives:"Knives", gloves:"Gloves",
+  pistols:"Pistols", smgs:"SMGs", rifles:"Rifles", "sniper-rifles":"Sniper Rifles",
+  shotguns:"Shotguns", machineguns:"Machineguns",
+}).flatMap(([id, category]) => ["", "/ru"].map(prefix => [prefix + "/topic/items-type/" + id, category])));
+let catalogNames, standardOffers, gloveOffers, accessoryNames, accessoryPrices;
+
+async function accessoryEntries(root, category, ru) {
+  const source = await loadItemsTypeTopics(root, category);
+  return Promise.all(source.map(async record => {
+    const item = normalizeItemsTypeCard(record, category, ru);
+    // London 2018 pages include "-sticker-capsule" in the URL but their presets do not.
+    let topicId = record.id;
+    let preset = await hasPresetForTopic(root, topicId);
+    if (!preset && topicId.endsWith("-sticker-capsule")) {
+      const short = topicId.replace(/-sticker-capsule$/, "");
+      if (await hasPresetForTopic(root, short)) {
+        topicId = short;
+        preset = true;
+      }
+    }
+    const items = await collectSkinsForTopic(root, {
+      section:category === "charms" ? "charms" : "stickers", topicId, mode:preset ? 2 : 1,
+    });
+    return { ...item, id:record.id, date:record.date, items };
+  }));
+}
+async function processItemCatalogCtx(ctx){
+  const category = ITEM_CATALOGS.get(ctx.urlPath);
+  const ru = ctx.flags.isRu;
+  const holder = ctx.findByClass("topic-boxes-holder", ["div"])[0];
+  if (!holder) return false;
+  const [nav, groups, index, catalog, originals] = await Promise.all([
+    loadTopicNav(ctx.root), loadTopicNavItems(ctx.root),
+    safeJsonCached(abs(ctx.root, "/code-parts/topics/skin-page-index.json")),
+    safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/pages/catalog-pages.json")),
+    safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/pages/skin-pages.json")),
+  ]);
+  catalogNames ??= new Map([...catalog.pages, ...originals].map(page => [page.slug, page.ru?.name]));
+  if (!ACCESSORY_INDEXES.includes(category)) homePrices ??= seo.loadPrices(ctx.root);
+  const render = require("../topics/item-catalog.cjs");
+  const sets = category === "cases" || category === "collections";
+  let content, search;
+  if (ACCESSORY_INDEXES.includes(category)) {
+    accessoryNames ??= new Map([...catalog.pages, ...originals].map(p => [p.slug, p.en?.name]));
+    // The general price index folds case. Autographs like niko and NiKo are separate items.
+    if (!accessoryPrices) {
+      const feed = await safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/skins-prices.json"));
+      accessoryPrices = new Map((feed || []).filter(p => /^(Sticker|Charm) \| /.test(p.name)).map(p => [p.name, p]));
+    }
+    const entries = await accessoryEntries(ctx.root, category, ru);
+    content = render.renderAccessories({section:category, entries, index, names:catalogNames, marketNames:accessoryNames, prices:accessoryPrices, ru});
+    const hints = {
+      "sticker-capsules":["Капсула или наклейка", "Capsule or sticker"],
+      "autograph-capsules":["Игрок или турнир", "Player or event"],
+      "tournament-stickers":["Турнир, команда или игрок", "Event, team or player"],
+      charms:["Брелок или коллекция", "Charm or collection"],
+    };
+    search = hints[category][ru ? 0 : 1];
+  } else if (sets) {
+    const source = await loadItemsTypeTopics(ctx.root, category);
+    const entries = await Promise.all(source.map(async record => {
+      const item = normalizeItemsTypeCard(record, category, ru);
+      const topicId = record.id;
+      const items = await collectSkinsForTopic(ctx.root, {section:category, topicId, mode:2});
+      const detail = await readTextCached(abs(ctx.root, item.href + ".html"));
+      const alias = decodeHtmlEntities(detail.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] || "").replace(/^Все Скины из /i, "");
+      return {...item, id:topicId, date:record.date, items, alias};
+    }));
+    content = render.renderSets({section:category, entries, index, names:catalogNames, prices:homePrices, ru});
+    search = category === "cases" ? (ru ? "Кейс или скин" : "Case or skin") : (ru ? "Коллекция или скин" : "Collection or skin");
+  } else {
+    const models = groups.find(group => group.name === category)?.items || [];
+    // Reuse standard offers across categories. Gloves are excluded from home rankings.
+    if (category === "Gloves") {
+      gloveOffers ??= weaponOffers(homePrices, index, new Set(models.map(model => model.link.split("/").pop())));
+    } else {
+      standardOffers ??= homeRanking ? (await homeRanking).offers : weaponOffers(homePrices, index);
+    }
+    content = await render({
+      ru, category, models, index, names: catalogNames, offers: category === "Gloves" ? gloveOffers : standardOffers,
+      wearPrices: homePrices, weapon: key => loadWeaponJson(ctx.root, key),
+    });
+    search = ru
+      ? (category === "Gloves" ? "Поиск перчаток" : category === "Knives" ? "Поиск ножа" : "Поиск скина")
+      : (category === "Gloves" ? "Search gloves" : category === "Knives" ? "Search knives" : "Search skins");
+  }
+  const filter = renderTopicFilterHtml({
+    nav, indent: "", nl: "\n", urlPath: ctx.urlPath, isRu: ru,
+    searchControl: `<input class="singlemod-box kc-search" type="search" placeholder="${search}" aria-label="${ru ? search + " по названию" : category === "cases" ? "Find a case or skin" : search}" autocomplete="off">`,
+  });
+  const indent = indentBefore(ctx.html, holder.openStart, ctx.nl);
+  const inner = reindentBlock([
+    filter, content,
+    '<script defer src="/code-parts/topics/item-catalog.js"></script>',
+  ].join("\n"), indent + "  ", ctx.nl);
+  const html = ctx.html.slice(0, holder.openEnd) + ctx.nl + inner + ctx.nl +
+    indent + ctx.html.slice(holder.closeStart);
+  const style = '<link rel="stylesheet" href="/code-parts/topics/item-catalog.css">';
+  if (html.includes(style)) return ctx.replaceHtml(html);
+  return ctx.replaceHtml(html.replace(/^([ \t]*)<link\b[^>]*href="\/style_main\.css"[^>]*>/m,
+    (tag, pad) => tag + ctx.nl + pad + style));
+}
+
 async function processTopicLandingBoxesCtx(ctx){
   if (!isTopicLandingPath(ctx.urlPath)) return false;
   if (!ctx.flags.hasTopicBoxesHolder) return false;
@@ -4064,11 +4172,13 @@ function getStage1Processors(ctx){
     out.push(processSkinPlaceholdersCtx);
   }
 
-  if (ctx.flags.isItemsTypePage){
+  if (ctx.flags.isItemsTypePage && !ITEM_CATALOGS.has(ctx.urlPath)){
     out.push(processItemsTypeTopicBoxesPagesCtx);
   }
 
-  if (ctx.flags.isTopicPage && ctx.flags.hasTopicBoxesHolder && !isTopicLandingPath(ctx.urlPath)){
+  if (ITEM_CATALOGS.has(ctx.urlPath)){
+    out.push(processItemCatalogCtx);
+  } else if (ctx.flags.isTopicPage && ctx.flags.hasTopicBoxesHolder && !isTopicLandingPath(ctx.urlPath)){
     out.push(processTopicFiltersCtx);
   }
 
@@ -4110,7 +4220,7 @@ function getStage2Processors(ctx){
   return out;
 }
 
-module.exports = { processTopicNavStaticFill };
+module.exports = { processTopicNavStaticFill, collectSkinsForTopic };
 
 // ---------------- MAIN ----------------
 if (require.main === module) (async function main(){

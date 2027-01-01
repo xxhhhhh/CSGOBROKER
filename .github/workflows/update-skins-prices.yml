@@ -20,6 +20,20 @@ concurrency:
 jobs:
   update-prices:
     runs-on: ubuntu-latest
+    env:
+      WIKI_PAGES: >-
+        topic.html ru/topic.html ru/topic/items-type/knives.html ru/topic/items-type/gloves.html
+        ru/topic/items-type/pistols.html ru/topic/items-type/smgs.html ru/topic/items-type/rifles.html
+        ru/topic/items-type/sniper-rifles.html ru/topic/items-type/shotguns.html ru/topic/items-type/machineguns.html
+        ru/topic/items-type/cases.html ru/topic/items-type/collections.html
+        topic/items-type/knives.html topic/items-type/gloves.html
+        topic/items-type/pistols.html topic/items-type/smgs.html topic/items-type/rifles.html
+        topic/items-type/sniper-rifles.html topic/items-type/shotguns.html topic/items-type/machineguns.html
+        topic/items-type/cases.html topic/items-type/collections.html
+        ru/topic/items-type/sticker-capsules.html ru/topic/items-type/autograph-capsules.html
+        ru/topic/items-type/tournament-stickers.html ru/topic/items-type/charms.html
+        topic/items-type/sticker-capsules.html topic/items-type/autograph-capsules.html
+        topic/items-type/tournament-stickers.html topic/items-type/charms.html
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -30,7 +44,7 @@ jobs:
           node-version: 20
 
       - name: Test price calculation
-        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/topics/skins-data/pages/skin-wear.test.cjs
+        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/topics/skins-data/pages/skin-wear.test.cjs code-parts/topics/skins-data/pages/case-pages.test.mjs
 
       - name: Enable initial or requested wear import
         if: inputs.import_wear || hashFiles('code-parts/topics/skins-data/wear-images.meta.json') == ''
@@ -48,14 +62,15 @@ jobs:
         timeout-minutes: 2
         run: node code-parts/topics/skins-data/pages/build-craft-totals.mjs
 
-      - name: Refresh wiki inventory rankings
-        run: node code-parts/offline-scripts/static-topics-fill.js --root . --paths '/topic.html,/ru/topic.html'
+      - name: Refresh wiki rankings and item catalogs
+        run: node code-parts/offline-scripts/static-topics-fill.js --root . --paths "${WIKI_PAGES// /,}"
 
       - name: Commit and push changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add topic.html ru/topic.html
+          read -ra wiki_pages <<< "$WIKI_PAGES"
+          git add -- "${wiki_pages[@]}"
           git add ru/topic/sticker-crafts.html topic/sticker-crafts.html code-parts/topics/skins-data/craft-totals.json
           git add code-parts/topics/skins-data/skins-prices.json
           git add code-parts/topics/skins-data/skins-prices.fallback.json
@@ -83,8 +98,9 @@ jobs:
           # Rebuild from existing inventory JSON without querying Steam inventory endpoints.
           if ! git diff --cached --quiet -- code-parts/topics/skins-list img/skins; then
             node code-parts/offline-scripts/static-players-fill.js --root .
-            node code-parts/offline-scripts/static-topics-fill.js --root . --paths '/topic.html,/ru/topic.html'
-            git add -u -- ru/topic/players/inventories topic/players/inventories topic.html ru/topic.html
+            node code-parts/offline-scripts/static-topics-fill.js --root . --paths "${WIKI_PAGES// /,}"
+            read -ra wiki_pages <<< "$WIKI_PAGES"
+            git add -u -- ru/topic/players/inventories topic/players/inventories "${wiki_pages[@]}"
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Import Steam wear images for existing skins"

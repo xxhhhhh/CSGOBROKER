@@ -147,7 +147,8 @@ function sorted(items) {
   return items.sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
-export function accessoryGroup(name) {
+export function accessoryGroup(name, cases) {
+  if (cases?.has(name)) return "cases";
   if (name === "Sticker Slab" || name.startsWith("Sticker Slab | ")) return "sticker-slabs";
   if (name.startsWith("Sticker | ")) return "stickers";
   if (/^(?:Souvenir )?Charm \| /.test(name)) return "charms";
@@ -219,7 +220,7 @@ export async function fillSteamGaps(offers, catalog, previous, now, request = fe
 }
 
 // Compare direct offers too. Public feeds never receive the paid API key.
-export async function fillAccessories(offers, counts, request = fetch, agents = new Set()) {
+export async function fillAccessories(offers, counts, request = fetch, agents = new Set(), cases) {
   const sources = {
     lisskins: "https://lis-skins.com/market_export_json/csgo.json",
     marketcsgo: "https://market.csgo.com/api/v2/prices/USD.json",
@@ -236,7 +237,7 @@ export async function fillAccessories(offers, counts, request = fetch, agents = 
       if (!Array.isArray(entries) || !entries.length) throw new Error("Invalid catalog");
       for (const row of entries) {
         const name = normalizeName(lis ? row?.name : row?.market_hash_name).replace(/\s+/g," ");
-        if (!accessoryGroup(name) && !agents.has(name)) continue;
+        if (!accessoryGroup(name, cases) && !agents.has(name)) continue;
         const count = Number(lis ? row.count : row.volume);
         const value = Number(row.price);
         if (!Number.isInteger(count) || count < 1 || !Number.isFinite(value) || roundUsd(value) <= 0) continue;
@@ -255,18 +256,18 @@ export async function fillAccessories(offers, counts, request = fetch, agents = 
 }
 
 // Prices are grouped by the same slugs as skins-list. No page registry.
-export function groupWeapons(offers, slugs, agents = new Set()) {
+export function groupWeapons(offers, slugs, agents = new Set(), cases) {
   const groups = new Map();
   for (const [name, markets] of offers) {
     const plain = name.replace(/^(?:★ )?(?:StatTrak™ |Souvenir )?/, "");
     const weapon = plain.split(" | ")[0];
     const canonical = name.replace(/\s+/g," ");
-    const accessory = agents.has(canonical) ? "agents" : accessoryGroup(name);
+    const accessory = agents.has(canonical) ? "agents" : accessoryGroup(canonical, cases);
     if (!accessory && !name.startsWith("★ ") && !/ \((Battle-Scarred|Well-Worn|Field-Tested|Minimal Wear|Factory New)\)$/.test(name)) continue;
     const slug = accessory || weapon.toLowerCase().replaceAll(" ", "-");
     if ((!accessory && !slugs.has(slug)) || !markets.size) continue;
     if (!groups.has(slug)) groups.set(slug, {});
-    groups.get(slug)[slug === "agents" ? canonical : name] = Object.fromEntries([...markets]
+    groups.get(slug)[slug === "agents" || slug === "cases" ? canonical : name] = Object.fromEntries([...markets]
       .sort(([a,x],[b,y]) => x-y || a.localeCompare(b))
       .map(([id,value]) => [id, roundUsd(value)]));
   }
@@ -305,21 +306,38 @@ export async function agentNames(list = process.env.SKINS_LIST_DIR || "code-part
   return agents;
 }
 
-export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null, stats = null) {
+// Only explicitly listed, tradable cases have market pages. Do not infer
+// membership from a word in a price feed (capsules and keys are separate).
+async function caseNames(list) {
+  const cases = new Set();
+  const catalog = await readJson(path.join(list, "cases.json"), true);
+  for (const [id, row] of Object.entries(catalog)) {
+    const name = normalizeName(row?.name);
+    if (name && !/Terminal$/i.test(name) && !/-terminal$/i.test(row.id || id)) cases.add(name);
+  }
+  return cases;
+}
+
+async function namedItems(list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list") {
+  const [agents, cases] = await Promise.all([agentNames(list), caseNames(list)]);
+  return { agents, cases };
+}
+
+export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null, stats = null, listed = null) {
   const list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list";
   const slugs = new Set((await fs.readdir(list)).filter(f => f.endsWith(".json")).map(f => f.slice(0,-5)));
-  const agents = await agentNames(list);
-  const groups = groupWeapons(offers, slugs, agents);
+  const { agents, cases } = listed ?? await namedItems(list);
+  const groups = groupWeapons(offers, slugs, agents, cases);
   const current = path.join(root, "prices"), archive = path.join(root, "history");
   await fs.mkdir(current, {recursive:true});
   await fs.mkdir(archive, {recursive:true});
   for (const file of await fs.readdir(current)) {
     if (file.endsWith(".json") && !file.startsWith("group-") && file !== "partyboy-lenticular.json" && !groups.has(file.slice(0,-5))) groups.set(file.slice(0,-5), {});
   }
-  // Accessories and agents can have liquidity even without a supported offer.
+  // Items without wear can have liquidity even without a supported offer.
   const activity = new Map();
   if (stats) for (const [name, metrics] of stats) {
-    const group = agents.has(name) ? "agents" : accessoryGroup(name);
+    const group = agents.has(name) ? "agents" : accessoryGroup(name, cases);
     if (!group) continue;
     if (!groups.has(group)) groups.set(group, {});
     if (!activity.has(group)) activity.set(group, {});
@@ -384,7 +402,8 @@ async function main(request = fetch) {
     const target = offers.get(name);
     for (const [market, value] of quotes) target.set(market, Math.min(target.get(market) ?? Infinity, value));
   }
-  const supplemental = await fillAccessories(offers, counts, request, await agentNames());
+  const listed = await namedItems();
+  const supplemental = await fillAccessories(offers, counts, request, listed.agents, listed.cases);
   const priorMeta = await readJson(META_FILE, true);
   const steam = await fillSteamGaps(offers, await accessoryCatalog(), priorMeta.steam?.checks, now.getTime(), request);
   const active = Object.fromEntries(PROVIDERS.map(p => [p, 0]));
@@ -438,7 +457,7 @@ async function main(request = fetch) {
     price_model: PRICE_MODEL_VERSION,
   };
 
-  await writeWeapons(offers, nowIso, DATA_DIR, false, counts, stats);
+  await writeWeapons(offers, nowIso, DATA_DIR, false, counts, stats, listed);
   await fs.mkdir(DATA_DIR, { recursive: true });
   await Promise.all([
     fs.writeFile(OUT_FILE, JSON.stringify(merged), "utf8"),

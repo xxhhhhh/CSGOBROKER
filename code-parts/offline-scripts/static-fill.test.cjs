@@ -64,7 +64,7 @@ test('one responsive topic menu, shared by language, leaves item details intact'
 test('fullfill runs producers before their consumers and propagates errors', t => {
   const root = temp(t);
   const dir = path.join(root, 'code-parts/offline-scripts');
-  const scripts = ['static-players-fill.js', 'build-craft-totals.mjs', 'static-topics-fill.js', 'freebies-fill.js',
+  const scripts = ['static-players-fill.js', 'build-craft-totals.mjs', 'build-skin-pages.mjs', 'static-topics-fill.js', 'freebies-fill.js',
     'generate-go-redirects.js', 'static-pages-fill.js', 'alt-langs.js', 'build-search-config.js', 'meta-and-sitemap.js', 'schema-inject.js'];
   const runner = path.resolve(__dirname, '../../fullfill.js');
   const run = (...args) => spawnSync(process.execPath, [runner, '--dir', dir, ...args], {cwd:root, encoding:'utf8'});
@@ -72,7 +72,11 @@ test('fullfill runs producers before their consumers and propagates errors', t =
   fs.mkdirSync(dir, {recursive:true});
   fs.mkdirSync(path.dirname(craft), {recursive:true});
   for (const name of scripts) {
-    const file = name === 'build-craft-totals.mjs' ? craft : path.join(dir, name);
+    const file = path.join(name.endsWith('.mjs') ? path.dirname(craft) : dir, name);
+    if (name === 'build-skin-pages.mjs') {
+      fs.writeFileSync(file, 'if (process.argv.slice(2).join() !== "cases") throw Error("case scope"); console.log("ran build-skin-pages.mjs");');
+      continue;
+    }
     fs.writeFileSync(file, 'console.log("ran ' + name + '");');
   }
   const result = run();
@@ -416,4 +420,257 @@ test('static page furniture stays outside the wiki grid and skips local previews
   for (const f of files) assert.equal(fs.readFileSync(path.join(root,f),'utf8'),page);
   const regular = fs.readFileSync(path.join(root,'regular.html'),'utf8');
   assert.match(regular, /class="main-guide"[^]*class="main-infobox"[^]*class="slider-container"/);
+});
+
+test('knife catalog keeps models without prices and counts separate finishes, not alias pages', async () => {
+  const render = require('../topics/item-catalog.cjs');
+  const index = {
+    bayonet: { Vanilla: 'plain', 'Rust Coat': 'rust', 'Rust Coat BS': 'rust', 'Doppler Ruby': 'ruby' },
+    karambit: { Vanilla: 'karambit-vanilla' },
+  };
+  const names = new Map([['plain', '★ Штык-нож'], ['karambit-vanilla', 'Керамбит']]);
+  const models = Object.keys(index).map(key => ({name:key,link:'/topic/items/'+key,image:'/'+key+'.webp'}));
+  const offers = [
+    {knife:true, key:'bayonet', id:'Vanilla', cents:6500},
+    {knife:true, key:'bayonet', id:'Rust Coat', cents:5217},
+    {knife:true, key:'bayonet', id:'Doppler Ruby', cents:45000},
+  ];
+  const weapon = async () => ({ Vanilla: {image:'/plain.webp'}, 'Doppler Ruby': {image:'/ruby.webp'} });
+  const renderPage = () => render({models,index,offers,names,weapon});
+  const html = await renderPage();
+  assert.match(html, /href="\/ru\/topic\/items\/bayonet".*data-cents="5217"/);
+  assert.match(html, /href="\/ru\/topic\/items\/karambit".*data-cents=""/);
+  const icon = require('../topics/wiki-icons.cjs');
+  assert.ok(html.includes(icon('grid') + '<span class="kc-label" data-items="ножей">Типы ножей</span>'));
+  assert.ok(html.includes(icon('palette') + 'Скины Ножей'));
+  assert.match(html, /data-finish="Vanilla"[^>]*>[^]*?<span>Ванилла<\/span>/);
+  assert.doesNotMatch(html, /покрыти/iu);
+  const bayonet = html.match(/<a class="kc-card"[^>]*data-model="bayonet"[^]*?<\/a>/)[0];
+  assert.match(bayonet, /<img src="\/plain.webp"/);
+  const variants = JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1]);
+  assert.equal(Object.keys(variants.bayonet).length, 3);
+  assert.equal(variants.bayonet['Doppler Ruby'].cents, 45000);
+  assert.match(html, /data-kc="color"/);
+  assert.match(html, /class="kc-switch"/);
+  assert.match(html, /class="kc-reset" data-reset disabled/);
+  assert.match(html, /class="kc-pages"/);
+  assert.equal(variants.karambit.Vanilla.cents, null);
+  assert.doesNotMatch(html, /<section class="main-guide"/);
+  offers[1].cents = 7000;
+  assert.match(await renderPage(), /data-model="bayonet".*data-cents="6500"/);
+});
+
+test('glove catalog groups unique skins and prices by model without knife controls', async () => {
+  const render = require('../topics/item-catalog.cjs');
+  const models = [{name:'Hand Wraps',link:'/topic/items/hand-wraps',image:'/wraps.webp'}];
+  const index = { 'hand-wraps': { Slaughter:'red', 'Cobalt Skulls':'blue', 'Cobalt Skulls FT':'blue' } };
+  const names = new Map([['red','Обмотки рук | Убийство'], ['blue','Обмотки рук | Синие черепа']]);
+  const offers = [
+    {key:'hand-wraps',id:'Cobalt Skulls',cents:10505},
+    {key:'hand-wraps',id:'Cobalt Skulls FT',cents:9999},
+    {key:'other',id:'Slaughter',cents:1},
+  ];
+  const weapon = async () => ({
+    'Cobalt Skulls': { image:'/blue.webp', color:['Blue','Black'] },
+    Slaughter: { image:'/red.webp', color:[] },
+    Vanilla: { class:'notexist' },
+  });
+  const html = await render({category:'Gloves',models,index,names,offers,weapon});
+  assert.match(html, /href="\/ru\/topic\/items\/hand-wraps".*data-cents="9999"/);
+  assert.match(html, /<strong>Обмотки рук<\/strong>/);
+  assert.match(html, /data-kc="color"/);
+  assert.match(html, /value="blue"[^>]*>Синие</);
+  assert.match(html, /class="kc-reset" data-reset disabled/);
+  assert.doesNotMatch(html, /kc-panel|data-kc="finish"|value="red"|data-finish=/);
+  const variants = JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1])['hand-wraps'];
+  assert.equal(Object.keys(variants).length, 2);
+  assert.deepEqual(variants['Cobalt Skulls'], {slug:'blue',image:'/blue.webp',cents:9999,name:'Синие черепа',colors:['blue','black']});
+  assert.equal(variants.Slaughter.cents, null);
+});
+
+test('Rust Coat keeps the color, art and exact price of Battle-Scarred separate from the base finish', async () => {
+  const render = require('../topics/item-catalog.cjs');
+  const weapon = async () => ({
+    'Rust Coat BS': { image:'/bs.webp', name:'Bayonet | Rust Coat (Battle-Scarred)', color:['Brown'] },
+    'Rust Coat': { image:'/regular.webp', color:[] }, Vanilla: { image:'/vanilla.webp', color:[' GReen '] },
+  });
+  const wearPrices = new Map([['bayonet | rust coat (battle-scarred)', {price_status:'live', min_price:79.13}]]);
+  const page = async () => {
+    const html = await render({
+      models:[{name:'Bayonet',link:'/topic/items/bayonet'}], names:new Map(), weapon, wearPrices,
+      index:{bayonet:{'Rust Coat BS':'rust','Rust Coat':'rust',Vanilla:'vanilla'}},
+      offers:[{key:'bayonet',id:'Rust Coat',cents:4400}],
+    });
+    assert.match(html, /value="brown"[^>]*>Коричневые</);
+    assert.match(html, /value="green"[^>]*>Зелёные</);
+    return JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1]).bayonet;
+  };
+  const result = await page();
+  assert.equal(Object.keys(result).length, 2);
+  assert.deepEqual(result['Rust Coat'], {slug:'rust',image:'/regular.webp',cents:4400,colors:[],
+    wears:[{code:'BS',image:'/bs.webp',cents:7913,colors:['brown']}]});
+  wearPrices.clear();
+  assert.equal((await page())['Rust Coat'].wears[0].cents, null);
+});
+
+test('firearm index keeps stock images, local names, standard prices and the souvenir-only exception', async () => {
+  const render = require('../topics/item-catalog.cjs');
+  const index = {'mp5-sd':{'Lab Rats':'lab-rats', 'Acid Wash':'acid'}, 'pp-bizon':{Bamboo:'bamboo'}};
+  const covers = ['mp5-sd','pp-bizon'];
+  const models = covers.map((key,i) => ({name:['MP5-SD','PP-Bizon'][i], link:'/topic/items/'+key, image:'/'+key+'/vanilla.webp'}));
+  const names = new Map([['lab-rats','MP5-SD | Подопытные крысы'],['bamboo','ПП-19 «Бизон» | Бамбук']]);
+  const weapon = async () => ({
+    'Lab Rats': {name:'MP5-SD | Lab Rats', souvenir:true, image:'/lab.webp', color:[]},
+    'Acid Wash': {name:'MP5-SD | Acid Wash', souvenir:true, image:'/acid.webp', color:['Blue']},
+    Bamboo: {color:['Green']},
+    Vanilla: {class:'notexist'},
+  });
+  const offers = [{key:'mp5-sd', id:'Acid Wash', cents:59}];
+  const wearPrices = new Map([
+    ['souvenir mp5-sd | lab rats (factory new)', {price_status:'live', min_price:0.37}],
+    ['souvenir mp5-sd | lab rats (minimal wear)', {price_status:'live', min_price:0.21}],
+    ['souvenir mp5-sd | lab rats (well-worn)', {price_status:'stale', min_price:0.01}],
+    ['souvenir mp5-sd | acid wash (factory new)', {price_status:'live', min_price:0.10}],
+  ]);
+  const html = await render({category:'SMGs', models,index,offers,names,weapon,wearPrices});
+  assert.match(html, /href="\/ru\/topic\/items\/mp5-sd".*data-cents="21"/);
+  assert.match(html, /data-alias="ПП-19 «Бизон»"/);
+  assert.match(html, /<img src="\/mp5-sd\/vanilla.webp"/);
+  assert.match(html, /data-kc="color"/);
+  assert.match(html, /value="0.1">До \$0,10</);
+  assert.match(html, /class="kc-reset" data-reset disabled/);
+  assert.doesNotMatch(html, /kc-panel|data-kc="finish"|Типы ножей/);
+  const variants = JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1]);
+  assert.deepEqual(Object.keys(variants['mp5-sd']), ['Lab Rats','Acid Wash']);
+  assert.equal(variants['mp5-sd']['Lab Rats'].name, 'Подопытные крысы');
+  assert.equal(variants['mp5-sd']['Lab Rats'].souvenir, true);
+  assert.equal(variants['mp5-sd']['Lab Rats'].cents, 21);
+  assert.equal(variants['mp5-sd']['Acid Wash'].cents, 59);
+  assert.equal(variants['mp5-sd']['Acid Wash'].souvenir, undefined);
+  assert.equal(variants['pp-bizon'].Bamboo.cents, null);
+});
+
+test('case catalog separates contents from offers and never sells a terminal', () => {
+  const {renderSets} = require('../topics/item-catalog.cjs');
+  const skin = { weapon:'awp', skinId:'Test', skinData:{name:'AWP | Test', image:'/awp.webp', class:'pink', souvenir:true} };
+  const entry = (id, title, date) => ({id, title, date, img:'/'+id+'.webp', href:'/ru/topic/cases/'+id, items:[skin, skin]});
+  const entries = [entry('test-case','Test Case','20.04.20'),entry('a-terminal','Sealed A Terminal','05.01.26')];
+  const options = { section:'cases', entries, index:{awp:{Test:'awp-test'},cases:{'Test Case':'test-case','Sealed A Terminal':'a-terminal'}},
+    names:new Map([['awp-test','AWP | Проверка']]), prices:new Map(entries.map(({title})=>[title.toLowerCase(),{price_status:'live',min_price:0.53}])) };
+  const html = renderSets(options);
+  assert.ok(html.indexOf('data-set="a-terminal"') < html.indexOf('data-set="test-case"'));
+  assert.equal((html.match(/class="kc-reset"/g)||[]).length, 1);
+  assert.equal((html.match(/class="kc-price kc-quote"/g)||[]).length, 1);
+  assert.match(html, /href="\/ru\/topic\/cases\/test-case"/);
+  assert.match(html, /href="\/ru\/topic\/skin\/test-case"/);
+  assert.doesNotMatch(html, /skin\/a-terminal/);
+  assert.match(html, /\$0,53/);
+  const data = JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1]);
+  assert.equal(data['test-case'].items.length, 1);
+  assert.equal(data['test-case'].items[0].ru, 'AWP | Проверка');
+  assert.match(renderSets({...options,ru:false}), /href="\/topic\/skin\/test-case"/);
+  const collections = renderSets({...options,section:'collections',entries:[entry('the-test-collection','The Test Collection','01.02.23')]});
+  assert.match(collections, /data-kc="grade"/);
+  assert.match(collections, /value="souvenir"/);
+  assert.doesNotMatch(collections, /kc-quote|data-kc="max"/);
+});
+
+test('sticker catalogs preserve capsule membership and show the cheapest live sticker', () => {
+  const {renderAccessories} = require('../topics/item-catalog.cjs');
+  const sticker = name => ({weapon:'stickers', skinId:name, skinData:{image:'/img/logos/'+name+'.webp', class:'red', name}});
+  const entry = (id, date, items) => ({id, date, items, title:'Test & '+id, img:'/'+id+'.webp', href:'/topic/stickers/'+id});
+  const entries = [entry('old','01.01.18',[sticker('Logo')]),entry('new','01.01.2025',[sticker('Logo'),sticker('Logo'),sticker('Player')])];
+  const options = {section:'sticker-capsules', ru:true, entries, index:{stickers:{Logo:'logo', Player:'player'}},
+    names:new Map([['logo','Наклейка | Лого | Париж-2023'],['player','Наклейка | Игрок (золотая) | Париж-2023']]),
+    marketNames:new Map([['logo','Sticker | Logo | Paris 2023'],['player','Sticker | Player (Gold, Champion) | Paris 2023']]),
+    prices:new Map([['Sticker | Logo | Paris 2023',{price_status:'stale',min_price:0.01}],
+      ['Sticker | Player (Gold, Champion) | Paris 2023',{price_status:'live',min_price:2.13}]])};
+  const html = renderAccessories(options);
+  assert.ok(html.indexOf('data-set="new"') < html.indexOf('data-set="old"'));
+  assert.match(html, /Test &amp; new/);
+  assert.match(html, /data-kc="year"/);
+  assert.match(html, /value="gold"/);
+  assert.match(html, /class="kc-reset"/);
+  assert.match(html, /href="\/ru\/topic\/skin\/player"/);
+  assert.match(html, /Наклейка от<\/small> <b>\$2,13/);
+  assert.doesNotMatch(html, /href="\/ru\/topic\/skin\/logo"/);
+  const data = JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1]);
+  assert.equal(data.old.rows.length, 1);
+  assert.equal(data.new.rows.length, 2);
+  assert.equal(data.new.rows[0][5], null);
+  const [en, local, slug, image, grade, cents] = data.new.rows[1];
+  assert.equal(en + data.new.event, 'Player (Gold, Champion) | Paris 2023');
+  assert.equal(local + data.new.localEvent, 'Игрок (золотая) | Париж-2023');
+  assert.deepEqual([slug,data.new.base+image,grade,cents], ['player','/img/logos/Player.webp','red',213]);
+  for (const section of ['autograph-capsules','tournament-stickers']) {
+    const english = renderAccessories({...options,section,ru:false});
+    assert.match(english, /href="\/topic\/skin\/player"/);
+    assert.match(english, /Sticker from<\/small> <b>\$2\.13/);
+    assert.match(english, /data-kc="effect"/);
+  }
+});
+
+test('charm catalog offers collection and rarity filters even without a price', () => {
+  const {renderAccessories} = require('../topics/item-catalog.cjs');
+  const entries = [{id:'dr-boom',title:'Dr Boom Charms',date:'11.10.25',img:'/test.webp',href:'/topic/charms/dr-boom',
+    items:[{weapon:'charms',skinId:'Test',skinData:{name:'Charm | Test',image:'/test.webp',class:'purple'}}]}];
+  const html = renderAccessories({section:'charms',entries,index:{charms:{Test:'charm-test'}},
+    names:new Map(),marketNames:new Map(),prices:new Map(),ru:false});
+  assert.match(html, /data-kc="collection"/);
+  assert.match(html, /data-kc="grade"/);
+  assert.match(html, /value="purple"/);
+  assert.match(html, /class="kc-price kc-quote" hidden/);
+  assert.doesNotMatch(html, /data-kc="(?:year|effect)"|\$0\.00/);
+});
+
+test('tournament sticker identity distinguishes player case but merges spelling aliases of the same slab', () => {
+  const {renderAccessories} = require('../topics/item-catalog.cjs');
+  const sticker = (skinId, id) => ({weapon:'stickers',skinId,skinData:{name:'Sticker | '+skinId+' | Test',class:'blue',
+    image:'/img/'+skinId+'.webp','image-slab':'/slabs/slab-'+id+'.webp'}});
+  const entries = [{id:'test',title:'Test',date:'01.01.26',img:'/test.webp',href:'/topic/stickers/test',
+    items:[sticker('niko',1),sticker('NiKo',2),sticker('Sinners',3),sticker('SINNERS',3)]}];
+  const prices = new Map([['niko',0.04],['NiKo',0.02],['SINNERS',0.27]].map(([name,min_price]) =>
+    ['Sticker | '+name+' | Test',{price_status:'live',min_price}]));
+  const html = renderAccessories({section:'tournament-stickers',entries,ru:false,names:new Map(),marketNames:new Map(),prices,
+    index:{stickers:{niko:'player1',NiKo:'player2',Sinners:'old-team',SINNERS:'team'}}});
+  const data = JSON.parse(html.match(/id="kc-data">([^<]+)<\/script>/)[1]);
+  assert.deepEqual(data.test.rows.map(r => [r[2],r[5]]), [['player1',4],['player2',2],['team',27]]);
+});
+
+test('English weapon catalogs localize controls and model links without changing the skin data', async () => {
+  const render = require('../topics/item-catalog.cjs');
+  for (const [category, model, key, id] of [
+    ['Knives','Bayonet','bayonet','Vanilla'], ['Gloves','Sport Gloves','sport-gloves',"Pandora's Box"],
+    ['Pistols','USP-S','usp-s','Printstream'], ['SMGs','MP9','mp9','Hot Rod'], ['Rifles','AK-47','ak-47','Redline'],
+    ['Sniper Rifles','AWP','awp','Asiimov'], ['Shotguns','Nova','nova','Rust Coat'], ['Machineguns','Negev','negev','Mjölnir'],
+  ]) {
+    const models = [{name:model,link:'/topic/items/'+key,image:'/base.webp'}];
+    const opts = {category, models, index:{[key]:{[id]:'example'}}, names:new Map([['example','Модель | Скин']]),
+      offers:[{key,id,cents:325}], weapon:async()=>({[id]:{color:['red'],image:'/test.webp'}})};
+    const html = await render({...opts, ru:false});
+    assert.ok(html.includes('href="/topic/items/'+key+'"'));
+    assert.doesNotMatch(html, /href="\/ru\//);
+    assert.match(html, /<small>from<\/small> \$3\.25/);
+    assert.match(html, /All colors/);
+    assert.match(html, />Red<\/option>/);
+    assert.match(html, /Reset filters/);
+    assert.match(html, />All skins<\/span>/);
+    assert.doesNotMatch(html.replace(/<script[^]*?<\/script>| data-alias="[^"]*"/g, ''), /[\u0400-\u04ff]/);
+    assert.equal(html.includes('data-kc="finish"'),category === 'Knives');
+    if (category === 'Knives') assert.match(html, /Any skin.*Vanilla/);
+    const data = s => JSON.parse(s.match(/id="kc-data">([^<]+)<\/script>/)[1]);
+    assert.deepEqual(data(html),data(await render({...opts,ru:true})));
+  }
+});
+
+test('English collections use skin rarity, Souvenir filters and the collection guide', () => {
+  const {renderSets} = require('../topics/item-catalog.cjs');
+  const items = [{weapon:'awp',skinId:'Test',skinData:{name:'AWP | Test',class:'red',image:'/test.webp',souvenir:true}}];
+  const entries = [{id:'test',title:'The Test Collection',date:'02.05.24',href:'/topic/collections/test',img:'/test.webp',items}];
+  const html = renderSets({section:'collections',ru:false,entries,index:{awp:{Test:'awp-test'}},names:new Map(),prices:new Map()});
+  assert.match(html, /With Souvenirs/);
+  assert.match(html, /Covert/);
+  assert.match(html, /May 2, 2024/);
+  assert.match(html, /href="\/topic\/collections\/the-cobblestone-collection"/);
+  assert.doesNotMatch(html, /href="\/ru\/|data-kc="max"|\/topic\/cases\/|[\u0400-\u04ff]/);
 });

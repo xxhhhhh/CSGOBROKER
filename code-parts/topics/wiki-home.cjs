@@ -1,6 +1,7 @@
 // The EN and RU catalog share the same static layout, data and client controls.
 const { existsSync } = require("node:fs");
 const path = require("node:path");
+const icon = require("./wiki-icons.cjs");
 function language(isRu) {
   const locale = isRu ? "ru-RU" : "en-US";
   const count = new Intl.NumberFormat(locale);
@@ -26,20 +27,6 @@ function language(isRu) {
 const escape = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-const icons = {
-  search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
-  arrow: '<path d="m9 6 6 6-6 6"/>',
-  open: '<path d="M5 19 19 5M6 5h13v13"/>',
-  people: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/>',
-  trophy: '<path d="M6 3h12v5c0 5-2.7 8-6 8S6 13 6 8zM6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 16v5m-4 0h8"/>',
-  sticker: '<path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/>',
-  grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
-  palette: '<path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>',
-};
-function icon(key) {
-  return `<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
-}
 function title(prefix, iconName, heading, href, more) {
   return `<div class="wh-head"><h2>${icon(iconName)}${heading}</h2><a href="${prefix}/topic/${href}">${more} ${icon("arrow")}</a></div>`;
 }
@@ -180,15 +167,7 @@ const art = {
   "sticker-capsules":["Капсулы с наклейками", "Sticker capsules"],
   "autograph-capsules":["Капсулы с автографами", "Autograph capsules"],
 };
-const palettes = [
-  ["red", "Красные", "#ef4552", "m4a4/howl"], ["orange", "Оранжевые", "#fc8a3d", "awp/boom"],
-  ["yellow", "Жёлтые", "#ffda41", "glock-18/bullet-queen"], ["green", "Зелёные", "#67d765", "ak-47/wintergreen"],
-  ["cyan", "Голубые", "#4bddde", "ak-47/ice-coaled"], ["blue", "Синие", "#4080ff", "awp/medusa"],
-  ["purple", "Фиолетовые", "#a274f5", "awp/lightning-strike-cs2"], ["pink", "Розовые", "#ff70c2", "gloves/vice"],
-  ["golden", "Золотые", "#e7b357", "ak-47/gold-arabesque"], ["brown", "Коричневые", "#9d6841", "ak-47/uncharted"],
-  ["black", "Чёрные", "#424248", "ak-47/slate"], ["gray", "Серые", "#858795", "awp/black-nile"],
-  ["silver", "Серебряные", "#bdcbd7", "usp-s/stainless"], ["white", "Белые", "#f2f1f0", "m4a1-s/printstream"],
-];
+const palettes = require("./wiki-colors.cjs");
 
 // Each finish has one link, shared by its price bracket and the overall top.
 async function popularSkins(root, offers, getWeapon, index, sampleSize, lang) {
