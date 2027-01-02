@@ -20393,8 +20393,15 @@ a[href*="/?aff="][target="_blank"] {
     sans-serif;
 }
 .rd-page .rd-box p {
-  margin-top: 11px;
-  color: #b6b6b6;
+    margin-top: 11px;
+    color: #b6b6b6;
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.rd-page .rd-box p br {
+    display: none;
 }
 
 .rd-page .rd {
@@ -20498,6 +20505,9 @@ a[href*="/?aff="][target="_blank"] {
     line-height: 1.55;
     color: #c7c7c7;
     margin: 0 4px 12px;
+}
+.rd-sticker-description span {
+    color: #b6b6b6;
 }
 .rd-page .rd-sticker-description [hidden] { display: none; }
 .rd-page .rd[data-sticker] #offers { max-height: 285px; }
@@ -21089,6 +21099,34 @@ a[href*="/?aff="][target="_blank"] {
   color: var(--white);
   cursor: pointer;
 }
+.sitepage.skins .rd-phases {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+.sitepage.skins .rd-phases small { margin: 0 3px 0 5px; font-size: 13px; }
+.sitepage.skins .rd-phases .rd-gems {
+  display: flex;
+  flex: 0 0 100%;
+  gap: inherit;
+}
+.sitepage.skins .rd-phases a {
+  flex: 1 0 auto;
+  min-width: 24px;
+  padding: 7px 4px;
+  text-align: center;
+  font: 600 13px TTNormsPro, sans-serif;
+  color: var(--gray);
+  background: var(--darkgray);
+  border-radius: var(--minor-border);
+  transition: color .18s, background-color .18s;
+}
+.sitepage.skins .rd-phases a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--white);
+  background: var(--darkygray);
+}
 .sitepage.skins .rd-facts .rd-source-info { cursor: default; pointer-events: none; }
 .sitepage.skins .rd-source-info:after { display: none; }
 .sitepage.skins .rd-link img {
@@ -21161,6 +21199,12 @@ a[href*="/?aff="][target="_blank"] {
 
 .rd-page #markets {
   container-type: inline-size;
+}
+.rd-page #markets > .rd-line {
+  margin-top: 14px;
+}
+.rd-page #markets > .rd-line h2 {
+  padding-right: 0;
 }
 .rd-page #offers {
   margin-top: 14px;

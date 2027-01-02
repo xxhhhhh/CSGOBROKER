@@ -12,6 +12,20 @@ function temp(t) {
   return root;
 }
 
+test('weapon lists include individual finishes but skip their shared price page', async t => {
+  const root = temp(t);
+  const dir = path.join(root, 'code-parts/topics/skins-list');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'bayonet.json'), JSON.stringify({
+    Doppler: { name: 'Bayonet | Doppler', aggregate: true },
+    'Doppler Ruby': { name: 'Bayonet | Doppler Ruby' },
+  }));
+  const items = await require('./static-topics-fill.js').collectSkinsForTopic(root, {
+    section: 'items', topicId: 'bayonet', mode: 1,
+  });
+  assert.deepEqual(items.map(item => item.skinId), ['Doppler Ruby']);
+});
+
 test('one responsive topic menu, shared by language, leaves item details intact', t => {
   const root = temp(t);
   const write = (name, value) => {

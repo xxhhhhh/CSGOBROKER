@@ -1179,6 +1179,7 @@ async function collectSkinsForTopic(root, ctx, { verbose=false } = {}){
       }
 
     return Object.entries(weaponData)
+      .filter(([, skin]) => !skin?.aggregate)
       .map(([skinId, skinData]) => ({ weapon: topicId, skinId, skinData }))
       .sort((a, b) => {
         const r = rarityRank(b?.skinData?.class) - rarityRank(a?.skinData?.class);

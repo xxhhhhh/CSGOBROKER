@@ -1,7 +1,7 @@
 // Run from the repository root after generating player pages.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { populateSkinOwners } from './skin-owner-names.mjs';
 
-const data = 'code-parts/topics/players-data';
 const read = file => readFileSync(file, 'utf8');
 const decode = name => name.replaceAll('&amp;','&').replaceAll('&quot;',String.fromCharCode(34)).replaceAll('&lt;','<').replaceAll('&gt;','>');
 const pages = [];
@@ -19,25 +19,7 @@ for (const root of ['', 'ru/']) {
   }
 }
 
-const { players } = JSON.parse(read(data + '/players-list/players.json'));
-for (const { slug, nickname, popularity = 0 } of players) {
-  const file = data + '/players-inventories/' + slug + '.json';
-  if (!existsSync(file) || !existsSync('img/skins/players/crop/' + slug + '.webp') ||
-      !existsSync('ru/topic/players/inventories/' + slug + '.html')) continue;
-  const inv = JSON.parse(read(file));
-  if (!inv.fetchOk || !inv.inventoryVisible) continue;
-  const seen = new Set();
-  for (const item of inv.items) {
-    let skin = (item.name || '').replace(/^(StatTrak™|Souvenir)\s+/, '');
-    skin = skin.replace(/^★\s*StatTrak™\s+/, '★ ');
-    if (item.phase && skin.endsWith('Doppler')) skin += ' ' + item.phase;
-    if (!owners.has(skin) || seen.has(skin)) continue;
-    seen.add(skin);
-    const player = { slug, nickname };
-    if (Number.isFinite(popularity) && popularity > 0) player.popularity = popularity;
-    owners.get(skin).push(player);
-  }
-}
+populateSkinOwners(owners);
 
 for (const file of pages) {
   const html = read(file);

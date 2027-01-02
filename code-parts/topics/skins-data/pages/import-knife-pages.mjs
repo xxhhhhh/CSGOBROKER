@@ -24,7 +24,7 @@ const cache = new Map(pages.filter(p => p.steamName).map(p => [p.steamName,p]));
 let requests = 0;
 for (const { weapon, id, item } of jobs) {
   const name = '★ ' + item.name;
-  const skin = skins.find(s => s.name + (s.phase ? ' ' + s.phase : '') === name);
+  const skin = skins.find(s => s.name + (!item.aggregate && s.phase ? ' ' + s.phase : '') === name);
   if (!skin) throw Error(name);
   const slug = weapon + '-' + id.toLowerCase().replace(/[^a-z0-9]+/g,'-');
   if (pages.some(p => p.slug === slug)) throw Error('Duplicate ' + slug);
@@ -49,7 +49,7 @@ for (const { weapon, id, item } of jobs) {
     }
     page.source = existing?.source || data.source;
     const baseName = data.baseName || data.name;
-    const phase = lang === 'ru' ? ({Ruby:'Рубин',Sapphire:'Сапфир',Emerald:'Изумруд','Black Pearl':'Чёрная жемчужина'}[skin.phase] || skin.phase?.replace('Phase','Фаза')) : skin.phase;
+    const phase = item.aggregate ? '' : lang === 'ru' ? ({Ruby:'Рубин',Sapphire:'Сапфир',Emerald:'Изумруд','Black Pearl':'Чёрная жемчужина'}[skin.phase] || skin.phase?.replace('Phase','Фаза')) : skin.phase;
     page[lang] = { name: baseName + (phase ? ' ' + phase : ''), baseName, description:data.description, flavor:data.flavor, steamSource:page.source };
   }
   cache.set(skin.name,page);

@@ -72,6 +72,22 @@ function itemNames(item) {
   return [name, name.replace("Doppler (", "Doppler " + label + " (")];
 }
 
+// Sum the winning quotes once per finish and provider. Preserve providers
+// without a phase breakdown. Wear, edition and weapon stay in the key.
+export function sumDopplerCounts(counts) {
+  const totals = new Map();
+  for (const [name, markets] of counts) {
+    const base = name.replace(/( \| (?:Gamma )?Doppler) (?:Phase [1-4]|Black Pearl|Sapphire|Ruby|Emerald)(?= \([^)]+\)$)/, '$1');
+    if (base === name || !counts.has(base)) continue;
+    if (!totals.has(base)) totals.set(base, {});
+    const sum = totals.get(base);
+    for (const [provider, count] of Object.entries(markets)) {
+      if (count > 0) sum[provider] = (sum[provider] || 0) + count;
+    }
+  }
+  for (const [base, sum] of totals) Object.assign(counts.get(base), sum);
+}
+
 function collect(rows, { counts, stats } = {}) {
   if (!Array.isArray(rows)) throw new Error("Invalid SkinsTrack catalog");
   const offers = new Map();
@@ -110,6 +126,7 @@ function collect(rows, { counts, stats } = {}) {
       }
     }
   }
+  if (counts) sumDopplerCounts(counts);
   return offers;
 }
 
@@ -348,6 +365,30 @@ async function caseNames(list) {
   return cases;
 }
 
+// An edition can be present in a public inventory even when no marketplace
+// lists any wear of it. Keep this evidence separate from offers and history.
+export async function inventoryVariants(offers, dir = "topic/players/inventories") {
+  const active = new Set();
+  for (const name of offers.keys()) active.add(name.replace(/ \([^()]*\)$/, ""));
+  const result = new Map();
+  const files = await fs.readdir(dir).catch(error => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  for (const file of files) {
+    if (!file.endsWith(".html")) continue;
+    const html = await fs.readFile(path.join(dir, file), "utf8");
+    for (const match of html.matchAll(/class="skin-desc-name">((?:StatTrak™|Souvenir) ([^|<]+) \| [^<]+) \((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)<\//g)) {
+      const edition = match[1].replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
+      if (active.has(edition) || !active.has(edition.slice(edition.indexOf(" ") + 1))) continue;
+      const slug = match[2].toLowerCase().replaceAll(" ", "-");
+      if (!result.has(slug)) result.set(slug, new Set());
+      result.get(slug).add(edition + " (" + match[3] + ")");
+    }
+  }
+  return result;
+}
+
 async function namedItems(list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list") {
   const [agents, cases] = await Promise.all([agentNames(list), caseNames(list)]);
   return { agents, cases };
@@ -397,8 +438,10 @@ export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial
       metrics[name] = { ...fresh, liquidity: score, liquidity_at: last.liquidity_at || prior.generated_at,
         ...(last.liquidity_source ? { liquidity_source: last.liquidity_source } : {}) };
     }
+    const inventory = listed?.inventory?.get(slug);
     await saveJson(target, {
       generated_at: generatedAt, currency: "USD", ...(partial ? {partial:true} : {}), prices,
+      ...(inventory?.size ? { inventory_variants: [...inventory].sort() } : {}),
       ...(stats || Object.keys(metrics).length ? { stats: metrics } : {}),
       ...(counts ? { counts: Object.fromEntries(Object.keys(prices).map(name => [name, counts.get(name) || {}])) } : {}),
     });
@@ -433,6 +476,7 @@ async function main(request = fetch) {
     for (const [market, value] of quotes) target.set(market, Math.min(target.get(market) ?? Infinity, value));
   }
   const listed = await namedItems();
+  listed.inventory = await inventoryVariants(offers);
   const supplemental = await fillAccessories(offers, counts, request, listed.agents, listed.cases);
   const priorMeta = await readJson(META_FILE, true);
   const steam = await fillSteamGaps(offers, await accessoryCatalog(), priorMeta.steam?.checks, now.getTime(), request);

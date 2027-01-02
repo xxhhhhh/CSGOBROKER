@@ -48,6 +48,28 @@ test("Doppler variants keep distinct prices and a shared minimum", () => {
   assert.equal(quoteCurrent(offers.get(name.replace("Doppler", "Doppler Phase 1"))).min, 60);
 });
 
+test("All Doppler counts sum unique phases by market, wear and edition", () => {
+  const name = "★ Karambit | Gamma Doppler (Factory New)";
+  const mw = name.replace("Factory New", "Minimal Wear");
+  const st = name.replace("★ ", "★ StatTrak™ ");
+  const counts = new Map();
+  const phase = (market_hash_name, slug, ...prices) => ({ market_hash_name, slug, prices });
+  const offers = collect([
+    phase(name, "knife-gamma-doppler", ask("dmarket", 70, 7), ask("lisskins", 70, 6)),
+    phase(name, "knife-phase-1", ask("lisskins", 80, 2), ask("whitemarket", 90, 8)),
+    phase(name, "knife-phase-1", ask("lisskins", 100, 25)),
+    phase(name, "knife-emerald", ask("lisskins", 180, 4)),
+    phase(mw, "knife-phase-2", ask("lisskins", 40, 3)),
+    phase(st, "knife-phase-1", ask("lisskins", 110, 9)),
+    phase(st, "knife-emerald", ask("lisskins", 250, 1)),
+  ], { counts });
+  assert.equal(offers.get(name).get("lisskins"), 70);
+  assert.deepEqual(counts.get(name), { lisskins: 6, dmarket: 7, whitemarket: 8 });
+  assert.equal(counts.get(name.replace("Doppler", "Doppler Phase 1")).lisskins, 2);
+  assert.equal(counts.get(mw).lisskins, 3);
+  assert.equal(counts.get(st).lisskins, 10);
+});
+
 test("72h fallback only for approved v3 quotes", () => {
   const valid = { name: "Test", min_price: 1, max_price: 2, price_model: 3, provider: "steam", last_seen_at: iso(72) };
   assert.equal(parseFallback([valid], now).size, 1);
@@ -208,6 +230,32 @@ test("Agent pages keep all providers and counts from a full catalog", async () =
   assert.deepEqual(result[name], {rapidskins:13,csmoney:14,dmarket:15,lisskins:16,marketcsgo:17});
   assert.deepEqual(counts.get(name), {rapidskins:4,csmoney:2,dmarket:6,lisskins:7,marketcsgo:9});
   assert.equal(stats.get(name).liquidity,47);
+});
+
+test("Inventory-only editions stay selectable without creating prices or history", async t => {
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { writeWeapons, inventoryVariants } = await import("./build-skins-prices.mjs");
+  const dir = await fs.mkdtemp(path.join(tmpdir(), "skin-inventory-"));
+  t.after(() => fs.rm(dir, {recursive:true, force:true}));
+  const plain = "Five-SeveN | Candy Apple (Factory New)";
+  const souvenir = "Souvenir " + plain;
+  const item = name => '<div class="skin-desc-name">' + name + '</div>';
+  await fs.writeFile(path.join(dir, "test.html"), [plain, souvenir, souvenir, "Sticker | Sample (Gold)"].map(item).join(""));
+  const offers = new Map([[plain, new Map([["steam", 10]])]]);
+  const inventory = await inventoryVariants(offers, dir);
+  assert.deepEqual([...inventory.get("five-seven")], [souvenir]);
+  await writeWeapons(offers, "2027-01-02T00:00:00Z", dir, false, null, null, {
+    agents: new Set(), cases: new Set(), inventory,
+  });
+  const result = async group => JSON.parse(await fs.readFile(path.join(dir, group, "five-seven.json")));
+  const data = await result("prices");
+  assert.deepEqual(data.inventory_variants, [souvenir]);
+  assert.deepEqual(data.prices, { [plain]: { steam: 10 } });
+  assert.deepEqual((await result("history")).names, [plain]);
+  offers.set(souvenir, new Map([["steam", 25]]));
+  assert.equal((await inventoryVariants(offers, dir)).size, 0);
 });
 
 test("Liquidity survives missing offers and remains separate for slabs", async t => {

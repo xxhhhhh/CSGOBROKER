@@ -50,6 +50,8 @@ async function run(items, root = '.', load = download) {
     const data = JSON.parse(original.replace(/^\uFEFF/, ''));
     const changes = new Map();
     for (const skin of Object.values(data)) {
+      // Knife overview pages borrow a specific phase's image, not a generic Steam icon.
+      if (skin?.aggregate && skin.image?.startsWith('/img/skins/knives/')) continue;
       const variants = index.get(skin?.name?.replace(/^★\s*/, ''));
       if (!variants || !exists(skin.image)) continue;
       const fields = {};

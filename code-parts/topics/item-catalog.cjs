@@ -272,7 +272,8 @@ module.exports = async function itemCatalog({ ru = true, category = "Knives", mo
         wears.push([id, slug, alias[2]]);
         continue;
       }
-      if (bySlug.has(slug)) continue;
+      // An all-phases overview is a route, not another finish.
+      if (bySlug.has(slug) || skins[id]?.aggregate) continue;
       const image = skins[id]?.image || model.image;
       const finish = !ru && knives ? id : (knives && short[id]) || names.get(slug)?.split(" | ")[1]?.replace(/ (?:Phase|Фаза) /, " · фаза ") || id;
       const variant = { slug, image, cents: prices.get(slug) ?? null, colors: tagsFor(id) };

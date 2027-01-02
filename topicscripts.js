@@ -54,6 +54,27 @@ function skinWearPriceRange(entries) {
   return { min, best: best ?? min };
 }
 
+function isPlayersInventoryTopicPath(pathname = window.location.pathname) {
+  return /\/topic\/players\/inventories\//i.test(pathname);
+}
+
+// An inventory names the exact item. Its picture can be shared by several wears.
+const inventoryWearCodes = new Map([
+  ['factory new', 'fn'], ['minimal wear', 'mw'], ['field-tested', 'ft'],
+  ['well-worn', 'ww'], ['battle-scarred', 'bs'],
+]);
+
+function inventorySkinHash(name) {
+  const item = name.trim().replace(/^★\s*/, '');
+  if (/^Sticker Slab \| /i.test(item)) return '#slab';
+  const edition = /^(StatTrak|Souvenir)\b/i.exec(item)?.[1].toLowerCase();
+  const exterior = /\(([^()]+)\)$/.exec(item)?.[1].toLowerCase();
+  const code = inventoryWearCodes.get(exterior);
+  if (code) return '#' + (edition || 'wear') + '-' + code;
+  // Vanilla knives have an edition but no wear. Other accessories keep their own links.
+  return edition === 'stattrak' && !item.includes(' | ') ? '#stattrak' : '';
+}
+
 // An inventory may predate the team logo. Use the actual image once it loads.
 function watchPlayerLogo(img) {
   const update = () => {
@@ -522,10 +543,6 @@ const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba 
 
   const DATA_URL = "/code-parts/topics/skins-data/skins-prices.json";
   const _skinCache = { data: null, ts: 0, ttl: 30_000 };
-
-  function isPlayersInventoryTopicPath(pathname = window.location.pathname) {
-    return /\/topic\/players\/inventories\//i.test(pathname);
-  }
 
   function normalizePriceName(str) {
     return String(str || "")
@@ -2680,6 +2697,7 @@ function findMatches(name, priceData, skinEl = null) {
     const cardSelector = '.skin[weapon][skin-id]';
     const excluded = '.extra-list, .expander, [data-no-preview="1"]';
     const ruCards = currentPath.startsWith('/ru/');
+    const inventoryCards = isPlayersInventoryTopicPath(currentPath);
     function attachSkinPages(routes) {
       function update(card) {
         const weapon = card.getAttribute('weapon');
@@ -2694,11 +2712,12 @@ function findMatches(name, priceData, skinEl = null) {
           return;
         }
         const target = (ruCards ? '/ru' : '') + '/topic/skin/' + slug;
-        if (link && inspect && link.pathname.replace(/\.html$/, '') === target) return;
+        const name = card.querySelector('.skin-desc-name')?.textContent.trim() || id;
+        const hash = card.dataset.slab ? '#slab' : inventoryCards ? inventorySkinHash(name) : '';
+        if (link && inspect && link.pathname.replace(/\.html$/, '') === target && link.hash === hash) return;
         const anchor = link || document.createElement('a');
         anchor.className = 'skin-page-link';
-        anchor.href = target + (card.dataset.slab ? '#slab' : '');
-        const name = card.querySelector('.skin-desc-name')?.textContent.trim() || id;
+        anchor.href = target + hash;
         anchor.setAttribute('aria-label', name);
         const button = inspect || document.createElement('button');
         button.type = 'button';
@@ -2726,7 +2745,7 @@ function findMatches(name, priceData, skinEl = null) {
           }
         }
       }).observe(document.body, {
-        subtree: true, childList: true, attributeFilter: ['weapon', 'skin-id', 'data-no-preview']
+        subtree: true, childList: true, attributeFilter: ['weapon', 'skin-id', 'data-no-preview', 'data-slab']
       });
     }
     fetch('/code-parts/topics/skin-page-index.json')
@@ -4949,9 +4968,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   // The generator already picks the most valuable items for each player. Keep
   // the first grid intact and switch portrait + inventory in the same frame.
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // Set real links on the first player and on each template before it is cloned.
+  function linkInventoryItems(container) {
+    for (const link of container.querySelectorAll('.wh-item[href*="/topic/skin/"]')) {
+      const hash = inventorySkinHash(link.querySelector('img')?.alt || '');
+      // Inert template documents cannot resolve relative URLs via link.hash.
+      if (hash) link.setAttribute('href', link.getAttribute('href').split('#')[0] + hash);
+    }
+  }
+  if (inventoryList) linkInventoryItems(inventoryList);
   const templates = new Map();
   for (const template of showcaseLine.querySelectorAll("template.topic-home-player-inventory")) {
     if (template.content.querySelector(".wh-info")) {
+      linkInventoryItems(template.content);
       templates.set(template.dataset.playerSlug, template.content);
     }
   }
@@ -5220,6 +5249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     days = 7,
     fullName,
     itemStats = {},
+    unpricedVariants = new Set(),
     quotes = [];
   const shortDate = (d) => (ru ? d.slice(8) + '.' + d.slice(5, 7) : d.slice(5, 7) + '/' + d.slice(8));
   const longDate = (d) => shortDate(d) + (ru ? '.' : '/') + d.slice(0, 4);
@@ -5230,6 +5260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     itemStats = data.stats || {};
     showUpdateTime(data.generated_at);
     const firstLoad = !quotes.length;
+    if (firstLoad) unpricedVariants = new Set(data.inventory_variants || []);
     quotes = names.map((name) => {
       const list = Object.entries(data.prices[name] || {})
         .filter(
@@ -5264,7 +5295,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       cstrade: 'https://cs.trade/store?market_name=' + q + '&ref=BROKER',
       skinswap_cn: 'https://skinswap.com/buy?search=' + q + '&r=csgobroker&appid=730',
       steam: 'https://steamcommunity.com/market/listings/730/' + encodeURIComponent(
-        knife ? fullName.replace(/(Doppler) (?:Phase [1-4]|Black Pearl|Emerald|Ruby|Sapphire)(?= \()/, '$1') : fullName
+        // Steam uses the base paint name for each Doppler phase, including Glock-18.
+        fullName.replace(/(Doppler) (?:Phase [1-4]|Black Pearl|Emerald|Ruby|Sapphire)(?= \()/, '$1')
       ),
     };
     return search[id] || '/go/' + (markets[id][1] || id);
@@ -5390,27 +5422,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('#offers').scrollTop = 0;
   }
   let steamHistory = {};
-  const historySource = document.createElement('select');
-  historySource.className = 'rd-history-source';
-  historySource.setAttribute('aria-label', ru ? 'Источник истории цен' : 'Price history source');
-  historySource.add(new Option(ru ? 'Минимум площадок' : 'Market minimum', 'minimum'));
-  historySource.add(new Option('Steam', 'steam'));
-  historySource.hidden = true;
-  $('.rd-values').append(historySource);
-  historySource.onchange = chart;
+  const historyChart = root.querySelector('#history .chart');
+  let historySource;
+  if (historyChart) {
+    historySource = document.createElement('select');
+    historySource.className = 'rd-history-source';
+    historySource.setAttribute('aria-label', ru ? 'Источник истории цен' : 'Price history source');
+    historySource.add(new Option(ru ? 'Минимум площадок' : 'Market minimum', 'minimum'));
+    historySource.add(new Option('Steam', 'steam'));
+    historySource.hidden = true;
+    $('.rd-values').append(historySource);
+    historySource.onchange = chart;
+    group('.period button', (i) => {
+      days = [7, 14, 30, 90, 0][i];
+      chart();
+    });
+    new ResizeObserver(chart).observe(historyChart);
+  }
   function chart() {
-    if (!historyData.length) return;
+    if (!historyChart || !historyData.length) return;
     const col = wear + st * variants.length + 1;
     const steam = steamHistory[names[col-1]];
     historySource.hidden = !steam?.length;
     if (historySource.hidden) historySource.value = 'minimum';
     const source = historySource.value === 'steam' ? steam : historyData;
-    $('.chart').setAttribute('aria-label', source === steam ? (ru ? 'История цен Steam в USD' : 'Steam price history in USD') : (ru ? 'История минимальных цен в USD' : 'Lowest prices in USD'));
+    historyChart.setAttribute('aria-label', source === steam ? (ru ? 'История цен Steam в USD' : 'Steam price history in USD') : (ru ? 'История минимальных цен в USD' : 'Lowest prices in USD'));
     const column = source === steam ? 1 : col;
     const day = sticker && st ? timestamps[1] : timestamps[0];
     const cutoff = days ? Date.parse(day.slice(0,10)) - days * 86400000 : 0;
     const points = source.filter(row => Number.isFinite(row[column]) && Date.parse(row[0]) >= cutoff);
-    const svg = $('.chart'),
+    const svg = historyChart,
       n = points.length,
       w = svg.clientWidth;
     svg.onpointermove = svg.onpointerleave = null;
@@ -5482,7 +5523,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function showWeaponVersions() {
     if (root.querySelector('.rd-versions')) return;
     const available = labels.map((_, i) => i).filter(i =>
-      quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean));
+      variants.some((_, j) => hasVariant(i * variants.length + j)));
     if (!available.some(i => i !== 0)) return;
     const bar = document.createElement('div');
     bar.className = 'rd-versions';
@@ -5496,6 +5537,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     wearList.before(bar);
   }
+  function hasVariant(index) {
+    return Boolean(quotes[index]) || unpricedVariants.has(names[index]);
+  }
+
+  function availableWear(preferred) {
+    if (hasVariant(st * variants.length + preferred)) return preferred;
+    const first = variants.findIndex((_, i) => hasVariant(st * variants.length + i));
+    return Math.max(0, first);
+  }
+
   function restoreSelection(initial = false) {
     if (!quotes.length) return;
     const hash = location.hash.toLowerCase();
@@ -5505,27 +5556,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     const requested = versionKeys.indexOf(match?.[1]);
     const first = quotes.findIndex(Boolean);
     const fallback = sticker || first < 0 ? 0 : Math.floor(first / variants.length);
-    st = requested > 0 && root.querySelector('.rd-versions button[data-version="' + requested + '"]')
+    // Explicit #wear-* links also preserve Normal if only StatTrak has offers.
+    st = requested >= 0 && root.querySelector('.rd-versions button[data-version="' + requested + '"]')
       ? requested : fallback;
     const exterior = match?.[2]?.toUpperCase();
-    wear = Math.max(0, variants.findIndex(([code]) => code === exterior));
+    const requestedWear = variants.findIndex(([code]) => code === exterior);
+    // Keep an explicit, valid exterior even when it has no active offers.
+    wear = requestedWear >= 0 ? requestedWear : availableWear(0);
     render(Boolean(match));
   }
   window.addEventListener('hashchange', () => restoreSelection());
 
-  function saveSelection() {
+  const phaseLinks = all('.rd-phases a');
+  function selectionHash() {
     const code = variants[wear][0].toLowerCase();
+    return code ? versionKeys[st] + '-' + code : st ? versionKeys[st] : '';
+  }
+  function saveSelection() {
     const url = new URL(location.href);
-    url.hash = code ? versionKeys[st] + '-' + code : st ? versionKeys[st] : '';
+    url.hash = selectionHash();
     if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
 
   function render(syncHash = false) {
-    const order = variants.map((_, i) => i);
-    if (!quotes[st * variants.length + wear]) {
-      wear = order.find((i) => quotes[st * variants.length + i]) ?? order[0];
-    }
     if (syncHash) saveSelection();
+    for (const link of phaseLinks) link.hash = selectionHash();
     const idx = wear + variants.length * st,
       v = variants[wear],
       quote = quotes[idx];
@@ -5562,8 +5617,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       showOwners();
     } else showWearImage(v);
     wearButtons.forEach((button, i) => {
-      const price = quotes[st * variants.length + i]?.min_price;
-      button.disabled = !price;
+      const index = st * variants.length + i;
+      const price = quotes[index]?.min_price;
+      button.disabled = !hasVariant(index);
       button.classList.toggle('active', i === wear);
       button.setAttribute('aria-pressed', String(i === wear));
       button.querySelector('strong').textContent = price ? money(price) : '—';
@@ -5594,12 +5650,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   root.addEventListener('click', event => {
     const button = event.target.closest('.rd-versions button');
     if (!button || !quotes.length) return;
-    st = Number(button.dataset.version);
+    const next = Number(button.dataset.version);
+    if (next === st) return;
+    st = next;
+    wear = availableWear(wear);
     render(true);
-  });
-  group('.period button', (i) => {
-    days = [7, 14, 30, 90, 0][i];
-    chart();
   });
   function showOwners() {
     const section = $('.rd-owners');
@@ -5609,7 +5664,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       const j = Math.floor(Math.random() * (i + 1));
       [players[i], players[j]] = [players[j], players[i]];
     }
-    players.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    // On "All" sample the whole family, including owners of less common phases.
+    if (!/ \| (?:Gamma )?Doppler$/.test(marketName)) {
+      players.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    }
     for (const { slug, nickname } of players.slice(0, 8)) {
       const link = document.createElement('a');
       link.className = 'player';
@@ -5647,7 +5705,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     render(true);
     $('#wears .active').focus({ preventScroll: true });
   });
-  new ResizeObserver(chart).observe($('.chart'));
 
   const similar = root.querySelector('#rd-similar .box-skins-list');
   similar.addEventListener('keydown', (event) => {
@@ -5723,11 +5780,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else series.push([day, ...values]);
     applyDetail({ ...data, names, history: series });
   }
-  const archive = load('history/' + weapon).catch(() => null);
+  const archive = historyChart ? load('history/' + weapon).catch(() => null) : null;
   load('prices/' + weapon)
     .then(async (data) => {
       loadQuotes(data, null);
       updateSimilar(data.prices);
+      if (!archive) return;
       const history = await archive;
       if (history) loadQuotes(data, history);
     })

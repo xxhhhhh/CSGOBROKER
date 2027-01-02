@@ -1,8 +1,9 @@
 import {sources} from './sticker-sources.mjs';
 import { caseCatalog, caseDescription } from './case-pages.mjs';
 import topics from '../../../offline-scripts/static-topics-fill.js';
-// Run from the repository root: node code-parts/topics/skins-data/pages/build-skin-pages.mjs [slug or weapon]
+// Run from the repository root: node code-parts/topics/skins-data/pages/build-skin-pages.mjs [slug or weapon] [--doppler-only]
 import fs from 'node:fs';
+import { populateSkinOwners } from './skin-owner-names.mjs';
 import navigation from './skin-navigation.cjs';
 import meta from '../../../offline-scripts/meta-and-sitemap.js';
 import schema from '../../../offline-scripts/schema-inject.js';
@@ -29,11 +30,19 @@ const cases = caseCatalog(json(base + 'cases.json').items, originals);
 const allPages = [...originals, ...cases.pages];
 for(const p of imported.pages) if(p.kind==='sticker')
  for(const lang of ['en','ru']) Object.assign(p[lang],{description:pilot[lang].description,slabDescription:pilot[lang].slabDescription});
+// Use both page manifests, including when rebuilding only one knife or slug.
+function dopplerFamily(page) {
+  if (page.kind && page.kind !== 'skin') return;
+  return /^(Gamma Doppler|Doppler)(?: Phase [1-4]| Ruby| Sapphire| Black Pearl| Emerald)?$/.exec(page.id)?.[1];
+}
+const dopplerPages = new Map(allPages.filter(dopplerFamily).map(p => [p.weapon + '/' + p.id, p]));
+const dopplerOnly = process.argv.includes('--doppler-only');
 const slug = process.argv.slice(2).find(arg => !arg.startsWith('--'));
-const pages = allPages.filter(p => !slug || p.slug === slug || p.weapon === slug || (slug === 'agents' && p.kind === 'agent') || (slug === 'charms' && p.kind === 'charm'));
+const pages = allPages.filter(p => (!dopplerOnly || dopplerFamily(p)) &&
+  (!slug || p.slug === slug || p.weapon === slug || (slug === 'agents' && p.kind === 'agent') || (slug === 'charms' && p.kind === 'charm')));
 if (!pages.length) throw Error('Unknown skin');
 if (new Set(pages.map(p => p.slug)).size !== pages.length) throw Error('Duplicate skin slug');
-if (['ak-47', 'bayonet', 'bowie-knife', 'butterfly-knife'].includes(slug)) {
+if (!dopplerOnly && ['ak-47', 'bayonet', 'bowie-knife', 'butterfly-knife'].includes(slug)) {
   const ids = new Set(pages.map(p => p.id));
   const catalog = json(base + 'skins-list/' + slug + '.json');
   const missing = Object.keys(catalog).filter(id => catalog[id].class !== 'notexist' && id !== 'Rust Coat BS' && !ids.has(id));
@@ -84,30 +93,10 @@ const owners = new Map(),
   catalogs = new Map();
 for (const p of pages) {
   if (!catalogs.has(p.weapon)) catalogs.set(p.weapon, json(base + 'skins-list/' + p.weapon + '.json'));
-  const item = catalogs.get(p.weapon)[p.id];
-  owners.set(item.name, []);
-  if (p.kind === 'sticker') { owners.set(p.en.name, []); owners.set(p.en.slabName, []); }
+  owners.set(p.en.name, []);
+  if (p.kind === 'sticker') owners.set(p.en.slabName, []);
 }
-const playerRoot = base + 'players-data/';
-for (const { slug, nickname, popularity = 0 } of json(playerRoot + 'players-list/players.json').players) {
-  const path = playerRoot + 'players-inventories/' + slug + '.json';
-  if (
-    !fs.existsSync(path) ||
-    !fs.existsSync('img/skins/players/crop/' + slug + '.webp') ||
-    !fs.existsSync('ru/topic/players/inventories/' + slug + '.html')
-  )
-    continue;
-  const inv = json(path);
-  if (!inv.fetchOk || !inv.inventoryVisible) continue;
-  const owned = new Set(inv.items.map(item => {
-    const name = (item.name || '').replace(/^(?:★\s*)?(?:StatTrak™\s+|Souvenir\s+)?/, '');
-    return item.phase && name.endsWith('Doppler') ? name + ' ' + item.phase : name;
-  }));
-  for (const key of owned) {
-    if (owners.has(key))
-      owners.get(key).push({ slug, nickname, ...(popularity > 0 ? { popularity } : {}) });
-  }
-}
+populateSkinOwners(owners);
 const translations = {
   'Цены по износу': 'Prices by wear',
   'Где купить': 'Where to buy',
@@ -176,7 +165,7 @@ function similarSkins(catalog, current, limit = 10) {
     .filter(
       ([id, item]) =>
         id !== current && id !== 'Rust Coat BS' &&
-        item.name !== catalog[current].name &&
+        !item.aggregate && item.name !== catalog[current].name &&
         item.image &&
         item.name &&
         !excluded.has(item.image) &&
@@ -310,6 +299,22 @@ function itemCaption(name,kind) {
   return esc(primary)+'<span class="rd-name-detail">'+esc(detail)+'</span>';
 }
 
+function dopplerLinks(page, family, ru) {
+  const link = (variant, label = variant) => {
+    const id = variant ? family + ' ' + variant : family;
+    const target = dopplerPages.get(page.weapon + '/' + id);
+    if (!target) return '';
+    const href = (ru ? '/ru' : '') + '/topic/skin/' + target.slug;
+    return '<a href="' + href + '" aria-label="' + esc(target[ru ? 'ru' : 'en'].name) + '"' +
+      (page.id === id ? ' aria-current="page"' : '') + '>' + label + '</a>';
+  };
+  const phases = [1, 2, 3, 4].map(n => link('Phase ' + n, n)).join('');
+  const gems = ['Ruby', 'Sapphire', 'Black Pearl'].map(name => link(name)).join('');
+  return '<nav class="rd-phases" aria-label="' + family + '"><small>' + (ru ? 'Фаза' : 'Phase') +
+    '</small>' + link('', ru ? 'Все' : 'All') + phases + link('Emerald') +
+    (gems ? '<span class="rd-gems">' + gems + '</span>' : '') + '</nav>';
+}
+
 function build(page, lang, catalog, shell) {
   const ru = lang === 'ru',
     prefix = ru ? '/ru' : '',
@@ -336,7 +341,10 @@ function build(page, lang, catalog, shell) {
     ' - CSGOBROKER';
   const charm=page.kind==='charm';
   const isCase = page.kind === 'case';
-  const desc = isCase ? (ru
+  const desc = item.aggregate ? (ru
+    ? `Сравните цены на ${name} в CS2 по всем фазам, степени износа и торговым площадкам. Выберите фазу, чтобы посмотреть её предложения и график цен.`
+    : `Compare ${name} prices in CS2 across all phases, wear levels and marketplaces. Select a phase to see its offers and price chart.`)
+    : isCase ? (ru
     ? 'Сравните цены на ' + name + ' в CS2. Посмотрите историю цен, предложения торговых площадок и скины из этого кейса.'
     : 'Compare ' + name + ' prices across CS2 marketplaces, check price history and explore the skins in this case.')
     : charm ? (ru ? 'Сравните цены на '+name+' в CS2. История цен, предложения площадок и другие брелоки коллекции '+charmSets.get(page.weapon).title+'.' : 'Compare prices for '+name+' in CS2. View price history, marketplace offers and other charms from '+charmSets.get(page.weapon).title+'.') : page.kind==='agent' ? (ru ? 'Сравните цены на агента '+name+' в CS2. История цен, предложения площадок и другие агенты.' : 'Compare CS2 agent prices for '+name+'. View price history, marketplace offers and related agents.') : sticker ? (ru ? 'Сравните цены на '+name+' и Sticker Slab в CS2. История цен, предложения площадок и похожие наклейки.' : 'Compare '+name+' and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.') : noWear
@@ -401,7 +409,7 @@ function build(page, lang, catalog, shell) {
         return `<a class="skin-color ${id}" href="${prefix}/topic/skins/${id}-skins" title="${label}" aria-label="${label}"></a>`;
       })
       .join('')}</div></div>`,
-    OWNERS: `<script type="application/json" data-skin-owners="${market}">${JSON.stringify(owners.get(item.name)).replace(/</g, '\\u003c')}</script>`,
+    OWNERS: `<script type="application/json" data-skin-owners="${market}">${JSON.stringify(owners.get(page.en.name)).replace(/</g, '\\u003c')}</script>`,
     WEARS: available
       .map(
         ([code, russian, english, min, max], i) =>
@@ -411,7 +419,27 @@ function build(page, lang, catalog, shell) {
     CRAFTS: craftSection(list, ru, loc.name, gun),
     SIMILAR: similar,
   };
+  const family = dopplerFamily(page);
+  if (family) {
+    const overview = catalog[family];
+    if (overview?.aggregate) fields.CASE = originCard(overview, loc, ru);
+    fields.CASE += dopplerLinks(page, family, ru);
+    if (item.aggregate) {
+      const gems = family === 'Gamma Doppler' ? 'Emerald' : (ru ? 'Ruby, Sapphire и Black Pearl' : 'Ruby, Sapphire and Black Pearl');
+      const example = page.weapon === 'glock-18'
+        ? (ru ? 'На изображении показан пример.' : 'The image shows one example.')
+        : (ru ? 'На изображении показана фаза 3.' : 'The image shows Phase 3.');
+      fields.DESCRIPTION += ru
+        ? `<br>Здесь собраны предложения всех фаз ${family}, включая ${gems}. ${example} Выберите фазу в карточке предмета, чтобы увидеть её график цен.`
+        : `<br>Offers include all ${family} phases and ${gems}. ${example} Select a phase to see its price chart.`;
+    }
+  }
   let markup = template.replace('href="/topic/items/', `href="${prefix}/topic/items/`);
+  // Phase prices are not interchangeable. Only individual finishes have a chart.
+  if (item.aggregate) {
+    markup = markup.replace(/<section class="rd-box" id="history">[\s\S]*?<\/section>\n?/, '')
+      .replace('<div id="offers">', '<div class="rd-line"><h2>Где купить</h2><time id="sourceDate"></time></div>\n <div id="offers">');
+  }
   if (noWear) {
     // Stickers keep the description next to the Slab selector. A vanilla knife
     // needs just the edition controls above the offers, without an empty column.
