@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/stiletto-knife-doppler-phase-1">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/stiletto-knife-doppler-phase-1">
     <meta name="description" content="Compare ★ Stiletto Knife | Doppler Phase 1 prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="634dd14bf1f5bd8eb33b05a01b6da16357f696e5">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/stiletto-knife-doppler-phase-1">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/stiletto-knife-doppler-phase-1">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="742eb9ef75a5afdde036d60e9d5674ee02f07e0b">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -283,65 +285,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Historically a focal point of contention and even regulation, this Italian-style stiletto switchblade knife features a spring-loaded blade that can be deployed almost instantly with the push of a release catch. It has been painted with black and silver metallic paints using a marbleizing medium, then candy coated.<br><i>Getting lost in its color can prove fatal</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/stiletto-knife">All Stiletto Knife skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/stiletto-knife">All Stiletto Knife skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin red" skin-id="Doppler Black Pearl" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Doppler Black Pearl">
- <img class="imported" src="/img/skins/knives/stiletto-doppler-black-pearl.webp" alt="Stiletto Knife | Doppler Black Pearl" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Doppler Black Pearl</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Doppler Phase 2" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Doppler Phase 2">
- <img class="imported" src="/img/skins/knives/stiletto-doppler-phase-2.webp" alt="Stiletto Knife | Doppler Phase 2" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Doppler Phase 2</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Ultraviolet" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Ultraviolet">
- <img class="imported" src="/img/skins/knives/stiletto-ultraviolet.webp" alt="Stiletto Knife | Ultraviolet" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Ultraviolet</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Vanilla" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife">
- <img class="imported" src="/img/skins/knives/stiletto-vanilla.webp" alt="Stiletto Knife" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Rust Coat" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Rust Coat">
- <img class="imported" src="/img/skins/knives/stiletto-rust-coat.webp" alt="Stiletto Knife | Rust Coat" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Rust Coat</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Night Stripe" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Night Stripe">
- <img class="imported" src="/img/skins/knives/stiletto-night-stripe.webp" alt="Stiletto Knife | Night Stripe" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Night Stripe</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Blue Steel" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Blue Steel">
- <img class="imported" src="/img/skins/knives/stiletto-blue-steel.webp" alt="Stiletto Knife | Blue Steel" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Blue Steel</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Safari Mesh" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Safari Mesh">
- <img class="imported" src="/img/skins/knives/stiletto-safari-mesh.webp" alt="Stiletto Knife | Safari Mesh" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Safari Mesh</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Fade" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Fade">
- <img class="imported" src="/img/skins/knives/stiletto-fade.webp" alt="Stiletto Knife | Fade" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Fade</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Marble Fade" weapon="stiletto-knife" tabindex="0" role="button" aria-label="Stiletto Knife | Marble Fade">
- <img class="imported" src="/img/skins/knives/stiletto-marble-fade.webp" alt="Stiletto Knife | Marble Fade" draggable="false" loading="lazy">
- <div class="skin-desc-name">Stiletto Knife | Marble Fade</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Knives" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Black Pearl">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Black Pearl" src="/img/skins/knives/stiletto-doppler-black-pearl.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Doppler Black Pearl" href="/topic/skin/stiletto-knife-doppler-black-pearl.html"><strong>Doppler Black Pearl</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Black Pearl"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Phase 2">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Phase 2" src="/img/skins/knives/stiletto-doppler-phase-2.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Doppler Phase 2" href="/topic/skin/stiletto-knife-doppler-phase-2.html"><strong>Doppler Phase 2</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Phase 2"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Ultraviolet">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Ultraviolet" src="/img/skins/knives/stiletto-ultraviolet.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Ultraviolet" href="/topic/skin/stiletto-knife-ultraviolet.html"><strong>Ultraviolet</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ultraviolet"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Vanilla">
+      <div class="kc-art"><img alt="★ Stiletto Knife" src="/img/skins/knives/stiletto-vanilla.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife" href="/topic/skin/stiletto-knife-vanilla.html"><strong>Vanilla</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vanilla"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-rust-coat" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Rust Coat">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Rust Coat" src="/img/skins/knives/stiletto-rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Rust Coat" href="/topic/skin/stiletto-knife-rust-coat.html"><strong>Rust Coat</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rust Coat"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-night-stripe" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Night Stripe">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Night Stripe" src="/img/skins/knives/stiletto-night-stripe.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Night Stripe" href="/topic/skin/stiletto-knife-night-stripe.html"><strong>Night Stripe</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Night Stripe"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Blue Steel">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Blue Steel" src="/img/skins/knives/stiletto-blue-steel.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Blue Steel" href="/topic/skin/stiletto-knife-blue-steel.html"><strong>Blue Steel</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Steel"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Safari Mesh">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Safari Mesh" src="/img/skins/knives/stiletto-safari-mesh.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Safari Mesh" href="/topic/skin/stiletto-knife-safari-mesh.html"><strong>Safari Mesh</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Safari Mesh"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Fade">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Fade" src="/img/skins/knives/stiletto-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Fade" href="/topic/skin/stiletto-knife-fade.html"><strong>Fade</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fade"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="stiletto-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Marble Fade">
+      <div class="kc-art"><img alt="★ Stiletto Knife | Marble Fade" src="/img/skins/knives/stiletto-marble-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="★ Stiletto Knife | Marble Fade" href="/topic/skin/stiletto-knife-marble-fade.html"><strong>Marble Fade</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Marble Fade"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

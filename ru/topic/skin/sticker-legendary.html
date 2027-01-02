@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-legendary">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-legendary">
     <meta name="description" content="Сравните цены на Наклейка | Легенда и Sticker Slab в CS2. История цен, предложения площадок и похожие наклейки.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="d41f7c59a7db2c3190bb114c87e1d82bbddf2e0b">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-legendary">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-legendary">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="0fb9e774f177c3204db84abe9cd19a11a943bb96">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -272,65 +274,114 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Похожие наклейки</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Сортировка и отображение">
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Редкости</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Показать Редкость</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Показать Цены</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Цене</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/ru/topic/stickers/halo-sticker-capsule">Все наклейки ↗</a>
+  <div class="wc-options" role="group" aria-label="Отображение карточек">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                document.documentElement.classList.add("wc-pre-en");
+                bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+              }
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Сортировка"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Сортировка по редкости" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Редкость</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Сортировка по цене" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Цена</button></div>
+  <a class="rd-view-all" href="/ru/topic/stickers/halo-sticker-capsule">Все наклейки <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="Legendary (Foil)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Legendary (Foil)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/legendary-foil.png" alt="Sticker | Legendary (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Legendary (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Chief (Foil)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Chief (Foil)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/chief-foil.png" alt="Sticker | Chief (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Chief (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Incineration (Holo)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Incineration (Holo)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/incineration-holo.png" alt="Sticker | Incineration (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Incineration (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Assassin (Holo)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Assassin (Holo)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/assassin-holo.png" alt="Sticker | Assassin (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Assassin (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Killjoy (Holo)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Killjoy (Holo)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/killjoy-holo.png" alt="Sticker | Killjoy (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Killjoy (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Noble (Holo)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Noble (Holo)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/noble-holo.png" alt="Sticker | Noble (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Noble (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Chief (Holo)" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Chief (Holo)">
- <img class="imported" src="/img/skins/stickers/halo-stickers/chief-holo.png" alt="Sticker | Chief (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Chief (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Assassin" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Assassin">
- <img class="imported" src="/img/skins/stickers/halo-stickers/assassin.png" alt="Sticker | Assassin" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Assassin</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Killjoy" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Killjoy">
- <img class="imported" src="/img/skins/stickers/halo-stickers/killjoy.png" alt="Sticker | Killjoy" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Killjoy</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Noble" weapon="halo-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Noble">
- <img class="imported" src="/img/skins/stickers/halo-stickers/noble.png" alt="Sticker | Noble" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Noble</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-legendary-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="halo-sticker-capsule" skin-id="Legendary (Foil)">
+      <div class="kc-art"><img alt="Sticker | Legendary (Foil)" src="/img/skins/stickers/halo-stickers/legendary-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Legendary (Foil)" title="Наклейка | Легенда (металлическая)" href="/ru/topic/skin/sticker-legendary-foil.html"><strong>Легенда (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Легенда (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-chief-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="halo-sticker-capsule" skin-id="Chief (Foil)">
+      <div class="kc-art"><img alt="Sticker | Chief (Foil)" src="/img/skins/stickers/halo-stickers/chief-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Chief (Foil)" title="Наклейка | Мастер Чиф (металлическая)" href="/ru/topic/skin/sticker-chief-foil.html"><strong>Мастер Чиф (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мастер Чиф (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-incineration-holo" data-rarity="purple" style="--grade:#8847ff" weapon="halo-sticker-capsule" skin-id="Incineration (Holo)">
+      <div class="kc-art"><img alt="Sticker | Incineration (Holo)" src="/img/skins/stickers/halo-stickers/incineration-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Incineration (Holo)" title="Наклейка | Сожжение (голографическая)" href="/ru/topic/skin/sticker-incineration-holo.html"><strong>Сожжение (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сожжение (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-assassin-holo" data-rarity="purple" style="--grade:#8847ff" weapon="halo-sticker-capsule" skin-id="Assassin (Holo)">
+      <div class="kc-art"><img alt="Sticker | Assassin (Holo)" src="/img/skins/stickers/halo-stickers/assassin-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Assassin (Holo)" title="Наклейка | Скрытный убийца (голографическая)" href="/ru/topic/skin/sticker-assassin-holo.html"><strong>Скрытный убийца (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Скрытный убийца (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-killjoy-holo" data-rarity="purple" style="--grade:#8847ff" weapon="halo-sticker-capsule" skin-id="Killjoy (Holo)">
+      <div class="kc-art"><img alt="Sticker | Killjoy (Holo)" src="/img/skins/stickers/halo-stickers/killjoy-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Killjoy (Holo)" title="Наклейка | Зануда (голографическая)" href="/ru/topic/skin/sticker-killjoy-holo.html"><strong>Зануда (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зануда (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-noble-holo" data-rarity="purple" style="--grade:#8847ff" weapon="halo-sticker-capsule" skin-id="Noble (Holo)">
+      <div class="kc-art"><img alt="Sticker | Noble (Holo)" src="/img/skins/stickers/halo-stickers/noble-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Noble (Holo)" title="Наклейка | Ноубл (голографическая)" href="/ru/topic/skin/sticker-noble-holo.html"><strong>Ноубл (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ноубл (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-chief-holo" data-rarity="purple" style="--grade:#8847ff" weapon="halo-sticker-capsule" skin-id="Chief (Holo)">
+      <div class="kc-art"><img alt="Sticker | Chief (Holo)" src="/img/skins/stickers/halo-stickers/chief-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Chief (Holo)" title="Наклейка | Мастер Чиф (голографическая)" href="/ru/topic/skin/sticker-chief-holo.html"><strong>Мастер Чиф (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мастер Чиф (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-assassin" data-rarity="blue" style="--grade:#4b69ff" weapon="halo-sticker-capsule" skin-id="Assassin">
+      <div class="kc-art"><img alt="Sticker | Assassin" src="/img/skins/stickers/halo-stickers/assassin.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Assassin" title="Наклейка | Скрытный убийца" href="/ru/topic/skin/sticker-assassin.html"><strong>Скрытный убийца</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Скрытный убийца"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-killjoy" data-rarity="blue" style="--grade:#4b69ff" weapon="halo-sticker-capsule" skin-id="Killjoy">
+      <div class="kc-art"><img alt="Sticker | Killjoy" src="/img/skins/stickers/halo-stickers/killjoy.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Killjoy" title="Наклейка | Зануда" href="/ru/topic/skin/sticker-killjoy.html"><strong>Зануда</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зануда"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-noble" data-rarity="blue" style="--grade:#4b69ff" weapon="halo-sticker-capsule" skin-id="Noble">
+      <div class="kc-art"><img alt="Sticker | Noble" src="/img/skins/stickers/halo-stickers/noble.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Noble" title="Наклейка | Ноубл" href="/ru/topic/skin/sticker-noble.html"><strong>Ноубл</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ноубл"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

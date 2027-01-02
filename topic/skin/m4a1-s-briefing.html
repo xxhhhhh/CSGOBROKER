@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/m4a1-s-briefing">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/m4a1-s-briefing">
     <meta name="description" content="Compare M4A1-S | Briefing prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="bf4ade71116b2daabfa1019e66a3fdd8746de927">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/m4a1-s-briefing">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/m4a1-s-briefing">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3927b6b17e981efbb56acaf1c45f6e0cab072e92">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>With a smaller magazine than its unmuffled counterpart, the silenced M4A1 provides quieter shots with less recoil and better accuracy. It has been given a hydrographic of a topographical map.<br><i>Everybody has a plan…</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/m4a1-s">All M4A1-S skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/m4a1-s">All M4A1-S skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin purple" skin-id="Dark Water" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Dark Water">
- <img class="imported" src="/img/skins/m4a1-s/dark-water.webp" alt="M4A1-S | Dark Water" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Dark Water</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Control Panel" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Control Panel">
- <img class="imported" src="/img/skins/m4a1-s/control-panel.webp" alt="M4A1-S | Control Panel" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Control Panel</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Basilisk" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Basilisk">
- <img class="imported" src="/img/skins/m4a1-s/basilisk.webp" alt="M4A1-S | Basilisk" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Basilisk</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="VariCamo" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | VariCamo">
- <img class="imported" src="/img/skins/m4a1-s/varicamo.webp" alt="M4A1-S | VariCamo" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | VariCamo</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Fizzy POP" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Fizzy POP">
- <img class="imported" src="/img/skins/m4a1-s/fizzy-pop.webp" alt="M4A1-S | Fizzy POP" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Fizzy POP</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Imminent Danger" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Imminent Danger">
- <img class="imported" src="/img/skins/m4a1-s/imminent-danger.webp" alt="M4A1-S | Imminent Danger" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Imminent Danger</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Fatal Glitch" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Fatal Glitch">
- <img class="imported" src="/img/skins/m4a1-s/fatal-glitch.webp" alt="M4A1-S | Fatal Glitch" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Fatal Glitch</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Electrum" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Electrum">
- <img class="imported" src="/img/skins/m4a1-s/electrum.webp" alt="M4A1-S | Electrum" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Electrum</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Printstream" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Printstream">
- <img class="imported" src="/img/skins/m4a1-s/printstream.webp" alt="M4A1-S | Printstream" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Printstream</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Mecha Industries" weapon="m4a1-s" tabindex="0" role="button" aria-label="M4A1-S | Mecha Industries">
- <img class="imported" src="/img/skins/m4a1-s/mecha-industries.webp" alt="M4A1-S | Mecha Industries" draggable="false" loading="lazy">
- <div class="skin-desc-name">M4A1-S | Mecha Industries</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Rifles" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="m4a1-s-dark-water" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Dark Water">
+      <div class="kc-art"><img alt="M4A1-S | Dark Water" src="/img/skins/m4a1-s/dark-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Dark Water" href="/topic/skin/m4a1-s-dark-water.html"><strong>Dark Water</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dark Water"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-control-panel" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Control Panel">
+      <div class="kc-art"><img alt="M4A1-S | Control Panel" src="/img/skins/m4a1-s/control-panel.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Control Panel" href="/topic/skin/m4a1-s-control-panel.html"><strong>Control Panel</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Control Panel"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-basilisk" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Basilisk">
+      <div class="kc-art"><img alt="M4A1-S | Basilisk" src="/img/skins/m4a1-s/basilisk.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Basilisk" href="/topic/skin/m4a1-s-basilisk.html"><strong>Basilisk</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Basilisk"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-varicamo" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="VariCamo">
+      <div class="kc-art"><img alt="M4A1-S | VariCamo" src="/img/skins/m4a1-s/varicamo.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | VariCamo" href="/topic/skin/m4a1-s-varicamo.html"><strong>VariCamo</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect VariCamo"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-fizzy-pop" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="Fizzy POP">
+      <div class="kc-art"><img alt="M4A1-S | Fizzy POP" src="/img/skins/m4a1-s/fizzy-pop.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Fizzy POP" href="/topic/skin/m4a1-s-fizzy-pop.html"><strong>Fizzy POP</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fizzy POP"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-imminent-danger" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Imminent Danger">
+      <div class="kc-art"><img alt="M4A1-S | Imminent Danger" src="/img/skins/m4a1-s/imminent-danger.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Imminent Danger" href="/topic/skin/m4a1-s-imminent-danger.html"><strong>Imminent Danger</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Imminent Danger"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-fatal-glitch" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Fatal Glitch">
+      <div class="kc-art"><img alt="M4A1-S | Fatal Glitch" src="/img/skins/m4a1-s/fatal-glitch.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Fatal Glitch" href="/topic/skin/m4a1-s-fatal-glitch.html"><strong>Fatal Glitch</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fatal Glitch"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-electrum" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Electrum">
+      <div class="kc-art"><img alt="M4A1-S | Electrum" src="/img/skins/m4a1-s/electrum.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Electrum" href="/topic/skin/m4a1-s-electrum.html"><strong>Electrum</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Electrum"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-printstream" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Printstream">
+      <div class="kc-art"><img alt="M4A1-S | Printstream" src="/img/skins/m4a1-s/printstream.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Printstream" href="/topic/skin/m4a1-s-printstream.html"><strong>Printstream</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Printstream"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="m4a1-s-mecha-industries" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Mecha Industries">
+      <div class="kc-art"><img alt="M4A1-S | Mecha Industries" src="/img/skins/m4a1-s/mecha-industries.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="M4A1-S | Mecha Industries" href="/topic/skin/m4a1-s-mecha-industries.html"><strong>Mecha Industries</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mecha Industries"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

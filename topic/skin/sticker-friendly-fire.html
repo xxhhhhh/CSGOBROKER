@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-friendly-fire">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-friendly-fire">
     <meta name="description" content="Compare Sticker | Friendly Fire and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="689f790ce7b6b6eb9321b7dddd120b6c476cb8f3">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-friendly-fire">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-friendly-fire">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="8eb4b9747c39a1b4c4e7f86162d5fc6e7aacee84">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -275,65 +277,109 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar stickers</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/stickers/community-sticker-capsule-2018">All stickers ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/stickers/community-sticker-capsule-2018">All stickers <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="Camper (Foil)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Camper (Foil)">
- <img class="imported" src="/img/skins/stickers/community-2018/camper-foil.png" alt="Sticker | Camper (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Camper (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Bullet Rain (Foil)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Bullet Rain (Foil)">
- <img class="imported" src="/img/skins/stickers/community-2018/bullet-rain-foil.png" alt="Sticker | Bullet Rain (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bullet Rain (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Devouring Flame (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Devouring Flame (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/devouring-flame-holo.png" alt="Sticker | Devouring Flame (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Devouring Flame (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Friendly Fire (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Friendly Fire (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/friendly-fire-holo.png" alt="Sticker | Friendly Fire (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Friendly Fire (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Small Arms (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Small Arms (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/small-arms-holo.png" alt="Sticker | Small Arms (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Small Arms (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Retake Expert (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Retake Expert (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/retake-expert-holo.png" alt="Sticker | Retake Expert (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Retake Expert (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Small Arms" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Small Arms">
- <img class="imported" src="/img/skins/stickers/community-2018/small-arms.png" alt="Sticker | Small Arms" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Small Arms</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Bullet Rain" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Bullet Rain">
- <img class="imported" src="/img/skins/stickers/community-2018/bullet-rain.png" alt="Sticker | Bullet Rain" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bullet Rain</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Devouring Flame" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Devouring Flame">
- <img class="imported" src="/img/skins/stickers/community-2018/devouring-flame.png" alt="Sticker | Devouring Flame" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Devouring Flame</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Camper" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Camper">
- <img class="imported" src="/img/skins/stickers/community-2018/camper.png" alt="Sticker | Camper" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Camper</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-camper-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="community-sticker-capsule-2018" skin-id="Camper (Foil)">
+      <div class="kc-art"><img alt="Sticker | Camper (Foil)" src="/img/skins/stickers/community-2018/camper-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Camper (Foil)" href="/topic/skin/sticker-camper-foil.html"><strong>Camper (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Camper (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bullet-rain-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="community-sticker-capsule-2018" skin-id="Bullet Rain (Foil)">
+      <div class="kc-art"><img alt="Sticker | Bullet Rain (Foil)" src="/img/skins/stickers/community-2018/bullet-rain-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Bullet Rain (Foil)" href="/topic/skin/sticker-bullet-rain-foil.html"><strong>Bullet Rain (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bullet Rain (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-devouring-flame-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Devouring Flame (Holo)">
+      <div class="kc-art"><img alt="Sticker | Devouring Flame (Holo)" src="/img/skins/stickers/community-2018/devouring-flame-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Devouring Flame (Holo)" href="/topic/skin/sticker-devouring-flame-holo.html"><strong>Devouring Flame (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Devouring Flame (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-friendly-fire-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Friendly Fire (Holo)">
+      <div class="kc-art"><img alt="Sticker | Friendly Fire (Holo)" src="/img/skins/stickers/community-2018/friendly-fire-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Friendly Fire (Holo)" href="/topic/skin/sticker-friendly-fire-holo.html"><strong>Friendly Fire (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Friendly Fire (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-small-arms-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Small Arms (Holo)">
+      <div class="kc-art"><img alt="Sticker | Small Arms (Holo)" src="/img/skins/stickers/community-2018/small-arms-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Small Arms (Holo)" href="/topic/skin/sticker-small-arms-holo.html"><strong>Small Arms (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Small Arms (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-retake-expert-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Retake Expert (Holo)">
+      <div class="kc-art"><img alt="Sticker | Retake Expert (Holo)" src="/img/skins/stickers/community-2018/retake-expert-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Retake Expert (Holo)" href="/topic/skin/sticker-retake-expert-holo.html"><strong>Retake Expert (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Retake Expert (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-small-arms" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Small Arms">
+      <div class="kc-art"><img alt="Sticker | Small Arms" src="/img/skins/stickers/community-2018/small-arms.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Small Arms" href="/topic/skin/sticker-small-arms.html"><strong>Small Arms</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Small Arms"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bullet-rain" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Bullet Rain">
+      <div class="kc-art"><img alt="Sticker | Bullet Rain" src="/img/skins/stickers/community-2018/bullet-rain.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Bullet Rain" href="/topic/skin/sticker-bullet-rain.html"><strong>Bullet Rain</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bullet Rain"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-devouring-flame" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Devouring Flame">
+      <div class="kc-art"><img alt="Sticker | Devouring Flame" src="/img/skins/stickers/community-2018/devouring-flame.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Devouring Flame" href="/topic/skin/sticker-devouring-flame.html"><strong>Devouring Flame</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Devouring Flame"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-camper" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Camper">
+      <div class="kc-art"><img alt="Sticker | Camper" src="/img/skins/stickers/community-2018/camper.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Camper" href="/topic/skin/sticker-camper.html"><strong>Camper</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Camper"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

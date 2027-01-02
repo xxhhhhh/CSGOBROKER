@@ -3,13 +3,16 @@
 (() => {
   const root = document.querySelector(".kc");
   if (!root) return;
-  const grid = root.querySelector(".kc-grid");
+  const related = root.closest("#rd-similar");
+  const grid = related ? root : root.querySelector(".kc-grid");
   const weaponPage = root.classList.contains("kc-weapon");
   const input = (root.closest(".topic-boxes-holder") || root).querySelector(".kc-search");
   const ru = document.documentElement.lang === "ru";
   const palette = root.classList.contains("kc-shades");
   const masked = weaponPage || palette || root.querySelector('[data-kc="finish"]') !== null;
   const motion = catalogMotion();
+  if (weaponPage) bindInspect();
+  if (related) return initRelated(related);
   if (palette) return initColorDirectory();
   const directory = root.classList.contains("kc-directory");
   const data = directory ? null : JSON.parse(root.querySelector("#kc-data").textContent);
@@ -349,7 +352,7 @@
     function snapshot() {
       const list = root.classList.contains("kc-names");
       const cards = new Map();
-      for (const card of root.querySelectorAll(".kc-grid:not([hidden]) > .kc-card:not([hidden])")) {
+      for (const card of root.querySelectorAll(related ? ":scope > .wc-skin" : ".kc-grid:not([hidden]) > .kc-card:not([hidden])")) {
         const rect = card.getBoundingClientRect();
         if (!rect.width || rect.bottom < 0 || rect.top > innerHeight) continue;
         // A knife keeps its model node when its finish and URL change. The
@@ -482,6 +485,63 @@
     restore();
   }
 
+  function bindInspect() {
+    // A mouse can pull the corner into the card. Let the native click open the
+    // preview on release, and leave touch scrolling and keyboard activation alone.
+    grid.addEventListener("pointerdown", event => {
+      const button = event.target.closest(".wc-inspect");
+      if (!button || event.button !== 0 || event.pointerType !== "mouse") return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const bounds = button.closest(".wc-skin").getBoundingClientRect();
+      const {pointerId,clientX,clientY} = event;
+      button.setPointerCapture(pointerId);
+      function pull(move) {
+        if (move.pointerId !== pointerId) return;
+        const {clientX:x,clientY:y} = move;
+        if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) {
+          button.releasePointerCapture(pointerId);
+          return;
+        }
+        const distance = Math.max(0, clientX - x + y - clientY);
+        button.style.setProperty("--pull", 1 + distance / 200);
+      }
+      button.addEventListener("pointermove", pull);
+      button.addEventListener("lostpointercapture", () => {
+        button.removeEventListener("pointermove", pull);
+        button.style.removeProperty("--pull");
+      }, {once:true});
+    });
+  }
+
+  function initRelated(section) {
+    // Sorting is handled in topicscripts, with the same motion and corner as the full catalog.
+    root.animateReorder = motion.update;
+    const language = section.querySelector(".wc-language");
+    if (!language) return;
+    const key = "weaponCatalog.nameLanguage";
+    const labels = [...root.querySelectorAll(".wc-name")].map(link => ({
+      link, label: link.querySelector("strong"), name: link.textContent, title: link.title,
+      card: link.closest(".wc-skin")
+    }));
+    function setEnglish(english) {
+      language.setAttribute("aria-pressed", String(english));
+      language.title = english ? "Показать названия на русском" : "Показать названия на английском";
+      for (const {link, label, name, title, card} of labels) {
+        link.lang = english ? "en" : "ru";
+        label.textContent = english ? link.dataset.en : name;
+        link.title = english ? card.querySelector(".kc-art img").alt : title;
+        card.querySelector(".wc-inspect").setAttribute("aria-label", "Осмотреть " + link.title);
+      }
+    }
+    setEnglish(language.getAttribute("aria-pressed") === "true");
+    document.documentElement.classList.remove("wc-pre-en");
+    language.addEventListener("click", () => {
+      const english = language.getAttribute("aria-pressed") !== "true";
+      setEnglish(english);
+      try { localStorage.setItem(key, english ? "en" : "ru"); } catch { /* Optional preference. */ }
+    });
+  }
+
   function initWeapon() {
     const edition = root.querySelector('[data-kc="edition"]');
     const wear = root.querySelector('[data-kc="wear"]');
@@ -558,32 +618,6 @@
       return card;
     }
     const money = n => "$" + usd.format(n / 100);
-
-    // A mouse can pull the corner into the card. Let the native click open the
-    // preview on release, and leave touch scrolling and keyboard activation alone.
-    grid.addEventListener("pointerdown", event => {
-      const button = event.target.closest(".wc-inspect");
-      if (!button || event.button !== 0 || event.pointerType !== "mouse") return;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const bounds = button.closest(".wc-skin").getBoundingClientRect();
-      const {pointerId,clientX,clientY} = event;
-      button.setPointerCapture(pointerId);
-      function pull(move) {
-        if (move.pointerId !== pointerId) return;
-        const {clientX:x,clientY:y} = move;
-        if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) {
-          button.releasePointerCapture(pointerId);
-          return;
-        }
-        const distance = Math.max(0, clientX - x + y - clientY);
-        button.style.setProperty("--pull", 1 + distance / 200);
-      }
-      button.addEventListener("pointermove", pull);
-      button.addEventListener("lostpointercapture", () => {
-        button.removeEventListener("pointermove", pull);
-        button.style.removeProperty("--pull");
-      }, {once:true});
-    });
 
     // Only the displayed names change. Keep both search languages and the original market name.
     const language = ru && document.querySelector(".wc-language");

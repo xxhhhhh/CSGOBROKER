@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/ak47-ice-coaled">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/ak47-ice-coaled">
     <meta name="description" content="Compare AK-47 | Ice Coaled prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="316060311c343eda22eabc0ebcc33ca2df710f53">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/ak47-ice-coaled">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/ak47-ice-coaled">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="29c472e601bf76d560851620013cebd3541394ac">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Powerful and reliable, the AK-47 is one of the most popular assault rifles in the world. It is most deadly in short, controlled bursts of fire. It has been custom painted with a vibrant green and blue gradient.<br><i>Cold to the touch</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/ak-47">All AK-47 skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/ak-47">All AK-47 skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="The Outsiders" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | The Outsiders">
- <img class="imported" src="/img/skins/ak-47/the-outsiders.webp" alt="AK-47 | The Outsiders" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | The Outsiders</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Emerald Pinstripe" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Emerald Pinstripe">
- <img class="imported" src="/img/skins/ak-47/emerald-pinstripe.webp" alt="AK-47 | Emerald Pinstripe" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Emerald Pinstripe</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Fire Serpent" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Fire Serpent">
- <img class="imported" src="/img/skins/ak-47/fire-serpent.webp" alt="AK-47 | Fire Serpent" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Fire Serpent</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="First Class" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | First Class">
- <img class="imported" src="/img/skins/ak-47/first-class.webp" alt="AK-47 | First Class" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | First Class</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Green Laminate" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Green Laminate">
- <img class="imported" src="/img/skins/ak-47/green-laminate.webp" alt="AK-47 | Green Laminate" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Green Laminate</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Jungle Spray" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Jungle Spray">
- <img class="imported" src="/img/skins/ak-47/jungle-spray.webp" alt="AK-47 | Jungle Spray" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Jungle Spray</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Rat Rod" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Rat Rod">
- <img class="imported" src="/img/skins/ak-47/rat-rod.webp" alt="AK-47 | Rat Rod" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Rat Rod</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Blue Laminate" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Blue Laminate">
- <img class="imported" src="/img/skins/ak-47/blue-laminate.webp" alt="AK-47 | Blue Laminate" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Blue Laminate</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Olive Polycam" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Olive Polycam">
- <img class="imported" src="/img/skins/ak-47/olive-polycam.webp" alt="AK-47 | Olive Polycam" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Olive Polycam</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Wintergreen" weapon="ak-47" tabindex="0" role="button" aria-label="AK-47 | Wintergreen">
- <img class="imported" src="/img/skins/ak-47/wintergreen.webp" alt="AK-47 | Wintergreen" draggable="false" loading="lazy">
- <div class="skin-desc-name">AK-47 | Wintergreen</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Rifles" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="ak47-the-outsiders" data-rarity="pink" style="--grade:#d32ce6" weapon="ak-47" skin-id="The Outsiders">
+      <div class="kc-art"><img alt="AK-47 | The Outsiders" src="/img/skins/ak-47/the-outsiders.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | The Outsiders" href="/topic/skin/ak47-the-outsiders.html"><strong>The Outsiders</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect The Outsiders"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-emerald-pinstripe" data-rarity="purple" style="--grade:#8847ff" weapon="ak-47" skin-id="Emerald Pinstripe">
+      <div class="kc-art"><img alt="AK-47 | Emerald Pinstripe" src="/img/skins/ak-47/emerald-pinstripe.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Emerald Pinstripe" href="/topic/skin/ak47-emerald-pinstripe.html"><strong>Emerald Pinstripe</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Emerald Pinstripe"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-fire-serpent" data-rarity="red" style="--grade:#eb4b4b" weapon="ak-47" skin-id="Fire Serpent">
+      <div class="kc-art"><img alt="AK-47 | Fire Serpent" src="/img/skins/ak-47/fire-serpent.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Fire Serpent" href="/topic/skin/ak47-fire-serpent.html"><strong>Fire Serpent</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fire Serpent"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-first-class" data-rarity="purple" style="--grade:#8847ff" weapon="ak-47" skin-id="First Class">
+      <div class="kc-art"><img alt="AK-47 | First Class" src="/img/skins/ak-47/first-class.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | First Class" href="/topic/skin/ak47-first-class.html"><strong>First Class</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect First Class"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-green-laminate" data-rarity="blue" style="--grade:#4b69ff" weapon="ak-47" skin-id="Green Laminate">
+      <div class="kc-art"><img alt="AK-47 | Green Laminate" src="/img/skins/ak-47/green-laminate.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Green Laminate" href="/topic/skin/ak47-green-laminate.html"><strong>Green Laminate</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Green Laminate"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-jungle-spray" data-rarity="lblue" style="--grade:#5e98d9" weapon="ak-47" skin-id="Jungle Spray">
+      <div class="kc-art"><img alt="AK-47 | Jungle Spray" src="/img/skins/ak-47/jungle-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Jungle Spray" href="/topic/skin/ak47-jungle-spray.html"><strong>Jungle Spray</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Jungle Spray"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-rat-rod" data-rarity="purple" style="--grade:#8847ff" weapon="ak-47" skin-id="Rat Rod">
+      <div class="kc-art"><img alt="AK-47 | Rat Rod" src="/img/skins/ak-47/rat-rod.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Rat Rod" href="/topic/skin/ak47-rat-rod.html"><strong>Rat Rod</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rat Rod"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-blue-laminate" data-rarity="purple" style="--grade:#8847ff" weapon="ak-47" skin-id="Blue Laminate">
+      <div class="kc-art"><img alt="AK-47 | Blue Laminate" src="/img/skins/ak-47/blue-laminate.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Blue Laminate" href="/topic/skin/ak47-blue-laminate.html"><strong>Blue Laminate</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Laminate"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-olive-polycam" data-rarity="lblue" style="--grade:#5e98d9" weapon="ak-47" skin-id="Olive Polycam">
+      <div class="kc-art"><img alt="AK-47 | Olive Polycam" src="/img/skins/ak-47/olive-polycam.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Olive Polycam" href="/topic/skin/ak47-olive-polycam.html"><strong>Olive Polycam</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Olive Polycam"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="ak47-wintergreen" data-rarity="blue" style="--grade:#4b69ff" weapon="ak-47" skin-id="Wintergreen">
+      <div class="kc-art"><img alt="AK-47 | Wintergreen" src="/img/skins/ak-47/wintergreen.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="AK-47 | Wintergreen" href="/topic/skin/ak47-wintergreen.html"><strong>Wintergreen</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Wintergreen"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

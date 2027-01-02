@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/tec-9-avalanche">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/tec-9-avalanche">
     <meta name="description" content="Compare Tec-9 | Avalanche prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="5f9777f34effeceeccf7be9c1a5a9ec2646da645">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/tec-9-avalanche">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/tec-9-avalanche">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f2c76eac82eae34ec0a6e23e6926ba61fdd04872">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>An ideal pistol for the Terrorist on the move, the Tec-9 is lethal in close quarters and features a high magazine capacity. It has been custom painted with a sleek and futuristic hydrographic.<br><i>We must be smart how we move against her, one wrong move and she'll come crashing down on both of us - The Serpent and the Truth Seeker</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/tec-9">All Tec-9 skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/tec-9">All Tec-9 skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin blue" skin-id="Sultan" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Sultan">
- <img class="imported" src="/img/skins/tec-9/sultan.webp" alt="Tec-9 | Sultan" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Sultan</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Blue Blast" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Blue Blast">
- <img class="imported" src="/img/skins/tec-9/blue-blast.webp" alt="Tec-9 | Blue Blast" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Blue Blast</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Remote Control" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Remote Control">
- <img class="imported" src="/img/skins/tec-9/remote-control.webp" alt="Tec-9 | Remote Control" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Remote Control</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Blue Titanium" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Blue Titanium">
- <img class="imported" src="/img/skins/tec-9/blue-titanium.webp" alt="Tec-9 | Blue Titanium" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Blue Titanium</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Titanium Bit" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Titanium Bit">
- <img class="imported" src="/img/skins/tec-9/titanium-bit.webp" alt="Tec-9 | Titanium Bit" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Titanium Bit</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Ice Cap" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Ice Cap">
- <img class="imported" src="/img/skins/tec-9/ice-cap.webp" alt="Tec-9 | Ice Cap" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Ice Cap</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Cracked Opal" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Cracked Opal">
- <img class="imported" src="/img/skins/tec-9/cracked-opal.webp" alt="Tec-9 | Cracked Opal" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Cracked Opal</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Re-Entry" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Re-Entry">
- <img class="imported" src="/img/skins/tec-9/re-entry.webp" alt="Tec-9 | Re-Entry" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Re-Entry</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Decimator" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Decimator">
- <img class="imported" src="/img/skins/tec-9/deciminator.webp" alt="Tec-9 | Decimator" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Decimator</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Rebel" weapon="tec-9" tabindex="0" role="button" aria-label="Tec-9 | Rebel">
- <img class="imported" src="/img/skins/tec-9/rebel.webp" alt="Tec-9 | Rebel" draggable="false" loading="lazy">
- <div class="skin-desc-name">Tec-9 | Rebel</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Pistols" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="tec-9-sultan" data-rarity="blue" style="--grade:#4b69ff" weapon="tec-9" skin-id="Sultan">
+      <div class="kc-art"><img alt="Tec-9 | Sultan" src="/img/skins/tec-9/sultan.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Sultan" href="/topic/skin/tec-9-sultan.html"><strong>Sultan</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sultan"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-blue-blast" data-rarity="white" style="--grade:#b0c3d9" weapon="tec-9" skin-id="Blue Blast">
+      <div class="kc-art"><img alt="Tec-9 | Blue Blast" src="/img/skins/tec-9/blue-blast.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Blue Blast" href="/topic/skin/tec-9-blue-blast.html"><strong>Blue Blast</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Blast"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-remote-control" data-rarity="pink" style="--grade:#d32ce6" weapon="tec-9" skin-id="Remote Control">
+      <div class="kc-art"><img alt="Tec-9 | Remote Control" src="/img/skins/tec-9/remote-control.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Remote Control" href="/topic/skin/tec-9-remote-control.html"><strong>Remote Control</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Remote Control"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-blue-titanium" data-rarity="blue" style="--grade:#4b69ff" weapon="tec-9" skin-id="Blue Titanium">
+      <div class="kc-art"><img alt="Tec-9 | Blue Titanium" src="/img/skins/tec-9/blue-titanium.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Blue Titanium" href="/topic/skin/tec-9-blue-titanium.html"><strong>Blue Titanium</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Titanium"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-titanium-bit" data-rarity="purple" style="--grade:#8847ff" weapon="tec-9" skin-id="Titanium Bit">
+      <div class="kc-art"><img alt="Tec-9 | Titanium Bit" src="/img/skins/tec-9/titanium-bit.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Titanium Bit" href="/topic/skin/tec-9-titanium-bit.html"><strong>Titanium Bit</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Titanium Bit"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-ice-cap" data-rarity="blue" style="--grade:#4b69ff" weapon="tec-9" skin-id="Ice Cap">
+      <div class="kc-art"><img alt="Tec-9 | Ice Cap" src="/img/skins/tec-9/ice-cap.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Ice Cap" href="/topic/skin/tec-9-ice-cap.html"><strong>Ice Cap</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ice Cap"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-cracked-opal" data-rarity="blue" style="--grade:#4b69ff" weapon="tec-9" skin-id="Cracked Opal">
+      <div class="kc-art"><img alt="Tec-9 | Cracked Opal" src="/img/skins/tec-9/cracked-opal.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Cracked Opal" href="/topic/skin/tec-9-cracked-opal.html"><strong>Cracked Opal</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cracked Opal"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-re-entry" data-rarity="purple" style="--grade:#8847ff" weapon="tec-9" skin-id="Re-Entry">
+      <div class="kc-art"><img alt="Tec-9 | Re-Entry" src="/img/skins/tec-9/re-entry.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Re-Entry" href="/topic/skin/tec-9-re-entry.html"><strong>Re-Entry</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Re-Entry"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-decimator" data-rarity="pink" style="--grade:#d32ce6" weapon="tec-9" skin-id="Decimator">
+      <div class="kc-art"><img alt="Tec-9 | Decimator" src="/img/skins/tec-9/deciminator.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Decimator" href="/topic/skin/tec-9-decimator.html"><strong>Decimator</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Decimator"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="tec-9-rebel" data-rarity="blue" style="--grade:#4b69ff" weapon="tec-9" skin-id="Rebel">
+      <div class="kc-art"><img alt="Tec-9 | Rebel" src="/img/skins/tec-9/rebel.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Tec-9 | Rebel" href="/topic/skin/tec-9-rebel.html"><strong>Rebel</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rebel"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

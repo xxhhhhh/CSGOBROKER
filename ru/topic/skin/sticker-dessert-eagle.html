@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-dessert-eagle">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-dessert-eagle">
     <meta name="description" content="Сравните цены на Наклейка | Десертный орёл и Sticker Slab в CS2. История цен, предложения площадок и похожие наклейки.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="e7c95ab1dfb9071fd768449049681bd5e7d22173">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-dessert-eagle">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-dessert-eagle">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="05181cb5365ad678b227cc0586dd683c97f298a1">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -272,65 +274,114 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Похожие наклейки</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Сортировка и отображение">
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Редкости</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Показать Редкость</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Показать Цены</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Цене</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/ru/topic/stickers/community-sticker-capsule-2018">Все наклейки ↗</a>
+  <div class="wc-options" role="group" aria-label="Отображение карточек">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                document.documentElement.classList.add("wc-pre-en");
+                bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+              }
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Сортировка"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Сортировка по редкости" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Редкость</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Сортировка по цене" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Цена</button></div>
+  <a class="rd-view-all" href="/ru/topic/stickers/community-sticker-capsule-2018">Все наклейки <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="Camper (Foil)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Camper (Foil)">
- <img class="imported" src="/img/skins/stickers/community-2018/camper-foil.png" alt="Sticker | Camper (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Camper (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Bullet Rain (Foil)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Bullet Rain (Foil)">
- <img class="imported" src="/img/skins/stickers/community-2018/bullet-rain-foil.png" alt="Sticker | Bullet Rain (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bullet Rain (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Devouring Flame (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Devouring Flame (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/devouring-flame-holo.png" alt="Sticker | Devouring Flame (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Devouring Flame (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Friendly Fire (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Friendly Fire (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/friendly-fire-holo.png" alt="Sticker | Friendly Fire (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Friendly Fire (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Small Arms (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Small Arms (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/small-arms-holo.png" alt="Sticker | Small Arms (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Small Arms (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Retake Expert (Holo)" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Retake Expert (Holo)">
- <img class="imported" src="/img/skins/stickers/community-2018/retake-expert-holo.png" alt="Sticker | Retake Expert (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Retake Expert (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Friendly Fire" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Friendly Fire">
- <img class="imported" src="/img/skins/stickers/community-2018/friendly-fire.png" alt="Sticker | Friendly Fire" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Friendly Fire</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Small Arms" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Small Arms">
- <img class="imported" src="/img/skins/stickers/community-2018/small-arms.png" alt="Sticker | Small Arms" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Small Arms</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Bullet Rain" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Bullet Rain">
- <img class="imported" src="/img/skins/stickers/community-2018/bullet-rain.png" alt="Sticker | Bullet Rain" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bullet Rain</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Devouring Flame" weapon="community-sticker-capsule-2018" tabindex="0" role="button" aria-label="Sticker | Devouring Flame">
- <img class="imported" src="/img/skins/stickers/community-2018/devouring-flame.png" alt="Sticker | Devouring Flame" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Devouring Flame</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-camper-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="community-sticker-capsule-2018" skin-id="Camper (Foil)">
+      <div class="kc-art"><img alt="Sticker | Camper (Foil)" src="/img/skins/stickers/community-2018/camper-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Camper (Foil)" title="Наклейка | Кемпинг (металлическая)" href="/ru/topic/skin/sticker-camper-foil.html"><strong>Кемпинг (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кемпинг (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bullet-rain-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="community-sticker-capsule-2018" skin-id="Bullet Rain (Foil)">
+      <div class="kc-art"><img alt="Sticker | Bullet Rain (Foil)" src="/img/skins/stickers/community-2018/bullet-rain-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Bullet Rain (Foil)" title="Наклейка | Дождь из пуль (металлическая)" href="/ru/topic/skin/sticker-bullet-rain-foil.html"><strong>Дождь из пуль (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дождь из пуль (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-devouring-flame-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Devouring Flame (Holo)">
+      <div class="kc-art"><img alt="Sticker | Devouring Flame (Holo)" src="/img/skins/stickers/community-2018/devouring-flame-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Devouring Flame (Holo)" title="Наклейка | Ненасытное пламя (голографическая)" href="/ru/topic/skin/sticker-devouring-flame-holo.html"><strong>Ненасытное пламя (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ненасытное пламя (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-friendly-fire-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Friendly Fire (Holo)">
+      <div class="kc-art"><img alt="Sticker | Friendly Fire (Holo)" src="/img/skins/stickers/community-2018/friendly-fire-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Friendly Fire (Holo)" title="Наклейка | Дружественный огонь (голографическая)" href="/ru/topic/skin/sticker-friendly-fire-holo.html"><strong>Дружественный огонь (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дружественный огонь (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-small-arms-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Small Arms (Holo)">
+      <div class="kc-art"><img alt="Sticker | Small Arms (Holo)" src="/img/skins/stickers/community-2018/small-arms-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Small Arms (Holo)" title="Наклейка | Убойные лапки (голографическая)" href="/ru/topic/skin/sticker-small-arms-holo.html"><strong>Убойные лапки (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Убойные лапки (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-retake-expert-holo" data-rarity="purple" style="--grade:#8847ff" weapon="community-sticker-capsule-2018" skin-id="Retake Expert (Holo)">
+      <div class="kc-art"><img alt="Sticker | Retake Expert (Holo)" src="/img/skins/stickers/community-2018/retake-expert-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Retake Expert (Holo)" title="Наклейка | Мастер перегруппировки (голографическая)" href="/ru/topic/skin/sticker-retake-expert-holo.html"><strong>Мастер перегруппировки (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мастер перегруппировки (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-friendly-fire" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Friendly Fire">
+      <div class="kc-art"><img alt="Sticker | Friendly Fire" src="/img/skins/stickers/community-2018/friendly-fire.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Friendly Fire" title="Наклейка | Дружественный огонь" href="/ru/topic/skin/sticker-friendly-fire.html"><strong>Дружественный огонь</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дружественный огонь"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-small-arms" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Small Arms">
+      <div class="kc-art"><img alt="Sticker | Small Arms" src="/img/skins/stickers/community-2018/small-arms.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Small Arms" title="Наклейка | Убойные лапки" href="/ru/topic/skin/sticker-small-arms.html"><strong>Убойные лапки</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Убойные лапки"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bullet-rain" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Bullet Rain">
+      <div class="kc-art"><img alt="Sticker | Bullet Rain" src="/img/skins/stickers/community-2018/bullet-rain.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Bullet Rain" title="Наклейка | Дождь из пуль" href="/ru/topic/skin/sticker-bullet-rain.html"><strong>Дождь из пуль</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дождь из пуль"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-devouring-flame" data-rarity="blue" style="--grade:#4b69ff" weapon="community-sticker-capsule-2018" skin-id="Devouring Flame">
+      <div class="kc-art"><img alt="Sticker | Devouring Flame" src="/img/skins/stickers/community-2018/devouring-flame.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Devouring Flame" title="Наклейка | Ненасытное пламя" href="/ru/topic/skin/sticker-devouring-flame.html"><strong>Ненасытное пламя</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ненасытное пламя"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

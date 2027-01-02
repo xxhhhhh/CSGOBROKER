@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/glock-18-candy-apple">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/glock-18-candy-apple">
     <meta name="description" content="Compare Glock-18 | Candy Apple prices in CS2 by wear and marketplace. Explore price history, the float range, sticker crafts and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="2239df06ad559af0e1a9b03b3d27d0b6755aaede">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/glock-18-candy-apple">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/glock-18-candy-apple">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="fd5cfc853ab11379d9ebbf2c6f909f3636ee4c82">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -318,65 +320,109 @@
 <button type="button" class="preview-craft-unit"><img src="/img/skins/topics/stickers-crafts/glock-18-candy-apple-fluxo-edition/preview_2.png" alt="Glock-18 | Candy Apple Fluxo edition · 2 / 3" loading="lazy" draggable="false"></button>
 <button type="button" class="preview-craft-unit"><img src="/img/skins/topics/stickers-crafts/glock-18-candy-apple-fluxo-edition/preview_3.png" alt="Glock-18 | Candy Apple Fluxo edition · 3 / 3" loading="lazy" draggable="false"></button></div></article>
 </section>
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/glock-18">All Glock-18 skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/glock-18">All Glock-18 skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin red" skin-id="Ghost Protocol" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Ghost Protocol">
- <img class="imported" src="/img/skins/glock-18/ghost-protocol.webp" alt="Glock-18 | Ghost Protocol" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Ghost Protocol</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Water Elemental" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Water Elemental">
- <img class="imported" src="/img/skins/glock-18/water-elemental.webp" alt="Glock-18 | Water Elemental" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Water Elemental</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Teal Graf" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Teal Graf">
- <img class="imported" src="/img/skins/glock-18/teal-graf.webp" alt="Glock-18 | Teal Graf" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Teal Graf</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Coral Bloom" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Coral Bloom">
- <img class="imported" src="/img/skins/glock-18/coral-bloom.webp" alt="Glock-18 | Coral Bloom" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Coral Bloom</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Vogue" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Vogue">
- <img class="imported" src="/img/skins/glock-18/vogue.webp" alt="Glock-18 | Vogue" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Vogue</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Mirror Mosaic" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Mirror Mosaic">
- <img class="imported" src="/img/skins/glock-18/mirror-mosaic.webp" alt="Glock-18 | Mirror Mosaic" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Mirror Mosaic</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Sand Dune" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Sand Dune">
- <img class="imported" src="/img/skins/glock-18/sand-dune.webp" alt="Glock-18 | Sand Dune" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Sand Dune</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Sacrifice" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Sacrifice">
- <img class="imported" src="/img/skins/glock-18/sacrifice.webp" alt="Glock-18 | Sacrifice" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Sacrifice</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Warhawk" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Warhawk">
- <img class="imported" src="/img/skins/glock-18/warhawk.webp" alt="Glock-18 | Warhawk" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Warhawk</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Umbral Rabbit" weapon="glock-18" tabindex="0" role="button" aria-label="Glock-18 | Umbral Rabbit">
- <img class="imported" src="/img/skins/glock-18/umbral-rabbit.webp" alt="Glock-18 | Umbral Rabbit" draggable="false" loading="lazy">
- <div class="skin-desc-name">Glock-18 | Umbral Rabbit</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Pistols" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="glock-18-ghost-protocol" data-rarity="red" style="--grade:#eb4b4b" weapon="glock-18" skin-id="Ghost Protocol">
+      <div class="kc-art"><img alt="Glock-18 | Ghost Protocol" src="/img/skins/glock-18/ghost-protocol.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Ghost Protocol" href="/topic/skin/glock-18-ghost-protocol.html"><strong>Ghost Protocol</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ghost Protocol"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-water-elemental" data-rarity="pink" style="--grade:#d32ce6" weapon="glock-18" skin-id="Water Elemental">
+      <div class="kc-art"><img alt="Glock-18 | Water Elemental" src="/img/skins/glock-18/water-elemental.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Water Elemental" href="/topic/skin/glock-18-water-elemental.html"><strong>Water Elemental</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Water Elemental"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-teal-graf" data-rarity="blue" style="--grade:#4b69ff" weapon="glock-18" skin-id="Teal Graf">
+      <div class="kc-art"><img alt="Glock-18 | Teal Graf" src="/img/skins/glock-18/teal-graf.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Teal Graf" href="/topic/skin/glock-18-teal-graf.html"><strong>Teal Graf</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Teal Graf"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-coral-bloom" data-rarity="blue" style="--grade:#4b69ff" weapon="glock-18" skin-id="Coral Bloom">
+      <div class="kc-art"><img alt="Glock-18 | Coral Bloom" src="/img/skins/glock-18/coral-bloom.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Coral Bloom" href="/topic/skin/glock-18-coral-bloom.html"><strong>Coral Bloom</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Coral Bloom"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-vogue" data-rarity="pink" style="--grade:#d32ce6" weapon="glock-18" skin-id="Vogue">
+      <div class="kc-art"><img alt="Glock-18 | Vogue" src="/img/skins/glock-18/vogue.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Vogue" href="/topic/skin/glock-18-vogue.html"><strong>Vogue</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vogue"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-mirror-mosaic" data-rarity="pink" style="--grade:#d32ce6" weapon="glock-18" skin-id="Mirror Mosaic">
+      <div class="kc-art"><img alt="Glock-18 | Mirror Mosaic" src="/img/skins/glock-18/mirror-mosaic.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Mirror Mosaic" href="/topic/skin/glock-18-mirror-mosaic.html"><strong>Mirror Mosaic</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mirror Mosaic"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-sand-dune" data-rarity="lblue" style="--grade:#5e98d9" weapon="glock-18" skin-id="Sand Dune">
+      <div class="kc-art"><img alt="Glock-18 | Sand Dune" src="/img/skins/glock-18/sand-dune.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Sand Dune" href="/topic/skin/glock-18-sand-dune.html"><strong>Sand Dune</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sand Dune"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-sacrifice" data-rarity="blue" style="--grade:#4b69ff" weapon="glock-18" skin-id="Sacrifice">
+      <div class="kc-art"><img alt="Glock-18 | Sacrifice" src="/img/skins/glock-18/sacrifice.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Sacrifice" href="/topic/skin/glock-18-sacrifice.html"><strong>Sacrifice</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sacrifice"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-warhawk" data-rarity="blue" style="--grade:#4b69ff" weapon="glock-18" skin-id="Warhawk">
+      <div class="kc-art"><img alt="Glock-18 | Warhawk" src="/img/skins/glock-18/warhawk.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Warhawk" href="/topic/skin/glock-18-warhawk.html"><strong>Warhawk</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Warhawk"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="glock-18-umbral-rabbit" data-rarity="purple" style="--grade:#8847ff" weapon="glock-18" skin-id="Umbral Rabbit">
+      <div class="kc-art"><img alt="Glock-18 | Umbral Rabbit" src="/img/skins/glock-18/umbral-rabbit.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Glock-18 | Umbral Rabbit" href="/topic/skin/glock-18-umbral-rabbit.html"><strong>Umbral Rabbit</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Umbral Rabbit"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

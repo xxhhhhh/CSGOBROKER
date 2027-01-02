@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/agent-medium-rare-crasswater-guerrilla-warfare">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/agent-medium-rare-crasswater-guerrilla-warfare">
     <meta name="description" content="Compare CS2 agent prices for 'Medium Rare' Crasswater | Guerrilla Warfare. View price history, marketplace offers and related agents.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="7189af26467198f8e86c76af920e01135d65c915">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/agent-medium-rare-crasswater-guerrilla-warfare">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/agent-medium-rare-crasswater-guerrilla-warfare">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="341b454d7064288b406d3266c32253fec0a13003">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -274,53 +276,88 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Former Navy SEAL Capt. Crasswater was taken prisoner by the Guerrilla Warfare (GW) while serving in the Middle East during the 1990's. After a botched rescue attempt by ST6 and subsequent military cover-up, the US Navy declared Crasswater deceased. Over the years of his imprisonment, his patriotism and 'no man left behind' mantra eroded into bitter hatred for all things USA. Newly armed with a severe case of Stockholm Syndrome, Crasswater joined the Trappers of the GW. After a series of 'trust building' attacks on western embassies, Crasswater became GW's most valuable asset—bringing military discipline and organization to an otherwise chaotic gang of rebel fighters. In recent years Crasswater has grown new GW cells at undisclosed locations across Central America. <br><i>Just one more forget-me-not.</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Other agents</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/agents">All agents ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/agents">All agents <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin red" skin-id="Crasswater The Forgotten" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Crasswater The Forgotten | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/crasswater-the-forgotten.webp" alt="Crasswater The Forgotten | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Crasswater The Forgotten | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Trapper" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Trapper | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/trapper.webp" alt="Trapper | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Trapper | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Col. Mangos Dabisi" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Col. Mangos Dabisi | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/col-mangos-dabisi.webp" alt="Col. Mangos Dabisi | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Col. Mangos Dabisi | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Vypa Sista of the Revolution" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Vypa Sista of the Revolution | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/vypa-sista-of-the-revolution.webp" alt="Vypa Sista of the Revolution | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Vypa Sista of the Revolution | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Arno The Overgrown" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Arno The Overgrown | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/arno-the-overgrown.webp" alt="Arno The Overgrown | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Arno The Overgrown | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Trapper Aggressor" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Trapper Aggressor | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/trapper-aggressor.webp" alt="Trapper Aggressor | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Trapper Aggressor | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Elite Trapper Solman" weapon="agents-guerrilla-warfare" tabindex="0" role="button" aria-label="Elite Trapper Solman | Guerrilla Warfare">
- <img class="imported" src="/img/skins/agents/guerrilla-warfare/elite-trapper-solman.webp" alt="Elite Trapper Solman | Guerrilla Warfare" draggable="false" loading="lazy">
- <div class="skin-desc-name">Elite Trapper Solman | Guerrilla Warfare</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="agent" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="agent-crasswater-the-forgotten-guerrilla-warfare" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-guerrilla-warfare" skin-id="Crasswater The Forgotten">
+      <div class="kc-art"><img alt="Crasswater The Forgotten | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/crasswater-the-forgotten.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Crasswater The Forgotten | Guerrilla Warfare" href="/topic/skin/agent-crasswater-the-forgotten-guerrilla-warfare.html"><strong>Crasswater The Forgotten</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Master" aria-label="Master"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Crasswater The Forgotten"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="agent-trapper-guerrilla-warfare" data-rarity="purple" style="--grade:#8847ff" weapon="agents-guerrilla-warfare" skin-id="Trapper">
+      <div class="kc-art"><img alt="Trapper | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/trapper.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Trapper | Guerrilla Warfare" href="/topic/skin/agent-trapper-guerrilla-warfare.html"><strong>Trapper</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exceptional" aria-label="Exceptional"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Trapper"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="agent-col-mangos-dabisi-guerrilla-warfare" data-rarity="purple" style="--grade:#8847ff" weapon="agents-guerrilla-warfare" skin-id="Col. Mangos Dabisi">
+      <div class="kc-art"><img alt="Col. Mangos Dabisi | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/col-mangos-dabisi.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Col. Mangos Dabisi | Guerrilla Warfare" href="/topic/skin/agent-col-mangos-dabisi-guerrilla-warfare.html"><strong>Col. Mangos Dabisi</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exceptional" aria-label="Exceptional"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Col. Mangos Dabisi"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="agent-vypa-sista-of-the-revolution-guerrilla-warfare" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-guerrilla-warfare" skin-id="Vypa Sista of the Revolution">
+      <div class="kc-art"><img alt="Vypa Sista of the Revolution | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/vypa-sista-of-the-revolution.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Vypa Sista of the Revolution | Guerrilla Warfare" href="/topic/skin/agent-vypa-sista-of-the-revolution-guerrilla-warfare.html"><strong>Vypa Sista of the Revolution</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Master" aria-label="Master"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vypa Sista of the Revolution"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="agent-arno-the-overgrown-guerrilla-warfare" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-guerrilla-warfare" skin-id="Arno The Overgrown">
+      <div class="kc-art"><img alt="Arno The Overgrown | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/arno-the-overgrown.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Arno The Overgrown | Guerrilla Warfare" href="/topic/skin/agent-arno-the-overgrown-guerrilla-warfare.html"><strong>Arno The Overgrown</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Superior" aria-label="Superior"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Arno The Overgrown"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="agent-trapper-aggressor-guerrilla-warfare" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-guerrilla-warfare" skin-id="Trapper Aggressor">
+      <div class="kc-art"><img alt="Trapper Aggressor | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/trapper-aggressor.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Trapper Aggressor | Guerrilla Warfare" href="/topic/skin/agent-trapper-aggressor-guerrilla-warfare.html"><strong>Trapper Aggressor</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Distinguished" aria-label="Distinguished"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Trapper Aggressor"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="agent-elite-trapper-solman-guerrilla-warfare" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-guerrilla-warfare" skin-id="Elite Trapper Solman">
+      <div class="kc-art"><img alt="Elite Trapper Solman | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/elite-trapper-solman.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Elite Trapper Solman | Guerrilla Warfare" href="/topic/skin/agent-elite-trapper-solman-guerrilla-warfare.html"><strong>Elite Trapper Solman</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Superior" aria-label="Superior"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Elite Trapper Solman"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

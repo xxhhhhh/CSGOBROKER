@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/p90-aeolian-light">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/p90-aeolian-light">
     <meta name="description" content="Compare P90 | Aeolian Light prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="5b36b4cdc88e6168412c6c516e75a3bb4323df96">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/p90-aeolian-light">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/p90-aeolian-light">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="8b39719b9ea361fc3947e0bb6415cd306f3b2e0b">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Easily recognizable for its unique bullpup design, the P90 is a great weapon to shoot on the move due to its high-capacity magazine and low recoil. A grayscale, abstract knot pattern has been applied.<br><i>Let the wind carry you</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/p90">All P90 skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/p90">All P90 skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin blue" skin-id="Freight" weapon="p90" tabindex="0" role="button" aria-label="P90 | Freight">
- <img class="imported" src="/img/skins/p90/freight.webp" alt="P90 | Freight" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Freight</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Sand Spray" weapon="p90" tabindex="0" role="button" aria-label="P90 | Sand Spray">
- <img class="imported" src="/img/skins/p90/sand-spray.webp" alt="P90 | Sand Spray" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Sand Spray</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Nostalgia" weapon="p90" tabindex="0" role="button" aria-label="P90 | Nostalgia">
- <img class="imported" src="/img/skins/p90/nostalgia.webp" alt="P90 | Nostalgia" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Nostalgia</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Straight Dimes" weapon="p90" tabindex="0" role="button" aria-label="P90 | Straight Dimes">
- <img class="imported" src="/img/skins/p90/straight-dimes.webp" alt="P90 | Straight Dimes" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Straight Dimes</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Glacier Mesh" weapon="p90" tabindex="0" role="button" aria-label="P90 | Glacier Mesh">
- <img class="imported" src="/img/skins/p90/glacier-mesh.webp" alt="P90 | Glacier Mesh" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Glacier Mesh</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Death Grip" weapon="p90" tabindex="0" role="button" aria-label="P90 | Death Grip">
- <img class="imported" src="/img/skins/p90/death-grip.webp" alt="P90 | Death Grip" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Death Grip</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Randy Rush" weapon="p90" tabindex="0" role="button" aria-label="P90 | Randy Rush">
- <img class="imported" src="/img/skins/p90/randy-rush.webp" alt="P90 | Randy Rush" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Randy Rush</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Schematic" weapon="p90" tabindex="0" role="button" aria-label="P90 | Schematic">
- <img class="imported" src="/img/skins/p90/schematic.webp" alt="P90 | Schematic" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Schematic</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Ash Wood" weapon="p90" tabindex="0" role="button" aria-label="P90 | Ash Wood">
- <img class="imported" src="/img/skins/p90/ash-wood.webp" alt="P90 | Ash Wood" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Ash Wood</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Elite Build" weapon="p90" tabindex="0" role="button" aria-label="P90 | Elite Build">
- <img class="imported" src="/img/skins/p90/elite-build.webp" alt="P90 | Elite Build" draggable="false" loading="lazy">
- <div class="skin-desc-name">P90 | Elite Build</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="SMGs" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="p90-freight" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Freight">
+      <div class="kc-art"><img alt="P90 | Freight" src="/img/skins/p90/freight.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Freight" href="/topic/skin/p90-freight.html"><strong>Freight</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Freight"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-sand-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Sand Spray">
+      <div class="kc-art"><img alt="P90 | Sand Spray" src="/img/skins/p90/sand-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Sand Spray" href="/topic/skin/p90-sand-spray.html"><strong>Sand Spray</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sand Spray"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-nostalgia" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Nostalgia">
+      <div class="kc-art"><img alt="P90 | Nostalgia" src="/img/skins/p90/nostalgia.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Nostalgia" href="/topic/skin/p90-nostalgia.html"><strong>Nostalgia</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Nostalgia"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-straight-dimes" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Straight Dimes">
+      <div class="kc-art"><img alt="P90 | Straight Dimes" src="/img/skins/p90/straight-dimes.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Straight Dimes" href="/topic/skin/p90-straight-dimes.html"><strong>Straight Dimes</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Straight Dimes"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-glacier-mesh" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Glacier Mesh">
+      <div class="kc-art"><img alt="P90 | Glacier Mesh" src="/img/skins/p90/glacier-mesh.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Glacier Mesh" href="/topic/skin/p90-glacier-mesh.html"><strong>Glacier Mesh</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Glacier Mesh"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-death-grip" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Death Grip">
+      <div class="kc-art"><img alt="P90 | Death Grip" src="/img/skins/p90/death-grip.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Death Grip" href="/topic/skin/p90-death-grip.html"><strong>Death Grip</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Death Grip"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-randy-rush" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Randy Rush">
+      <div class="kc-art"><img alt="P90 | Randy Rush" src="/img/skins/p90/randy-rush.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Randy Rush" href="/topic/skin/p90-randy-rush.html"><strong>Randy Rush</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Randy Rush"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-schematic" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Schematic">
+      <div class="kc-art"><img alt="P90 | Schematic" src="/img/skins/p90/schematic.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Schematic" href="/topic/skin/p90-schematic.html"><strong>Schematic</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Schematic"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-ash-wood" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Ash Wood">
+      <div class="kc-art"><img alt="P90 | Ash Wood" src="/img/skins/p90/ash-wood.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Ash Wood" href="/topic/skin/p90-ash-wood.html"><strong>Ash Wood</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ash Wood"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p90-elite-build" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Elite Build">
+      <div class="kc-art"><img alt="P90 | Elite Build" src="/img/skins/p90/elite-build.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P90 | Elite Build" href="/topic/skin/p90-elite-build.html"><strong>Elite Build</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Elite Build"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

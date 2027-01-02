@@ -5,10 +5,13 @@ import { capsuleCatalog, capsuleDescription } from './capsule-pages.mjs';
 // Run from the repository root: node code-parts/topics/skins-data/pages/build-skin-pages.mjs [slug or weapon] [--doppler-only]
 import fs from 'node:fs';
 import { populateSkinOwners } from './skin-owner-names.mjs';
+import catalogUI from '../../weapon-catalog.cjs';
+import icon from '../../wiki-icons.cjs';
 import navigation from './skin-navigation.cjs';
 import meta from '../../../offline-scripts/meta-and-sitemap.js';
 import schema from '../../../offline-scripts/schema-inject.js';
 import { fileURLToPath } from 'node:url';
+const {catalogCards, catalogOptions} = catalogUI;
 const here = fileURLToPath(new URL('.', import.meta.url));
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r/g, '');
 const json = (file) => JSON.parse(read(file));
@@ -166,11 +169,7 @@ const translations = {
   'Float выбранного состояния': 'Float range for selected wear',
   Описание: 'Description',
   'Похожие скины': 'Similar skins',
-  'Сортировка и отображение': 'Sort and display',
-  'Сорт по Редкости': 'Sort by rarity',
-  'Показать Редкость': 'Show rarity',
-  'Показать Цены': 'Show prices',
-  'Сорт по Цене': 'Sort by price',
+  'Сортировка': 'Sort',
   'Все скины {{GUN}}': 'All {{GUN}} skins',
 };
 const wears = [
@@ -206,6 +205,56 @@ const palette = {
   silver: 'Серебряный',
   cyan: 'Голубой',
 };
+
+// Resolve recommendations from the complete manifest, even on a single-page build.
+// Imported aliases (e.g. tournament presets) share the canonical sticker URL.
+const bySlug = new Map(allPages.map(p => [p.slug, p]));
+const byItem = new Map(allPages.map(p => [p.weapon + '/' + p.id, p]));
+const categories = new Map();
+for (const group of json(base + 'topics-nav-items.json'))
+  for (const item of group.items || []) categories.set(item.link.split('/').pop(), group.name);
+
+const accessoryGrades = {
+  agent: {blue:['Особый','Distinguished'],purple:['Исключительный','Exceptional'],pink:['Превосходный','Superior'],red:['Мастер','Master']},
+  charm: {blue:['Высшего класса','High Grade'],purple:['Примечательный','Remarkable'],pink:['Экзотический','Exotic'],red:['Экстраординарный','Extraordinary']},
+  sticker: {blue:['Высшего класса','High Grade'],purple:['Примечательная','Remarkable'],pink:['Экзотическая','Exotic'],red:['Экстраординарная','Extraordinary']},
+};
+
+function captionForCard(page, lang) {
+  const name = page[lang].name;
+  if (page.id === 'Vanilla') return lang === 'ru' ? 'Ванилла' : 'Vanilla';
+  const parts = name.split(' | ');
+  if (page.kind === 'agent') return parts[0];
+  if (page.kind === 'case' || page.kind === 'capsule') return name;
+  return parts[1] || name;
+}
+
+function relatedCards(page, catalog, lang, container) {
+  const {weapon, kind} = page;
+  const ru = lang === 'ru';
+  const labels = Object.fromEntries(Object.entries(accessoryGrades[kind] || {})
+    .map(([grade, pair]) => [grade, pair[ru ? 0 : 1]]));
+  const rows = similarSkins(catalog, page.id, kind === 'capsule').map(({id, item}) => {
+    const target = byItem.get(weapon + '/' + id) || bySlug.get(imported.aliases[weapon]?.[id]);
+    const market = target?.en.name || item.name;
+    return {
+      id, market, image: item.image, grade: item.class, slug: target?.slug || 'pending-' + id,
+      name: target ? captionForCard(target, lang) : id,
+      en: target ? captionForCard(target, 'en') : id,
+      title: target?.[lang].name || market,
+    };
+  });
+  // Prices come from the same live file as the offers and the history chart.
+  return catalogCards(rows, {ru, weapon, esc, labels, pages: bySlug, similar: true, container});
+}
+
+function sortButtons(ru, container) {
+  const label = ru ? 'Сортировка по ' : 'Sort by ';
+  const button = (key, text, field) =>
+    `<button type="button" class="rd-order" id="${key}-Filter" aria-label="${label + field}" aria-pressed="false">${icon("sort",15)}${text}</button>`;
+  return (container ? '' : button('Quality', ru ? 'Редкость' : 'Rarity', ru ? 'редкости' : 'rarity')) +
+    button('Price', ru ? 'Цена' : 'Price', ru ? 'цене' : 'price');
+}
 
 function similarSkins(catalog, current, isCapsule, limit = 10) {
   const colors = (item) => new Set((item.color || []).map((c) => c.trim().toLowerCase()).filter(Boolean));
@@ -317,7 +366,7 @@ function skinHead(lang, title, desc, alt, image) {
       if(!Object.hasOwn(tags,key))return tag;
       return tag.replace(/content="[^"]*"/,()=>`content="${tags[key]}"`);
     }).trimEnd();
-  return head+'\n</head>\n<body class="rd-page">\n'+fallback;
+  return head+'\n    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">\n    <script defer src="/code-parts/topics/item-catalog.js"></script>\n</head>\n<body class="rd-page">\n'+fallback;
 }
 
 const origins = new Map();
@@ -427,17 +476,8 @@ function build(page, lang, catalog, shell) {
   const fallback=sticker?'items-type/sticker-capsules':agent?'items/agents':'items';
   const section=isCapsule?[page.section]:isCase?['cases/'+page.slug]:charm?['charms/'+page.weapon]:sticker?['stickers/'+page.weapon,'tournament-stickers/'+page.weapon]:agent?['items/agents']:['items/'+page.weapon];
   const target=prefix+'/topic/'+(section.find(x=>exists(prefix+'/topic/'+x+'.html'))||fallback);
-  const similar = similarSkins(catalog, page.id, isCapsule)
-    .map(
-      ({
-        id,
-        item: s,
-      }) => `<div class="skin ${s.class}" skin-id="${esc(id)}" weapon="${page.weapon}" tabindex="0" role="button" aria-label="${esc(s.name)}">
- <img class="imported" src="${s.image}" alt="${esc(s.name)}" draggable="false" loading="lazy">
- <div class="skin-desc-name">${esc(s.name)}</div><div class="skin-price-info"></div>
-</div>`,
-    )
-    .join('\n');
+  const container = isCase || isCapsule;
+  const similar = relatedCards(page, catalog, lang, container);
   const fields = {
     GRADIENT: [
       '#151515 0 ' + low + '%',
@@ -476,7 +516,12 @@ function build(page, lang, catalog, shell) {
       )
       .join('\n'),
     CRAFTS: craftSection(list, ru, loc.name, gun),
-    SIMILAR: similar,
+    OPTIONS: catalogOptions(ru, false, container).trim().replace(/ +\n/g, "\n"),
+    SORT: sortButtons(ru, container),
+    OPEN: icon('open', 14),
+    EXPAND: icon('expand').replace('<svg ', '<symbol id="rd-expand" ').replace('</svg>', '</symbol>'),
+    GROUP: esc(categories.get(page.weapon) || page.kind || 'skin'),
+    SIMILAR: similar && '  ' + similar,
   };
   const family = dopplerFamily(page);
   if (family) {
@@ -532,11 +577,10 @@ function build(page, lang, catalog, shell) {
   }
   if(agent || charm){
     fields.CASE = '<a class="rd-link" href="'+target+'.html"><img src="/img/icons/gamemodes/agents.webp" alt=""><span>'+(ru?"Все Агенты":"All Agents")+'</span></a>';
-    fields.RARITY=({blue:['Особый','Distinguished'],purple:['Исключительный','Exceptional'],pink:['Превосходный','Superior'],red:['Мастер','Master']})[item.class][ru?0:1];
+    fields.RARITY = accessoryGrades[page.kind][item.class][ru ? 0 : 1];
     if(charm){
       const set=charmSets.get(page.weapon);
       fields.CASE='<a class="rd-link" href="'+target+'.html"><img src="'+set.img+'" alt=""><span>'+esc(set.title)+'<small>'+(ru?'Коллекция брелоков':'Charm Collection')+'</small></span></a>';
-      fields.RARITY=({blue:['Высшего класса','High Grade'],purple:['Примечательный','Remarkable'],pink:['Экзотический','Exotic'],red:['Экстраординарный','Extraordinary']})[item.class][ru?0:1];
     }
     markup=markup.replace('data-weapon="{{WEAPON}}"',charm?'data-weapon="charms" data-charm="1"':'data-weapon="agents" data-agent="1"')
       .replace('Похожие скины',charm?(ru?'Другие брелоки':'Other charms'):(ru?'Другие агенты':'Other agents'))
@@ -555,7 +599,7 @@ function build(page, lang, catalog, shell) {
       const inside=image+'<span>'+esc(info.title)+(label?'<small>'+label+'</small>':'')+'</span>';
       return active?'<a class="rd-link" href="'+href+'">'+inside+'</a>':'<div class="rd-link rd-source-info">'+inside+'</div>';
     }).join('');
-    fields.RARITY=({blue:['Высшего класса','High Grade'],purple:['Примечательная','Remarkable'],pink:['Экзотическая','Exotic'],red:['Экстраординарная','Extraordinary']})[item.class][ru?0:1];
+    fields.RARITY = accessoryGrades[page.kind][item.class][ru ? 0 : 1];
 
 
     fields.OWNERS = [page.en.name,page.en.slabName].map(n =>

@@ -20352,9 +20352,10 @@ a[href*="/?aff="][target="_blank"] {
 
 /* Skin detail pages: /topic/skin/ */
 .rd-page .rd-box {
+  --rd-inset: 21px;
   background: var(--darkgray);
   border-radius: var(--main-border);
-  padding: 21px;
+  padding: var(--rd-inset);
   min-width: 0;
   font:
     500 15px TTNormsPro,
@@ -20946,7 +20947,7 @@ a[href*="/?aff="][target="_blank"] {
     grid-template-columns: 100%;
   }
   .rd-page .rd-box {
-    padding: 14px;
+    --rd-inset: 14px;
   }
   .rd-page .rd-box h2 {
     font-size: 15px;
@@ -21001,10 +21002,6 @@ a[href*="/?aff="][target="_blank"] {
 }
 .rd-page .chart {
   touch-action: pan-y;
-}
-.rd-page [data-case] #rd-similar :is(#Quality-Filter, #Rarity-Toggle),
-.rd-page [data-case] #rd-similar .skin::after {
-  display: none;
 }
 .sitepage.skins .rd-name {
   display: flex;
@@ -21151,9 +21148,6 @@ a[href*="/?aff="][target="_blank"] {
 .sitepage.skins .rd-facts .rd-line {
   padding: 1px 5px;
   font-size: 13px;
-}
-#rd-similar .rd-all:hover {
-  background: #1d1d1d;
 }
 @media (max-width: 1280px) {
   .rd-page .sitepage.skins .topicpage {
@@ -21464,206 +21458,113 @@ a[href*="/?aff="][target="_blank"] {
   display: none;
 }
 
+/* Reuse the catalog cards inside a skin detail page. Only the title is inset. */
 #rd-similar {
-  background: unset;
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  box-sizing: border-box;
-  padding: unset;
-}
-#rd-similar .rd-similar-heading {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  isolation: isolate;
-}
-#rd-similar .rd-all {
-  margin-left: auto;
-}
-#rd-similar .rd-sort-label {
-  display: none;
-}
-@container (min-width:950px) {
-  #rd-similar .rd-similar-tools .navigation-weapon-sort {
-    width: max-content;
-    gap: 6px;
-    padding: 0 10px;
-  }
-  #rd-similar .rd-sort-label {
-    display: inline;
-    white-space: nowrap;
-    font-size: 12px;
-    line-height: 1.2;
-    color: var(--text-darkgray);
-    transition: color 0.15s;
-  }
-  #rd-similar .navigation-weapon-sort:is(.enabled) .rd-sort-label {
-    color: var(--text-lightgray);
-  }
-  #rd-similar .navigation-weapon-sort:is(:hover, :focus-visible) .rd-sort-label {
-    color: var(--white);
-  }
-}
-#rd-similar .rd-similar-tools {
-  display: flex;
-  flex-grow: 1;
-  align-items: stretch;
-  gap: 10px;
-  padding: 0 0 6px;
-}
-#rd-similar .navigation-weapon-sort {
-  flex-grow: 1;
-  width: 50px;
-  height: auto;
-  min-height: 34px;
   padding: 0;
   background: transparent;
-  isolation: isolate;
-  background: var(--darkgray);
+  width: 100%;
+  margin: 0;
+  scroll-margin-top: 100px;
 }
-#rd-similar .navigation-weapon-sort::before,
-#rd-similar .navigation-weapon-sort::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: skewX(20deg);
-  border-radius: 5px;
-  background: inherit;
-  z-index: -1;
-  transition: background 0.15s;
-  width: 25px;
-  left: -2px;
-}
-#rd-similar .navigation-weapon-sort::after {
-  left: unset;
-  right: -2px;
-  transform: skewX(-20deg);
-}
-#rd-similar .navigation-weapon-sort:nth-child(2n)::before {
-  transform: skewX(-20deg);
-  left: -2px;
-}
-
-#rd-similar .navigation-weapon-sort:nth-child(2n):after {
-  transform: skewX(20deg);
-  right: -2px;
-  left: unset;
-}
-
-#rd-similar .navigation-weapon-sort:hover,
-#rd-similar .navigation-weapon-sort.enabled {
-  filter: unset;
-  transform: unset;
-}
-@container (max-width:620px) {
-  #rd-similar .rd-similar-heading {
-    flex-wrap: wrap;
-    gap: 8px 0;
-  }
-  #rd-similar .rd-similar-tools {
-    order: 3;
-    flex-basis: 100%;
-    padding: 0 8px 8px;
-  }
-  #rd-similar .rd-similar-heading :is(h2, .rd-all)::before,
-  #rd-similar .rd-similar-heading :is(h2, .rd-all)::after {
-    display: none;
-  }
-}
-#rd-similar h2 {
-  width: auto;
-  padding: 14px 21px 6px 21px;
-  background: var(--darkgray);
-  border-radius: var(--main-border) var(--main-border) 0 0;
-  position: relative;
-}
-
-#rd-similar .rd-all {
-  width: auto;
-  padding: 0 16px;
-  color: var(--text-lightgray);
-  background: var(--darkgray);
-  border-radius: 0 var(--main-border) 0 var(--main-border);
-  position: relative;
-  height: stretch;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 6px;
+#rd-similar[hidden] { display: none }
+#rd-similar .rd-bar, #rd-similar .rd-orders, #rd-similar .rd-view-all, #rd-similar .rd-order {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 7px;
 }
-
-#rd-similar h2::after,
-#rd-similar .rd-all::before {
-  content: '';
-  position: absolute;
-  width: 20px;
-  height: 100%;
-  background-color: inherit;
-  box-sizing: border-box;
-  transform: skewX(20deg);
-  z-index: -1;
-  right: -1px;
-  border-radius: 0 5px 0 0;
-  top: 0;
-}
-
-#rd-similar .rd-all::before {
-  right: unset;
-  left: -1px;
-  border-radius: 5px 0 0 0;
-  transform: skewX(20deg);
-}
-
-@container (max-width:400px) {
-  #rd-similar .rd-similar-heading {
-    padding: 10px 8px 4px;
-  }
-  #rd-similar h2 {
-    font-size: 16px;
-    padding: 6px;
-    margin: 0;
-  }
-  #rd-similar .rd-all {
-    font-size: 12px;
-    padding: 6px;
-  }
-}
-#rd-similar .box-skins-list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  height: auto;
-  gap: 8px;
-  overflow: visible;
-  min-height: unset;
-  background: var(--darkgray);
-  border-radius: 0 0 var(--main-border) var(--main-border);
-  width: 100%;
-  padding: 8px;
-  margin: 0;
-}
-#rd-similar .box-skins-list .skin {
-  width: 100%;
-  max-width: none;
+#rd-similar .rd-bar { gap: 12px; margin: 0 0 10px; min-height: 36px }
+#rd-similar .rd-bar h2 {
+  flex: 0 1 auto;
+  width: auto;
+  font-weight: 600;
+  color: var(--white);
+  margin: 0 0 0 var(--rd-inset);
+  padding: 0 3px 0 0;
+  background: none;
   min-width: 0;
+  line-height: 1.15;
+  font-size: 20px;
+  letter-spacing: -.3px;
+}
+#rd-similar .wc-options { grid-area: auto; position: static; margin: 0; gap: 1px; border-radius: var(--minor-border) }
+#rd-similar .wc-options button { width: 32px; height: 32px; flex: none; padding: 0; background: transparent; color: #606065 }
+#rd-similar .wc-options button[aria-pressed="true"], #rd-similar .wc-options .wc-language { color: var(--text-lightgray) }
+#rd-similar .wc-options button:is(:hover, :focus-visible) { background: var(--darkygray); color: var(--white) }
+#rd-similar .wc-language { position: static }
+#rd-similar .wh-icon { display: block; flex: none; color: inherit; pointer-events: none }
+#rd-similar .rd-view-all { margin-left: auto }
+#rd-similar .rd-view-all, #rd-similar .rd-order {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--minor-border);
+  color: var(--text-lightgray);
+  background: var(--darkgray);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .18s, background-color .18s;
+}
+#rd-similar .rd-view-all { color: var(--text-lightgray); font-weight: 600 }
+#rd-similar .rd-order .wh-icon { color: var(--gray); transition: transform .24s }
+#rd-similar .rd-order.enabled .wh-icon { color: var(--main-color) }
+#rd-similar .rd-order.reversed .wh-icon { transform: scaleY(-1) }
+#rd-similar .rd-order:is(:hover,.enabled), #rd-similar .rd-view-all:hover {
+  color: var(--white);
+  background: var(--darkygray);
+}
+#rd-similar .rd-view-all .wh-icon { transition: transform .18s }
+#rd-similar .rd-view-all:hover .wh-icon { transform: translate(1px,-1px) }
+#rd-similar .box-skins-list.kc-weapon {
+  display: grid;
   height: auto;
-  aspect-ratio: 1;
+  min-height: unset;
   margin: 0;
-  box-sizing: border-box;
+  width: 100%;
+  overflow: visible;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  padding: 0;
+  gap: 8px;
+  background: transparent;
 }
-@container (max-width:770px) {
-  #rd-similar .box-skins-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+#rd-similar .wc-skin { min-width: 0; width: 100% }
+#rd-similar .wc-inspect { padding: 0; background: none; border-radius: 0 var(--main-border) 0 12px }
+#rd-similar .wc-options .wh-icon > *, #rd-similar .rd-order .wh-icon > * { color: inherit }
+#rd-similar .wc-options button:focus-visible, #rd-similar .rd-orders button:focus-visible { outline: 2px solid var(--text-lightgray) }
+#rd-similar .wc-skin .kc-art img { transition: translate .18s ease-out, transform .24s ease, filter .24s ease !important }
+@container (max-width: 745px) {
+  #rd-similar .rd-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content); gap: 8px 0 }
+  #rd-similar .rd-bar h2 { font-size: 18px }
+  #rd-similar .rd-view-all { grid-column: 2; grid-row: 1; background: none; padding: 0 2px; min-height: 30px; justify-content: end; font-size: 12px; max-width: 47cqi; white-space: normal; text-align: right }
+  #rd-similar .wc-options { grid-row: 2; grid-column: 1; justify-self: start }
+  #rd-similar .rd-orders { grid-row: 2; grid-column: 2; justify-self: end; gap: 5px }
+  #rd-similar .rd-order { font-size: 12px; padding: 0 9px; gap: 5px }
+  #rd-similar .box-skins-list.kc-weapon { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px }
+  #rd-similar .wc-skin:nth-of-type(9):nth-last-of-type(2) { grid-column: 2 }
 }
-@container (max-width:380px) {
-  #rd-similar .box-skins-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@container (max-width: 536px) {
+  #rd-similar .box-skins-list.kc-weapon { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #rd-similar .wc-skin:nth-of-type(9):nth-last-of-type(2) { grid-column: auto }
 }
+@container (max-width: 350px) {
+  #rd-similar .wc-options button { width: 28px }
+  #rd-similar .rd-order { padding: 0 7px; gap: 4px }
+  #rd-similar .rd-bar h2 { font-size: 15px }
+  #rd-similar .rd-view-all { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rd-similar .wc-skin .kc-art img { transition: none !important }
+  #rd-similar .rd-order .wh-icon, #rd-similar .rd-view-all .wh-icon { transition: none }
+}
+.rd-page [data-case] #rd-similar .kc-art::before { display: none }
+#rd-similar [data-group="sticker"] .kc-art img,
+#rd-similar [data-group="agent"] .kc-art img,
+#rd-similar [data-group="charm"] .kc-art img,
+#rd-similar [data-group="case"] .kc-art img,
+#rd-similar [data-group="capsule"] .kc-art img { width: 75%; height: 79%; top: 13% }
 html[lang='en'] .rd-page #offers:empty::before {
   content: 'No offers';
 }

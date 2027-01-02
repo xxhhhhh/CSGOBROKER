@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/charm-lil-happy">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/charm-lil-happy">
     <meta name="description" content="Compare prices for Charm | Lil' Happy in CS2. View price history, marketplace offers and other charms from Missing Link Community Charms.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="1e73e980fcd443a80689a48983583487aa7bd181">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/charm-lil-happy">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/charm-lil-happy">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="a6dae942e93924191073680482847e2d99d72eb9">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -274,65 +276,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Attach this charm to any weapon. Use a Charm Detachment to remove it and return it to your inventory.</p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Other charms</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/charms/missing-link-community-charms">Full collection ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/charms/missing-link-community-charms">Full collection <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin red" skin-id="Lil' Boo" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Boo">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-boo.png" alt="Charm | Lil' Boo" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Boo</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Quick Silver" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Quick Silver">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-quick-silver.png" alt="Charm | Quick Silver" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Quick Silver</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Lil' Eldritch" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Eldritch">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-eldritch.png" alt="Charm | Lil' Eldritch" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Eldritch</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Lil' Serpent" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Serpent">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-serpent.png" alt="Charm | Lil' Serpent" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Serpent</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Lil' Chirp" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Chirp">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-chirp.png" alt="Charm | Lil' Chirp" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Chirp</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Lil' Hero" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Hero">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-hero.png" alt="Charm | Lil' Hero" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Hero</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Piñatita" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Piñatita">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-pi-atita.png" alt="Charm | Piñatita" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Piñatita</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Lil' Prick" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Prick">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-prick.png" alt="Charm | Lil' Prick" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Prick</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Lil' Moments" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Lil' Moments">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-lil-moments.png" alt="Charm | Lil' Moments" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Lil' Moments</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Hang Loose" weapon="missing-link-community-charms" tabindex="0" role="button" aria-label="Charm | Hang Loose">
- <img class="imported" src="/img/skins/charms/missing-link-community-charms/charm-hang-loose.png" alt="Charm | Hang Loose" draggable="false" loading="lazy">
- <div class="skin-desc-name">Charm | Hang Loose</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="charm" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="charm-lil-boo" data-rarity="red" style="--grade:#eb4b4b" weapon="missing-link-community-charms" skin-id="Lil' Boo">
+      <div class="kc-art"><img alt="Charm | Lil' Boo" src="/img/skins/charms/missing-link-community-charms/charm-lil-boo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Boo" href="/topic/skin/charm-lil-boo.html"><strong>Lil' Boo</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Boo"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-quick-silver" data-rarity="red" style="--grade:#eb4b4b" weapon="missing-link-community-charms" skin-id="Quick Silver">
+      <div class="kc-art"><img alt="Charm | Quick Silver" src="/img/skins/charms/missing-link-community-charms/charm-quick-silver.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Quick Silver" href="/topic/skin/charm-quick-silver.html"><strong>Quick Silver</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Quick Silver"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-lil-eldritch" data-rarity="red" style="--grade:#eb4b4b" weapon="missing-link-community-charms" skin-id="Lil' Eldritch">
+      <div class="kc-art"><img alt="Charm | Lil' Eldritch" src="/img/skins/charms/missing-link-community-charms/charm-lil-eldritch.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Eldritch" href="/topic/skin/charm-lil-eldritch.html"><strong>Lil' Eldritch</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Eldritch"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-lil-serpent" data-rarity="red" style="--grade:#eb4b4b" weapon="missing-link-community-charms" skin-id="Lil' Serpent">
+      <div class="kc-art"><img alt="Charm | Lil' Serpent" src="/img/skins/charms/missing-link-community-charms/charm-lil-serpent.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Serpent" href="/topic/skin/charm-lil-serpent.html"><strong>Lil' Serpent</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Serpent"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-lil-chirp" data-rarity="pink" style="--grade:#d32ce6" weapon="missing-link-community-charms" skin-id="Lil' Chirp">
+      <div class="kc-art"><img alt="Charm | Lil' Chirp" src="/img/skins/charms/missing-link-community-charms/charm-lil-chirp.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Chirp" href="/topic/skin/charm-lil-chirp.html"><strong>Lil' Chirp</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Chirp"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-lil-hero" data-rarity="pink" style="--grade:#d32ce6" weapon="missing-link-community-charms" skin-id="Lil' Hero">
+      <div class="kc-art"><img alt="Charm | Lil' Hero" src="/img/skins/charms/missing-link-community-charms/charm-lil-hero.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Hero" href="/topic/skin/charm-lil-hero.html"><strong>Lil' Hero</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Hero"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-pinatita" data-rarity="pink" style="--grade:#d32ce6" weapon="missing-link-community-charms" skin-id="Piñatita">
+      <div class="kc-art"><img alt="Charm | Piñatita" src="/img/skins/charms/missing-link-community-charms/charm-pi-atita.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Piñatita" href="/topic/skin/charm-pinatita.html"><strong>Piñatita</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Piñatita"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-lil-prick" data-rarity="pink" style="--grade:#d32ce6" weapon="missing-link-community-charms" skin-id="Lil' Prick">
+      <div class="kc-art"><img alt="Charm | Lil' Prick" src="/img/skins/charms/missing-link-community-charms/charm-lil-prick.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Prick" href="/topic/skin/charm-lil-prick.html"><strong>Lil' Prick</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Prick"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-lil-moments" data-rarity="purple" style="--grade:#8847ff" weapon="missing-link-community-charms" skin-id="Lil' Moments">
+      <div class="kc-art"><img alt="Charm | Lil' Moments" src="/img/skins/charms/missing-link-community-charms/charm-lil-moments.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Lil' Moments" href="/topic/skin/charm-lil-moments.html"><strong>Lil' Moments</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lil' Moments"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="charm-hang-loose" data-rarity="purple" style="--grade:#8847ff" weapon="missing-link-community-charms" skin-id="Hang Loose">
+      <div class="kc-art"><img alt="Charm | Hang Loose" src="/img/skins/charms/missing-link-community-charms/charm-hang-loose.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Charm | Hang Loose" href="/topic/skin/charm-hang-loose.html"><strong>Hang Loose</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hang Loose"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

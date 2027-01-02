@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-cheongsam-holo">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-cheongsam-holo">
     <meta name="description" content="Compare Sticker | Cheongsam (Holo) and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="523ab6620c9ecdddb22a8c56d6debcfd090b872f">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-cheongsam-holo">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-cheongsam-holo">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="453c7cfdf41846cb5ca5f930b2725b433bedf3c8">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -275,65 +277,109 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar stickers</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/stickers/perfect-world-sticker-capsule-1">All stickers ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/stickers/perfect-world-sticker-capsule-1">All stickers <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="Fancy Koi (Foil)" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Fancy Koi (Foil)">
- <img class="imported" src="/img/skins/stickers/perfect-world/fancy-koi-foil.png" alt="Sticker | Fancy Koi (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Fancy Koi (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Guardian Dragon (Foil)" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Guardian Dragon (Foil)">
- <img class="imported" src="/img/skins/stickers/perfect-world/guardian-dragon-foil.png" alt="Sticker | Guardian Dragon (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Guardian Dragon (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Cheongsam" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Cheongsam">
- <img class="imported" src="/img/skins/stickers/perfect-world/cheongsam.png" alt="Sticker | Cheongsam" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Cheongsam</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Water Gun" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Water Gun">
- <img class="imported" src="/img/skins/stickers/perfect-world/water-gun.png" alt="Sticker | Water Gun" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Water Gun</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Mahjong Fa" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Mahjong Fa">
- <img class="imported" src="/img/skins/stickers/perfect-world/mahjong-fa.png" alt="Sticker | Mahjong Fa" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Mahjong Fa</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Fancy Koi" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Fancy Koi">
- <img class="imported" src="/img/skins/stickers/perfect-world/fancy-koi.png" alt="Sticker | Fancy Koi" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Fancy Koi</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Mahjong Rooster" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Mahjong Rooster">
- <img class="imported" src="/img/skins/stickers/perfect-world/mahjong-rooster.png" alt="Sticker | Mahjong Rooster" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Mahjong Rooster</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Mahjong Zhong" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Mahjong Zhong">
- <img class="imported" src="/img/skins/stickers/perfect-world/mahjong-zhong.png" alt="Sticker | Mahjong Zhong" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Mahjong Zhong</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Guardian Dragon" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Guardian Dragon">
- <img class="imported" src="/img/skins/stickers/perfect-world/guardian-dragon.png" alt="Sticker | Guardian Dragon" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Guardian Dragon</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Noodles" weapon="perfect-world-sticker-capsule-1" tabindex="0" role="button" aria-label="Sticker | Noodles">
- <img class="imported" src="/img/skins/stickers/perfect-world/noodles.png" alt="Sticker | Noodles" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Noodles</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-fancy-koi-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="perfect-world-sticker-capsule-1" skin-id="Fancy Koi (Foil)">
+      <div class="kc-art"><img alt="Sticker | Fancy Koi (Foil)" src="/img/skins/stickers/perfect-world/fancy-koi-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Fancy Koi (Foil)" href="/topic/skin/sticker-fancy-koi-foil.html"><strong>Fancy Koi (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fancy Koi (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-guardian-dragon-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="perfect-world-sticker-capsule-1" skin-id="Guardian Dragon (Foil)">
+      <div class="kc-art"><img alt="Sticker | Guardian Dragon (Foil)" src="/img/skins/stickers/perfect-world/guardian-dragon-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Guardian Dragon (Foil)" href="/topic/skin/sticker-guardian-dragon-foil.html"><strong>Guardian Dragon (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Guardian Dragon (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-cheongsam" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Cheongsam">
+      <div class="kc-art"><img alt="Sticker | Cheongsam" src="/img/skins/stickers/perfect-world/cheongsam.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Cheongsam" href="/topic/skin/sticker-cheongsam.html"><strong>Cheongsam</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cheongsam"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-water-gun" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Water Gun">
+      <div class="kc-art"><img alt="Sticker | Water Gun" src="/img/skins/stickers/perfect-world/water-gun.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Water Gun" href="/topic/skin/sticker-water-gun.html"><strong>Water Gun</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Water Gun"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-mahjong-fa" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Mahjong Fa">
+      <div class="kc-art"><img alt="Sticker | Mahjong Fa" src="/img/skins/stickers/perfect-world/mahjong-fa.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Mahjong Fa" href="/topic/skin/sticker-mahjong-fa.html"><strong>Mahjong Fa</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mahjong Fa"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-fancy-koi" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Fancy Koi">
+      <div class="kc-art"><img alt="Sticker | Fancy Koi" src="/img/skins/stickers/perfect-world/fancy-koi.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Fancy Koi" href="/topic/skin/sticker-fancy-koi.html"><strong>Fancy Koi</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fancy Koi"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-mahjong-rooster" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Mahjong Rooster">
+      <div class="kc-art"><img alt="Sticker | Mahjong Rooster" src="/img/skins/stickers/perfect-world/mahjong-rooster.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Mahjong Rooster" href="/topic/skin/sticker-mahjong-rooster.html"><strong>Mahjong Rooster</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mahjong Rooster"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-mahjong-zhong" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Mahjong Zhong">
+      <div class="kc-art"><img alt="Sticker | Mahjong Zhong" src="/img/skins/stickers/perfect-world/mahjong-zhong.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Mahjong Zhong" href="/topic/skin/sticker-mahjong-zhong.html"><strong>Mahjong Zhong</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mahjong Zhong"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-guardian-dragon" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Guardian Dragon">
+      <div class="kc-art"><img alt="Sticker | Guardian Dragon" src="/img/skins/stickers/perfect-world/guardian-dragon.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Guardian Dragon" href="/topic/skin/sticker-guardian-dragon.html"><strong>Guardian Dragon</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Guardian Dragon"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-noodles" data-rarity="blue" style="--grade:#4b69ff" weapon="perfect-world-sticker-capsule-1" skin-id="Noodles">
+      <div class="kc-art"><img alt="Sticker | Noodles" src="/img/skins/stickers/perfect-world/noodles.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Noodles" href="/topic/skin/sticker-noodles.html"><strong>Noodles</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Noodles"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

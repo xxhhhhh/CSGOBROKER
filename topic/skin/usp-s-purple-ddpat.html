@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/usp-s-purple-ddpat">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/usp-s-purple-ddpat">
     <meta name="description" content="Compare USP-S | Purple DDPAT prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b56f3187f528b5ca1fe0d9b800352729fd9ce0c0">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/usp-s-purple-ddpat">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/usp-s-purple-ddpat">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="031240f79b7936dff625c4767c802f38fbb48558">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>A fan favorite from Counter-Strike Source, the Silenced USP Pistol has a detachable silencer that gives shots less recoil while suppressing attention-getting noise. It has been painted using a purple Digital Disruptive Pattern (DDPAT) hydrographic.<br><i>By the time you're close enough to notice the pixels it's already too late</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/usp-s">All USP-S skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/usp-s">All USP-S skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin purple" skin-id="Sleeping Potion" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Sleeping Potion">
- <img class="imported" src="/img/skins/usp-s/sleeping-potion.webp" alt="USP-S | Sleeping Potion" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Sleeping Potion</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Black Lotus" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Black Lotus">
- <img class="imported" src="/img/skins/usp-s/black-lotus.webp" alt="USP-S | Black Lotus" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Black Lotus</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Spiral Glitch" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Spiral Glitch">
- <img class="imported" src="/img/skins/usp-s/spiral-glitch.webp" alt="USP-S | Spiral Glitch" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Spiral Glitch</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Neo-Noir" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Neo-Noir">
- <img class="imported" src="/img/skins/usp-s/neo-noir.webp" alt="USP-S | Neo-Noir" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Neo-Noir</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Lead Conduit" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Lead Conduit">
- <img class="imported" src="/img/skins/usp-s/lead-conduit.webp" alt="USP-S | Lead Conduit" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Lead Conduit</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Serum" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Serum">
- <img class="imported" src="/img/skins/usp-s/serum.webp" alt="USP-S | Serum" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Serum</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Ancient Visions" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Ancient Visions">
- <img class="imported" src="/img/skins/usp-s/anctient-visions.webp" alt="USP-S | Ancient Visions" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Ancient Visions</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Silent Shot" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Silent Shot">
- <img class="imported" src="/img/skins/usp-s/silent-shot.webp" alt="USP-S | Silent Shot" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Silent Shot</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Whiteout" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | Whiteout">
- <img class="imported" src="/img/skins/usp-s/whiteout.webp" alt="USP-S | Whiteout" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | Whiteout</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="PC-GRN" weapon="usp-s" tabindex="0" role="button" aria-label="USP-S | PC-GRN">
- <img class="imported" src="/img/skins/usp-s/pc-grn.webp" alt="USP-S | PC-GRN" draggable="false" loading="lazy">
- <div class="skin-desc-name">USP-S | PC-GRN</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Pistols" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="usp-s-sleeping-potion" data-rarity="purple" style="--grade:#8847ff" weapon="usp-s" skin-id="Sleeping Potion">
+      <div class="kc-art"><img alt="USP-S | Sleeping Potion" src="/img/skins/usp-s/sleeping-potion.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Sleeping Potion" href="/topic/skin/usp-s-sleeping-potion.html"><strong>Sleeping Potion</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sleeping Potion"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-black-lotus" data-rarity="blue" style="--grade:#4b69ff" weapon="usp-s" skin-id="Black Lotus">
+      <div class="kc-art"><img alt="USP-S | Black Lotus" src="/img/skins/usp-s/black-lotus.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Black Lotus" href="/topic/skin/usp-s-black-lotus.html"><strong>Black Lotus</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Black Lotus"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-spiral-glitch" data-rarity="pink" style="--grade:#d32ce6" weapon="usp-s" skin-id="Spiral Glitch">
+      <div class="kc-art"><img alt="USP-S | Spiral Glitch" src="/img/skins/usp-s/spiral-glitch.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Spiral Glitch" href="/topic/skin/usp-s-spiral-glitch.html"><strong>Spiral Glitch</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Spiral Glitch"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-neo-noir" data-rarity="red" style="--grade:#eb4b4b" weapon="usp-s" skin-id="Neo-Noir">
+      <div class="kc-art"><img alt="USP-S | Neo-Noir" src="/img/skins/usp-s/neo-noir.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Neo-Noir" href="/topic/skin/usp-s-neo-noir.html"><strong>Neo-Noir</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Neo-Noir"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-lead-conduit" data-rarity="blue" style="--grade:#4b69ff" weapon="usp-s" skin-id="Lead Conduit">
+      <div class="kc-art"><img alt="USP-S | Lead Conduit" src="/img/skins/usp-s/lead-conduit.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Lead Conduit" href="/topic/skin/usp-s-lead-conduit.html"><strong>Lead Conduit</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lead Conduit"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-serum" data-rarity="pink" style="--grade:#d32ce6" weapon="usp-s" skin-id="Serum">
+      <div class="kc-art"><img alt="USP-S | Serum" src="/img/skins/usp-s/serum.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Serum" href="/topic/skin/usp-s-serum.html"><strong>Serum</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Serum"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-ancient-visions" data-rarity="purple" style="--grade:#8847ff" weapon="usp-s" skin-id="Ancient Visions">
+      <div class="kc-art"><img alt="USP-S | Ancient Visions" src="/img/skins/usp-s/anctient-visions.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Ancient Visions" href="/topic/skin/usp-s-ancient-visions.html"><strong>Ancient Visions</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ancient Visions"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-silent-shot" data-rarity="blue" style="--grade:#4b69ff" weapon="usp-s" skin-id="Silent Shot">
+      <div class="kc-art"><img alt="USP-S | Silent Shot" src="/img/skins/usp-s/silent-shot.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Silent Shot" href="/topic/skin/usp-s-silent-shot.html"><strong>Silent Shot</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Silent Shot"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-whiteout" data-rarity="pink" style="--grade:#d32ce6" weapon="usp-s" skin-id="Whiteout">
+      <div class="kc-art"><img alt="USP-S | Whiteout" src="/img/skins/usp-s/whiteout.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | Whiteout" href="/topic/skin/usp-s-whiteout.html"><strong>Whiteout</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Whiteout"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="usp-s-pc-grn" data-rarity="blue" style="--grade:#4b69ff" weapon="usp-s" skin-id="PC-GRN">
+      <div class="kc-art"><img alt="USP-S | PC-GRN" src="/img/skins/usp-s/pc-grn.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="USP-S | PC-GRN" href="/topic/skin/usp-s-pc-grn.html"><strong>PC-GRN</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect PC-GRN"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

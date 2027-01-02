@@ -3095,8 +3095,10 @@ function findMatches(name, priceData, skinEl = null) {
               ? "asc"
               : "original";
 
-        sortCallback(sortState);
+        if (similarGrid?.animateReorder) similarGrid.animateReorder(() => sortCallback(sortState));
+        else sortCallback(sortState);
         if (similarGrid) {
+          syncSortButtons();
           setLocalStorageState("SimilarSkinsSort", { filter: $current.attr("id"), order: sortState });
         } else {
           updateNavigationReset();
@@ -3104,7 +3106,7 @@ function findMatches(name, priceData, skinEl = null) {
       }
 
       function ensureTopicOriginalOrder($list) {
-        $list.children(".skin").each(function (index) {
+        $list.children(".skin, .wc-skin").each(function (index) {
           if (!this.hasAttribute("data-sort-origin")) {
             this.setAttribute("data-sort-origin", String(index));
           }
@@ -3133,7 +3135,7 @@ function findMatches(name, priceData, skinEl = null) {
 
         ensureTopicOriginalOrder($list);
 
-        const skins = $list.children(".skin").not(".expander").get();
+        const skins = $list.children(".skin, .wc-skin").not(".expander").get();
         if (!skins.length) return;
 
         if (sortState === "original") {
@@ -3183,7 +3185,7 @@ function findMatches(name, priceData, skinEl = null) {
 
         ensureTopicOriginalOrder($list);
 
-        const skins = $list.children(".skin").not(".expander").get();
+        const skins = $list.children(".skin, .wc-skin").not(".expander").get();
         const sortOrder = ["white", "lblue", "blue", "purple", "pink", "red", "gold"];
 
         if (sortState === "original") {
@@ -3220,14 +3222,27 @@ function findMatches(name, priceData, skinEl = null) {
         });
       }
 
+      function syncSortButtons() {
+        for (const button of similarGrid.parentElement.querySelectorAll(".rd-order")) {
+          const active = button.classList.contains("enabled");
+          const ru = document.documentElement.lang === "ru";
+          const direction = button.classList.contains("reversed")
+            ? (ru ? "по возрастанию" : "ascending") : (ru ? "по убыванию" : "descending");
+          button.setAttribute("aria-pressed", String(active));
+          button.title = button.getAttribute("aria-label") + (active ? " · " + direction : "");
+        }
+      }
+
       if (similarGrid) {
         function restoreSimilarSort() {
           const { filter, order } = getLocalStorageState("SimilarSkinsSort", {});
           if (!["desc", "asc"].includes(order)) return;
           const byPrice = filter === "Price-Filter";
           if (!byPrice && filter !== "Quality-Filter") return;
+          if (!byPrice && !$qualityFilter.length) return;
           (byPrice ? $priceFilter : $qualityFilter).addClass("enabled").toggleClass("reversed", order === "asc");
           (byPrice ? sortTopicItemsByPrice : sortTopicItemsByQuality)(order);
+          syncSortButtons();
         }
         similarGrid.addEventListener("similar:updated", restoreSimilarSort);
         restoreSimilarSort();
@@ -3276,6 +3291,7 @@ function findMatches(name, priceData, skinEl = null) {
       applyDefaultTopicPriceFilterIfNeeded();
 
       function getSkinQualityClass(el) {
+        if (el.dataset.rarity) return el.dataset.rarity;
         const order = ["white", "lblue", "blue", "purple", "pink", "red", "gold"];
         const classList = (el.className || "").split(/\s+/);
         return order.find((cls) => classList.includes(cls)) || "";
@@ -5735,36 +5751,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   const similar = root.querySelector('#rd-similar .box-skins-list');
-  similar.addEventListener('keydown', (event) => {
-    if (event.target.matches('.skin') && ['Enter', ' '].includes(event.key)) {
-      event.preventDefault();
-      event.target.click();
-    }
-  });
-  function updateSimilar(prices) {
+  function updateSimilar({ prices, counts }) {
     const byName = new Map();
     for (const [name, offers] of Object.entries(prices)) {
-      const key = sticker || root.dataset.charm || root.dataset.agent || root.dataset.case ? name : name.replace(/ \([^(]+\)$/, '');
+      // Only strip exteriors. Sticker effects and phase names are part of the market name.
+      const key = name.replace(/ \((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/, '');
+      const values = Object.entries(offers).filter(([id, value]) =>
+        Number.isFinite(value) && value > 0 && (counts?.[name]?.[id] ?? 1) > 0);
+      if (!values.length) continue;
       if (!byName.has(key)) byName.set(key, []);
-      const min = Math.min(...Object.values(offers).filter((v) => Number.isFinite(v) && v > 0));
-      byName.get(key).push({ name, min });
+      byName.get(key).push({ name, min: Math.min(...values.map(([, value]) => value)) });
     }
-    for (const card of similar.querySelectorAll('.skin')) {
-      const text = card.querySelector(".skin-desc-name").textContent;
-      const name = sticker ? "Sticker | " + text.replace(/^Sticker \| /,"").replace(/ \| Sticker$/,"") : text;
-      const info = card.querySelector('.skin-price-info');
-      info.replaceChildren();
+    const usd = value => '$' + cardMoney.format(value);
+    for (const card of similar.querySelectorAll('.wc-skin')) {
+      const market = card.querySelector('.kc-art img').alt;
+      const price = card.querySelector('.kc-price');
+      const ranges = [];
       delete card.dataset.priceValue;
-      for (const edition of ['', 'Souvenir ']) {
-        const { min, best } = skinWearPriceRange(byName.get((knife ? '★ ' : '') + edition + name) || []);
+      for (const souvenir of [false, true]) {
+        const { min, best } = skinWearPriceRange(byName.get((souvenir ? 'Souvenir ' : '') + market) || []);
         if (min === null) continue;
-        const line = document.createElement('div');
-        line.className = edition ? 'souvenir-price-info' : 'default-price-info';
-        line.textContent = min.toFixed(2) + '$' + (best > min ? ' - ' + best.toFixed(2) + '$' : '');
-        line.title = edition + name;
-        if (!card.hasAttribute('data-price-value')) card.dataset.priceValue = String(min);
-        info.append(line);
+        const edition = souvenir ? (ru ? 'Сувенирная' : 'Souvenir') : (ru ? 'Обычная' : 'Normal');
+        ranges.push(edition + ' · ' + usd(min) + (best > min ? ' – ' + usd(best) : ''));
+        if (card.hasAttribute('data-price-value')) continue;
+        const from = document.createElement('small');
+        from.textContent = souvenir ? (ru ? 'Сув. от' : 'Souvenir from') : (ru ? 'от' : 'from');
+        card.dataset.priceValue = String(min);
+        price.replaceChildren(from, ' ' + usd(min));
       }
+      if (!ranges.length) price.textContent = '—';
+      price.title = ranges.join('\n');
+      card.dataset.range = ranges.join('  ·  ') || (ru ? 'Нет предложений' : 'No offers');
     }
     similar.dispatchEvent(new Event('similar:updated'));
   }
@@ -5812,7 +5829,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   load('prices/' + weapon)
     .then(async (data) => {
       loadQuotes(data, null);
-      updateSimilar(data.prices);
+      updateSimilar(data);
       if (!archive) return;
       const history = await archive;
       if (history) loadQuotes(data, history);

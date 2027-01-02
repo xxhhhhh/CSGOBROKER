@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sg-553-traveler">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sg-553-traveler">
     <meta name="description" content="Compare SG 553 | Traveler prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="e69053d89c5a48ce7e781b88d83980572c16a07f">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sg-553-traveler">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sg-553-traveler">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="638f582dfcc804c944f362d049a27ef0b215c610">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>The terrorist-exclusive SG553 is a premium scoped alternative to the AK47 for effective long-range engagement. It has been custom painted in a stripe design inspired by vintage luggage, and had some parts wrapped in brown leather.<br><i>Everyone has a story, and Javier will pry it out before he kills you</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/sg-553">All SG 553 skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/sg-553">All SG 553 skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin white" skin-id="Safari Print" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Safari Print">
- <img class="imported" src="/img/skins/sg-553/safari-print.webp" alt="SG 553 | Safari Print" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Safari Print</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Berry Gel Coat" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Berry Gel Coat">
- <img class="imported" src="/img/skins/sg-553/berry-gel-coat.webp" alt="SG 553 | Berry Gel Coat" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Berry Gel Coat</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Triarch" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Triarch">
- <img class="imported" src="/img/skins/sg-553/triarch.webp" alt="SG 553 | Triarch" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Triarch</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Bleached" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Bleached">
- <img class="imported" src="/img/skins/sg-553/bleached.webp" alt="SG 553 | Bleached" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Bleached</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Aerial" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Aerial">
- <img class="imported" src="/img/skins/sg-553/aerial.webp" alt="SG 553 | Aerial" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Aerial</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Ol' Rusty" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Ol' Rusty">
- <img class="imported" src="/img/skins/sg-553/ol-rusty.webp" alt="SG 553 | Ol' Rusty" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Ol' Rusty</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Tornado" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Tornado">
- <img class="imported" src="/img/skins/sg-553/tornado.webp" alt="SG 553 | Tornado" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Tornado</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Candy Apple" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Candy Apple">
- <img class="imported" src="/img/skins/sg-553/candy-apple.webp" alt="SG 553 | Candy Apple" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Candy Apple</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Heavy Metal" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Heavy Metal">
- <img class="imported" src="/img/skins/sg-553/heavy-metal.webp" alt="SG 553 | Heavy Metal" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Heavy Metal</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Damascus Steel" weapon="sg-553" tabindex="0" role="button" aria-label="SG 553 | Damascus Steel">
- <img class="imported" src="/img/skins/sg-553/damascus-steel.webp" alt="SG 553 | Damascus Steel" draggable="false" loading="lazy">
- <div class="skin-desc-name">SG 553 | Damascus Steel</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Rifles" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sg-553-safari-print" data-rarity="white" style="--grade:#b0c3d9" weapon="sg-553" skin-id="Safari Print">
+      <div class="kc-art"><img alt="SG 553 | Safari Print" src="/img/skins/sg-553/safari-print.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Safari Print" href="/topic/skin/sg-553-safari-print.html"><strong>Safari Print</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Safari Print"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-berry-gel-coat" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Berry Gel Coat">
+      <div class="kc-art"><img alt="SG 553 | Berry Gel Coat" src="/img/skins/sg-553/berry-gel-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Berry Gel Coat" href="/topic/skin/sg-553-berry-gel-coat.html"><strong>Berry Gel Coat</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Berry Gel Coat"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-triarch" data-rarity="purple" style="--grade:#8847ff" weapon="sg-553" skin-id="Triarch">
+      <div class="kc-art"><img alt="SG 553 | Triarch" src="/img/skins/sg-553/triarch.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Triarch" href="/topic/skin/sg-553-triarch.html"><strong>Triarch</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Triarch"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-bleached" data-rarity="white" style="--grade:#b0c3d9" weapon="sg-553" skin-id="Bleached">
+      <div class="kc-art"><img alt="SG 553 | Bleached" src="/img/skins/sg-553/bleached.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Bleached" href="/topic/skin/sg-553-bleached.html"><strong>Bleached</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bleached"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-aerial" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Aerial">
+      <div class="kc-art"><img alt="SG 553 | Aerial" src="/img/skins/sg-553/aerial.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Aerial" href="/topic/skin/sg-553-aerial.html"><strong>Aerial</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Aerial"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-ol-rusty" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Ol' Rusty">
+      <div class="kc-art"><img alt="SG 553 | Ol' Rusty" src="/img/skins/sg-553/ol-rusty.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Ol' Rusty" href="/topic/skin/sg-553-ol-rusty.html"><strong>Ol' Rusty</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ol' Rusty"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-tornado" data-rarity="white" style="--grade:#b0c3d9" weapon="sg-553" skin-id="Tornado">
+      <div class="kc-art"><img alt="SG 553 | Tornado" src="/img/skins/sg-553/tornado.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Tornado" href="/topic/skin/sg-553-tornado.html"><strong>Tornado</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tornado"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-candy-apple" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Candy Apple">
+      <div class="kc-art"><img alt="SG 553 | Candy Apple" src="/img/skins/sg-553/candy-apple.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Candy Apple" href="/topic/skin/sg-553-candy-apple.html"><strong>Candy Apple</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Candy Apple"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-heavy-metal" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Heavy Metal">
+      <div class="kc-art"><img alt="SG 553 | Heavy Metal" src="/img/skins/sg-553/heavy-metal.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Heavy Metal" href="/topic/skin/sg-553-heavy-metal.html"><strong>Heavy Metal</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Heavy Metal"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sg-553-damascus-steel" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Damascus Steel">
+      <div class="kc-art"><img alt="SG 553 | Damascus Steel" src="/img/skins/sg-553/damascus-steel.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="SG 553 | Damascus Steel" href="/topic/skin/sg-553-damascus-steel.html"><strong>Damascus Steel</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Damascus Steel"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

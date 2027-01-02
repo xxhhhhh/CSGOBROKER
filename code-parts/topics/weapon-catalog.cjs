@@ -213,7 +213,7 @@ function catalogFilters(rows,{ru = true, category, picker, group, pets, wearable
   ].filter(Boolean);
 }
 
-function catalogCards(rows,{ru = true,weapon,usd,esc,pages,pets,labels = {},group}) {
+function catalogCards(rows,{ru = true,weapon,usd,esc,pages,pets,labels = {},group,similar = false,container = false}) {
   const inspect = ru ? "Осмотреть" : "Inspect";
   const from = (n,souvenir) => n ? `<small>${souvenir ? (ru ? "Сув. от" : "Souvenir from") : (ru ? "от" : "from")}</small> ${usd(n,ru)}` : "—";
   return rows.map((row,i) => {
@@ -222,16 +222,17 @@ function catalogCards(rows,{ru = true,weapon,usd,esc,pages,pets,labels = {},grou
     const rarity = labels[grade] || (ru ? label : englishGrades[grade]);
     const english = row.en || (id === "Vanilla" ? "Vanilla" : market.split(" | ").pop());
     const caption = `<strong>${esc(name)}</strong>`;
-    const attrs = `class="wc-name" data-en="${esc(english)}" title="${esc(market)}"`;
+    const alternate = similar && !ru ? "" : ` data-en="${esc(english)}"`;
+    const attrs = `class="wc-name"${alternate} title="${esc(row.title || market)}"`;
     const link = pets ? `<span ${attrs}>${caption}</span>` : pages.has(slug)
-      ? `<a ${attrs} href="${ru ? "/ru" : ""}/topic/skin/${esc(slug)}${group || !ru ? ".html" : ""}${row.defaultEdition ? "#souvenir" : ""}">${caption}</a>`
+      ? `<a ${attrs} href="${ru ? "/ru" : ""}/topic/skin/${esc(slug)}${group || similar || !ru ? ".html" : ""}${row.defaultEdition ? "#souvenir" : ""}">${caption}</a>`
       : `<button type="button" ${attrs}>${caption}</button>`;
     return `<article class="kc-card wc-skin" data-slug="${esc(slug)}" data-rarity="${grade}" style="--grade:${tint}" weapon="${esc(row.weapon || weapon)}" skin-id="${esc(id)}">
-      <div class="kc-art"><img alt="${esc(market)}" src="${esc(image)}" draggable="false" decoding="async"${i>=18?' loading="lazy"':""}></div>
+      <div class="kc-art"><img alt="${esc(market)}" src="${esc(image)}" draggable="false" decoding="async"${similar || i>=18?' loading="lazy"':""}></div>
       ${link}
       ${group ? `<div class="wc-meta"><span class="wc-sub" data-en="${esc(row.subEn)}">${esc(row.sub)}</span>` : ""}${pets ? "" : `<span class="kc-price">${from(min,row.defaultEdition)}</span>`}${group ? "</div>" : ""}
-      ${pets ? "" : `<span class="wc-grade" title="${rarity}" aria-label="${rarity}"></span>
-      <button type="button" class="wc-inspect" title="${inspect}" aria-label="${inspect} ${esc(name)}">${icon("expand",14)}</button>`}
+      ${pets || container ? "" : `<span class="wc-grade" title="${rarity}" aria-label="${rarity}"></span>
+      `}${pets ? "" : `<button type="button" class="wc-inspect" title="${inspect}" aria-label="${inspect} ${esc(name)}">${similar ? '<svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg>' : icon("expand",14)}</button>`}
     </article>`;
   }).join("\n");
 }
@@ -242,13 +243,12 @@ function pickerList(controls) {
       </div>`;
 }
 
-function renderFrame({ru = true,esc,base,model,localModel,category,type,total,controls,cards,data,
-  group = false, pets = false, quote = "", feature = "", extra = ""}) {
+function catalogOptions(ru, pets = false, container = false) {
   const t = (r,e) => ru ? r : e;
-  const options = pets && !ru ? "" : `      <div class="wc-options" role="group" aria-label="${t("Отображение карточек","Display options")}">
-        ${pets ? "" : `<button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="${t("Показывать метку редкости","Show rarity")}" title="${t("Показывать метку редкости","Show rarity")}">${icon("gem",16)}</button>
+  return pets && !ru ? "" : `      <div class="wc-options" role="group" aria-label="${t("Отображение карточек","Display options")}">
+        ${pets ? "" : `${container ? "" : `<button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="${t("Показывать метку редкости","Show rarity")}" title="${t("Показывать метку редкости","Show rarity")}">${icon("gem",16)}</button>`}
         <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="${t("Показывать цены","Show prices")}" title="${t("Показывать цены","Show prices")}">${icon("price",16)}</button>
-        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="${t("Постоянная подсветка и блик","Always show glow and shine")}" title="${t("Постоянная подсветка и блик","Always show glow and shine")}">${icon("sparkles",16)}</button>`}
+        ${container ? "" : `<button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="${t("Постоянная подсветка и блик","Always show glow and shine")}" title="${t("Постоянная подсветка и блик","Always show glow and shine")}">${icon("sparkles",16)}</button>`}`}
 ${ru ? `        <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском">${icon("language",19)}</button>
 ` : ""}        <script>
           // Apply stored choices before the browser reaches the first card.
@@ -260,7 +260,7 @@ ${ru ? `              if (localStorage.getItem("weaponCatalog.nameLanguage") ===
                 bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
               }
 ` : ""}              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
-              for (const [id,key] of ${pets ? "[]" : '[["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]'}) {
+              for (const [id,key] of ${pets ? "[]" : container ? '[["Price","showprice"]]' : '[["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]'}) {
                 if (typeof state[key] === "boolean")
                   bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
               }
@@ -269,6 +269,12 @@ ${ru ? `              if (localStorage.getItem("weaponCatalog.nameLanguage") ===
         </script>
       </div>
 `;
+}
+
+function renderFrame({ru = true,esc,base,model,localModel,category,type,total,controls,cards,data,
+  group = false, pets = false, quote = "", feature = "", extra = ""}) {
+  const t = (r,e) => ru ? r : e;
+  const options = catalogOptions(ru, pets);
   const sidebar = `<div class="wc-side${group ? " wc-group-side" : ""}">
     <div class="wc-hero">
       <img src="${esc(base)}" alt="${esc(model)}" draggable="false">
@@ -312,4 +318,4 @@ ${options}    </div>
   return {sidebar,content};
 }
 
-module.exports = {renderFrame, catalogFilters, catalogCards, pickerList, grades, renderWeapon, weaponModels, measureTone, spectrum, offersFor};
+module.exports = {renderFrame, catalogOptions, catalogFilters, catalogCards, pickerList, grades, renderWeapon, weaponModels, measureTone, spectrum, offersFor};

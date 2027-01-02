@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sawed-off-snake-camo">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sawed-off-snake-camo">
     <meta name="description" content="Compare Sawed-Off | Snake Camo prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="0ca044b5b4abb8eef509d93fc7b34a1cd1a65f83">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sawed-off-snake-camo">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sawed-off-snake-camo">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="0318e997777703387e9c83052c95ec16df63c1d5">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>The classic Sawed-Off deals very heavy close-range damage, but with its low accuracy, high spread and slow rate of fire, you'd better kill what you hit. It has been spray-painted using a snakeskin stencil in patches that have been outlined freehand.</p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/sawed-off">All Sawed-Off skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/sawed-off">All Sawed-Off skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin lblue" skin-id="Mosaico" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Mosaico">
- <img class="imported" src="/img/skins/sawed-off/mosaico.webp" alt="Sawed-Off | Mosaico" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Mosaico</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Analog Input" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Analog Input">
- <img class="imported" src="/img/skins/sawed-off/analog-input.webp" alt="Sawed-Off | Analog Input" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Analog Input</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Irradiated Alert" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Irradiated Alert">
- <img class="imported" src="/img/skins/sawed-off/irradiated-alert.webp" alt="Sawed-Off | Irradiated Alert" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Irradiated Alert</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Amber Fade" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Amber Fade">
- <img class="imported" src="/img/skins/sawed-off/amber-fade.webp" alt="Sawed-Off | Amber Fade" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Amber Fade</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Zander" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Zander">
- <img class="imported" src="/img/skins/sawed-off/zander.webp" alt="Sawed-Off | Zander" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Zander</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Lunar Wyrm" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Lunar Wyrm">
- <img class="imported" src="/img/skins/sawed-off/lunar-wyrm.webp" alt="Sawed-Off | Lunar Wyrm" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Lunar Wyrm</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Crimson Batik" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Crimson Batik">
- <img class="imported" src="/img/skins/sawed-off/crimson-batik.webp" alt="Sawed-Off | Crimson Batik" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Crimson Batik</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Sage Spray" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Sage Spray">
- <img class="imported" src="/img/skins/sawed-off/sage-spray.webp" alt="Sawed-Off | Sage Spray" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Sage Spray</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Rust Coat" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Rust Coat">
- <img class="imported" src="/img/skins/sawed-off/rust-coat.webp" alt="Sawed-Off | Rust Coat" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Rust Coat</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Copper" weapon="sawed-off" tabindex="0" role="button" aria-label="Sawed-Off | Copper">
- <img class="imported" src="/img/skins/sawed-off/copper.webp" alt="Sawed-Off | Copper" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sawed-Off | Copper</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Shotguns" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sawed-off-mosaico" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Mosaico">
+      <div class="kc-art"><img alt="Sawed-Off | Mosaico" src="/img/skins/sawed-off/mosaico.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Mosaico" href="/topic/skin/sawed-off-mosaico.html"><strong>Mosaico</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mosaico"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-analog-input" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Analog Input">
+      <div class="kc-art"><img alt="Sawed-Off | Analog Input" src="/img/skins/sawed-off/analog-input.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Analog Input" href="/topic/skin/sawed-off-analog-input.html"><strong>Analog Input</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Analog Input"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-irradiated-alert" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Irradiated Alert">
+      <div class="kc-art"><img alt="Sawed-Off | Irradiated Alert" src="/img/skins/sawed-off/irradiated-alert.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Irradiated Alert" href="/topic/skin/sawed-off-irradiated-alert.html"><strong>Irradiated Alert</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Irradiated Alert"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-amber-fade" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Amber Fade">
+      <div class="kc-art"><img alt="Sawed-Off | Amber Fade" src="/img/skins/sawed-off/amber-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Amber Fade" href="/topic/skin/sawed-off-amber-fade.html"><strong>Amber Fade</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Amber Fade"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-zander" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Zander">
+      <div class="kc-art"><img alt="Sawed-Off | Zander" src="/img/skins/sawed-off/zander.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Zander" href="/topic/skin/sawed-off-zander.html"><strong>Zander</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Zander"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-lunar-wyrm" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Lunar Wyrm">
+      <div class="kc-art"><img alt="Sawed-Off | Lunar Wyrm" src="/img/skins/sawed-off/lunar-wyrm.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Lunar Wyrm" href="/topic/skin/sawed-off-lunar-wyrm.html"><strong>Lunar Wyrm</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lunar Wyrm"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-crimson-batik" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Crimson Batik">
+      <div class="kc-art"><img alt="Sawed-Off | Crimson Batik" src="/img/skins/sawed-off/crimson-batik.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Crimson Batik" href="/topic/skin/sawed-off-crimson-batik.html"><strong>Crimson Batik</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Crimson Batik"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-sage-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Sage Spray">
+      <div class="kc-art"><img alt="Sawed-Off | Sage Spray" src="/img/skins/sawed-off/sage-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Sage Spray" href="/topic/skin/sawed-off-sage-spray.html"><strong>Sage Spray</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sage Spray"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-rust-coat" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Rust Coat">
+      <div class="kc-art"><img alt="Sawed-Off | Rust Coat" src="/img/skins/sawed-off/rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Rust Coat" href="/topic/skin/sawed-off-rust-coat.html"><strong>Rust Coat</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rust Coat"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sawed-off-copper" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Copper">
+      <div class="kc-art"><img alt="Sawed-Off | Copper" src="/img/skins/sawed-off/copper.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sawed-Off | Copper" href="/topic/skin/sawed-off-copper.html"><strong>Copper</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Copper"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

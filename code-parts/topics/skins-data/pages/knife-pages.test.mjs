@@ -43,7 +43,17 @@ for (const page of pages) test(page.slug, () => {
     assert.equal(graph.find(node => node['@type'] === 'WebPage').url, canonical);
     assert.equal((main.match(/class="topic-grandbox rd-craft-card"/g) || []).length, count);
     assert.equal(main.includes('id="rd-crafts-title"'), count > 0);
-    assert.equal((main.match(new RegExp('weapon="' + page.weapon + '" tabindex', 'g')) || []).length, 10);
+    const related = main.split('id="rd-similar"')[1];
+    assert.equal((related.match(/class="kc-card wc-skin"/g) || []).length, 10);
+    assert.equal((related.match(/class="wc-inspect"/g) || []).length, 10);
+    assert.equal(related.includes('class="wc-language"'), lang === 'ru');
+    const links = [...related.matchAll(/class="wc-name"[^>]+href="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(links).size, 10);
+    for (const href of links) {
+      assert.ok(href.startsWith((lang === 'ru' ? '/ru' : '') + '/topic/skin/'));
+      assert.notEqual(href, url + '.html');
+      assert.ok(fs.existsSync('.' + href), href);
+    }
     const wears = [...main.matchAll(/data-image="([^"]+)" data-from="([\d.]+)" data-to="([\d.]+)"/g)];
     assert.ok(html.includes('data-market-name="' + page.en.name + '"'));
     assert.ok(html.includes('/topic/items/' + page.weapon + '"'));

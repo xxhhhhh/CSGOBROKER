@@ -46,25 +46,22 @@
 </div>
 <section class="rd-box"><h2>Описание</h2><p>{{DESCRIPTION}}</p></section>
 {{CRAFTS}}
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Похожие скины</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Сортировка и отображение">
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Редкости</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Показать Редкость</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Показать Цены</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Цене</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/{{WEAPON}}">Все скины {{GUN}} ↗</a>
+  {{OPTIONS}}
+  <div class="rd-orders" role="group" aria-label="Сортировка">{{SORT}}</div>
+  <a class="rd-view-all" href="/topic/items/{{WEAPON}}">Все скины {{GUN}} {{OPEN}}</a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar">{{SIMILAR}}</div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>{{EXPAND}}</defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="{{GROUP}}" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+{{SIMILAR}}
+ </div>
 </section>
 </main>

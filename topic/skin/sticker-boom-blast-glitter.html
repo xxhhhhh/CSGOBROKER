@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-boom-blast-glitter">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-boom-blast-glitter">
     <meta name="description" content="Compare Sticker | Boom Blast (Glitter) and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="a7515ecc1dfc2e15aa92d8fa714929741beafdc2">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-boom-blast-glitter">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-boom-blast-glitter">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="2ebe87de4d150f3db8638aa771792ebc3badf52c">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -275,65 +277,109 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar stickers</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/stickers/elemental-craft-stickers">All stickers ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/stickers/elemental-craft-stickers">All stickers <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin red" skin-id="Ruby Stream (Lenticular)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Ruby Stream (Lenticular)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/ruby-stream-lenticular.png" alt="Sticker | Ruby Stream (Lenticular)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Ruby Stream (Lenticular)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Ruby Wave (Lenticular)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Ruby Wave (Lenticular)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/ruby-wave-lenticular.png" alt="Sticker | Ruby Wave (Lenticular)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Ruby Wave (Lenticular)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Winding Scorch (Foil)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Winding Scorch (Foil)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/winding-scorch-foil.png" alt="Sticker | Winding Scorch (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Winding Scorch (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Bolt Charge (Foil)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Bolt Charge (Foil)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/bolt-charge-foil.png" alt="Sticker | Bolt Charge (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bolt Charge (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Bolt Strike (Foil)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Bolt Strike (Foil)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/bolt-strike-foil.png" alt="Sticker | Bolt Strike (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bolt Strike (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Bolt Energy (Foil)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Bolt Energy (Foil)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/bolt-energy-foil.png" alt="Sticker | Bolt Energy (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bolt Energy (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Rainbow Route (Holo)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Rainbow Route (Holo)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/rainbow-route-holo.png" alt="Sticker | Rainbow Route (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Rainbow Route (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Boom Trail (Glitter)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Boom Trail (Glitter)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/boom-trail-glitter.png" alt="Sticker | Boom Trail (Glitter)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Boom Trail (Glitter)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Boom Detonation (Glitter)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Boom Detonation (Glitter)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/boom-detonation-glitter.png" alt="Sticker | Boom Detonation (Glitter)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Boom Detonation (Glitter)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Boom Epicenter (Glitter)" weapon="elemental-craft-stickers" tabindex="0" role="button" aria-label="Sticker | Boom Epicenter (Glitter)">
- <img class="imported" src="/img/skins/stickers/elemental-craft-stickers/boom-epicenter-glitter.png" alt="Sticker | Boom Epicenter (Glitter)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Boom Epicenter (Glitter)</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-ruby-stream-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="elemental-craft-stickers" skin-id="Ruby Stream (Lenticular)">
+      <div class="kc-art"><img alt="Sticker | Ruby Stream (Lenticular)" src="/img/skins/stickers/elemental-craft-stickers/ruby-stream-lenticular.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Ruby Stream (Lenticular)" href="/topic/skin/sticker-ruby-stream-lenticular.html"><strong>Ruby Stream (Lenticular)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ruby Stream (Lenticular)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-ruby-wave-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="elemental-craft-stickers" skin-id="Ruby Wave (Lenticular)">
+      <div class="kc-art"><img alt="Sticker | Ruby Wave (Lenticular)" src="/img/skins/stickers/elemental-craft-stickers/ruby-wave-lenticular.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Ruby Wave (Lenticular)" href="/topic/skin/sticker-ruby-wave-lenticular.html"><strong>Ruby Wave (Lenticular)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ruby Wave (Lenticular)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-winding-scorch-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="elemental-craft-stickers" skin-id="Winding Scorch (Foil)">
+      <div class="kc-art"><img alt="Sticker | Winding Scorch (Foil)" src="/img/skins/stickers/elemental-craft-stickers/winding-scorch-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Winding Scorch (Foil)" href="/topic/skin/sticker-winding-scorch-foil.html"><strong>Winding Scorch (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Winding Scorch (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bolt-charge-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="elemental-craft-stickers" skin-id="Bolt Charge (Foil)">
+      <div class="kc-art"><img alt="Sticker | Bolt Charge (Foil)" src="/img/skins/stickers/elemental-craft-stickers/bolt-charge-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Bolt Charge (Foil)" href="/topic/skin/sticker-bolt-charge-foil.html"><strong>Bolt Charge (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bolt Charge (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bolt-strike-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="elemental-craft-stickers" skin-id="Bolt Strike (Foil)">
+      <div class="kc-art"><img alt="Sticker | Bolt Strike (Foil)" src="/img/skins/stickers/elemental-craft-stickers/bolt-strike-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Bolt Strike (Foil)" href="/topic/skin/sticker-bolt-strike-foil.html"><strong>Bolt Strike (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bolt Strike (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bolt-energy-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="elemental-craft-stickers" skin-id="Bolt Energy (Foil)">
+      <div class="kc-art"><img alt="Sticker | Bolt Energy (Foil)" src="/img/skins/stickers/elemental-craft-stickers/bolt-energy-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Bolt Energy (Foil)" href="/topic/skin/sticker-bolt-energy-foil.html"><strong>Bolt Energy (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bolt Energy (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-rainbow-route-holo" data-rarity="purple" style="--grade:#8847ff" weapon="elemental-craft-stickers" skin-id="Rainbow Route (Holo)">
+      <div class="kc-art"><img alt="Sticker | Rainbow Route (Holo)" src="/img/skins/stickers/elemental-craft-stickers/rainbow-route-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Rainbow Route (Holo)" href="/topic/skin/sticker-rainbow-route-holo.html"><strong>Rainbow Route (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rainbow Route (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-boom-trail-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="elemental-craft-stickers" skin-id="Boom Trail (Glitter)">
+      <div class="kc-art"><img alt="Sticker | Boom Trail (Glitter)" src="/img/skins/stickers/elemental-craft-stickers/boom-trail-glitter.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Boom Trail (Glitter)" href="/topic/skin/sticker-boom-trail-glitter.html"><strong>Boom Trail (Glitter)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Boom Trail (Glitter)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-boom-detonation-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="elemental-craft-stickers" skin-id="Boom Detonation (Glitter)">
+      <div class="kc-art"><img alt="Sticker | Boom Detonation (Glitter)" src="/img/skins/stickers/elemental-craft-stickers/boom-detonation-glitter.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Boom Detonation (Glitter)" href="/topic/skin/sticker-boom-detonation-glitter.html"><strong>Boom Detonation (Glitter)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Boom Detonation (Glitter)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-boom-epicenter-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="elemental-craft-stickers" skin-id="Boom Epicenter (Glitter)">
+      <div class="kc-art"><img alt="Sticker | Boom Epicenter (Glitter)" src="/img/skins/stickers/elemental-craft-stickers/boom-epicenter-glitter.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Boom Epicenter (Glitter)" href="/topic/skin/sticker-boom-epicenter-glitter.html"><strong>Boom Epicenter (Glitter)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Boom Epicenter (Glitter)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

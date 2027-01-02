@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/five-seven-dark-polymer">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/five-seven-dark-polymer">
     <meta name="description" content="Compare Five-SeveN | Dark Polymer prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="880793343357a159110f6d515926e6e1eafc9067">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/five-seven-dark-polymer">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/five-seven-dark-polymer">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="46a775065ff12ee670cb012e4b564d3e73a2c8d3">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Highly accurate and armor-piercing, the pricy Five-Seven is a slow-loader that compensates with a generous 20-round magazine and forgiving recoil. This custom paint job makes the weapon look like it is made of a transparent purple polymer.<br><i>Wrapped in a purple candy shell</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/five-seven">All Five-SeveN skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/five-seven">All Five-SeveN skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin lblue" skin-id="Desert Seal" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Desert Seal">
- <img class="imported" src="/img/skins/five-seven/desert-seal.webp" alt="Five-SeveN | Desert Seal" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Desert Seal</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Fraise Crane" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Fraise Crane">
- <img class="imported" src="/img/skins/five-seven/fraise-crane.webp" alt="Five-SeveN | Fraise Crane" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Fraise Crane</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Withered Vine" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Withered Vine">
- <img class="imported" src="/img/skins/five-seven/withered-vine.webp" alt="Five-SeveN | Withered Vine" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Withered Vine</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Hybrid" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Hybrid">
- <img class="imported" src="/img/skins/five-seven/hybrid.webp" alt="Five-SeveN | Hybrid" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Hybrid</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Violent Daimyo" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Violent Daimyo">
- <img class="imported" src="/img/skins/five-seven/violent-daimyo.webp" alt="Five-SeveN | Violent Daimyo" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Violent Daimyo</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Flame Test" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Flame Test">
- <img class="imported" src="/img/skins/five-seven/flame-test.webp" alt="Five-SeveN | Flame Test" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Flame Test</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Fairy Tale" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Fairy Tale">
- <img class="imported" src="/img/skins/five-seven/fairy-tale.webp" alt="Five-SeveN | Fairy Tale" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Fairy Tale</div><div class="skin-price-info"></div>
-</div>
-<div class="skin red" skin-id="Hyper Beast" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Hyper Beast">
- <img class="imported" src="/img/skins/five-seven/hyper-beast.webp" alt="Five-SeveN | Hyper Beast" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Hyper Beast</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Contractor" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Contractor">
- <img class="imported" src="/img/skins/five-seven/contractor.webp" alt="Five-SeveN | Contractor" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Contractor</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Nightshade" weapon="five-seven" tabindex="0" role="button" aria-label="Five-SeveN | Nightshade">
- <img class="imported" src="/img/skins/five-seven/nightshade.webp" alt="Five-SeveN | Nightshade" draggable="false" loading="lazy">
- <div class="skin-desc-name">Five-SeveN | Nightshade</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Pistols" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="five-seven-desert-seal" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Desert Seal">
+      <div class="kc-art"><img alt="Five-SeveN | Desert Seal" src="/img/skins/five-seven/desert-seal.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Desert Seal" href="/topic/skin/five-seven-desert-seal.html"><strong>Desert Seal</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Desert Seal"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-fraise-crane" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Fraise Crane">
+      <div class="kc-art"><img alt="Five-SeveN | Fraise Crane" src="/img/skins/five-seven/fraise-crane.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Fraise Crane" href="/topic/skin/five-seven-fraise-crane.html"><strong>Fraise Crane</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fraise Crane"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-withered-vine" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Withered Vine">
+      <div class="kc-art"><img alt="Five-SeveN | Withered Vine" src="/img/skins/five-seven/withered-vine.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Withered Vine" href="/topic/skin/five-seven-withered-vine.html"><strong>Withered Vine</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Withered Vine"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-hybrid" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Hybrid">
+      <div class="kc-art"><img alt="Five-SeveN | Hybrid" src="/img/skins/five-seven/hybrid.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Hybrid" href="/topic/skin/five-seven-hybrid.html"><strong>Hybrid</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hybrid"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-violent-daimyo" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Violent Daimyo">
+      <div class="kc-art"><img alt="Five-SeveN | Violent Daimyo" src="/img/skins/five-seven/violent-daimyo.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Violent Daimyo" href="/topic/skin/five-seven-violent-daimyo.html"><strong>Violent Daimyo</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Violent Daimyo"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-flame-test" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Flame Test">
+      <div class="kc-art"><img alt="Five-SeveN | Flame Test" src="/img/skins/five-seven/flame-test.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Flame Test" href="/topic/skin/five-seven-flame-test.html"><strong>Flame Test</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Flame Test"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-fairy-tale" data-rarity="pink" style="--grade:#d32ce6" weapon="five-seven" skin-id="Fairy Tale">
+      <div class="kc-art"><img alt="Five-SeveN | Fairy Tale" src="/img/skins/five-seven/fairy-tale.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Fairy Tale" href="/topic/skin/five-seven-fairy-tale.html"><strong>Fairy Tale</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fairy Tale"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-hyper-beast" data-rarity="red" style="--grade:#eb4b4b" weapon="five-seven" skin-id="Hyper Beast">
+      <div class="kc-art"><img alt="Five-SeveN | Hyper Beast" src="/img/skins/five-seven/hyper-beast.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Hyper Beast" href="/topic/skin/five-seven-hyper-beast.html"><strong>Hyper Beast</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hyper Beast"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-contractor" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Contractor">
+      <div class="kc-art"><img alt="Five-SeveN | Contractor" src="/img/skins/five-seven/contractor.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Contractor" href="/topic/skin/five-seven-contractor.html"><strong>Contractor</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Contractor"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="five-seven-nightshade" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Nightshade">
+      <div class="kc-art"><img alt="Five-SeveN | Nightshade" src="/img/skins/five-seven/nightshade.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Five-SeveN | Nightshade" href="/topic/skin/five-seven-nightshade.html"><strong>Nightshade</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Nightshade"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

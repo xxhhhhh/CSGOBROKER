@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/p250-dark-filigree">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/p250-dark-filigree">
     <meta name="description" content="Compare P250 | Dark Filigree prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f2c28cfcd4fca1b24439a5ecb269ec9bbcf1b66d">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/p250-dark-filigree">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/p250-dark-filigree">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="1db2fdb765a207916bd6ec86ed6be7884df7b6f1">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>A low-recoil firearm with a high rate of fire, the P250 is a relatively inexpensive choice against armored opponents. A deep red hydrographic pattern has been applied over a charcoal base.<br><i>Perhaps this is one piece of art better left in the past</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/p250">All P250 skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/p250">All P250 skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin white" skin-id="Sleet" weapon="p250" tabindex="0" role="button" aria-label="P250 | Sleet">
- <img class="imported" src="/img/skins/p250/sleet.webp" alt="P250 | Sleet" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Sleet</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Franklin" weapon="p250" tabindex="0" role="button" aria-label="P250 | Franklin">
- <img class="imported" src="/img/skins/p250/franklin.webp" alt="P250 | Franklin" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Franklin</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Mint Kimono" weapon="p250" tabindex="0" role="button" aria-label="P250 | Mint Kimono">
- <img class="imported" src="/img/skins/p250/mint-kimono.webp" alt="P250 | Mint Kimono" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Mint Kimono</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Modern Hunter" weapon="p250" tabindex="0" role="button" aria-label="P250 | Modern Hunter">
- <img class="imported" src="/img/skins/p250/modern-hunter.webp" alt="P250 | Modern Hunter" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Modern Hunter</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Steel Disruption" weapon="p250" tabindex="0" role="button" aria-label="P250 | Steel Disruption">
- <img class="imported" src="/img/skins/p250/steel-disruption.webp" alt="P250 | Steel Disruption" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Steel Disruption</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Facets" weapon="p250" tabindex="0" role="button" aria-label="P250 | Facets">
- <img class="imported" src="/img/skins/p250/facets.webp" alt="P250 | Facets" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Facets</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Re.built" weapon="p250" tabindex="0" role="button" aria-label="P250 | Re.built">
- <img class="imported" src="/img/skins/p250/re-built.webp" alt="P250 | Re.built" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Re.built</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Cassette" weapon="p250" tabindex="0" role="button" aria-label="P250 | Cassette">
- <img class="imported" src="/img/skins/p250/cassette.webp" alt="P250 | Cassette" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Cassette</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Cyber Shell" weapon="p250" tabindex="0" role="button" aria-label="P250 | Cyber Shell">
- <img class="imported" src="/img/skins/p250/cyber-shell.webp" alt="P250 | Cyber Shell" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Cyber Shell</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Metallic DDPAT" weapon="p250" tabindex="0" role="button" aria-label="P250 | Metallic DDPAT">
- <img class="imported" src="/img/skins/p250/metallic-ddpat.webp" alt="P250 | Metallic DDPAT" draggable="false" loading="lazy">
- <div class="skin-desc-name">P250 | Metallic DDPAT</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Pistols" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="p250-sleet" data-rarity="white" style="--grade:#b0c3d9" weapon="p250" skin-id="Sleet">
+      <div class="kc-art"><img alt="P250 | Sleet" src="/img/skins/p250/sleet.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Sleet" href="/topic/skin/p250-sleet.html"><strong>Sleet</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sleet"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-franklin" data-rarity="pink" style="--grade:#d32ce6" weapon="p250" skin-id="Franklin">
+      <div class="kc-art"><img alt="P250 | Franklin" src="/img/skins/p250/franklin.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Franklin" href="/topic/skin/p250-franklin.html"><strong>Franklin</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Franklin"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-mint-kimono" data-rarity="white" style="--grade:#b0c3d9" weapon="p250" skin-id="Mint Kimono">
+      <div class="kc-art"><img alt="P250 | Mint Kimono" src="/img/skins/p250/mint-kimono.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Mint Kimono" href="/topic/skin/p250-mint-kimono.html"><strong>Mint Kimono</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mint Kimono"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-modern-hunter" data-rarity="blue" style="--grade:#4b69ff" weapon="p250" skin-id="Modern Hunter">
+      <div class="kc-art"><img alt="P250 | Modern Hunter" src="/img/skins/p250/modern-hunter.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Modern Hunter" href="/topic/skin/p250-modern-hunter.html"><strong>Modern Hunter</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Modern Hunter"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-steel-disruption" data-rarity="blue" style="--grade:#4b69ff" weapon="p250" skin-id="Steel Disruption">
+      <div class="kc-art"><img alt="P250 | Steel Disruption" src="/img/skins/p250/steel-disruption.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Steel Disruption" href="/topic/skin/p250-steel-disruption.html"><strong>Steel Disruption</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Steel Disruption"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-facets" data-rarity="lblue" style="--grade:#5e98d9" weapon="p250" skin-id="Facets">
+      <div class="kc-art"><img alt="P250 | Facets" src="/img/skins/p250/facets.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Facets" href="/topic/skin/p250-facets.html"><strong>Facets</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Facets"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-re-built" data-rarity="blue" style="--grade:#4b69ff" weapon="p250" skin-id="Re.built">
+      <div class="kc-art"><img alt="P250 | Re.built" src="/img/skins/p250/re-built.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Re.built" href="/topic/skin/p250-re-built.html"><strong>Re.built</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Re.built"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-cassette" data-rarity="blue" style="--grade:#4b69ff" weapon="p250" skin-id="Cassette">
+      <div class="kc-art"><img alt="P250 | Cassette" src="/img/skins/p250/cassette.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Cassette" href="/topic/skin/p250-cassette.html"><strong>Cassette</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cassette"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-cyber-shell" data-rarity="purple" style="--grade:#8847ff" weapon="p250" skin-id="Cyber Shell">
+      <div class="kc-art"><img alt="P250 | Cyber Shell" src="/img/skins/p250/cyber-shell.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Cyber Shell" href="/topic/skin/p250-cyber-shell.html"><strong>Cyber Shell</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cyber Shell"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="p250-metallic-ddpat" data-rarity="lblue" style="--grade:#5e98d9" weapon="p250" skin-id="Metallic DDPAT">
+      <div class="kc-art"><img alt="P250 | Metallic DDPAT" src="/img/skins/p250/metallic-ddpat.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="P250 | Metallic DDPAT" href="/topic/skin/p250-metallic-ddpat.html"><strong>Metallic DDPAT</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Metallic DDPAT"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

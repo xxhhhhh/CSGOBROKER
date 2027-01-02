@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/dual-berettas-angel-eyes">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/dual-berettas-angel-eyes">
     <meta name="description" content="Compare Dual Berettas | Angel Eyes prices in CS2 by wear and marketplace. Explore price history, the float range and similar skins.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="175f7c98609f578739e469558d2b633b2ba5eac6">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/dual-berettas-angel-eyes">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/dual-berettas-angel-eyes">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="79880b479049505b5aed17ce2b3e7ea851fb1313">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -286,65 +288,109 @@
 </div>
 <section class="rd-box"><h2>Description</h2><p>Firing two large-mag Berettas at once will lower accuracy and increase load times. On the bright side, you'll get to fire two large-mag Berettas at once. They have been custom painted with eyes on the grips and celestial murals on the slides.<br><i>Keeping a close eye—or five—on you</i></p></section>
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar skins</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/items/dual-berettas">All Dual Berettas skins ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/items/dual-berettas">All Dual Berettas skins <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin white" skin-id="Heist" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Heist">
- <img class="imported" src="/img/skins/dual-berettas/heist.webp" alt="Dual Berettas | Heist" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Heist</div><div class="skin-price-info"></div>
-</div>
-<div class="skin lblue" skin-id="Stained" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Stained">
- <img class="imported" src="/img/skins/dual-berettas/stained.webp" alt="Dual Berettas | Stained" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Stained</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Elite 1.6" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Elite 1.6">
- <img class="imported" src="/img/skins/dual-berettas/elite1.6.webp" alt="Dual Berettas | Elite 1.6" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Elite 1.6</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Ventilators" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Ventilators">
- <img class="imported" src="/img/skins/dual-berettas/ventilators.webp" alt="Dual Berettas | Ventilators" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Ventilators</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Cartel" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Cartel">
- <img class="imported" src="/img/skins/dual-berettas/cartel.webp" alt="Dual Berettas | Cartel" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Cartel</div><div class="skin-price-info"></div>
-</div>
-<div class="skin white" skin-id="Silver Pour" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Silver Pour">
- <img class="imported" src="/img/skins/dual-berettas/silver-pour.webp" alt="Dual Berettas | Silver Pour" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Silver Pour</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Tread" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Tread">
- <img class="imported" src="/img/skins/dual-berettas/tread.webp" alt="Dual Berettas | Tread" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Tread</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Balance" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Balance">
- <img class="imported" src="/img/skins/dual-berettas/balance.webp" alt="Dual Berettas | Balance" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Balance</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Duelist" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Duelist">
- <img class="imported" src="/img/skins/dual-berettas/duelist.webp" alt="Dual Berettas | Duelist" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Duelist</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Dualing Dragons" weapon="dual-berettas" tabindex="0" role="button" aria-label="Dual Berettas | Dualing Dragons">
- <img class="imported" src="/img/skins/dual-berettas/dualing-dragons.webp" alt="Dual Berettas | Dualing Dragons" draggable="false" loading="lazy">
- <div class="skin-desc-name">Dual Berettas | Dualing Dragons</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="Pistols" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="dual-berettas-heist" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Heist">
+      <div class="kc-art"><img alt="Dual Berettas | Heist" src="/img/skins/dual-berettas/heist.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Heist" href="/topic/skin/dual-berettas-heist.html"><strong>Heist</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Heist"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-stained" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Stained">
+      <div class="kc-art"><img alt="Dual Berettas | Stained" src="/img/skins/dual-berettas/stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Stained" href="/topic/skin/dual-berettas-stained.html"><strong>Stained</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Stained"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-elite-1-6" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Elite 1.6">
+      <div class="kc-art"><img alt="Dual Berettas | Elite 1.6" src="/img/skins/dual-berettas/elite1.6.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Elite 1.6" href="/topic/skin/dual-berettas-elite-1-6.html"><strong>Elite 1.6</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Elite 1.6"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-ventilators" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Ventilators">
+      <div class="kc-art"><img alt="Dual Berettas | Ventilators" src="/img/skins/dual-berettas/ventilators.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Ventilators" href="/topic/skin/dual-berettas-ventilators.html"><strong>Ventilators</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ventilators"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-cartel" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Cartel">
+      <div class="kc-art"><img alt="Dual Berettas | Cartel" src="/img/skins/dual-berettas/cartel.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Cartel" href="/topic/skin/dual-berettas-cartel.html"><strong>Cartel</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cartel"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-silver-pour" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Silver Pour">
+      <div class="kc-art"><img alt="Dual Berettas | Silver Pour" src="/img/skins/dual-berettas/silver-pour.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Silver Pour" href="/topic/skin/dual-berettas-silver-pour.html"><strong>Silver Pour</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Silver Pour"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-tread" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Tread">
+      <div class="kc-art"><img alt="Dual Berettas | Tread" src="/img/skins/dual-berettas/tread.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Tread" href="/topic/skin/dual-berettas-tread.html"><strong>Tread</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tread"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-balance" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Balance">
+      <div class="kc-art"><img alt="Dual Berettas | Balance" src="/img/skins/dual-berettas/balance.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Balance" href="/topic/skin/dual-berettas-balance.html"><strong>Balance</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Balance"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-duelist" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Duelist">
+      <div class="kc-art"><img alt="Dual Berettas | Duelist" src="/img/skins/dual-berettas/duelist.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Duelist" href="/topic/skin/dual-berettas-duelist.html"><strong>Duelist</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Duelist"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="dual-berettas-dualing-dragons" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Dualing Dragons">
+      <div class="kc-art"><img alt="Dual Berettas | Dualing Dragons" src="/img/skins/dual-berettas/dualing-dragons.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Dual Berettas | Dualing Dragons" href="/topic/skin/dual-berettas-dualing-dragons.html"><strong>Dualing Dragons</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dualing Dragons"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

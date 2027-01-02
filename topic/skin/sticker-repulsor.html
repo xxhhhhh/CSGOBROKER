@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-repulsor">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-repulsor">
     <meta name="description" content="Compare Sticker | Repulsor and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="977facc39413c8370c1d95626ee3dc085b57e7fa">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-repulsor">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-repulsor">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="9e90245aa738f5b7a15733d630a48abb67392647">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -275,65 +277,109 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Similar stickers</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Sort and display">
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by rarity" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Show rarity</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Show prices" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Show prices</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Sort by price" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Sort by price</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/topic/stickers/warhammer-40000-sticker-capsule">All stickers ↗</a>
+  <div class="wc-options" role="group" aria-label="Display options">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Sort"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Sort by rarity" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Rarity</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Sort by price" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Price</button></div>
+  <a class="rd-view-all" href="/topic/stickers/warhammer-40000-sticker-capsule">All stickers <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="Emperor (Foil)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Emperor (Foil)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/emperor-foil.webp" alt="Sticker | Emperor (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Emperor (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Chaos Marine (Foil)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Chaos Marine (Foil)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/chaos-marine-foil.webp" alt="Sticker | Chaos Marine (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Chaos Marine (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Bloodthirster (Foil)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Bloodthirster (Foil)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/bloodthirster-foil.webp" alt="Sticker | Bloodthirster (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Bloodthirster (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Heresy (Holo)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Heresy (Holo)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/heresy-holo.webp" alt="Sticker | Heresy (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Heresy (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Space Marine (Holo)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Space Marine (Holo)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/space-marine-holo.webp" alt="Sticker | Space Marine (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Space Marine (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Tyranids Hive Tyrant (Holo)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Tyranids Hive Tyrant (Holo)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/tyranids-hive-tyrant-holo.webp" alt="Sticker | Tyranids Hive Tyrant (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Tyranids Hive Tyrant (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Lord of Skulls (Holo)" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Lord of Skulls (Holo)">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/lord-of-skulls-holo.webp" alt="Sticker | Lord of Skulls (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Lord of Skulls (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Primaris Keychain" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Primaris Keychain">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/primaris-keychain.webp" alt="Sticker | Primaris Keychain" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Primaris Keychain</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Adepta Sororitas" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Adepta Sororitas">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/adepta-sororitas.webp" alt="Sticker | Adepta Sororitas" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Adepta Sororitas</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Tyranids Ravener" weapon="warhammer-40000-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Tyranids Ravener">
- <img class="imported" src="/img/skins/stickers/warhammer-40000/tyranids-ravener.webp" alt="Sticker | Tyranids Ravener" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Tyranids Ravener</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-emperor-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="warhammer-40000-sticker-capsule" skin-id="Emperor (Foil)">
+      <div class="kc-art"><img alt="Sticker | Emperor (Foil)" src="/img/skins/stickers/warhammer-40000/emperor-foil.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Emperor (Foil)" href="/topic/skin/sticker-emperor-foil.html"><strong>Emperor (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Emperor (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-chaos-marine-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="warhammer-40000-sticker-capsule" skin-id="Chaos Marine (Foil)">
+      <div class="kc-art"><img alt="Sticker | Chaos Marine (Foil)" src="/img/skins/stickers/warhammer-40000/chaos-marine-foil.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Chaos Marine (Foil)" href="/topic/skin/sticker-chaos-marine-foil.html"><strong>Chaos Marine (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Chaos Marine (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-bloodthirster-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="warhammer-40000-sticker-capsule" skin-id="Bloodthirster (Foil)">
+      <div class="kc-art"><img alt="Sticker | Bloodthirster (Foil)" src="/img/skins/stickers/warhammer-40000/bloodthirster-foil.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Bloodthirster (Foil)" href="/topic/skin/sticker-bloodthirster-foil.html"><strong>Bloodthirster (Foil)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bloodthirster (Foil)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-heresy-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Heresy (Holo)">
+      <div class="kc-art"><img alt="Sticker | Heresy (Holo)" src="/img/skins/stickers/warhammer-40000/heresy-holo.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Heresy (Holo)" href="/topic/skin/sticker-heresy-holo.html"><strong>Heresy (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Heresy (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-space-marine-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Space Marine (Holo)">
+      <div class="kc-art"><img alt="Sticker | Space Marine (Holo)" src="/img/skins/stickers/warhammer-40000/space-marine-holo.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Space Marine (Holo)" href="/topic/skin/sticker-space-marine-holo.html"><strong>Space Marine (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Space Marine (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-tyranids-hive-tyrant-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Tyranids Hive Tyrant (Holo)">
+      <div class="kc-art"><img alt="Sticker | Tyranids Hive Tyrant (Holo)" src="/img/skins/stickers/warhammer-40000/tyranids-hive-tyrant-holo.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Tyranids Hive Tyrant (Holo)" href="/topic/skin/sticker-tyranids-hive-tyrant-holo.html"><strong>Tyranids Hive Tyrant (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tyranids Hive Tyrant (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-lord-of-skulls-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Lord of Skulls (Holo)">
+      <div class="kc-art"><img alt="Sticker | Lord of Skulls (Holo)" src="/img/skins/stickers/warhammer-40000/lord-of-skulls-holo.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Lord of Skulls (Holo)" href="/topic/skin/sticker-lord-of-skulls-holo.html"><strong>Lord of Skulls (Holo)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lord of Skulls (Holo)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-primaris-keychain" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Primaris Keychain">
+      <div class="kc-art"><img alt="Sticker | Primaris Keychain" src="/img/skins/stickers/warhammer-40000/primaris-keychain.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Primaris Keychain" href="/topic/skin/sticker-primaris-keychain.html"><strong>Primaris Keychain</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Primaris Keychain"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-adepta-sororitas" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Adepta Sororitas">
+      <div class="kc-art"><img alt="Sticker | Adepta Sororitas" src="/img/skins/stickers/warhammer-40000/adepta-sororitas.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Adepta Sororitas" href="/topic/skin/sticker-adepta-sororitas.html"><strong>Adepta Sororitas</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Adepta Sororitas"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-tyranids-ravener" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Tyranids Ravener">
+      <div class="kc-art"><img alt="Sticker | Tyranids Ravener" src="/img/skins/stickers/warhammer-40000/tyranids-ravener.webp" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" title="Sticker | Tyranids Ravener" href="/topic/skin/sticker-tyranids-ravener.html"><strong>Tyranids Ravener</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+      <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tyranids Ravener"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 

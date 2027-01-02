@@ -18,8 +18,6 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-360-no-scope">
-    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-360-no-scope">
     <meta name="description" content="Сравните цены на Наклейка | 360NOSCOPE и Sticker Slab в CS2. История цен, предложения площадок и похожие наклейки.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta name="googlebot" content="noindex">
@@ -59,7 +57,11 @@
              accurateTrackBounce:true
         });
      </script>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="bdf968fd200cd217ad12d3ca95a3eb56dbd85364">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
+    <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/skin/sticker-360-no-scope">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/skin/sticker-360-no-scope">
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="fa55ea92ca29d8879497bbe8f477bd6be377c172">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -272,65 +274,114 @@
 </div>
 
 
-<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
- <div class="rd-similar-heading">
+<section class="rd-box rd-catalog" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-bar">
   <h2 id="rd-similar-title">Похожие наклейки</h2>
-  <div class="rd-similar-tools" role="group" aria-label="Сортировка и отображение">
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Редкости</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i><span class="rd-sort-label">Показать Редкость</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i><span class="rd-sort-label">Показать Цены</span>
-              </button>
-   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Цене</span>
-              </button>
-  </div>
-  <a class="rd-all" href="/ru/topic/stickers/espionage-sticker-capsule">Все наклейки ↗</a>
+  <div class="wc-options" role="group" aria-label="Отображение карточек">
+        <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+        <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+        <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+        <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+        <script>
+          // Apply stored choices before the browser reaches the first card.
+          (() => {
+            const bar = document.currentScript.parentElement;
+            try {
+              if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                document.documentElement.classList.add("wc-pre-en");
+                bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+              }
+              const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+              for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                if (typeof state[key] === "boolean")
+                  bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+              }
+            } catch { /* Use the static defaults when storage is unavailable. */ }
+          })();
+        </script>
+      </div>
+  <div class="rd-orders" role="group" aria-label="Сортировка"><button type="button" class="rd-order" id="Quality-Filter" aria-label="Сортировка по редкости" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Редкость</button><button type="button" class="rd-order" id="Price-Filter" aria-label="Сортировка по цене" aria-pressed="false"><svg class="wh-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg>Цена</button></div>
+  <a class="rd-view-all" href="/ru/topic/stickers/espionage-sticker-capsule">Все наклейки <svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
- <div class="box-skins-list showprice showrarity" data-box-id="skin-similar"><div class="skin pink" skin-id="Ethereal Gaze (Foil)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Ethereal Gaze (Foil)">
- <img class="imported" src="/img/skins/stickers/espionage/ethereal-gaze-foil.png" alt="Sticker | Ethereal Gaze (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Ethereal Gaze (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Peek Me (Foil)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Peek Me (Foil)">
- <img class="imported" src="/img/skins/stickers/espionage/peek-me-foil.png" alt="Sticker | Peek Me (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Peek Me (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin pink" skin-id="Hidden Hero (Foil)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Hidden Hero (Foil)">
- <img class="imported" src="/img/skins/stickers/espionage/hidden-hero-foil.png" alt="Sticker | Hidden Hero (Foil)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Hidden Hero (Foil)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Infinite Triangle (Holo)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Infinite Triangle (Holo)">
- <img class="imported" src="/img/skins/stickers/espionage/infinite-triangle-holo.png" alt="Sticker | Infinite Triangle (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Infinite Triangle (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Snowfall (Glitter)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Snowfall (Glitter)">
- <img class="imported" src="/img/skins/stickers/espionage/snowfall-glitter.png" alt="Sticker | Snowfall (Glitter)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Snowfall (Glitter)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Salty (Holo)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Salty (Holo)">
- <img class="imported" src="/img/skins/stickers/espionage/salty-holo.png" alt="Sticker | Salty (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Salty (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Cyber Chicken (Holo)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Cyber Chicken (Holo)">
- <img class="imported" src="/img/skins/stickers/espionage/cyber-chicken-holo.png" alt="Sticker | Cyber Chicken (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Cyber Chicken (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Mind Games (Holo)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Mind Games (Holo)">
- <img class="imported" src="/img/skins/stickers/espionage/mind-games-holo.png" alt="Sticker | Mind Games (Holo)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Mind Games (Holo)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin purple" skin-id="Street Artist (Glitter)" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Street Artist (Glitter)">
- <img class="imported" src="/img/skins/stickers/espionage/street-artist-glitter.png" alt="Sticker | Street Artist (Glitter)" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Street Artist (Glitter)</div><div class="skin-price-info"></div>
-</div>
-<div class="skin blue" skin-id="Run T, Run" weapon="espionage-sticker-capsule" tabindex="0" role="button" aria-label="Sticker | Run T, Run">
- <img class="imported" src="/img/skins/stickers/espionage/run-t-run.png" alt="Sticker | Run T, Run" draggable="false" loading="lazy">
- <div class="skin-desc-name">Sticker | Run T, Run</div><div class="skin-price-info"></div>
-</div></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="rd-expand" class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></symbol></defs></svg>
+ <div class="box-skins-list kc kc-weapon showprice showrarity" data-group="sticker" data-box-id="skin-similar">
+  <script>
+    for (const id of ["Price","Rarity","Glow"]) {
+      const button = document.getElementById(id + "-Toggle");
+      document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button?.getAttribute("aria-pressed") === "true");
+    }
+  </script>
+  <article class="kc-card wc-skin" data-slug="sticker-ethereal-gaze-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="espionage-sticker-capsule" skin-id="Ethereal Gaze (Foil)">
+      <div class="kc-art"><img alt="Sticker | Ethereal Gaze (Foil)" src="/img/skins/stickers/espionage/ethereal-gaze-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Ethereal Gaze (Foil)" title="Наклейка | Призрачный взор (металлическая)" href="/ru/topic/skin/sticker-ethereal-gaze-foil.html"><strong>Призрачный взор (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Призрачный взор (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-peek-me-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="espionage-sticker-capsule" skin-id="Peek Me (Foil)">
+      <div class="kc-art"><img alt="Sticker | Peek Me (Foil)" src="/img/skins/stickers/espionage/peek-me-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Peek Me (Foil)" title="Наклейка | Попробуй покажись (металлическая)" href="/ru/topic/skin/sticker-peek-me-foil.html"><strong>Попробуй покажись (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Попробуй покажись (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-hidden-hero-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="espionage-sticker-capsule" skin-id="Hidden Hero (Foil)">
+      <div class="kc-art"><img alt="Sticker | Hidden Hero (Foil)" src="/img/skins/stickers/espionage/hidden-hero-foil.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Hidden Hero (Foil)" title="Наклейка | Тайный герой (металлическая)" href="/ru/topic/skin/sticker-hidden-hero-foil.html"><strong>Тайный герой (металлическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Экзотическая" aria-label="Экзотическая"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тайный герой (металлическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-infinite-triangle-holo" data-rarity="purple" style="--grade:#8847ff" weapon="espionage-sticker-capsule" skin-id="Infinite Triangle (Holo)">
+      <div class="kc-art"><img alt="Sticker | Infinite Triangle (Holo)" src="/img/skins/stickers/espionage/infinite-triangle-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Infinite Triangle (Holo)" title="Наклейка | Бесконечный треугольник (голографическая)" href="/ru/topic/skin/sticker-infinite-triangle-holo.html"><strong>Бесконечный треугольник (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бесконечный треугольник (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-snowfall-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="espionage-sticker-capsule" skin-id="Snowfall (Glitter)">
+      <div class="kc-art"><img alt="Sticker | Snowfall (Glitter)" src="/img/skins/stickers/espionage/snowfall-glitter.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Snowfall (Glitter)" title="Наклейка | Снегопад (с блёстками)" href="/ru/topic/skin/sticker-snowfall-glitter.html"><strong>Снегопад (с блёстками)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Снегопад (с блёстками)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-salty-holo" data-rarity="purple" style="--grade:#8847ff" weapon="espionage-sticker-capsule" skin-id="Salty (Holo)">
+      <div class="kc-art"><img alt="Sticker | Salty (Holo)" src="/img/skins/stickers/espionage/salty-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Salty (Holo)" title="Наклейка | Соль на рану (голографическая)" href="/ru/topic/skin/sticker-salty-holo.html"><strong>Соль на рану (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Соль на рану (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-cyber-chicken-holo" data-rarity="purple" style="--grade:#8847ff" weapon="espionage-sticker-capsule" skin-id="Cyber Chicken (Holo)">
+      <div class="kc-art"><img alt="Sticker | Cyber Chicken (Holo)" src="/img/skins/stickers/espionage/cyber-chicken-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Cyber Chicken (Holo)" title="Наклейка | Киберкурица (голографическая)" href="/ru/topic/skin/sticker-cyber-chicken-holo.html"><strong>Киберкурица (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Киберкурица (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-mind-games-holo" data-rarity="purple" style="--grade:#8847ff" weapon="espionage-sticker-capsule" skin-id="Mind Games (Holo)">
+      <div class="kc-art"><img alt="Sticker | Mind Games (Holo)" src="/img/skins/stickers/espionage/mind-games-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Mind Games (Holo)" title="Наклейка | Игры разума (голографическая)" href="/ru/topic/skin/sticker-mind-games-holo.html"><strong>Игры разума (голографическая)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Игры разума (голографическая)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-street-artist-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="espionage-sticker-capsule" skin-id="Street Artist (Glitter)">
+      <div class="kc-art"><img alt="Sticker | Street Artist (Glitter)" src="/img/skins/stickers/espionage/street-artist-glitter.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Street Artist (Glitter)" title="Наклейка | Уличный художник (с блёстками)" href="/ru/topic/skin/sticker-street-artist-glitter.html"><strong>Уличный художник (с блёстками)</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Примечательная" aria-label="Примечательная"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Уличный художник (с блёстками)"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+<article class="kc-card wc-skin" data-slug="sticker-run-t-run" data-rarity="blue" style="--grade:#4b69ff" weapon="espionage-sticker-capsule" skin-id="Run T, Run">
+      <div class="kc-art"><img alt="Sticker | Run T, Run" src="/img/skins/stickers/espionage/run-t-run.png" draggable="false" decoding="async" loading="lazy"></div>
+      <a class="wc-name" data-en="Run T, Run" title="Наклейка | Беги, террор, беги" href="/ru/topic/skin/sticker-run-t-run.html"><strong>Беги, террор, беги</strong></a>
+      <span class="kc-price">—</span>
+      <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+      <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Беги, террор, беги"><svg class="wh-icon" width="14" height="14" aria-hidden="true"><use href="#rd-expand"/></svg></button>
+    </article>
+ </div>
 </section>
 </main>
 
