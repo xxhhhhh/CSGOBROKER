@@ -78,6 +78,7 @@ const IGNORE_DIRS = new Set([
   "build",
   "out",
   "tmp",
+  ".tmp",
   "temp",
   "code-parts",
   "sitemaps",

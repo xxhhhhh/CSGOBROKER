@@ -205,7 +205,7 @@ async function listHtmlFiles(root){ const out=[]; async function walk(d){ for (c
   if (e.isDirectory()) {
     // The item generator owns these pages. Their shared menu is built from /topic/items/ak-47.
     if (e.name === "temp") continue; // Local previews are ignored by Git.
-    if (d === root && [".git", "node_modules", "img"].includes(e.name)) continue;
+    if (d === root && [".git", ".tmp", "node_modules", "img"].includes(e.name)) continue;
     if (e.name === "skin" && /^(?:ru\/)?topic\/skin$/.test(path.relative(root,p).split(path.sep).join("/"))) continue;
     await walk(p);
   }

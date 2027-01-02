@@ -247,7 +247,7 @@
 .kc-controls { flex-wrap: wrap }
 .kc-firearms:not(.kc-skins) .kc-meta { gap: 5px }
 /* English knife and glove models have no translated second label. */
-.kc:lang(en):not(.kc-sets, .kc-firearms, .kc-skins) .kc-price { grid-column: 1 / -1; text-align: left }
+.kc:lang(en):not(.kc-sets, .kc-firearms, .kc-skins, .kc-directory) .kc-price { grid-column: 1 / -1; text-align: left }
 .kc-firearms:not(.kc-skins) .kc-meta strong { grid-column: auto }
 .kc-firearms:not(.kc-skins, .kc-compare-prices) .kc-price { display: none }
 .kc-firearms:not(.kc-skins) .kc-art img { width: 80%; height: 77% }
@@ -733,4 +733,258 @@
     .kc-directory #kc-models .kc-meta { grid-template-columns: 1fr }
     .kc-directory .kc-view h2 .wh-icon { display: none }
     .kc-directory .kc-other .kc-head a { font-size: 11px }
+}
+
+/* Color directory. One cover in the grid, all three choices in list view. */
+.kc-shades .kc-head { justify-content: flex-start; gap: 18px }
+.kc-shades .kc-head h2 { white-space: nowrap }
+.kc-shade-modes, .kc-shade-views { display: flex; align-items: center; gap: 4px }
+.kc-shade-views { margin-left: auto }
+.kc-shades .kc-head button {
+    background-color: var(--darkgray);
+    color: var(--gray);
+    border-radius: var(--minor-border);
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .18s, background-color .18s, transform .18s;
+}
+.kc-shades .kc-head button:hover { color: var(--white) }
+.kc-shades .kc-head [aria-pressed="true"] { color: var(--white); background-color: var(--darkygray) }
+.kc-shade-views button { display: grid; width: 35px; height: 35px; place-items: center }
+.kc-shades .kc-grid {
+    --columns: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.kc-shades .kc-card {
+    flex: 0 0 calc((100% + var(--grid-gap)) / var(--columns) - var(--grid-gap));
+    container: shade / inline-size;
+}
+.kc-shades .kc-art {
+    height: auto;
+    aspect-ratio: 1.67;
+    width: 100%;
+}
+.kc-shades:not(.kc-names) .kc-art::before {
+    content: "";
+    position: absolute;
+    top: 11%;
+    left: 33%;
+    width: 43%;
+    height: 100%;
+    border-radius: 5cqi;
+    background: var(--tint);
+    opacity: .29;
+    --step: color-mix(in srgb, var(--tint) 62%, var(--darkgray));
+    --back: color-mix(in srgb, var(--tint) 36%, var(--darkgray));
+    box-shadow: -7cqi 3.2cqi var(--step), -14cqi 6.4cqi var(--back);
+    mask-image: linear-gradient(black, transparent 83%);
+    mask-clip: no-clip;
+    transform: skewX(-19deg);
+    transition: transform .26s ease, box-shadow .26s ease, opacity .26s ease;
+}
+.kc-shades .kc-art a { display: none }
+/* Both images use the same clipping plane, even when a rifle replaces a knife. */
+.kc-shades .kc-art [data-cover] {
+    display: block;
+    position: absolute;
+    inset: 0;
+}
+.kc-shades:not(.kc-names) [data-cover] { --cover-width: 65% }
+.kc-shades:not(.kc-names) [data-cover="wide"] { --cover-width: 82% }
+.kc-shades:not(.kc-names) [data-cover] img { margin: auto; width: var(--cover-width) }
+/* Keep the gradient on the full reveal plane, and fit the mask to the image box. */
+.kc-shades [data-cover] > .kc-masked {
+    box-sizing: border-box;
+    padding-inline: calc((100% - var(--cover-width)) / 2);
+    mask-origin: content-box;
+    mask-clip: content-box;
+    transition: transform .24s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .kc-shades .kc-card:hover [data-cover] > .kc-masked,
+    .kc:not(.kc-shades) .kc-card:hover .kc-masked { transform: scale(1.075) translateY(-2px) }
+}
+.kc .kc-wipe {
+    position: absolute;
+    overflow: hidden;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+}
+.kc-wipe > i { position: absolute; inset: 0 }
+.kc .kc-grid .kc-card .kc-wipe > i > img {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    margin: auto;
+    height: 100%;
+    object-fit: contain;
+    translate: none;
+}
+.kc .kc-sweep.kc-masked {
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    background: linear-gradient(calc(90deg + var(--slope)), transparent 40%,
+        var(--glint, #e5ecf5) 49%, transparent 52%) 100% 50% / 221% 100% no-repeat;
+    opacity: .32;
+}
+.kc-shades .kc-sweep.kc-masked {
+    --glint: color-mix(in srgb, var(--tint) 48%, white);
+    opacity: .63;
+}
+.kc .kc-sweep:not(.kc-masked) {
+    mask-image: linear-gradient(transparent, #000b 25% 75%, transparent);
+}
+.kc .kc-sweep {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 37%, var(--tint, var(--grade, var(--main-color))) 50%, transparent 54%);
+    opacity: .35;
+}
+/* Keep the knife silhouette aligned if the pointer enters during the reveal. */
+.kc:has([data-kc="finish"]) .kc-wipe { overflow: visible }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .kc .kc-samples > a { --drift-x: 0px; --drift-y: 0px }
+    .kc:not(.kc-shades) .kc-art > img,
+    .kc:not(.kc-shades) .kc-masked,
+    .kc :is(.kc-tile, .kc-samples a) > img {
+        translate: var(--drift-x, 0px) var(--drift-y, 0px);
+        transition: translate .18s ease-out, transform .24s ease, filter .24s ease;
+    }
+    .kc-shades:not(.kc-names) .kc-art [data-cover] {
+        translate: var(--drift-x, 0) var(--drift-y, 0);
+        transition: translate .18s ease-out;
+    }
+    .kc-shades:not(.kc-names) .kc-art::before {
+        translate: calc(-1 * var(--drift-x, 0px)) calc(-1 * var(--drift-y, 0px));
+        transition-property: transform, box-shadow, opacity, translate;
+    }
+}
+@media (hover: hover) {
+    .kc-shades:not(.kc-names) .kc-card:hover .kc-art::before {
+        opacity: .38;
+        transform: translateX(3cqi) skewX(-19deg);
+        box-shadow: -10cqi 4cqi var(--step), -20cqi 8cqi var(--back);
+    }
+    .kc-shades .kc-card:hover .kc-shade-link strong,
+    .kc-shades .kc-card .kc-shade-link:focus-visible strong {
+        color: color-mix(in srgb, var(--tint) 65%, var(--white));
+    }
+}
+.kc-shades .kc-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    inset: 0;
+    transition: transform .24s ease, filter .24s ease;
+}
+.kc-shades .kc-art a span { display: none }
+.kc-shade-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px 12px;
+    text-decoration: none;
+    color: var(--white);
+}
+.kc-shade-link::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tint);
+}
+.kc-shade-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit }
+.kc-shade-link strong { margin-right: auto; font-size: 16px; font-weight: 600; transition: color .18s }
+.kc-shade-link .kc-count { position: static }
+.kc-shade-link .kc-price { margin-top: 0; font-variant-numeric: tabular-nums }
+.kc-shades.kc-names .kc-art {
+    aspect-ratio: 1.7;
+    grid-template-rows: repeat(3, 1fr);
+    place-items: stretch;
+    min-height: 158px;
+    border-radius: var(--minor-border);
+}
+.kc-shades.kc-names .kc-art a {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    rotate: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 0;
+    padding: 3px 9px;
+    text-decoration: none;
+    border-radius: var(--minor-border);
+    transition: background-color .18s ease;
+}
+.kc-shades.kc-names .kc-art a + a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 6%) 18% 82%, transparent);
+}
+.kc-shades.kc-names .kc-card .kc-art img { position: static; width: 32%; height: 100%; min-height: 0; flex: none; transform: none; filter: none }
+.kc-shades.kc-names .kc-art span { display: grid; min-width: 0; gap: 2px }
+.kc-shades.kc-names .kc-art :is(b, small) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.kc-shades.kc-names .kc-art b { font-size: 14px; color: var(--white); font-weight: 600; transition: color .05s ease-in-out; }
+.kc-shades.kc-names .kc-art small { font-size: 12px; color: var(--gray); font-weight: 500 }
+/* .kc-shades.kc-names .kc-art a:is(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, var(--tint) 5%, var(--darkygray));
+} */
+.kc-shades.kc-names .kc-art a:is(:hover, :focus-visible) b {
+    color: color-mix(in srgb, var(--tint) 65%, var(--white));
+}
+.kc-shades.kc-names .kc-shade-link::after { content: none }
+@media (min-width: 931px) {
+    .kc-shades.kc-names .kc-grid { --columns: 4 }
+}
+@media (max-width: 1160px) { .kc-shades .kc-grid { --columns: 4 } }
+@media (max-width: 930px) { .kc-shades .kc-grid { --columns: 3 } }
+@media (max-width: 780px) {
+    .kc-shades .kc-head { flex-wrap: wrap; margin-inline: 0; gap: 8px }
+    .kc-shades .kc-head h2 { padding-left: var(--kc-pad) }
+    .kc-shade-modes { width: 100%; order: 1 }
+    .kc-shades .kc-shade-modes .kc-switch { flex: 1 1 auto; padding: 10px 4px; justify-content: center; font-size: 12px }
+}
+@media (max-width: 665px) { .kc-shades .kc-grid { --columns: 2 } }
+@media (max-width: 540px) {
+    .kc-shades.kc-names .kc-grid { --columns: 1 }
+    .kc-shades.kc-names .kc-art { aspect-ratio: auto; height: 174px }
+    .kc-shades.kc-names .kc-card .kc-art img { width: 27% }
+}
+@container shade (max-width: 268px) {
+    .kc-shade-link { min-height: 43px; padding-inline: 8px; gap: 6px }
+    .kc-shade-link:has(.kc-price) strong { font-size: 14px }
+    .kc-shade-link .kc-price { font-size: 13px }
+}
+@container shade (max-width: 222px) {
+    /* Reserve the same footer height when switching between collections and loadouts. */
+    .kc-shade-link { min-height: 49px }
+    .kc-shade-link:has(.kc-price) { flex-wrap: wrap; padding-block: 4px 7px; row-gap: 3px }
+    .kc-shade-link:has(.kc-price) strong { flex: 1 0 80% }
+    .kc-shade-link .kc-price { margin-right: auto }
+}
+@container shade (max-width: 199px) {
+    .kc-shade-link { padding: 8px 6px 9px; gap: 5px }
+    .kc-shade-link strong { font-size: 14px }
+    .kc-shade-link .kc-count { font-size: 11px; gap: 3px }
+}
+@container shade (max-width: 160px) {
+    .kc-shade-link .kc-count .wh-icon { display: none }
+    .kc-shade-link strong { font-size: 13px }
+}
+@media (scripting: none) { .kc-shade-views { display: none } }
+@media (prefers-reduced-motion: reduce) {
+    .kc.kc-shades .kc-card:hover img { transform: none }
 }

@@ -236,7 +236,7 @@ function hasNoindex(html) {
 // ---------- Project scan ----------
 const IGNORE_DIRS = new Set([
   'node_modules', '.git', '.next', '.vercel', '.cache',
-  'dist', 'build', 'out', 'tmp', 'temp',
+  'dist', 'build', 'out', 'tmp', '.tmp', 'temp',
   'code-parts', 'sitemaps', 'sitemaps_me', 'assets', 'static',
 ]);
 function collectHtmlFiles(dir) {

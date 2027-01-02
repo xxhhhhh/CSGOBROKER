@@ -5,6 +5,11 @@
   if (!root) return;
   const grid = root.querySelector(".kc-grid");
   const input = root.closest(".topic-boxes-holder").querySelector(".kc-search");
+  const ru = document.documentElement.lang === "ru";
+  const palette = root.classList.contains("kc-shades");
+  const masked = palette || root.querySelector('[data-kc="finish"]') !== null;
+  const motion = catalogMotion();
+  if (palette) return initColorDirectory();
   const directory = root.classList.contains("kc-directory");
   const data = directory ? null : JSON.parse(root.querySelector("#kc-data").textContent);
   const fields = [...root.querySelectorAll("select[data-kc]")];
@@ -18,7 +23,6 @@
   const firearm = root.classList.contains("kc-firearms");
   const pages = root.querySelector(".kc-pages");
   const numbers = pages?.querySelector(".kc-numbers");
-  const ru = document.documentElement.lang === "ru";
   const isSetCatalog = root.classList.contains("kc-sets");
   const accessories = root.classList.contains("kc-accessories");
   const capsuleList = root.classList.contains("kc-capsules");
@@ -189,6 +193,263 @@
 
   if (directory) return initDirectory();
 
+  // Geometry is captured before and after the synchronous filter/render pass.
+  // Animations never delay the new links, counts, pagination or history.
+  function catalogMotion() {
+    if (!root.animate) return {update: render => render(), stop() {}};
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const transitions = new Set();
+    let frame, hovered;
+
+    function clearDrift() {
+      cancelAnimationFrame(frame);
+      if (!hovered) return;
+      hovered.style.removeProperty("--drift-x");
+      hovered.style.removeProperty("--drift-y");
+      hovered = null;
+    }
+
+    root.addEventListener("pointermove", e => {
+      if (reduced.matches || !fine.matches || e.pointerType === "touch") return;
+      if (root.classList.contains("kc-names")) return;
+      const card = e.target.closest(".kc-samples a, .kc-tile, .kc-card");
+      if (hovered !== card) clearDrift();
+      if (!card) return;
+      hovered = card;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const {left, top, width, height} = card.getBoundingClientRect();
+        if (!width || !height) return clearDrift();
+        const range = Math.min(9, height * .09);
+        card.style.setProperty("--drift-x", ((e.clientX - left) / width - .5) * range + "px");
+        card.style.setProperty("--drift-y", ((e.clientY - top) / height - .5) * range * .8 + "px");
+      });
+    });
+    root.addEventListener("pointerleave", clearDrift);
+
+    function stopMotion() {
+      clearDrift();
+      for (const cancel of transitions) cancel();
+    }
+    reduced.addEventListener?.("change", stopMotion);
+
+    // The clipping plane follows the skew of the palette. The old picture
+    // stays visible while its replacement decodes, without copying any links.
+    function reveal(slot, previous, delay) {
+      const {image, target, x, y, w, h} = slot;
+      if (!previous?.loaded || previous.src === slot.src || !image.decode) return;
+      const layer = document.createElement("i");
+      layer.className = "kc-wipe";
+      layer.setAttribute("aria-hidden", "true");
+      Object.assign(layer.style, {left:x+"px", top:y+"px", width:w+"px", height:h+"px"});
+      const old = document.createElement("i");
+      const copy = new Image();
+      copy.src = previous.src;
+      copy.alt = "";
+      copy.style.width = previous.shape === "wide" ? "82%" : previous.shape ? "65%" : "100%";
+      old.append(copy);
+      const sweep = document.createElement("i");
+      sweep.className = "kc-sweep";
+      const cover = slot.shape;
+      layer.append(old);
+      // The cover clips and moves with the pointer. Keep its light in the same frame.
+      (cover ? target : layer).append(sweep);
+      target.after(layer);
+
+      const timing = {duration: h < 80 ? 275 : 380, delay, easing: "cubic-bezier(.45,0,.2,1)", fill: "both"};
+      const incoming = [
+        {clipPath:"polygon(0 0,0 0,-21% 100%,0 100%)"},
+        {clipPath:"polygon(0 0,121% 0,100% 100%,0 100%)"},
+      ];
+      if (masked) {
+        sweep.classList.add("kc-masked");
+        // Keep the alpha mask still. Only the light moves along the revealed edge.
+        sweep.style.maskImage = "url(" + JSON.stringify(slot.src) + ")";
+        sweep.style.setProperty("--slope", Math.atan(.21 * w / h) + "rad");
+      }
+      const animations = [
+        old.animate([
+          {clipPath:"polygon(0 0,100% 0,100% 100%,-21% 100%)"},
+          {clipPath:"polygon(121% 0,100% 0,100% 100%,100% 100%)"},
+        ], timing),
+        target.animate(incoming, timing),
+        sweep.animate(masked ? [
+          {...(!cover && incoming[0]), backgroundPositionX:"100%"},
+          {...(!cover && incoming[1]), backgroundPositionX:"0%"},
+        ] : [
+          {transform:"translateX(-60.5%) skewX(-19deg)", opacity:0},
+          {opacity:.33, offset:.32}, {opacity:.33, offset:.7},
+          {transform:"translateX(60.5%) skewX(-19deg)", opacity:0},
+        ], timing),
+      ];
+      const finish = () => {
+        clearTimeout(timeout);
+        transitions.delete(finish);
+        for (const animation of animations) animation.cancel();
+        if (cover) sweep.remove();
+        layer.remove();
+      };
+      transitions.add(finish);
+      const timeout = setTimeout(finish, 2500);
+      animations[1].onfinish = finish;
+      if (!image.complete) {
+        for (const animation of animations) animation.pause();
+        const started = performance.now();
+        image.loading = "eager";
+        image.decode().then(() => {
+          if (!transitions.has(finish)) return;
+          if (performance.now() - started > 600) return finish();
+          for (const animation of animations) animation.play();
+        }, finish);
+      }
+    }
+
+    function play(node, frames, duration, delay = 0) {
+      const animation = node.animate(frames, {
+        duration, delay, easing:"cubic-bezier(.2,.7,.25,1)", fill:"backwards",
+      });
+      const cancel = () => { animation.cancel(); transitions.delete(cancel); };
+      transitions.add(cancel);
+      animation.onfinish = cancel;
+    }
+
+    function snapshot() {
+      const list = root.classList.contains("kc-names");
+      const cards = new Map();
+      for (const card of root.querySelectorAll(".kc-grid:not([hidden]) > .kc-card:not([hidden])")) {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || rect.bottom < 0 || rect.top > innerHeight) continue;
+        // A knife keeps its model node when its finish and URL change. The
+        // colors and the separately rendered sticker pages use semantic keys.
+        const key = card.dataset.terms || (card.classList.contains("kc-piece") ? card.href + card.title : card);
+        const selector = palette && !list ? ".kc-art a[data-cover] img" : ".kc-art img";
+        const slots = [...card.querySelectorAll(selector)].map(image => {
+          const target = palette && !list ? image.parentElement : image;
+          return {
+            image, target, src:image.src, loaded:!!image.naturalWidth, shape:target.dataset.cover,
+            x:target.offsetLeft, y:target.offsetTop, w:target.offsetWidth, h:target.offsetHeight,
+          };
+        });
+        const strip = card.querySelector(".kc-samples");
+        const samples = strip && [...strip.querySelectorAll("img")].map(img => img.src).join("\n");
+        cards.set(key, {card, rect, slots, strip, samples});
+      }
+      return {cards, list};
+    }
+
+    function update(render) {
+      stopMotion();
+      if (reduced.matches) return render();
+      const before = snapshot();
+      render();
+      const after = snapshot();
+      const layout = before.list !== after.list;
+      let delay = 0;
+      for (const [key, {card, rect, slots, strip, samples}] of after.cards) {
+        const prior = before.cards.get(key);
+        const dx = prior ? prior.rect.left - rect.left : 0;
+        const dy = prior ? prior.rect.top - rect.top : 0;
+        const far = Math.abs(dx) > rect.width * 2.2 || Math.abs(dy) > rect.height * 2.2;
+        // Avoid flying across the page on large reorders or column changes.
+        if (!prior || far || layout) {
+          const shift = layout ? (after.list ? 10 : -10) : 9;
+          play(card, [{opacity:0, transform:"translateY(" + shift + "px)"}, {opacity:1, transform:"none"}],
+            245, delay + (!prior && palette ? 85 : 0));
+        } else if (Math.abs(dx) > .5 || Math.abs(dy) > .5) {
+          play(card, [{transform:"translate(" + dx + "px," + dy + "px)"}, {transform:"none"}], 320);
+        }
+
+        if (layout && after.list) {
+          card.querySelectorAll(".kc-art a").forEach((row, i) =>
+            play(row, [{opacity:0, transform:"translateX(-12px)"}, {opacity:1, transform:"none"}], 265, delay + i*36));
+        } else if (layout && slots[0]) {
+          play(slots[0].target, [{transform:"scale(.78)"}, {transform:"scale(1)"}], 320, delay);
+        } else if (prior) {
+          slots.forEach((slot, i) => reveal(slot, prior.slots[i], delay + i * 18));
+          // Cases and capsules change a whole row of thumbnails at once.
+          if (strip && samples !== prior.samples) {
+            play(strip, [
+              {clipPath:"polygon(0 0,10% 0,0 100%,0 100%)", opacity:.25},
+              {clipPath:"polygon(0 0,110% 0,100% 100%,0 100%)", opacity:1},
+            ], 300, delay);
+          }
+        }
+        delay = Math.min(90, delay + 9);
+      }
+    }
+    return {update, stop:stopMotion};
+  }
+
+  function initColorDirectory() {
+    const groups = [...root.querySelectorAll("[data-section]")];
+    const modes = [...root.querySelectorAll("[data-mode]")];
+    const layouts = [...root.querySelectorAll("[data-layout]")];
+    const count = root.querySelector(".kc-total");
+    const empty = root.querySelector(".kc-empty");
+    const clean = value => value.toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\d]/gu,"");
+    let mode, list;
+
+    function display() {
+      const term = clean(input.value.trim().replace(/скины?|skins?|cs2/gi, ""));
+      root.classList.toggle("kc-names", list);
+      for (const button of modes) button.setAttribute("aria-pressed", String(mode === button.dataset.mode));
+      for (const button of layouts) button.setAttribute("aria-pressed", String(list === (button.dataset.layout === "list")));
+      let visible = 0;
+      for (const group of groups) {
+        group.hidden = group.dataset.section !== mode;
+        if (group.hidden) continue;
+        for (const card of group.children) {
+          card.hidden = !card.dataset.terms.split(" ").some(s => clean(s).includes(term));
+          card.querySelector(".kc-art").inert = !list;
+          if (!card.hidden) visible++;
+        }
+      }
+      count.textContent = visible;
+      empty.hidden = visible > 0;
+    }
+
+    function sync(push) {
+      motion.update(display);
+      const url = new URL(location.href);
+      url.searchParams.delete("page");
+      for (const [key, value] of [["view",mode === "all" ? "" : mode], ["layout",list ? "list" : ""], ["search",input.value.trim()]]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history[push ? "pushState" : "replaceState"](history.state, "", url);
+    }
+
+    function restore() {
+      motion.stop();
+      const params = new URLSearchParams(location.search);
+      mode = modes.find(b => b.dataset.mode === params.get("view"))?.dataset.mode || "all";
+      list = params.get("layout") === "list";
+      input.value = params.get("search") || "";
+      display();
+    }
+    for (const button of modes) button.addEventListener("click", () => {
+      if (mode === button.dataset.mode) return;
+      mode = button.dataset.mode;
+      sync(true);
+    });
+    for (const button of layouts) button.addEventListener("click", () => {
+      const next = button.dataset.layout === "list";
+      if (list === next) return;
+      list = next;
+      sync(true);
+    });
+    input.addEventListener("input", () => sync(false));
+    empty.querySelector("button").addEventListener("click", () => {
+      input.value = "";
+      mode = "all";
+      sync(true);
+      input.focus();
+    });
+    window.addEventListener("popstate", restore);
+    restore();
+  }
+
   function initDirectory() {
     const modelGrid = root.querySelector("#kc-models");
     const secondary = root.querySelector(".kc-other");
@@ -219,7 +480,7 @@
       sort.closest(".kc-tools").hidden = !results.length;
       grid.hidden = direct || !results.length;
       modelGrid.hidden = !direct || !results.length;
-      if (sort.value === "name") results.sort((a,b) => a.name.localeCompare(b.name, "ru"));
+      if (sort.value === "name") results.sort((a,b) => a.name.localeCompare(b.name, ru ? "ru" : "en"));
       if (sort.value === "count") results.sort((a,b) => b.count - a.count);
       if (sort.value === "asc" || sort.value === "desc") {
         if (direct) results.sort(comparePrice);
@@ -228,10 +489,11 @@
       if (target.children.length !== results.length || results.some((row, i) => row.card !== target.children[i])) {
         target.replaceChildren(...results.map(row => row.card));
       }
-      heading.textContent = direct ? "Модели" : query ? "Результаты" : modelHeading;
+      heading.textContent = direct ? (ru ? "Модели" : "Models")
+        : query ? (ru ? "Результаты" : "Results") : modelHeading;
       total.hidden = !direct && !query;
       total.textContent = results.length + (query ? extras.length : 0);
-      switchView.querySelector("span").textContent = direct ? "К категориям" : allLabel;
+      switchView.querySelector("span").textContent = direct ? (ru ? "К категориям" : "Categories") : allLabel;
       switchView.setAttribute("aria-expanded", String(direct));
       empty.hidden = !!(results.length || extras.length);
       resetFilters.disabled = !input.value && !allModels && !sort.value;
@@ -240,7 +502,7 @@
     }
 
     function sync(push) {
-      display();
+      motion.update(display);
       const url = new URL(location.href);
       url.searchParams.delete("page");
       for (const [key, value] of [["search",input.value.trim()],["view",allModels ? "models" : ""],["sort",sort.value]]) {
@@ -251,6 +513,7 @@
     }
 
     function restoreDirectory() {
+      motion.stop();
       opened?.close();
       const params = new URLSearchParams(location.search);
       input.value = params.get("search") || "";
@@ -283,13 +546,7 @@
     const src = variant ? variant.image : original.src;
     card.href = variant ? skinPath + variant.slug : original.href;
     image.alt = label ? row.name + " | " + label : row.name;
-    if (image.getAttribute("src") !== src) {
-      image.src = src;
-      if (image.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        image.getAnimations().forEach(animation => animation.cancel());
-        image.animate([{opacity:.25, transform:"translateY(4px) scale(.96)"}, {opacity:1}], {duration:230, easing:"ease-out"});
-      }
-    }
+    if (image.getAttribute("src") !== src) image.src = src;
     price.title = variant ? priceLabel + label : original.title;
     setPrice(price, cents);
   }
@@ -679,7 +936,7 @@
 
   function change(push = true, target = 1) {
     page = target;
-    render();
+    motion.update(render);
     const url = new URL(location.href);
     if (page > 1) url.searchParams.set("page", page);
     else url.searchParams.delete("page");
@@ -693,6 +950,7 @@
   }
 
   function restore() {
+    motion.stop();
     opened?.close();
     const params = new URLSearchParams(location.search);
     input.value = params.get("search") || "";

@@ -217,6 +217,7 @@ async function walkHtmlFiles(startDir, out = []){
       if (
         low === "node_modules" ||
         low === ".git" ||
+        low === ".tmp" ||
         low === ".next" ||
         low === "dist" ||
         low === "build"
@@ -2141,17 +2142,20 @@ function pickLoadoutPairsFromValue(value, mode){
   return { weapon:null, skinId };
 }
 
+function loadoutPairs(data, mode) {
+  // The four equipment rows contain 7 + 11 + 11 + 7 slots.
+  return Object.entries(data).slice(0, 36).map(([key, value]) => {
+    const {weapon, skinId} = pickLoadoutPairsFromValue(value, mode);
+    return {weapon: weapon || key, skinId};
+  });
+}
+
 async function buildLoadoutHtml(root, ctx, pricesState, nl, baseIndent){
   const jsonPath = abs(root, `${LOADOUT_DIR}/${ctx.color}.json`);
   const data = await safeJsonCached(jsonPath);
   if (!data || typeof data !== "object") return "";
 
-  const pairs = [];
-  for (const [key, value] of Object.entries(data)){
-    const picked = pickLoadoutPairsFromValue(value, ctx.mode);
-    const weapon = picked.weapon || key;
-    pairs.push({ weapon, skinId: picked.skinId });
-  }
+  const pairs = loadoutPairs(data, ctx.mode);
 
   const top7    = pairs.slice(0, 7);
   const left11  = pairs.slice(7, 18);
@@ -3927,7 +3931,10 @@ const ITEM_CATALOGS = new Map(Object.entries({
   pistols:"Pistols", smgs:"SMGs", rifles:"Rifles", "sniper-rifles":"Sniper Rifles",
   shotguns:"Shotguns", machineguns:"Machineguns",
 }).flatMap(([id, category]) => ["", "/ru"].map(prefix => [prefix + "/topic/items-type/" + id, category])));
-ITEM_CATALOGS.set("/ru/topic/items", "directory");
+for (const prefix of ["", "/ru"]) {
+  ITEM_CATALOGS.set(prefix + "/topic/items", "directory");
+  ITEM_CATALOGS.set(prefix + "/topic/skins", "colors");
+}
 let catalogNames, standardOffers, gloveOffers, accessoryNames, accessoryPrices;
 
 async function accessoryEntries(root, category, ru) {
@@ -3959,6 +3966,41 @@ function withTopicStylesheet(html, file, nl) {
   return html.replace(/<\/head>/i, style + nl + "$&");
 }
 
+// Read authored membership, not the rarity class or a global color-tag count.
+// A full build mirrors the English boxes into RU. Scoped builds use the actual RU page.
+async function colorDirectoryEntries(ctx, index) {
+  const {root, urlToFile} = ctx;
+  const colors = require("../topics/wiki-colors.cjs");
+  const prefix = ctx.flags.isRu ? "/ru" : "";
+  const groups = await Promise.all(colors.map(async ([id]) => {
+    const path = "/topic/skins/" + id + "-skins";
+    const target = prefix + path;
+    const source = urlToFile.has(path) ? path : target;
+    const html = await readTopicHomeSourceHtml(root, urlToFile, source);
+    if (!html) throw Error("Missing color collection: " + target);
+    const members = new Map();
+    const add = (map, weapon, skinId) => {
+      const slug = index[weapon]?.[skinId];
+      if (slug && !map.has(slug)) map.set(slug, {weapon, skinId, slug});
+    };
+    for (const tag of findAllTagsByClass(maskSegments(html), "skin", ["div","span","a"])) {
+      const {attrs} = readTag(html, tag.openStart);
+      add(members, decodeHtmlEntities(readHtmlAttr(attrs, "weapon")), decodeHtmlEntities(readHtmlAttr(attrs, "skin-id")));
+    }
+    const entries = [{id, mode:"all", href:target, items:[...members.values()]}];
+    const config = await safeJsonCached(abs(root, LOADOUT_DIR + "/" + id + ".json"));
+    if (config) for (const mode of ["cheapest", "best"]) {
+      const href = prefix + "/topic/skins/" + mode + "-" + id + "-skins";
+      if (!await resolveTopicHomeSourceFile(root, urlToFile, href)) continue;
+      const picks = new Map();
+      for (const {weapon, skinId} of loadoutPairs(config, mode)) add(picks, weapon, skinId);
+      entries.push({id, mode, href, items:[...picks.values()]});
+    }
+    return entries;
+  }));
+  return groups.flat();
+}
+
 async function processItemCatalogCtx(ctx){
   const category = ITEM_CATALOGS.get(ctx.urlPath);
   const ru = ctx.flags.isRu;
@@ -3975,12 +4017,19 @@ async function processItemCatalogCtx(ctx){
   const render = require("../topics/item-catalog.cjs");
   const sets = category === "cases" || category === "collections";
   let content, search;
-  if (category === "directory") {
+  if (category === "colors") {
+    content = await render.renderColorDirectory({
+      entries: await colorDirectoryEntries(ctx, index), prices: homePrices, ru,
+      names: ru ? catalogNames : new Map(),
+      weapon: key => loadWeaponJson(ctx.root, key),
+    });
+    search = ru ? "Найти цвет" : "Find a color";
+  } else if (category === "directory") {
     homeCovers ??= loadTopicHomeCovers(ctx.root);
     const categories = nav.filter(x => /^\/topic\/items(?:-type)?\//.test(x.href));
     const entries = await Promise.all(categories.map(async ({ href, img }) => {
       const id = href.split("/").pop();
-      const name = ITEM_CATALOGS.get("/ru" + href);
+      const name = ITEM_CATALOGS.get(href);
       const group = groups.find(g => g.name === name);
       if (group?.items) return { id, href, img, category: name, models: group.items };
       const records = name ? await loadItemsTypeTopics(ctx.root, id)
@@ -3989,11 +4038,11 @@ async function processItemCatalogCtx(ctx){
     }));
     const keys = new Set(entries.flatMap(e => (e.models || []).map(m => m.link.split("/").pop())));
     content = await render.renderDirectory({
-      entries, covers: await homeCovers, index, names: catalogNames,
+      ru, entries, covers: await homeCovers, index, names: catalogNames,
       offers: weaponOffers(homePrices, index, keys), wearPrices: homePrices,
       weapon: key => loadWeaponJson(ctx.root, key),
     });
-    search = "Тип или модель";
+    search = ru ? "Тип или модель" : "Type or model";
   } else if (ACCESSORY_INDEXES.includes(category)) {
     accessoryNames ??= new Map([...catalog.pages, ...originals].map(p => [p.slug, p.en?.name]));
     // The general price index folds case. Autographs like niko and NiKo are separate items.
@@ -4042,7 +4091,7 @@ async function processItemCatalogCtx(ctx){
   }
   const filter = renderTopicFilterHtml({
     nav, indent: "", nl: "\n", urlPath: ctx.urlPath, isRu: ru,
-    searchControl: `<input class="singlemod-box kc-search" type="search" placeholder="${search}" aria-label="${ru ? search + " по названию" : category === "cases" ? "Find a case or skin" : search}" autocomplete="off">`,
+    searchControl: `<input class="singlemod-box kc-search" type="search" placeholder="${search}" aria-label="${category === "colors" ? search : ru ? search + " по названию" : category === "cases" ? "Find a case or skin" : search}" autocomplete="off">`,
   });
   const indent = indentBefore(ctx.html, holder.openStart, ctx.nl);
   const inner = reindentBlock([

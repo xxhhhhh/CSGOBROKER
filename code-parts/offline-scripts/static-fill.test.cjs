@@ -739,6 +739,17 @@ test('item directory links categories and models and counts variant pages just o
   assert.match(html, /11 агентов/);
   assert.match(html, /src="\/latest.webp"/);
   assert.doesNotMatch(html, /href="\/topic\/|class="topic-box |<section class="main-guide"|undefined/);
+  const en = await renderDirectory({ru:false,entries,index,names,weapon,offers,wearPrices:new Map(),covers:{cases:'/latest.webp'}});
+  assert.match(en, /href="\/topic\/items-type\/knives".*data-cents="3100" data-count="4"/);
+  assert.match(en, /href="\/topic\/items\/karambit".*data-count="1"/);
+  assert.match(en, /<strong>Karambit<\/strong>\s*<span class="kc-en">Knives<\/span>/);
+  assert.match(en, /<span>All models<\/span>/);
+  assert.match(en, /<small>from<\/small> \$31\.00/);
+  assert.match(en, /2 models/);
+  assert.match(en, /1 model</);
+  assert.match(en, /22 containers/);
+  assert.match(en, /11 agents/);
+  assert.doesNotMatch(en, /href="\/ru\/|>[А-Яа-яЁё]|undefined/);
   offers[1].cents = 6500;
   const updated = await renderDirectory({entries,index,names,weapon,offers,wearPrices:new Map(),covers:{}});
   assert.match(updated, /href="\/ru\/topic\/items-type\/knives".*data-cents="5100"/);
@@ -767,4 +778,78 @@ test('capsule quotes and tournament previews are separate from sticker data', ()
   assert.equal(data.rows.length,1);
   assert.equal(data.rows[0][5],1);
   assert.ok(event.includes('Sticker from</small> <b>$0.01'));
+});
+
+test('loadout totals include every slot at live standard prices, preserving the selected wear and phase', async () => {
+  const {renderColorDirectory} = require('../topics/item-catalog.cjs');
+  const items = [
+    ['ak-47', 'Uncharted', 'AK-47 | Uncharted'],
+    ['butterfly-knife', 'Rust Coat BS', 'Butterfly Knife | Rust Coat (Battle-Scarred)'],
+    ['glock-18', 'Weasel', 'Glock-18 | Weasel'],
+    ['karambit', 'Doppler Ruby', 'Karambit | Doppler Ruby'],
+  ].map(([weapon, skinId, name]) => ({weapon, skinId, name, slug:weapon + '-skin'}));
+  const live = min_price => ({price_status:'live', min_price});
+  const prices = new Map([
+    ['ak-47 | uncharted (factory new)', live(2.5)],
+    ['ak-47 | uncharted (minimal wear)', live(0.1)],
+    ['souvenir ak-47 | uncharted (minimal wear)', live(0.01)],
+    ['butterfly knife | rust coat (well-worn)', live(5)],
+    ['butterfly knife | rust coat (battle-scarred)', live(100)],
+    ['glock-18 | weasel (field-tested)', live(0.2)],
+    ['karambit | doppler (factory new)', live(99)],
+    ['karambit | doppler ruby (factory new)', live(500)],
+    ['stattrak karambit | doppler ruby (factory new)', live(400)],
+  ]);
+  const render = () => renderColorDirectory({
+    entries:[
+      {id:'brown', mode:'all', href:'/topic/skins/brown-skins', items},
+      {id:'brown', mode:'best', href:'/topic/skins/best-brown-skins', items},
+    ],
+    prices, ru:false, names:new Map(),
+    weapon: async key => {
+      const row = items.find(item => item.weapon === key);
+      return {[row.skinId]:{name:row.name, image:'/' + key + '.webp'}};
+    },
+  });
+  const html = await render();
+  assert.equal((html.match(/class="kc-price"/g) || []).length, 1);
+  assert.match(html, /class="kc-price"[^>]*>\$600\.30<\/span>\s*<span class="kc-count" aria-label="4 skins"/);
+  assert.match(html, /href="\/topic\/skin\/butterfly-knife-skin#wear-bs"/);
+  assert.doesNotMatch(html, /href="\/ru\//);
+  prices.set('karambit | doppler ruby (factory new)', {price_status:'stale', min_price:500});
+  assert.doesNotMatch(await render(), /class="kc-price"/);
+});
+
+test('color covers only use their own collection and link the depicted wear', async () => {
+  const {renderColorDirectory} = require('../topics/item-catalog.cjs');
+  const paint = {weapon:'ak-47', skinId:'Uncharted', slug:'ak47-uncharted'};
+  const knife = {weapon:'butterfly-knife', skinId:'Rust Coat BS', slug:'butterfly-knife-rust-coat'};
+  const pistol = {weapon:'glock-18', skinId:'Weasel', slug:'glock-18-weasel'};
+  const skins = {
+    'ak-47': {Uncharted: {name:'AK-47 | Uncharted', image:'/ak.webp'}},
+    'butterfly-knife': {'Rust Coat BS': {name:'Butterfly Knife | Rust Coat (Battle-Scarred)', image:'/rust-bs.webp'}},
+    'glock-18': {Weasel: {name:'Glock-18 | Weasel', image:'/pistol.webp'}},
+  };
+  const html = await renderColorDirectory({
+    entries:[
+      {id:'brown', mode:'all', href:'/ru/topic/skins/brown-skins', items:[knife,paint,pistol]},
+      {id:'brown', mode:'cheapest', href:'/ru/topic/skins/cheapest-brown-skins', items:[pistol]},
+    ],
+    names:new Map([[knife.slug,'★ Нож-бабочка | Пыльник']]),
+    weapon:async key => skins[key],
+  });
+  const cards = html.match(/<article\b[^]*?<\/article>/g);
+  assert.equal(cards.length, 2);
+  for (const card of cards) assert.equal(card.match(/data-cover=/g)?.length, 1);
+  assert.match(cards[0], /#wear-bs"[^>]+data-cover="compact"/);
+  assert.match(cards[1], /glock-18-weasel"[^>]+data-cover="wide"/);
+  assert.match(cards[0], /aria-label="3 скина"/);
+  assert.match(cards[0], /href="\/ru\/topic\/skin\/butterfly-knife-rust-coat#wear-bs"[^>]*>\s*<img src="\/rust-bs.webp"/);
+  assert.match(cards[0], /Пыльник · BS/);
+  assert.match(cards[1], /aria-label="1 скин"/);
+  assert.match(cards[1], /href="\/ru\/topic\/skins\/cheapest-brown-skins"/);
+  assert.match(cards[1], /src="\/pistol.webp"/);
+  assert.doesNotMatch(cards[1], /rust-bs|ak\.webp/);
+  assert.doesNotMatch(html, /href="\/ru\/topic\/skins\/best-brown-skins"/);
+  assert.equal(html.match(/<div\b/g).length, html.match(/<\/div>/g).length);
 });

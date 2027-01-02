@@ -228,9 +228,11 @@ function guideMarkup(title, entries) {
       </details>`).join("\n")}`;
 }
 
-function souvenirMin(prices, name) {
-  const values = ["factory new", "minimal wear", "field-tested", "well-worn", "battle-scarred"]
-    .map(wear => prices.get("souvenir " + name.toLowerCase() + " (" + wear + ")"))
+function minimumByWear(prices, name) {
+  const key = name.replace(/^★\s*/, "").toLowerCase();
+  // Exact keys cover Vanilla and explicit wears. Never drop a finish or Doppler phase.
+  const values = ["", " (factory new)", " (minimal wear)", " (field-tested)", " (well-worn)", " (battle-scarred)"]
+    .map(suffix => prices.get(key + suffix))
     .filter(p => p?.price_status === "live" && p.min_price > 0)
     .map(p => Math.round(p.min_price * 100));
   return values.length ? Math.min(...values) : null;
@@ -276,7 +278,7 @@ async function catalogModels({ru, category, models, index, offers, names, weapon
       const variant = { slug, image, cents: prices.get(slug) ?? null, colors: tagsFor(id) };
       // Knife names are already present once each in the finish selector.
       if (group && variant.cents === null && skins[id]?.souvenir && skins[id].name) {
-        variant.cents = souvenirMin(wearPrices, skins[id].name);
+        variant.cents = minimumByWear(wearPrices, "souvenir " + skins[id].name);
         if (variant.cents !== null) variant.souvenir = true;
       }
       if (!knives) variant.name = finish;
@@ -654,82 +656,247 @@ function quantity(n, words) {
   return n + " " + words[({one:0, few:1})[forms.select(n)] ?? 2];
 }
 
-module.exports.renderDirectory = async function renderDirectory({entries, covers, ...data}) {
+module.exports.renderDirectory = async function renderDirectory({entries, covers, ru = true, ...data}) {
   const art = require("./wiki-home.cjs").itemArt;
-  const models = ["модель", "модели", "моделей"];
+  const t = (r, e) => ru ? r : e;
+  const prefix = ru ? "/ru" : "";
   const units = {
-    cases: ["контейнер", "контейнера", "контейнеров"],
-    collections: ["коллекция", "коллекции", "коллекций"],
-    charms: ["набор", "набора", "наборов"],
-    "tournament-stickers": ["турнир", "турнира", "турниров"],
-    "sticker-capsules": ["капсула", "капсулы", "капсул"],
-    "autograph-capsules": ["капсула", "капсулы", "капсул"],
-    agents: ["агент", "агента", "агентов"], pets: ["питомец", "питомца", "питомцев"],
+    models: ["модель", "модели", "моделей", "model"],
+    cases: ["контейнер", "контейнера", "контейнеров", "container"],
+    collections: ["коллекция", "коллекции", "коллекций", "collection"],
+    charms: ["набор", "набора", "наборов", "set"],
+    "tournament-stickers": ["турнир", "турнира", "турниров", "tournament"],
+    "sticker-capsules": ["капсула", "капсулы", "капсул", "capsule"],
+    "autograph-capsules": ["капсула", "капсулы", "капсул", "capsule"],
+    agents: ["агент", "агента", "агентов", "agent"],
+    pets: ["питомец", "питомца", "питомцев", "pet"],
   };
-  const keywords = {smgs:"пп", knives:"нож", gloves:"перчатки", cases:"кейс терминал контейнер",
-    "sticker-capsules":"стикеры", "tournament-stickers":"турнирные стикеры", "autograph-capsules":"подписи игроков"};
+  const countText = (n, key) => ru ? quantity(n, units[key]) : n + " " + units[key][3] + (n === 1 ? "" : "s");
+  const keywords = ru ? {smgs:"пп", knives:"нож", gloves:"перчатки", cases:"кейс терминал контейнер",
+    "sticker-capsules":"стикеры", "tournament-stickers":"турнирные стикеры", "autograph-capsules":"подписи игроков"}
+    : {smgs:"submachine guns", knives:"knife", cases:"containers", "autograph-capsules":"player signatures"};
   const types = [], other = [], links = [];
   const card = (href, key, title, alias, image, count, detail, cents, model = false) =>
-    `<a class="kc-card" href="/ru${esc(href)}" data-group="${esc(key)}" data-alias="${esc(alias)}" data-cents="${cents ?? ""}" data-count="${count}">
+    `<a class="kc-card" href="${prefix}${esc(href)}" data-group="${esc(key)}" data-alias="${esc(alias)}" data-cents="${cents ?? ""}" data-count="${count}">
       <div class="kc-art">
-        <span class="kc-count" title="Количество скинов" aria-label="Скинов: ${count}">${icon("layers")}${count}</span>
+        <span class="kc-count" title="${t("Количество скинов","Number of skins")}" aria-label="${t("Скинов","Skins")}: ${count}">${icon("layers")}${count}</span>
         <img src="${esc(image)}" alt="" draggable="false" decoding="async"${model ? ' loading="lazy"' : ''}>
       </div>
       <div class="kc-meta"><strong>${esc(title)}</strong>
         <span class="kc-en">${esc(detail)}</span>
-        ${cents && (model || key === "knives" || key === "gloves") ? `<span class="kc-price" title="Минимальная цена скина"><small>от</small> ${usd(cents)}</span>` : ""}
+        ${cents && (model || key === "knives" || key === "gloves") ? `<span class="kc-price" title="${t("Минимальная цена скина","Lowest skin price")}"><small>${t("от","from")}</small> ${usd(cents, ru)}</span>` : ""}
       </div>
     </a>`;
   for (const entry of entries) {
     const {id, href, category} = entry;
-    const [label, en, picture] = art[id];
+    const [local, en, picture] = art[id];
+    const label = t(local, en);
     const image = picture ? "/img/skins/" + picture + ".webp" : covers[id] || entry.img;
-    const alias = [en, keywords[id]].filter(Boolean).join(" ");
+    const alias = [ru ? en : id, keywords[id]].filter(Boolean).join(" ");
     if (entry.models) {
-      const {rows} = await catalogModels({...data, ...entry, ru:true});
+      const {rows} = await catalogModels({...data, ...entry, ru});
       const prices = rows.map(r => r.cents).filter(Number.isFinite);
       types.push(card(href, id, label, alias, image, rows.reduce((n,r) => n + r.count, 0),
-        quantity(rows.length, models), prices.length ? Math.min(...prices) : null));
+        countText(rows.length, "models"), prices.length ? Math.min(...prices) : null));
       for (const row of rows) {
-        const name = category === "Knives" || category === "Gloves" ? row.label : row.model.name;
+        const name = ru && (category === "Knives" || category === "Gloves") ? row.label : row.model.name;
         const alt = name === row.model.name ? row.label : row.model.name;
-        links.push(card(row.model.link, id, name, alt, row.cover, row.count, alt !== name ? alt : label, row.cents, true));
+        links.push(card(row.model.link, id, name, alt, row.cover, row.count, ru && alt !== name ? alt : label, row.cents, true));
       }
     } else {
-      other.push(`<a class="kc-card" href="/ru${esc(href)}" data-alias="${esc(alias)}">
+      other.push(`<a class="kc-card" href="${prefix}${esc(href)}" data-alias="${esc(alias)}">
         <div class="kc-art"><img src="${esc(image)}" alt="" draggable="false" loading="lazy" decoding="async"></div>
-        <div><strong>${esc(id === "cases" ? "Кейсы и терминалы" : label)}</strong><span class="kc-en">${quantity(entry.count, units[id])}</span></div>
+        <div><strong>${esc(id === "cases" ? t("Кейсы и терминалы","Cases and terminals") : label)}</strong><span class="kc-en">${countText(entry.count, id)}</span></div>
         ${icon("arrow")}
       </a>`);
     }
   }
-  const order = [["", "По умолчанию"], ["name","По названию"], ["count","По числу скинов"],
-    ["asc","Сначала дешевле"], ["desc","Сначала дороже"]];
-  const guide = guideMarkup("Как выбрать предмет в CS2", [
+  const order = [["",t("По умолчанию","Default")], ["name",t("По названию","Name")], ["count",t("По числу скинов","Most skins")],
+    ["asc",t("Сначала дешевле","Lowest price")], ["desc",t("Сначала дороже","Highest price")]];
+  const guide = ru ? guideMarkup("Как выбрать предмет в CS2", [
     ["Как найти скины для конкретного оружия?", "Введите в поиск AK-47, AWP или «Керамбит» и откройте карточку модели. Если хотите сравнить несколько моделей по цене, нажмите «Все модели» и выберите «Сначала дешевле»."],
     ["Что означают число и цена на карточке?", "Число в углу показывает количество скинов. Разные степени износа одного скина считаются вместе. У ножей и перчаток цена «от» относится к самому доступному скину в категории. Предмет на обложке может стоить дороже. В режиме «Все модели» можно сравнить начальные цены для каждой модели оружия."],
     ["Чем кейс отличается от коллекции?", "У кейса есть свой набор предметов, которые могут выпасть при открытии. Коллекция объединяет скины по теме или карте. В обоих разделах можно выбрать тип оружия и посмотреть, в каких наборах он встречается."],
+  ]) : guideMarkup("Finding CS2 items", [
+    ["How do I find skins for a specific weapon?", "Search for a model such as AK-47, AWP or Karambit and open its card. To compare starting prices across models, select All models and sort by Lowest price."],
+    ["What do the number and price on a card mean?", "The number counts distinct skins. Different wear levels count as one skin. The starting price for knives and gloves is the lowest price in that category. The skin on the cover may cost more. All models shows the starting price for each model."],
+    ["What is the difference between a case and a collection?", "Each case contains a set of possible drops. A collection groups skins by theme or map. In either section, filter by weapon to see which sets include it."],
   ]);
-  return `<main class="kc kc-directory" aria-label="Каталог предметов CS2">
+  return `<main class="kc kc-directory" aria-label="${t("Каталог предметов CS2","CS2 item catalog")}">
   <section aria-labelledby="kc-heading">
     <div class="kc-head kc-controls">
       <div class="kc-view">
-        <h2 id="kc-heading">${icon("grid")}<span class="kc-label">Оружие и перчатки</span><span class="kc-total" aria-live="polite" hidden></span></h2>
-        <button type="button" class="kc-switch" aria-controls="kc-models" aria-expanded="false">${icon("layers")}<span>Все модели</span></button>
-        <button type="button" class="kc-reset" data-reset disabled title="Сбросить фильтры" aria-label="Сбросить фильтры">${icon("reset")}</button>
+        <h2 id="kc-heading">${icon("grid")}<span class="kc-label">${t("Оружие и перчатки","Weapons and gloves")}</span><span class="kc-total" aria-live="polite" hidden></span></h2>
+        <button type="button" class="kc-switch" aria-controls="kc-models" aria-expanded="false">${icon("layers")}<span>${t("Все модели","All models")}</span></button>
+        <button type="button" class="kc-reset" data-reset disabled title="${t("Сбросить фильтры","Reset filters")}" aria-label="${t("Сбросить фильтры","Reset filters")}">${icon("reset")}</button>
       </div>
-      <div class="kc-tools">${picker("sort", "Сортировка оружия и перчаток", order, "sort")}</div>
+      <div class="kc-tools">${picker("sort", t("Сортировка оружия и перчаток","Sort weapons and gloves"), order, "sort")}</div>
     </div>
     <div class="kc-grid kc-types">${types.join("\n")}</div>
     <div class="kc-grid" id="kc-models" hidden>${links.join("\n")}</div>
-    <div class="kc-empty" hidden><strong>Ничего не найдено</strong><button type="button" data-reset>Сбросить поиск</button></div>
+    <div class="kc-empty" hidden><strong>${t("Ничего не найдено","No results")}</strong><button type="button" data-reset>${t("Сбросить поиск","Clear search")}</button></div>
   </section>
   <section class="kc-other" aria-labelledby="kc-secondary">
     <div class="kc-head">
-      <h2 id="kc-secondary">${icon("layers")}Предметы и коллекции</h2>
-      <a href="/ru/topic/skins">${icon("palette")}Скины по цвету${icon("arrow")}</a>
+      <h2 id="kc-secondary">${icon("layers")}${t("Предметы и коллекции","Items and collections")}</h2>
+      <a href="${prefix}/topic/skins">${icon("palette")}${t("Скины по цвету","Skins by color")}${icon("arrow")}</a>
     </div>
     <div class="kc-grid">${other.join("\n")}</div>
+  </section>
+  <div class="main-guide" role="region" aria-labelledby="kc-guide">
+    <div class="main-guide-section main-guide-faq">${guide}</div></div>
+  </div>
+</main>`;
+};
+
+/* Curated composition. Slugs select actual members of each color collection.
+   Resolve the artwork and the wear link together so a new render can't drift. */
+const colorCovers = {
+  red: ["m4a4-howl", "karambit-doppler-ruby", "specialist-gloves-crimson-kimono"],
+  orange: ["awp-boom", "butterfly-knife-tiger-tooth", "specialist-gloves-tiger-strike"],
+  yellow: ["ak47-fuel-injector", "karambit-lore", "sport-gloves-omega"],
+  green: ["awp-containment-breach", "butterfly-knife-gamma-doppler-emerald", "sport-gloves-hedge-maze"],
+  cyan: ["ak47-ice-coaled", "bayonet-gamma-doppler-phase-3", "hand-wraps-overprint"],
+  blue: ["m4a1-s-blue-phosphor", "karambit-doppler-sapphire", "sport-gloves-amphibious"],
+  purple: ["awp-lightning-strike", "butterfly-knife-doppler-phase-1", "sport-gloves-pandora-s-box"],
+  pink: ["ak47-neon-rider", "butterfly-knife-doppler-phase-2", "sport-gloves-vice"],
+  brown: ["ak47-uncharted", "butterfly-knife-rust-coat", "driver-gloves-queen-jaguar"],
+  black: ["ak47-slate", "karambit-black-laminate", "sport-gloves-nocts"],
+  gray: ["awp-graphite", "butterfly-knife-urban-masked", "moto-gloves-smoke-out"],
+  white: ["m4a1-s-printstream", "karambit-damascus-steel", "driver-gloves-snow-leopard"],
+  golden: ["ak47-gold-arabesque", "bayonet-lore", "awp-dragon-lore"],
+  silver: ["sg-553-hypnotic", "usp-s-stainless", "mac-10-silver"],
+};
+
+const colorTerms = {
+  red:"красный алый", orange:"оранжевый рыжий", yellow:"жёлтый", green:"зелёный",
+  cyan:"бирюзовый бирюзовые голубой голубые turquoise", blue:"синий", pink:"розовый",
+  purple:"фиолетовый сиреневый violet", black:"чёрный", white:"белый", gray:"серый grey",
+  golden:"золотой золото gold", silver:"серебряный серебро", brown:"коричневый",
+};
+
+// Pick the most recognizable silhouette for each palette without reordering the list.
+// Missing or unlisted choices use the first actual member of the preview.
+const coverWeapons = {
+  all: {
+    orange:"butterfly-knife", cyan:"bayonet", blue:"karambit", purple:"sport-gloves",
+    brown:"butterfly-knife", black:"sport-gloves", white:"driver-gloves", silver:"mac-10",
+  },
+  cheapest: {
+    orange:"navaja-knife", cyan:"hand-wraps", blue:"gut-knife", purple:"driver-gloves",
+    brown:"navaja-knife", black:"broken-fang-gloves",
+  },
+  best: {
+    red:"butterfly-knife", yellow:"sport-gloves", green:"butterfly-knife",
+    cyan:"moto-gloves", blue:"butterfly-knife", brown:"sport-gloves", black:"huntsman-knife",
+  },
+};
+
+function colorExamples({id, mode, items}) {
+  const chosen = [];
+  const take = test => {
+    const item = items.find(row => !chosen.includes(row) && test(row));
+    if (item) chosen.push(item);
+  };
+  const [hero, second, third] = colorCovers[id] || [];
+  const featured = mode === "all" ? hero : ({
+    red:"m4a4", orange:"awp", yellow:"m4a4", green:"ak-47", cyan:"ak-47", blue:"m4a1-s",
+    purple:"m4a1-s", pink:"m4a1-s", brown:"ak-47", black:"ak-47", gray:"awp", white:"m4a1-s",
+  })[id];
+  take(row => mode === "all" ? row.slug === featured : row.weapon === featured);
+  if (!chosen.length) take(row => ["ak-47","m4a4","m4a1-s","awp","sg-553"].includes(row.weapon));
+  if (mode === "all") {
+    take(row => row.slug === second);
+    take(row => row.slug === third);
+  }
+  for (const pattern of [/knife|bayonet|karambit|daggers/, /gloves|hand-wraps/, /glock-18|desert-eagle|usp-s/]) {
+    if (chosen.length < 3) take(row => pattern.test(row.weapon));
+  }
+  for (const row of items) {
+    if (chosen.length === 3) break;
+    if (!chosen.includes(row)) chosen.push(row);
+  }
+  return chosen;
+}
+
+async function loadoutTotal(items, weapon, prices) {
+  const amounts = await Promise.all(items.map(async ({weapon:key, skinId}) => {
+    const name = (await weapon(key))?.[skinId]?.name;
+    return name ? minimumByWear(prices, name) : null;
+  }));
+  // A subtotal would make an incomplete loadout look deceptively cheap.
+  return amounts.every(Number.isFinite) ? amounts.reduce((sum, value) => sum + value, 0) : null;
+}
+
+module.exports.renderColorDirectory = async function renderColorDirectory({entries, names, weapon, prices = new Map(), ru = true}) {
+  const t = (r, e) => ru ? r : e;
+  const modes = [["all",t("Все скины","All skins")], ["cheapest",t("Бюджетные сборки","Budget loadouts")], ["best",t("Премиальные сборки","Premium loadouts")]];
+  const cards = new Map(modes.map(([key]) => [key, []]));
+  const order = Object.keys(colorCovers);
+  const sorted = entries.slice().sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
+  for (const entry of sorted) {
+    const {id, mode, href, items} = entry;
+    const [,label,tint] = palettes.find(([key]) => key === id);
+    const title = t(label, id === "golden" ? "Gold" : id[0].toUpperCase() + id.slice(1));
+    const count = items.length;
+    const countLabel = t(quantity(count, ["скин","скина","скинов"]), count + (count === 1 ? " skin" : " skins"));
+    if (!count) throw Error("Empty color collection: " + href);
+    const total = mode === "all" ? null : await loadoutTotal(items, weapon, prices);
+    const price = total ? `<span class="kc-price" title="${t("Сумма минимальных цен всех скинов сборки","Sum of the lowest prices for all skins in this loadout")}">${usd(total, ru)}</span>` : "";
+    const examples = colorExamples(entry);
+    const cover = examples.find(row => row.weapon === coverWeapons[mode]?.[id]) || examples[0];
+    const shape = cover === examples[0] ? "wide" : "compact";
+    const previews = await Promise.all(examples.map(async ({weapon:key, skinId, slug}) => {
+      const skin = (await weapon(key))[skinId];
+      if (!skin?.image || !skin.name) throw Error("Missing color preview: " + slug);
+      const wear = skinId.match(/ (FN|MW|FT|WW|BS)$/)?.[1];
+      const url = t("/ru", "") + "/topic/skin/" + slug + (wear ? "#wear-" + wear.toLowerCase() : "");
+      const name = names.get(slug) || skin.name;
+      const [model, finish] = name.replace(/^★\s*/, "").replace(/ \((?:Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/, "").split(" | ");
+      const featured = slug === cover.slug;
+      const lazy = !featured || mode !== "all" || cards.get(mode).length >= 5 ? ' loading="lazy"' : '';
+      return `<a href="${esc(url)}" title="${esc(skin.name)}"${featured ? ` data-cover="${shape}"` : ""}>
+          <img src="${esc(skin.image)}" alt="${esc(skin.name)}" width="512" height="384" decoding="async" draggable="false"${lazy}>
+          <span><b>${esc(finish || model)}${wear ? " · " + wear : ""}</b>${finish ? `<small>${esc(model)}</small>` : ""}</span>
+        </a>`;
+    }));
+    cards.get(mode).push(`<article class="kc-card" style="--tint:${tint}" data-terms="${esc([id,title,colorTerms[id]].join(" "))}">
+      <div class="kc-art" inert>
+        ${previews.join("\n        ")}
+      </div>
+      <a class="kc-shade-link" href="${href}">
+        <strong>${title}</strong>${price}
+        <span class="kc-count" aria-label="${countLabel}" title="${countLabel}">${icon("layers")}${count}</span>
+      </a>
+    </article>`);
+  }
+  const guide = ru ? guideMarkup("Как подобрать скины по цвету", [
+    ["Как узнать название скина на обложке?", "Нажмите на значок списка в правом верхнем углу каталога. В каждой карточке появится скин с обложки и ещё два предмета из той же подборки. Нажмите на предмет, чтобы сравнить цены, или на название цвета, чтобы открыть всю подборку."],
+    ["Чем отличаются бюджетные и премиальные сборки?", "Бюджетные сборки помогут подобрать недорогие скины в одном цвете. В премиальных можно посмотреть более дорогие сочетания оружия, ножей и перчаток. Для золотого и серебряного цветов доступны только полные подборки."],
+    ["Как считается стоимость сборки?", "Складываем минимальные цены обычных версий всех скинов в сборке. Если указан износ, берём цену именно для него. Три предмета в списке служат примером. Если хотя бы одной цены нет, сумму не показываем."],
+    ["Почему скин встречается в нескольких цветах?", 'В расцветке могут сочетаться несколько оттенков. Например, <a href="/ru/topic/skin/ak47-ice-coaled">AK-47 | Ледяной уголь</a> можно найти в зелёной, бирюзовой и синей подборках.'],
+  ]) : guideMarkup("How to choose CS2 skins by color", [
+    ["Which skins are on the covers?", "Switch to list view to see the featured skin and two more examples. Select a skin to compare offers or the color name to see the full collection."],
+    ["What is the difference between budget and premium loadouts?", "Budget loadouts pair affordable skins in the same color. Premium loadouts feature more expensive finishes, knives and gloves. Gold and silver are available in All skins only."],
+    ["How is the loadout price calculated?", "We add the lowest prices for the standard versions of every skin in the loadout, including those outside the three previews. A specified wear is priced exactly. If any price is missing, we hide the total."],
+    ["Why does a skin appear under more than one color?", 'Skins can combine several colors. For example, <a href="/topic/skin/ak47-ice-coaled">AK-47 | Ice Coaled</a> appears under green, cyan and blue.'],
+  ]);
+  return `<main class="kc kc-shades" aria-labelledby="kc-heading">
+  <section>
+    <div class="kc-head">
+      <h2 id="kc-heading">${icon("palette")}${t("Скины по цвету","Skins by color")}<span class="kc-total" aria-live="polite">${cards.get("all").length}</span></h2>
+      <div class="kc-shade-modes" role="group" aria-label="${t("Подборки","Collections")}">
+        ${modes.map(([key,name]) => `<button type="button" class="kc-switch" data-mode="${key}" aria-pressed="${key === "all"}">${name}</button>`).join("\n        ")}
+      </div>
+      <div class="kc-shade-views" role="group" aria-label="${t("Вид каталога","Catalog layout")}">
+        <button type="button" data-layout="grid" aria-pressed="true" aria-label="${t("Обложки","Covers")}" title="${t("Обложки","Covers")}">${icon("grid")}</button>
+        <button type="button" data-layout="list" aria-pressed="false" aria-label="${t("Список с названиями скинов","List with skin names")}" title="${t("Названия скинов на обложках","Show skin names")}">${icon("list")}</button>
+      </div>
+    </div>
+    ${modes.map(([key]) => `<div class="kc-grid" data-section="${key}"${key === "all" ? "" : " hidden"}>
+    ${cards.get(key).join("\n    ")}
+    </div>`).join("\n    ")}
+    <div class="kc-empty" hidden><strong>${t("Подходящих цветов нет","No matching colors")}</strong><button type="button">${t("Показать все цвета","Show all colors")}</button></div>
   </section>
   <div class="main-guide" role="region" aria-labelledby="kc-guide">
     <div class="main-guide-section main-guide-faq">${guide}</div></div>
