@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/collections/the-gods-and-monsters-collection">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/collections/the-gods-and-monsters-collection">
     <meta content="Ознакомьтесь с полной коллекцией скинов «Боги и чудовища», добавленной в обновлении «The Hunter and the Hunted» в Counter-Strike 2 в Мае 2015." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="cbd1fe2acf5c1ff17e9b2639e0ef71f2e1dcd19d">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="4648ca0751ad81120e653a4c6685b53cfee7dd10">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -482,36 +483,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="The Gods and Monsters Collection" draggable="false" src="/img/skins/collections/the-gods-and-monsters-collection.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/collections/the-gods-and-monsters-collection.webp" alt="The Gods and Monsters Collection" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="collections">
+                <strong data-en="The Gods and Monsters Collection"><span>The Gods and Monsters Collection</span></strong>
+                <span class="wc-type">Коллекция</span>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">14</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -526,80 +530,177 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Medusa" weapon="awp">
-              <img src="/img/skins/awp/medusa.webp" draggable="false" alt="AWP | Medusa">
-              <div class="skin-desc-name">AWP | Medusa</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="collections" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">The Gods and Monsters Collection</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="Poseidon" weapon="m4a4">
-              <img src="/img/skins/m4a4/poseidon.webp" draggable="false" alt="M4A4 | Poseidon">
-              <div class="skin-desc-name">M4A4 | Poseidon</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Icarus Fell" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/icarus-fell.webp" draggable="false" alt="M4A1-S | Icarus Fell">
-              <div class="skin-desc-name">M4A1-S | Icarus Fell</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin purple" skin-id="Chronos" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/chronos.webp" draggable="false" alt="G3SG1 | Chronos">
-              <div class="skin-desc-name">G3SG1 | Chronos</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-weapon" aria-label="Модель" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все модели</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Модель" id="kc-list-weapon" hidden></div>
+              <select hidden data-kc="weapon" aria-label="Модель"><option value="">Все модели</option><option value="aug">AUG</option><option value="awp">AWP</option><option value="dual-berettas">Dual Berettas</option><option value="g3sg1">G3SG1</option><option value="m249">M249</option><option value="m4a1-s">M4A1-S</option><option value="m4a4">M4A4</option><option value="mp7">MP7</option><option value="mp9">MP9</option><option value="nova">Nova</option><option value="p2000">P2000</option><option value="tec-9">Tec-9</option><option value="ump-45">UMP-45</option></select>
             </div>
-            <div class="skin blue" skin-id="Minotaur's Labyrinth" weapon="ump-45">
-              <img src="/img/skins/ump-45/minotaurs-labyrinth.webp" draggable="false" alt="UMP-45 | Minotaur's Labyrinth">
-              <div class="skin-desc-name">UMP-45 | Minotaur's Labyrinth</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="Pandora's Box" weapon="mp9">
-              <img src="/img/skins/mp9/pandoras-box.webp" draggable="false" alt="MP9 | Pandora's Box">
-              <div class="skin-desc-name">MP9 | Pandora's Box</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option></select>
             </div>
-            <div class="skin lblue" skin-id="Sun in Leo" weapon="awp">
-              <img src="/img/skins/awp/sun-in-leo.webp" draggable="false" alt="AWP | Sun in Leo">
-              <div class="skin-desc-name">AWP | Sun in Leo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Shipping Forecast" weapon="m249">
-              <img src="/img/skins/m249/shipping-forecast.webp" draggable="false" alt="M249 | Shipping Forecast">
-              <div class="skin-desc-name">M249 | Shipping Forecast</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Pathfinder" weapon="p2000">
-              <img src="/img/skins/p2000/pathfinder.webp" draggable="false" alt="P2000 | Pathfinder">
-              <div class="skin-desc-name">P2000 | Pathfinder</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Hades" weapon="tec-9">
-              <img src="/img/skins/tec-9/hades.webp" draggable="false" alt="Tec-9 | Hades">
-              <div class="skin-desc-name">Tec-9 | Hades</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Moon in Libra" weapon="nova">
-              <img src="/img/skins/nova/moon-in-libra.webp" draggable="false" alt="Nova | Moon in Libra">
-              <div class="skin-desc-name">Nova | Moon in Libra</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Asterion" weapon="mp7">
-              <img src="/img/skins/mp7/asterion.webp" draggable="false" alt="MP7 | Asterion">
-              <div class="skin-desc-name">MP7 | Asterion</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Moon in Libra" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/moon-in-libra.webp" draggable="false" alt="Dual Berettas | Moon in Libra">
-              <div class="skin-desc-name">Dual Berettas | Moon in Libra</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Daedalus" weapon="aug">
-              <img src="/img/skins/aug/daedalus.webp" draggable="false" alt="AUG | Daedalus">
-              <div class="skin-desc-name">AUG | Daedalus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="awp-medusa" data-rarity="red" style="--grade:#eb4b4b" weapon="awp" skin-id="Medusa">
+                <div class="kc-art"><img alt="AWP | Medusa" src="/img/skins/awp/medusa.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Medusa" title="AWP | Medusa" href="/ru/topic/skin/awp-medusa.html"><strong>Медуза</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AWP">AWP</span><span class="kc-price"><small>от</small> $1 566,46</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Медуза"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a4-poseidon" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a4" skin-id="Poseidon">
+                <div class="kc-art"><img alt="M4A4 | Poseidon" src="/img/skins/m4a4/poseidon.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poseidon" title="M4A4 | Poseidon" href="/ru/topic/skin/m4a4-poseidon.html"><strong>Посейдон</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M4A4">M4A4</span><span class="kc-price"><small>от</small> $994,12</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Посейдон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-icarus-fell" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Icarus Fell">
+                <div class="kc-art"><img alt="M4A1-S | Icarus Fell" src="/img/skins/m4a1-s/icarus-fell.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Icarus Fell" title="M4A1-S | Icarus Fell" href="/ru/topic/skin/m4a1-s-icarus-fell.html"><strong>Падение Икара</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M4A1-S">M4A1-S</span><span class="kc-price"><small>от</small> $421,11</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Падение Икара"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-chronos" data-rarity="purple" style="--grade:#8847ff" weapon="g3sg1" skin-id="Chronos">
+                <div class="kc-art"><img alt="G3SG1 | Chronos" src="/img/skins/g3sg1/chronos.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chronos" title="G3SG1 | Chronos" href="/ru/topic/skin/g3sg1-chronos.html"><strong>Хронос</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="G3SG1">G3SG1</span><span class="kc-price"><small>от</small> $216,12</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хронос"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-minotaur-s-labyrinth" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Minotaur's Labyrinth">
+                <div class="kc-art"><img alt="UMP-45 | Minotaur's Labyrinth" src="/img/skins/ump-45/minotaurs-labyrinth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Minotaur's Labyrinth" title="UMP-45 | Minotaur's Labyrinth" href="/ru/topic/skin/ump-45-minotaur-s-labyrinth.html"><strong>Лабиринт минотавра</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="UMP-45">UMP-45</span><span class="kc-price"><small>от</small> $63,52</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лабиринт минотавра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-pandora-s-box" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Pandora's Box">
+                <div class="kc-art"><img alt="MP9 | Pandora's Box" src="/img/skins/mp9/pandoras-box.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pandora's Box" title="MP9 | Pandora's Box" href="/ru/topic/skin/mp9-pandora-s-box.html"><strong>Ящик Пандоры</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP9">MP9</span><span class="kc-price"><small>от</small> $95,54</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ящик Пандоры"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="awp-sun-in-leo" data-rarity="lblue" style="--grade:#5e98d9" weapon="awp" skin-id="Sun in Leo">
+                <div class="kc-art"><img alt="AWP | Sun in Leo" src="/img/skins/awp/sun-in-leo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sun in Leo" title="AWP | Sun in Leo" href="/ru/topic/skin/awp-sun-in-leo.html"><strong>Солнце в знаке Льва</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AWP">AWP</span><span class="kc-price"><small>от</small> $17,00</span></div>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Солнце в знаке Льва"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m249-shipping-forecast" data-rarity="lblue" style="--grade:#5e98d9" weapon="m249" skin-id="Shipping Forecast">
+                <div class="kc-art"><img alt="M249 | Shipping Forecast" src="/img/skins/m249/shipping-forecast.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Shipping Forecast" title="M249 | Shipping Forecast" href="/ru/topic/skin/m249-shipping-forecast.html"><strong>Приморский прогноз</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M249">M249</span><span class="kc-price"><small>от</small> $9,51</span></div>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Приморский прогноз"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p2000-pathfinder" data-rarity="lblue" style="--grade:#5e98d9" weapon="p2000" skin-id="Pathfinder">
+                <div class="kc-art"><img alt="P2000 | Pathfinder" src="/img/skins/p2000/pathfinder.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pathfinder" title="P2000 | Pathfinder" href="/ru/topic/skin/p2000-pathfinder.html"><strong>Путеводитель</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="P2000">P2000</span><span class="kc-price"><small>от</small> $9,99</span></div>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Путеводитель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="tec-9-hades" data-rarity="lblue" style="--grade:#5e98d9" weapon="tec-9" skin-id="Hades">
+                <div class="kc-art"><img alt="Tec-9 | Hades" src="/img/skins/tec-9/hades.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hades" title="Tec-9 | Hades" href="/ru/topic/skin/tec-9-hades.html"><strong>Аид</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Tec-9">Tec-9</span><span class="kc-price"><small>от</small> $8,33</span></div>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Аид"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-moon-in-libra" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Moon in Libra">
+                <div class="kc-art"><img alt="Nova | Moon in Libra" src="/img/skins/nova/moon-in-libra.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Moon in Libra" title="Nova | Moon in Libra" href="/ru/topic/skin/nova-moon-in-libra.html"><strong>Луна в знаке Весов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Nova">Nova</span><span class="kc-price"><small>от</small> $3,02</span></div>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Луна в знаке Весов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp7-asterion" data-rarity="white" style="--grade:#b0c3d9" weapon="mp7" skin-id="Asterion">
+                <div class="kc-art"><img alt="MP7 | Asterion" src="/img/skins/mp7/asterion.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Asterion" title="MP7 | Asterion" href="/ru/topic/skin/mp7-asterion.html"><strong>Астерион</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP7">MP7</span><span class="kc-price"><small>от</small> $2,92</span></div>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Астерион"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-moon-in-libra" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Moon in Libra">
+                <div class="kc-art"><img alt="Dual Berettas | Moon in Libra" src="/img/skins/dual-berettas/moon-in-libra.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Moon in Libra" title="Dual Berettas | Moon in Libra" href="/ru/topic/skin/dual-berettas-moon-in-libra.html"><strong>Луна в знаке Весов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Dual Berettas">Dual Berettas</span><span class="kc-price"><small>от</small> $3,12</span></div>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Луна в знаке Весов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="aug-daedalus" data-rarity="white" style="--grade:#b0c3d9" weapon="aug" skin-id="Daedalus">
+                <div class="kc-art"><img alt="AUG | Daedalus" src="/img/skins/aug/daedalus.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Daedalus" title="AUG | Daedalus" href="/ru/topic/skin/aug-daedalus.html"><strong>Дедал</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AUG">AUG</span><span class="kc-price"><small>от</small> $2,77</span></div>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дедал"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"awp-medusa":{"id":"Medusa","weapon":"awp","grade":"red","market":"AWP | Medusa","image":"/img/skins/awp/medusa.webp","name":"Медуза","en":"Medusa","sub":"AWP","subEn":"AWP","offers":{"normal":{"fn":480507,"mw":233985,"ft":199295,"ww":156646,"bs":165500}},"images":{"fn":"/img/skins/awp/medusa-factory-new.webp","mw":"/img/skins/awp/medusa-factory-new.webp","ft":"/img/skins/awp/medusa-field-tested.webp","ww":"/img/skins/awp/medusa-field-tested.webp","bs":"/img/skins/awp/medusa-battle-scarred.webp"},"colors":["blue"],"min":156646},"m4a4-poseidon":{"id":"Poseidon","weapon":"m4a4","grade":"pink","market":"M4A4 | Poseidon","image":"/img/skins/m4a4/poseidon.webp","name":"Посейдон","en":"Poseidon","sub":"M4A4","subEn":"M4A4","offers":{"normal":{"fn":164960,"mw":99412,"ft":104114}},"images":{"fn":"/img/skins/m4a4/poseidon-factory-new.webp","mw":"/img/skins/m4a4/poseidon-factory-new.webp","ft":"/img/skins/m4a4/poseidon-field-tested.webp"},"colors":["blue","cyan","green"],"min":99412},"m4a1-s-icarus-fell":{"id":"Icarus Fell","weapon":"m4a1-s","grade":"purple","market":"M4A1-S | Icarus Fell","image":"/img/skins/m4a1-s/icarus-fell.webp","name":"Падение Икара","en":"Icarus Fell","sub":"M4A1-S","subEn":"M4A1-S","offers":{"normal":{"fn":42111,"mw":49375}},"images":{"fn":"/img/skins/m4a1-s/icarus-fell-factory-new.webp","mw":"/img/skins/m4a1-s/icarus-fell-factory-new.webp"},"colors":["black","cyan"],"min":42111},"g3sg1-chronos":{"id":"Chronos","weapon":"g3sg1","grade":"purple","market":"G3SG1 | Chronos","image":"/img/skins/g3sg1/chronos.webp","name":"Хронос","en":"Chronos","sub":"G3SG1","subEn":"G3SG1","offers":{"normal":{"fn":27233,"mw":22597,"ft":21612,"ww":null}},"images":{"fn":"/img/skins/g3sg1/chronos-factory-new.webp","mw":"/img/skins/g3sg1/chronos-factory-new.webp","ft":"/img/skins/g3sg1/chronos-field-tested.webp","ww":"/img/skins/g3sg1/chronos.webp"},"colors":["blue"],"min":21612},"ump-45-minotaur-s-labyrinth":{"id":"Minotaur's Labyrinth","weapon":"ump-45","grade":"blue","market":"UMP-45 | Minotaur's Labyrinth","image":"/img/skins/ump-45/minotaurs-labyrinth.webp","name":"Лабиринт минотавра","en":"Minotaur's Labyrinth","sub":"UMP-45","subEn":"UMP-45","offers":{"normal":{"fn":7637,"mw":7638,"ft":6352,"ww":14650}},"images":{"fn":"/img/skins/ump-45/minotaurs-labyrinth-factory-new.webp","mw":"/img/skins/ump-45/minotaurs-labyrinth-factory-new.webp","ft":"/img/skins/ump-45/minotaurs-labyrinth-field-tested.webp","ww":"/img/skins/ump-45/minotaurs-labyrinth-field-tested.webp"},"colors":["purple"],"min":6352},"mp9-pandora-s-box":{"id":"Pandora's Box","weapon":"mp9","grade":"blue","market":"MP9 | Pandora's Box","image":"/img/skins/mp9/pandoras-box.webp","name":"Ящик Пандоры","en":"Pandora's Box","sub":"MP9","subEn":"MP9","offers":{"normal":{"fn":10561,"mw":9554,"ft":11900}},"images":{"fn":"/img/skins/mp9/pandoras-box-factory-new.webp","mw":"/img/skins/mp9/pandoras-box-factory-new.webp","ft":"/img/skins/mp9/pandoras-box-field-tested.webp"},"colors":["blue"],"min":9554},"awp-sun-in-leo":{"id":"Sun in Leo","weapon":"awp","grade":"lblue","market":"AWP | Sun in Leo","image":"/img/skins/awp/sun-in-leo.webp","name":"Солнце в знаке Льва","en":"Sun in Leo","sub":"AWP","subEn":"AWP","offers":{"normal":{"fn":4910,"mw":2343,"ft":1765,"ww":1700,"bs":1836}},"images":{"fn":"/img/skins/awp/sun-in-leo-factory-new.webp","mw":"/img/skins/awp/sun-in-leo-factory-new.webp","ft":"/img/skins/awp/sun-in-leo-field-tested.webp","ww":"/img/skins/awp/sun-in-leo-field-tested.webp","bs":"/img/skins/awp/sun-in-leo-battle-scarred.webp"},"colors":["blue"],"min":1700},"m249-shipping-forecast":{"id":"Shipping Forecast","weapon":"m249","grade":"lblue","market":"M249 | Shipping Forecast","image":"/img/skins/m249/shipping-forecast.webp","name":"Приморский прогноз","en":"Shipping Forecast","sub":"M249","subEn":"M249","offers":{"normal":{"fn":1158,"mw":952,"ft":1000,"ww":1277,"bs":951}},"images":{"fn":"/img/skins/m249/shipping-forecast-factory-new.webp","mw":"/img/skins/m249/shipping-forecast-factory-new.webp","ft":"/img/skins/m249/shipping-forecast-field-tested.webp","ww":"/img/skins/m249/shipping-forecast-field-tested.webp","bs":"/img/skins/m249/shipping-forecast-battle-scarred.webp"},"colors":["cyan"],"min":951},"p2000-pathfinder":{"id":"Pathfinder","weapon":"p2000","grade":"lblue","market":"P2000 | Pathfinder","image":"/img/skins/p2000/pathfinder.webp","name":"Путеводитель","en":"Pathfinder","sub":"P2000","subEn":"P2000","offers":{"normal":{"fn":1293,"mw":1033,"ft":999}},"images":{"fn":"/img/skins/p2000/pathfinder-factory-new.webp","mw":"/img/skins/p2000/pathfinder-factory-new.webp","ft":"/img/skins/p2000/pathfinder-field-tested.webp"},"colors":["gray"],"min":999},"tec-9-hades":{"id":"Hades","weapon":"tec-9","grade":"lblue","market":"Tec-9 | Hades","image":"/img/skins/tec-9/hades.webp","name":"Аид","en":"Hades","sub":"Tec-9","subEn":"Tec-9","offers":{"normal":{"fn":1996,"mw":1180,"ft":973,"ww":909,"bs":833}},"images":{"fn":"/img/skins/tec-9/hades-factory-new.webp","mw":"/img/skins/tec-9/hades-factory-new.webp","ft":"/img/skins/tec-9/hades-field-tested.webp","ww":"/img/skins/tec-9/hades-field-tested.webp","bs":"/img/skins/tec-9/hades-battle-scarred.webp"},"colors":["gray"],"min":833},"nova-moon-in-libra":{"id":"Moon in Libra","weapon":"nova","grade":"lblue","market":"Nova | Moon in Libra","image":"/img/skins/nova/moon-in-libra.webp","name":"Луна в знаке Весов","en":"Moon in Libra","sub":"Nova","subEn":"Nova","offers":{"normal":{"fn":450,"mw":391,"ft":325,"ww":373,"bs":302}},"images":{"fn":"/img/skins/nova/moon-in-libra-factory-new.webp","mw":"/img/skins/nova/moon-in-libra-factory-new.webp","ft":"/img/skins/nova/moon-in-libra-field-tested.webp","ww":"/img/skins/nova/moon-in-libra-field-tested.webp","bs":"/img/skins/nova/moon-in-libra-battle-scarred.webp"},"colors":["blue"],"min":302},"mp7-asterion":{"id":"Asterion","weapon":"mp7","grade":"white","market":"MP7 | Asterion","image":"/img/skins/mp7/asterion.webp","name":"Астерион","en":"Asterion","sub":"MP7","subEn":"MP7","offers":{"normal":{"fn":1026,"mw":373,"ft":292,"ww":417,"bs":302}},"images":{"fn":"/img/skins/mp7/asterion-factory-new.webp","mw":"/img/skins/mp7/asterion-factory-new.webp","ft":"/img/skins/mp7/asterion-field-tested.webp","ww":"/img/skins/mp7/asterion-field-tested.webp","bs":"/img/skins/mp7/asterion-battle-scarred.webp"},"colors":["blue"],"min":292},"dual-berettas-moon-in-libra":{"id":"Moon in Libra","weapon":"dual-berettas","grade":"white","market":"Dual Berettas | Moon in Libra","image":"/img/skins/dual-berettas/moon-in-libra.webp","name":"Луна в знаке Весов","en":"Moon in Libra","sub":"Dual Berettas","subEn":"Dual Berettas","offers":{"normal":{"fn":532,"mw":385,"ft":314,"ww":312,"bs":370}},"images":{"fn":"/img/skins/dual-berettas/moon-in-libra-factory-new.webp","mw":"/img/skins/dual-berettas/moon-in-libra-factory-new.webp","ft":"/img/skins/dual-berettas/moon-in-libra-field-tested.webp","ww":"/img/skins/dual-berettas/moon-in-libra-field-tested.webp","bs":"/img/skins/dual-berettas/moon-in-libra-battle-scarred.webp"},"colors":["blue"],"min":312},"aug-daedalus":{"id":"Daedalus","weapon":"aug","grade":"white","market":"AUG | Daedalus","image":"/img/skins/aug/daedalus.webp","name":"Дедал","en":"Daedalus","sub":"AUG","subEn":"AUG","offers":{"normal":{"fn":358,"mw":339,"ft":293,"ww":358,"bs":277}},"images":{"fn":"/img/skins/aug/daedalus-factory-new.webp","mw":"/img/skins/aug/daedalus-factory-new.webp","ft":"/img/skins/aug/daedalus-field-tested.webp","ww":"/img/skins/aug/daedalus-field-tested.webp","bs":"/img/skins/aug/daedalus-battle-scarred.webp"},"colors":["gray"],"min":277}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

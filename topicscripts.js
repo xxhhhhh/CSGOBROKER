@@ -2305,9 +2305,11 @@ function findMatches(name, priceData, skinEl = null) {
       }
 
       const skinBox = $(element).closest("[data-box-id]");
-      const visibleItems = skinBox.find('.skin:not(.disabled):not(.disabled-cheap):not(.none):not(.extra-list):not(.expander):not([data-no-preview="1"])');
+      const catalogCard = element.matches('.wc-skin');
+      const visibleItems = catalogCard ? skinBox.find('.wc-skin') : skinBox.find('.skin:not(.disabled):not(.disabled-cheap):not(.none):not(.extra-list):not(.expander):not([data-no-preview="1"])');
       const totalItems = visibleItems.length;
-      const itemName = element?.querySelector(".skin-desc-name")?.textContent.trim() || "";
+      const itemName = catalogCard ? element.querySelector(".kc-art > img").alt
+        : element?.querySelector(".skin-desc-name")?.textContent.trim() || "";
       const weaponName = itemName.split("|")[0].trim();
       const boxId = skinBox.attr("data-box-id");
 
@@ -2323,7 +2325,19 @@ function findMatches(name, priceData, skinEl = null) {
         }
       });
 
-      previewContent.html(element.innerHTML);
+      if (catalogCard) {
+        previewWindow.addClass(element.dataset.rarity);
+        const displayName = element.querySelector(".wc-name").title || itemName;
+        const image = element.querySelector(".kc-art > img").cloneNode();
+        image.alt = displayName;
+        image.loading = "eager";
+        image.removeAttribute("style");
+        previewContent.empty().append(image,
+          $("<div>", { class:"skin-desc-name", text:displayName }),
+          $("<div>", { class:"skin-price-info", text:element.dataset.range }));
+      } else {
+        previewContent.html(element.innerHTML);
+      }
       previewContent.children('.skin-page-link, .skin-inspect').remove();
 
       let previewExtras = $("#preview-showcase .preview-extras");
@@ -2341,7 +2355,9 @@ function findMatches(name, priceData, skinEl = null) {
         /^[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}$/i.test(weaponLower) ||
         /^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(weaponLower);
 
+      const group = element.closest(".wc-group")?.dataset.group;
       const isSticker =
+        group === "stickers" || group === "tournament-stickers" ||
         weaponLower.includes("sticker") ||
         weaponLower.includes("capsule") ||
         isTournamentStickerWeapon;
@@ -2361,7 +2377,7 @@ function findMatches(name, priceData, skinEl = null) {
         skinData = null;
       }
 
-      if (!isSticker) {
+      if (!isSticker && group !== "charms" && group !== "agents") {
         let skinAltInfoDiv = previewExtras.find(".skin-alt-info");
 
         if (skinAltInfoDiv.length === 0) {
@@ -2466,11 +2482,11 @@ function findMatches(name, priceData, skinEl = null) {
           // Keep the slab from the inventory card when the collection only has a sticker.
           const slabImage = skinData["image-slab"] || element.querySelector("img")?.getAttribute("src");
           if (slabImage) imgElement.attr("src", slabImage);
-        } else if (skinData.imageOG && imgElement.length) {
+        } else if (skinData.imageOG && imgElement.length && !catalogCard) {
           imgElement.stop(true, true).fadeOut(150, function () {
             imgElement.attr("src", skinData.image).fadeIn(150);
           });
-        } else if (skinData.imageOG) {
+        } else if (skinData.imageOG && !catalogCard) {
           previewContent.append(`
               <img src="${skinData.image}" draggable="false" alt="${skinData.name}">
               <div class="skin-desc-name">${skinData.name}</div>
@@ -2672,7 +2688,7 @@ function findMatches(name, priceData, skinEl = null) {
           }
         } else {
           const currentBox = $("[data-box-id='" + currentBoxId + "']");
-          const visibleItems = currentBox.find('.skin:not(.disabled):not(.none):not(.extra-list):not(.expander):not([data-no-preview="1"])');
+          const visibleItems = currentBox.find('.wc-skin, .skin:not(.disabled):not(.none):not(.extra-list):not(.expander):not([data-no-preview="1"])');
           const total = visibleItems.length;
           const currentIndex = +$previewWindow.attr("data-current-index");
 
@@ -2748,13 +2764,29 @@ function findMatches(name, priceData, skinEl = null) {
         subtree: true, childList: true, attributeFilter: ['weapon', 'skin-id', 'data-no-preview', 'data-slab']
       });
     }
-    fetch('/code-parts/topics/skin-page-index.json')
-      .then(response => {
-        if (!response.ok) throw Error(response.status);
-        return response.json();
-      })
-      .then(attachSkinPages)
-      .catch(error => console.warn('Skin links unavailable, using previews', error));
+    // Weapon cards already include their exact detail URLs at build time.
+    if (!document.querySelector(".kc-weapon")) {
+      fetch('/code-parts/topics/skin-page-index.json')
+        .then(response => {
+          if (!response.ok) throw Error(response.status);
+          return response.json();
+        })
+        .then(attachSkinPages)
+        .catch(error => console.warn('Skin links unavailable, using previews', error));
+    } else {
+      $(document).on("keydown", function (event) {
+        if (!$("#preview-window:not(.hidden)").length || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Escape") closePreviewWindow();
+        else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          switchSkin(event.key === "ArrowLeft" ? "left" : "right");
+        }
+      });
+    }
+
+    $(document).on("click", ".wc-inspect, .wc-skin button.wc-name", function () {
+      showPreviewWindow(this.closest(".wc-skin"));
+    });
 
     $(document).on("click", ".skin", function (e) {
       if (
@@ -2983,9 +3015,10 @@ function findMatches(name, priceData, skinEl = null) {
       currentPath.includes("/collections/")
     ) {
       const similarGrid = document.querySelector("#rd-similar .box-skins-list");
-      const $skinBox = similarGrid ? $(similarGrid) : $(".box-skins-list");
+      const $skinBox = similarGrid ? $(similarGrid) : $(".box-skins-list, .kc-weapon");
       const $priceToggle = $("#Price-Toggle");
       const $rarityToggle = $("#Rarity-Toggle");
+      const $glowToggle = $("#Glow-Toggle");
       const $qualityFilter = $("#Quality-Filter");
       const $priceFilter = $("#Price-Filter");
 
@@ -3015,7 +3048,7 @@ function findMatches(name, priceData, skinEl = null) {
       });
 
       function getSkinsToggleState() {
-        return getLocalStorageState("SkinsToggleState", { showprice: true, showrarity: true });
+        return { showprice: true, showrarity: true, showglow: false, ...getLocalStorageState("SkinsToggleState", {}) };
       }
 
       function setSkinsToggleState(newState) {
@@ -3024,27 +3057,22 @@ function findMatches(name, priceData, skinEl = null) {
 
       const toggleState = getSkinsToggleState();
 
-      $skinBox.toggleClass("showprice", toggleState.showprice);
-      $skinBox.toggleClass("showrarity", toggleState.showrarity);
-
-      $priceToggle.toggleClass("enabled", toggleState.showprice);
-      $rarityToggle.toggleClass("enabled", toggleState.showrarity);
-
-      $priceToggle.on("click", function () {
-        toggleState.showprice = !toggleState.showprice;
-        setSkinsToggleState(toggleState);
-
-        $skinBox.toggleClass("showprice", toggleState.showprice);
-        $(this).toggleClass("enabled", toggleState.showprice);
-      });
-
-      $rarityToggle.on("click", function () {
-        toggleState.showrarity = !toggleState.showrarity;
-        setSkinsToggleState(toggleState);
-
-        $skinBox.toggleClass("showrarity", toggleState.showrarity);
-        $(this).toggleClass("enabled", toggleState.showrarity);
-      });
+      function bindDisplayToggle($button, key) {
+        function sync() {
+          const visible = toggleState[key] !== false;
+          $skinBox.toggleClass(key, visible);
+          $button.toggleClass("enabled", visible).filter("button").attr("aria-pressed", String(visible));
+        }
+        sync();
+        $button.on("click", function () {
+          toggleState[key] = toggleState[key] === false;
+          setSkinsToggleState(toggleState);
+          sync();
+        });
+      }
+      bindDisplayToggle($priceToggle, "showprice");
+      bindDisplayToggle($rarityToggle, "showrarity");
+      if ($glowToggle.length) bindDisplayToggle($glowToggle, "showglow");
 
       function toggleSortFilter($current, $other, sortCallback) {
         const isEnabled = $current.hasClass("enabled");

@@ -4231,7 +4231,116 @@ async function processTopicNavStaticFillCtx(ctx){
   return runLegacyProcessor(ctx, processTopicNavStaticFill);
 }
 
+// Keep the outer blocks intact. The skin-page generator also reads this shell.
+let weaponCatalogs, weaponPages;
+let groupData;
+async function loadGroupData(root,index) {
+  const sources = ["cases","collections",...ACCESSORY_INDEXES];
+  const info = new Map();
+  for (const source of sources) {
+    for (const item of await loadItemsTypeTopics(root,source)) {
+      info.set(item.id,{...item,source});
+    }
+  }
+  info.set("agents",{title:"Agents",local:"Агенты",img:"/img/skins/agents/the-professionals/number-k.webp",type:"Персонажи"});
+  info.set("pets",{title:"Pets",local:"Питомцы",img:"/img/skins/pets/pet-chick.webp",type:"Куры CS2"});
+  const containers = new Map();
+  for (const type of ["cases","capsules"]) {
+    for (const [name,slug] of Object.entries(index[type] || {})) containers.set(slug,{name,slug});
+  }
+  const feed = await safeJsonCached(abs(root,"/code-parts/topics/skins-data/skins-prices.json"));
+  const quotes = new Map(feed.map(p=>[p.name,p]));
+  const knives = new Set([...weaponCatalogs.values()].filter(m=>m.category==="Knives").map(m=>m.weapon));
+  const wearAliases = new Map();
+  for (const w of knives) {
+    const rust = (await loadWeaponJson(root,w))["Rust Coat BS"];
+    if (rust) wearAliases.set(w,rust);
+  }
+  return {info,containers,quotes,knives,wearAliases};
+}
+
+function isGroupCatalog(ctx) {
+  return /^\/(?:ru\/)?topic\/(?:(?:tournament-stickers|stickers|collections|cases|charms)\/[^/]+|items\/(?:pets|agents))$/.test(ctx.urlPath);
+}
+
+async function renderGroupCatalog(ctx,index,render) {
+  const {root,urlPath} = ctx;
+  const [folder,id] = urlPath.split("/").slice(-2);
+  const section = folder === "items" ? id : folder;
+  const gloves = id === "sealed-dead-hand-terminal-gloves";
+  const parent = gloves ? "sealed-dead-hand-terminal" : id;
+  groupData ??= loadGroupData(root,index);
+  const {info,containers,...shared} = await groupData;
+  const meta = info.get(parent);
+  if (!meta) throw Error("Missing group metadata: " + parent);
+  const container = containers.get(id);
+  const ru = ctx.flags.isRu;
+  const types = ru ? {
+    "tournament-stickers":"Турнирные наклейки", charms:"Брелоки", collections:"Коллекция",
+    cases:container ? "Оружейный кейс" : "Терминал",
+    stickers:!container ? "Набор наклеек" : meta.source==="autograph-capsules" ? "Капсула с автографами" : "Капсула с наклейками",
+  } : {
+    "tournament-stickers":"Tournament stickers", charms:"Charms", collections:"Collection",
+    cases:container ? "Weapon case" : "Terminal", agents:"Characters", pets:"CS2 chickens",
+    stickers:!container ? "Sticker set" : meta.source==="autograph-capsules" ? "Autograph capsule" : "Sticker capsule",
+  };
+  const detail = {...meta,type:gloves ? (ru ? "Перчатки" : "Gloves") : types[section] || meta.type};
+  const topic = await detectAutoImportContext(root,urlPath);
+  if (!topic) throw Error("Missing group source: " + urlPath);
+  if (topic.mode===1 && id.endsWith("-sticker-capsule")) {
+    const short = id.replace(/-sticker-capsule$/,"");
+    if (await hasPresetForTopic(root,short)) Object.assign(topic,{topicId:short,mode:2});
+  }
+  const items = await collectSkinsForTopic(root,topic);
+  let alternate = [];
+  if (gloves) {
+    alternate = await collectSkinsForTopic(root,{section,topicId:parent,mode:2});
+  } else if (section==="cases") {
+    const pool = require("../topics/case-rare-pool.cjs").caseRarePool(id);
+    alternate = await resolveWeaponSkinPairs(root,pool.map(p=>({weapon:p.weapon,skinId:p.id})),topic);
+    if (alternate.length!==pool.length) throw Error("Incomplete rare set: " + id);
+  }
+  return render.renderGroup({...shared,ru,section,id,gloves,info:detail,container,
+    items,alternate,index,pages:weaponPages,prices:homePrices});
+}
+
+function isWeaponCatalog(ctx){
+  return (weaponCatalogs.has(ctx.urlPath) || isGroupCatalog(ctx)) &&
+    ctx.html.includes('<div class="item-topic-grandbox">') && ctx.html.includes('<div class="box-skins solo">');
+}
+
+async function processWeaponCatalogCtx(ctx){
+  const {root, nl} = ctx;
+  const model = weaponCatalogs.get(ctx.urlPath);
+  const [index, catalog, originals, skins] = await Promise.all([
+    safeJsonCached(abs(root, "/code-parts/topics/skin-page-index.json")),
+    safeJsonCached(abs(root, "/code-parts/topics/skins-data/pages/catalog-pages.json")),
+    safeJsonCached(abs(root, "/code-parts/topics/skins-data/pages/skin-pages.json")),
+    model ? loadWeaponJson(root, model.weapon) : null,
+  ]);
+  const block = model && ctx.html.match(/<script type="application\/json" id="kc-data">([\s\S]*?)<\/script>/);
+  weaponPages ??= new Map([...catalog.pages, ...originals].map(p => [p.slug,p]));
+  homePrices ??= seo.loadPrices(root);
+  const render = require("../topics/item-catalog.cjs");
+  const {sidebar, content} = !model ? await renderGroupCatalog(ctx,index,render) : await render.renderWeapon({
+    root, ...model, skins, index:index[model.weapon] || {}, pages:weaponPages,
+    prices:homePrices, previous:block ? JSON.parse(block[1]) : {},
+  });
+  let html = ctx.html;
+  // Replace from right to left so both offsets refer to the unmodified document.
+  const catalogBox = ctx.findByClass("wc-catalog",["div"])[0] || ctx.findByClass("box-skins",["div"])[0];
+  const sideBox = ctx.findByClass("item-topic-grandbox",["div"])[0];
+  for (const [tag,cls,fragment] of [[catalogBox,"wc-catalog",content],[sideBox,"item-topic-grandbox",sidebar]]) {
+    if (!tag) throw Error(`Missing or malformed ${cls} in ${ctx.urlPath}`);
+    const indent = indentBefore(html,tag.openStart,nl);
+    html = html.slice(0,tag.openStart) + '<div class="' + cls + '">' + nl +
+      reindentBlock(fragment,indent+"  ",nl) + nl + indent + html.slice(tag.closeStart);
+  }
+  return ctx.replaceHtml(withTopicStylesheet(html,"item-catalog.css",nl));
+}
+
 function getStage1Processors(ctx){
+  if (isWeaponCatalog(ctx)) return [processTopicHeaderBackButtonCtx];
   const out = [];
 
   out.push(processBoxSkinsListsCtx);
@@ -4279,6 +4388,7 @@ function getStage1Processors(ctx){
 }
 
 function getStage2Processors(ctx){
+  if (isWeaponCatalog(ctx)) return [processTopicNavStaticFillCtx, processWeaponCatalogCtx];
   const out = [];
 
   if (ctx.flags.isRu){
@@ -4308,6 +4418,11 @@ if (require.main === module) (async function main(){
   const files = (await collectHtmlFilesBySelectors(root, paths))
     .filter(file => !/^\/(?:ru\/)?topic\/skin\//i.test(fileToUrlPath(root, file)));
   const urlToFile = new Map(files.map(f => [fileToUrlPath(root, f), f]));
+
+  const {weaponModels} = require("../topics/weapon-catalog.cjs");
+  const navigation = await loadTopicNavItems(root);
+  const models = [...weaponModels(navigation), ...weaponModels(navigation,false)];
+  weaponCatalogs = new Map(models.map(model => [model.url, model]));
 
   const pricesArr = await loadPrices(prices);
   const pricesState = buildPricesState(pricesArr);

@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/cz75-auto">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/cz75-auto">
     <meta name="description" content="Исследуйте полную коллекцию Скинов для CS2, доступных на CZ75-Auto. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="49c856ab1c906e72e23ab8c5b221ab57c4c98964">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="7b75658a3d856072b9e397df456a66e0f160fd6f">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/cz75-auto/vanilla.webp" draggable="false" alt="CZ75-Auto">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/cz75-auto/vanilla.webp" alt="CZ75-Auto" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Pistols">
+                <strong data-en="CZ75-Auto"><span>CZ75-Auto</span></strong>
+                <span class="wc-type">Пистолет</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">37</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,194 +525,338 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Tuxedo" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/tuxedo.webp" draggable="false" alt="CZ75-Auto | Tuxedo">
-              <div class="skin-desc-name">CZ75-Auto | Tuxedo</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Pistols" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины CZ75-Auto</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="Slalom" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/slalom.webp" draggable="false" alt="CZ75-Auto | Slalom">
-              <div class="skin-desc-name">CZ75-Auto | Slalom</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Hydraulics" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/hydraulics.webp" draggable="false" alt="CZ75-Auto | Hydraulics">
-              <div class="skin-desc-name">CZ75-Auto | Hydraulics</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin purple" skin-id="Pole Position" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/pole-position.webp" draggable="false" alt="CZ75-Auto | Pole Position">
-              <div class="skin-desc-name">CZ75-Auto | Pole Position</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin lblue" skin-id="Silver" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/silver.webp" draggable="false" alt="CZ75-Auto | Silver">
-              <div class="skin-desc-name">CZ75-Auto | Silver</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="Imprint" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/imprint.webp" draggable="false" alt="CZ75-Auto | Imprint">
-              <div class="skin-desc-name">CZ75-Auto | Imprint</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="silver" data-tint="#bdcbd7">Серебряные</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin white" skin-id="Framework" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/framework.webp" draggable="false" alt="CZ75-Auto | Framework">
-              <div class="skin-desc-name">CZ75-Auto | Framework</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Tread Plate" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/tread-plate.webp" draggable="false" alt="CZ75-Auto | Tread Plate">
-              <div class="skin-desc-name">CZ75-Auto | Tread Plate</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Twist" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/twist.webp" draggable="false" alt="CZ75-Auto | Twist">
-              <div class="skin-desc-name">CZ75-Auto | Twist</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Midnight Palm" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/midnight-palm.webp" draggable="false" alt="CZ75-Auto | Midnight Palm">
-              <div class="skin-desc-name">CZ75-Auto | Midnight Palm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Victoria" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/victoria.webp" draggable="false" alt="CZ75-Auto | Victoria">
-              <div class="skin-desc-name">CZ75-Auto | Victoria</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Distressed" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/distressed.webp" draggable="false" alt="CZ75-Auto | Distressed">
-              <div class="skin-desc-name">CZ75-Auto | Distressed</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Circaetus" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/circaetus.webp" draggable="false" alt="CZ75-Auto | Circaetus">
-              <div class="skin-desc-name">CZ75-Auto | Circaetus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Copper Fiber" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/copper-fiber.webp" draggable="false" alt="CZ75-Auto | Copper Fiber">
-              <div class="skin-desc-name">CZ75-Auto | Copper Fiber</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Vendetta" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/vendetta.webp" draggable="false" alt="CZ75-Auto | Vendetta">
-              <div class="skin-desc-name">CZ75-Auto | Vendetta</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Honey Paisley" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/honey-paisley.webp" draggable="false" alt="CZ75-Auto | Honey Paisley">
-              <div class="skin-desc-name">CZ75-Auto | Honey Paisley</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Crimson Web" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/crimson-web.webp" draggable="false" alt="CZ75-Auto | Crimson Web">
-              <div class="skin-desc-name">CZ75-Auto | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Red Astor" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/red-astor.webp" draggable="false" alt="CZ75-Auto | Red Astor">
-              <div class="skin-desc-name">CZ75-Auto | Red Astor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Tigris" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/tigris.webp" draggable="false" alt="CZ75-Auto | Tigris">
-              <div class="skin-desc-name">CZ75-Auto | Tigris</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nitro" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/nitro.webp" draggable="false" alt="CZ75-Auto | Nitro">
-              <div class="skin-desc-name">CZ75-Auto | Nitro</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Yellow Jacket" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/yellow-jacket.webp" draggable="false" alt="CZ75-Auto | Yellow Jacket">
-              <div class="skin-desc-name">CZ75-Auto | Yellow Jacket</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Syndicate" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/syndicate.webp" draggable="false" alt="CZ75-Auto | Syndicate">
-              <div class="skin-desc-name">CZ75-Auto | Syndicate</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Emerald" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/emerald.webp" draggable="false" alt="CZ75-Auto | Emerald">
-              <div class="skin-desc-name">CZ75-Auto | Emerald</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Eco" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/eco.webp" draggable="false" alt="CZ75-Auto | Eco">
-              <div class="skin-desc-name">CZ75-Auto | Eco</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Emerald Quartz" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/emerald-quartz.webp" draggable="false" alt="CZ75-Auto | Emerald Quartz">
-              <div class="skin-desc-name">CZ75-Auto | Emerald Quartz</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Army Sheen" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/army-sheen.webp" draggable="false" alt="CZ75-Auto | Army Sheen">
-              <div class="skin-desc-name">CZ75-Auto | Army Sheen</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Jungle Dashed" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/jungle-dashed.webp" draggable="false" alt="CZ75-Auto | Jungle Dashed">
-              <div class="skin-desc-name">CZ75-Auto | Jungle Dashed</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Green Plaid" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/green-plaid.webp" draggable="false" alt="CZ75-Auto | Green Plaid">
-              <div class="skin-desc-name">CZ75-Auto | Green Plaid</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Polymer" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/polymer.webp" draggable="false" alt="CZ75-Auto | Polymer">
-              <div class="skin-desc-name">CZ75-Auto | Polymer</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poison Dart" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/poison-dart.webp" draggable="false" alt="CZ75-Auto | Poison Dart">
-              <div class="skin-desc-name">CZ75-Auto | Poison Dart</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Indigo" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/indigo.webp" draggable="false" alt="CZ75-Auto | Indigo">
-              <div class="skin-desc-name">CZ75-Auto | Indigo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hexane" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/hexane.webp" draggable="false" alt="CZ75-Auto | Hexane">
-              <div class="skin-desc-name">CZ75-Auto | Hexane</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Chalice" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/chalice.webp" draggable="false" alt="CZ75-Auto | Chalice">
-              <div class="skin-desc-name">CZ75-Auto | Chalice</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Xiangliu" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/xiangliu.webp" draggable="false" alt="CZ75-Auto | Xiangliu">
-              <div class="skin-desc-name">CZ75-Auto | Xiangliu</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Tacticat" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/tacticat.webp" draggable="false" alt="CZ75-Auto | Tacticat">
-              <div class="skin-desc-name">CZ75-Auto | Tacticat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="The Fuschia Is Now" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/the-fuschia-is-now.webp" draggable="false" alt="CZ75-Auto | The Fuschia Is Now">
-              <div class="skin-desc-name">CZ75-Auto | The Fuschia Is Now</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Pink Pearl" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/pink-pearl.webp" draggable="false" alt="CZ75-Auto | Pink Pearl">
-              <div class="skin-desc-name">CZ75-Auto | Pink Pearl</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="cz75-auto-pole-position" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Pole Position">
+                <div class="kc-art"><img alt="CZ75-Auto | Pole Position" src="/img/skins/cz75-auto/pole-position.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pole Position" title="CZ75-Auto | Pole Position" href="/ru/topic/skin/cz75-auto-pole-position"><strong>Поул-позиция</strong></a>
+                <span class="kc-price"><small>от</small> $0,97</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поул-позиция"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-red-astor" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Red Astor">
+                <div class="kc-art"><img alt="CZ75-Auto | Red Astor" src="/img/skins/cz75-auto/red-astor.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Red Astor" title="CZ75-Auto | Red Astor" href="/ru/topic/skin/cz75-auto-red-astor"><strong>Красный ястреб</strong></a>
+                <span class="kc-price"><small>от</small> $0,90</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Красный ястреб"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-honey-paisley" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Honey Paisley">
+                <div class="kc-art"><img alt="CZ75-Auto | Honey Paisley" src="/img/skins/cz75-auto/honey-paisley.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Honey Paisley" title="CZ75-Auto | Honey Paisley" href="/ru/topic/skin/cz75-auto-honey-paisley"><strong>Медовый пейсли</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Медовый пейсли"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-nitro" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Nitro">
+                <div class="kc-art"><img alt="CZ75-Auto | Nitro" src="/img/skins/cz75-auto/nitro.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nitro" title="CZ75-Auto | Nitro" href="/ru/topic/skin/cz75-auto-nitro"><strong>Нитро</strong></a>
+                <span class="kc-price"><small>от</small> $4,89</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нитро"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-tigris" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Tigris">
+                <div class="kc-art"><img alt="CZ75-Auto | Tigris" src="/img/skins/cz75-auto/tigris.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tigris" title="CZ75-Auto | Tigris" href="/ru/topic/skin/cz75-auto-tigris"><strong>Тигр</strong></a>
+                <span class="kc-price"><small>от</small> $1,83</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тигр"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-circaetus" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Circaetus">
+                <div class="kc-art"><img alt="CZ75-Auto | Circaetus" src="/img/skins/cz75-auto/circaetus.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Circaetus" title="CZ75-Auto | Circaetus" href="/ru/topic/skin/cz75-auto-circaetus"><strong>Настоящий змееяд</strong></a>
+                <span class="kc-price"><small>от</small> $0,23</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Настоящий змееяд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-yellow-jacket" data-rarity="pink" style="--grade:#d32ce6" weapon="cz75-auto" skin-id="Yellow Jacket">
+                <div class="kc-art"><img alt="CZ75-Auto | Yellow Jacket" src="/img/skins/cz75-auto/yellow-jacket.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Yellow Jacket" title="CZ75-Auto | Yellow Jacket" href="/ru/topic/skin/cz75-auto-yellow-jacket"><strong>Желтый жакет</strong></a>
+                <span class="kc-price"><small>от</small> $3,22</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Желтый жакет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-syndicate" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Syndicate">
+                <div class="kc-art"><img alt="CZ75-Auto | Syndicate" src="/img/skins/cz75-auto/syndicate.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Syndicate" title="CZ75-Auto | Syndicate" href="/ru/topic/skin/cz75-auto-syndicate"><strong>Синдикат</strong></a>
+                <span class="kc-price"><small>от</small> $4,47</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Синдикат"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-green-plaid" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Green Plaid">
+                <div class="kc-art"><img alt="CZ75-Auto | Green Plaid" src="/img/skins/cz75-auto/green-plaid.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Green Plaid" title="CZ75-Auto | Green Plaid" href="/ru/topic/skin/cz75-auto-green-plaid"><strong>Зеленая клетка</strong></a>
+                <span class="kc-price"><small>от</small> $2,15</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зеленая клетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-jungle-dashed" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Jungle Dashed">
+                <div class="kc-art"><img alt="CZ75-Auto | Jungle Dashed" src="/img/skins/cz75-auto/jungle-dashed.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jungle Dashed" title="CZ75-Auto | Jungle Dashed" href="/ru/topic/skin/cz75-auto-jungle-dashed"><strong>Тропическая штриховка</strong></a>
+                <span class="kc-price"><small>от</small> $0,73</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тропическая штриховка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-army-sheen" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Army Sheen">
+                <div class="kc-art"><img alt="CZ75-Auto | Army Sheen" src="/img/skins/cz75-auto/army-sheen.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Army Sheen" title="CZ75-Auto | Army Sheen" href="/ru/topic/skin/cz75-auto-army-sheen"><strong>Армейский блеск</strong></a>
+                <span class="kc-price"><small>от</small> $1,96</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Армейский блеск"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-emerald-quartz" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Emerald Quartz">
+                <div class="kc-art"><img alt="CZ75-Auto | Emerald Quartz" src="/img/skins/cz75-auto/emerald-quartz.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Emerald Quartz" title="CZ75-Auto | Emerald Quartz" href="/ru/topic/skin/cz75-auto-emerald-quartz"><strong>Изумрудный кварц</strong></a>
+                <span class="kc-price"><small>от</small> $49,68</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Изумрудный кварц"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-eco" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Eco">
+                <div class="kc-art"><img alt="CZ75-Auto | Eco" src="/img/skins/cz75-auto/eco.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Eco" title="CZ75-Auto | Eco" href="/ru/topic/skin/cz75-auto-eco"><strong>Эко</strong></a>
+                <span class="kc-price"><small>от</small> $0,57</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эко"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-emerald" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Emerald">
+                <div class="kc-art"><img alt="CZ75-Auto | Emerald" src="/img/skins/cz75-auto/emerald.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Emerald" title="CZ75-Auto | Emerald" href="/ru/topic/skin/cz75-auto-emerald"><strong>Изумруд</strong></a>
+                <span class="kc-price"><small>от</small> $23,11</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Изумруд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-polymer" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Polymer">
+                <div class="kc-art"><img alt="CZ75-Auto | Polymer" src="/img/skins/cz75-auto/polymer.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Polymer" title="CZ75-Auto | Polymer" href="/ru/topic/skin/cz75-auto-polymer"><strong>Полимер</strong></a>
+                <span class="kc-price"><small>от</small> $0,37</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полимер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-hexane" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Hexane">
+                <div class="kc-art"><img alt="CZ75-Auto | Hexane" src="/img/skins/cz75-auto/hexane.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hexane" title="CZ75-Auto | Hexane" href="/ru/topic/skin/cz75-auto-hexane"><strong>Гексан</strong></a>
+                <span class="kc-price"><small>от</small> $1,27</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гексан"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-poison-dart" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Poison Dart">
+                <div class="kc-art"><img alt="CZ75-Auto | Poison Dart" src="/img/skins/cz75-auto/poison-dart.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poison Dart" title="CZ75-Auto | Poison Dart" href="/ru/topic/skin/cz75-auto-poison-dart"><strong>Отравленный дротик</strong></a>
+                <span class="kc-price"><small>от</small> $1,46</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Отравленный дротик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-indigo" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Indigo">
+                <div class="kc-art"><img alt="CZ75-Auto | Indigo" src="/img/skins/cz75-auto/indigo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Indigo" title="CZ75-Auto | Indigo" href="/ru/topic/skin/cz75-auto-indigo"><strong>Индиго</strong></a>
+                <span class="kc-price"><small>от</small> $1,17</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Индиго"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-chalice" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Chalice">
+                <div class="kc-art"><img alt="CZ75-Auto | Chalice" src="/img/skins/cz75-auto/chalice.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Chalice" title="CZ75-Auto | Chalice" href="/ru/topic/skin/cz75-auto-chalice"><strong>Чаша</strong></a>
+                <span class="kc-price"><small>от</small> $278,39</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чаша"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-the-fuschia-is-now" data-rarity="pink" style="--grade:#d32ce6" weapon="cz75-auto" skin-id="The Fuschia Is Now">
+                <div class="kc-art"><img alt="CZ75-Auto | The Fuschia Is Now" src="/img/skins/cz75-auto/the-fuschia-is-now.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="The Fuschia Is Now" title="CZ75-Auto | The Fuschia Is Now" href="/ru/topic/skin/cz75-auto-the-fuschia-is-now"><strong>Новая фуксия</strong></a>
+                <span class="kc-price"><small>от</small> $11,03</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Новая фуксия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-xiangliu" data-rarity="pink" style="--grade:#d32ce6" weapon="cz75-auto" skin-id="Xiangliu">
+                <div class="kc-art"><img alt="CZ75-Auto | Xiangliu" src="/img/skins/cz75-auto/xiangliu.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Xiangliu" title="CZ75-Auto | Xiangliu" href="/ru/topic/skin/cz75-auto-xiangliu"><strong>Сян-лю</strong></a>
+                <span class="kc-price"><small>от</small> $8,81</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сян-лю"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-tacticat" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Tacticat">
+                <div class="kc-art"><img alt="CZ75-Auto | Tacticat" src="/img/skins/cz75-auto/tacticat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tacticat" title="CZ75-Auto | Tacticat" href="/ru/topic/skin/cz75-auto-tacticat"><strong>Тактикотик</strong></a>
+                <span class="kc-price"><small>от</small> $0,87</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тактикотик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-pink-pearl" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Pink Pearl">
+                <div class="kc-art"><img alt="CZ75-Auto | Pink Pearl" src="/img/skins/cz75-auto/pink-pearl.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Pink Pearl" title="CZ75-Auto | Pink Pearl" href="/ru/topic/skin/cz75-auto-pink-pearl"><strong>Розовый жемчуг</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Розовый жемчуг"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-distressed" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Distressed">
+                <div class="kc-art"><img alt="CZ75-Auto | Distressed" src="/img/skins/cz75-auto/distressed.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Distressed" title="CZ75-Auto | Distressed" href="/ru/topic/skin/cz75-auto-distressed"><strong>Поношенный</strong></a>
+                <span class="kc-price"><small>от</small> $0,16</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поношенный"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-copper-fiber" data-rarity="lblue" style="--grade:#5e98d9" weapon="cz75-auto" skin-id="Copper Fiber">
+                <div class="kc-art"><img alt="CZ75-Auto | Copper Fiber" src="/img/skins/cz75-auto/copper-fiber.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Copper Fiber" title="CZ75-Auto | Copper Fiber" href="/ru/topic/skin/cz75-auto-copper-fiber"><strong>Медное волокно</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Медное волокно"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-vendetta" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Vendetta">
+                <div class="kc-art"><img alt="CZ75-Auto | Vendetta" src="/img/skins/cz75-auto/vendetta.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vendetta" title="CZ75-Auto | Vendetta" href="/ru/topic/skin/cz75-auto-vendetta"><strong>Вендетта</strong></a>
+                <span class="kc-price"><small>от</small> $0,47</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вендетта"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-slalom" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Slalom">
+                <div class="kc-art"><img alt="CZ75-Auto | Slalom" src="/img/skins/cz75-auto/slalom.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Slalom" title="CZ75-Auto | Slalom" href="/ru/topic/skin/cz75-auto-slalom"><strong>Слалом</strong></a>
+                <span class="kc-price"><small>от</small> $2,84</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Слалом"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-framework" data-rarity="white" style="--grade:#b0c3d9" weapon="cz75-auto" skin-id="Framework">
+                <div class="kc-art"><img alt="CZ75-Auto | Framework" src="/img/skins/cz75-auto/framework.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Framework" title="CZ75-Auto | Framework" href="/ru/topic/skin/cz75-auto-framework"><strong>Фреймворк</strong></a>
+                <span class="kc-price"><small>от</small> $0,39</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Фреймворк"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-imprint" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Imprint">
+                <div class="kc-art"><img alt="CZ75-Auto | Imprint" src="/img/skins/cz75-auto/imprint.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Imprint" title="CZ75-Auto | Imprint" href="/ru/topic/skin/cz75-auto-imprint"><strong>Штамп</strong></a>
+                <span class="kc-price"><small>от</small> $0,21</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Штамп"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-hydraulics" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Hydraulics">
+                <div class="kc-art"><img alt="CZ75-Auto | Hydraulics" src="/img/skins/cz75-auto/hydraulics.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hydraulics" title="CZ75-Auto | Hydraulics" href="/ru/topic/skin/cz75-auto-hydraulics"><strong>Гидравлика</strong></a>
+                <span class="kc-price"><small>от</small> $4,20</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гидравлика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-tuxedo" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Tuxedo">
+                <div class="kc-art"><img alt="CZ75-Auto | Tuxedo" src="/img/skins/cz75-auto/tuxedo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tuxedo" title="CZ75-Auto | Tuxedo" href="/ru/topic/skin/cz75-auto-tuxedo"><strong>Смокинг</strong></a>
+                <span class="kc-price"><small>от</small> $0,19</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Смокинг"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-silver" data-rarity="lblue" style="--grade:#5e98d9" weapon="cz75-auto" skin-id="Silver">
+                <div class="kc-art"><img alt="CZ75-Auto | Silver" src="/img/skins/cz75-auto/silver.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Silver" title="CZ75-Auto | Silver" href="/ru/topic/skin/cz75-auto-silver"><strong>Серебро</strong></a>
+                <span class="kc-price"><small>от</small> $2,58</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Серебро"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-twist" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Twist">
+                <div class="kc-art"><img alt="CZ75-Auto | Twist" src="/img/skins/cz75-auto/twist.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Twist" title="CZ75-Auto | Twist" href="/ru/topic/skin/cz75-auto-twist"><strong>Спираль</strong></a>
+                <span class="kc-price"><small>от</small> $0,54</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Спираль"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-midnight-palm" data-rarity="lblue" style="--grade:#5e98d9" weapon="cz75-auto" skin-id="Midnight Palm">
+                <div class="kc-art"><img alt="CZ75-Auto | Midnight Palm" src="/img/skins/cz75-auto/midnight-palm.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Midnight Palm" title="CZ75-Auto | Midnight Palm" href="/ru/topic/skin/cz75-auto-midnight-palm"><strong>Полуночная пальма</strong></a>
+                <span class="kc-price"><small>от</small> $0,25</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полуночная пальма"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-tread-plate" data-rarity="purple" style="--grade:#8847ff" weapon="cz75-auto" skin-id="Tread Plate">
+                <div class="kc-art"><img alt="CZ75-Auto | Tread Plate" src="/img/skins/cz75-auto/tread-plate.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tread Plate" title="CZ75-Auto | Tread Plate" href="/ru/topic/skin/cz75-auto-tread-plate"><strong>Листовая сталь</strong></a>
+                <span class="kc-price"><small>от</small> $3,48</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Листовая сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-crimson-web" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="CZ75-Auto | Crimson Web" src="/img/skins/cz75-auto/crimson-web.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Crimson Web" title="CZ75-Auto | Crimson Web" href="/ru/topic/skin/cz75-auto-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $1,65</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-victoria" data-rarity="red" style="--grade:#eb4b4b" weapon="cz75-auto" skin-id="Victoria">
+                <div class="kc-art"><img alt="CZ75-Auto | Victoria" src="/img/skins/cz75-auto/victoria.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Victoria" title="CZ75-Auto | Victoria" href="/ru/topic/skin/cz75-auto-victoria"><strong>Виктория</strong></a>
+                <span class="kc-price"><small>от</small> $62,34</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Виктория"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"cz75-auto-pole-position":{"id":"Pole Position","name":"Поул-позиция","source":"Chroma 2 Case","grade":"purple","image":"/img/skins/cz75-auto/pole-position.webp","market":"CZ75-Auto | Pole Position","group":"Chroma 2 Case","colors":["red","white"],"tone":{"signature":"47b0cdab2b925af2","h":355,"c":47,"l":124},"images":{"fn":"/img/skins/cz75-auto/pole-position-factory-new.webp","mw":"/img/skins/cz75-auto/pole-position-factory-new.webp","ft":"/img/skins/cz75-auto/pole-position-field-tested.webp","ww":"/img/skins/cz75-auto/pole-position-field-tested.webp","bs":"/img/skins/cz75-auto/pole-position-battle-scarred.webp"},"offers":{"normal":{"fn":319,"mw":134,"ft":103,"ww":103,"bs":97},"stattrak":{"fn":504,"mw":185,"ft":104,"ww":102,"bs":87}}},"cz75-auto-red-astor":{"id":"Red Astor","name":"Красный ястреб","source":"Chroma 3 Case","grade":"purple","image":"/img/skins/cz75-auto/red-astor.webp","market":"CZ75-Auto | Red Astor","group":"Chroma 3 Case","colors":["red"],"tone":{"signature":"619e88ef858c516d","h":5,"c":28,"l":57},"images":{"fn":"/img/skins/cz75-auto/red-astor-factory-new.webp","mw":"/img/skins/cz75-auto/red-astor-factory-new.webp","ft":"/img/skins/cz75-auto/red-astor-field-tested.webp","ww":"/img/skins/cz75-auto/red-astor-field-tested.webp","bs":"/img/skins/cz75-auto/red-astor-battle-scarred.webp"},"offers":{"normal":{"fn":350,"mw":142,"ft":102,"ww":96,"bs":90},"stattrak":{"fn":518,"mw":185,"ft":95,"ww":83,"bs":82}}},"cz75-auto-honey-paisley":{"id":"Honey Paisley","name":"Медовый пейсли","source":"The Harlequin Collection","grade":"white","image":"/img/skins/cz75-auto/honey-paisley.webp","market":"CZ75-Auto | Honey Paisley","group":"The Harlequin Collection","colors":["brown","red"],"tone":{"signature":"cc799d082e48d8cd","h":15,"c":77,"l":87},"images":{"fn":"/img/skins/cz75-auto/honey-paisley-factory-new.webp","mw":"/img/skins/cz75-auto/honey-paisley-factory-new.webp","ft":"/img/skins/cz75-auto/honey-paisley-field-tested.webp","ww":"/img/skins/cz75-auto/honey-paisley-field-tested.webp","bs":"/img/skins/cz75-auto/honey-paisley-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1}}},"cz75-auto-nitro":{"id":"Nitro","name":"Нитро","source":"The Overpass Collection","grade":"blue","image":"/img/skins/cz75-auto/nitro.webp","market":"CZ75-Auto | Nitro","group":"The Overpass Collection","colors":["black","orange"],"tone":{"signature":"1ebddfc7e165a1cd","h":20,"c":83,"l":118},"images":{"fn":"/img/skins/cz75-auto/nitro-factory-new.webp","mw":"/img/skins/cz75-auto/nitro-factory-new.webp","ft":"/img/skins/cz75-auto/nitro-field-tested.webp","ww":"/img/skins/cz75-auto/nitro-field-tested.webp","bs":"/img/skins/cz75-auto/nitro-battle-scarred.webp"},"offers":{"normal":{"fn":3912,"mw":1288,"ft":564,"ww":540,"bs":489},"souvenir":{"fn":2768,"mw":1158,"ft":407,"ww":351,"bs":207}}},"cz75-auto-tigris":{"id":"Tigris","name":"Тигр","source":"Operation Breakout Weapon Case","grade":"purple","image":"/img/skins/cz75-auto/tigris.webp","market":"CZ75-Auto | Tigris","group":"Operation Breakout Weapon Case","colors":["black","orange"],"tone":{"signature":"a4ac9d5a2821fb5b","h":20,"c":96,"l":70},"images":{"fn":"/img/skins/cz75-auto/tigris-factory-new.webp","mw":"/img/skins/cz75-auto/tigris-factory-new.webp","ft":"/img/skins/cz75-auto/tigris-field-tested.webp","ww":"/img/skins/cz75-auto/tigris-field-tested.webp","bs":"/img/skins/cz75-auto/tigris-battle-scarred.webp"},"offers":{"normal":{"fn":923,"mw":351,"ft":206,"ww":198,"bs":183},"stattrak":{"fn":691,"mw":294,"ft":175,"ww":151,"bs":134}}},"cz75-auto-circaetus":{"id":"Circaetus","name":"Настоящий змееяд","source":"Snakebite Case","grade":"blue","image":"/img/skins/cz75-auto/circaetus.webp","market":"CZ75-Auto | Circaetus","group":"Snakebite Case","colors":["brown","orange"],"tone":{"signature":"4258d681b2fe2a74","h":25,"c":38,"l":104},"images":{"fn":"/img/skins/cz75-auto/circaetus-factory-new.webp","mw":"/img/skins/cz75-auto/circaetus-factory-new.webp","ft":"/img/skins/cz75-auto/circaetus-field-tested.webp","ww":"/img/skins/cz75-auto/circaetus-field-tested.webp","bs":"/img/skins/cz75-auto/circaetus-battle-scarred.webp"},"offers":{"normal":{"fn":107,"mw":28,"ft":23,"ww":24,"bs":27},"stattrak":{"fn":163,"mw":51,"ft":27,"ww":24,"bs":23}}},"cz75-auto-yellow-jacket":{"id":"Yellow Jacket","name":"Желтый жакет","source":"Falchion Case","grade":"pink","image":"/img/skins/cz75-auto/yellow-jacket.webp","market":"CZ75-Auto | Yellow Jacket","group":"Falchion Case","colors":["yellow"],"tone":{"signature":"379e10c5fce4d20b","h":50,"c":116,"l":114},"images":{"fn":"/img/skins/cz75-auto/yellow-jacket-factory-new.webp","mw":"/img/skins/cz75-auto/yellow-jacket-factory-new.webp","ft":"/img/skins/cz75-auto/yellow-jacket-field-tested.webp","ww":"/img/skins/cz75-auto/yellow-jacket-field-tested.webp","bs":"/img/skins/cz75-auto/yellow-jacket-battle-scarred.webp"},"offers":{"normal":{"fn":2018,"mw":578,"ft":348,"ww":323,"bs":322},"stattrak":{"fn":3086,"mw":1308,"ft":813,"ww":623,"bs":459}}},"cz75-auto-syndicate":{"id":"Syndicate","name":"Синдикат","source":"The 2021 Train Collection","grade":"purple","image":"/img/skins/cz75-auto/syndicate.webp","market":"CZ75-Auto | Syndicate","group":"The 2021 Train Collection","colors":["golden","yellow"],"tone":{"signature":"fcf8f3c616775450","h":50,"c":67,"l":92},"images":{"fn":"/img/skins/cz75-auto/syndicate-factory-new.webp","mw":"/img/skins/cz75-auto/syndicate-factory-new.webp","ft":"/img/skins/cz75-auto/syndicate-field-tested.webp","ww":"/img/skins/cz75-auto/syndicate-field-tested.webp","bs":"/img/skins/cz75-auto/syndicate-battle-scarred.webp"},"offers":{"normal":{"fn":1363,"mw":700,"ft":455,"ww":494,"bs":447}}},"cz75-auto-green-plaid":{"id":"Green Plaid","name":"Зеленая клетка","source":"The Baggage Collection","grade":"white","image":"/img/skins/cz75-auto/green-plaid.webp","market":"CZ75-Auto | Green Plaid","group":"The Baggage Collection","colors":["green"],"tone":{"signature":"92ce0d10de807644","h":50,"c":30,"l":103},"images":{"fn":"/img/skins/cz75-auto/green-plaid-factory-new.webp","mw":"/img/skins/cz75-auto/green-plaid-factory-new.webp","ft":"/img/skins/cz75-auto/green-plaid-field-tested.webp","ww":"/img/skins/cz75-auto/green-plaid-field-tested.webp","bs":"/img/skins/cz75-auto/green-plaid-battle-scarred.webp"},"offers":{"normal":{"fn":612,"mw":450,"ft":215,"ww":354,"bs":1500}}},"cz75-auto-jungle-dashed":{"id":"Jungle Dashed","name":"Тропическая штриховка","source":"The Control Collection","grade":"white","image":"/img/skins/cz75-auto/jungle-dashed.webp","market":"CZ75-Auto | Jungle Dashed","group":"The Control Collection","colors":["green"],"tone":{"signature":"a9948cc4a86730e9","h":65,"c":24,"l":83},"images":{"fn":"/img/skins/cz75-auto/jungle-dashed-factory-new.webp","mw":"/img/skins/cz75-auto/jungle-dashed-factory-new.webp","ft":"/img/skins/cz75-auto/jungle-dashed-field-tested.webp","ww":"/img/skins/cz75-auto/jungle-dashed-field-tested.webp","bs":"/img/skins/cz75-auto/jungle-dashed-battle-scarred.webp"},"offers":{"normal":{"fn":315,"mw":86,"ft":90,"ww":77,"bs":73}}},"cz75-auto-army-sheen":{"id":"Army Sheen","name":"Армейский блеск","source":"The Chop Shop Collection","grade":"white","image":"/img/skins/cz75-auto/army-sheen.webp","market":"CZ75-Auto | Army Sheen","group":"The Chop Shop Collection","colors":["green"],"tone":{"signature":"b25d2bc564c59ea7","h":40,"c":6,"l":63},"images":{"fn":"/img/skins/cz75-auto/army-sheen-factory-new.webp","mw":"/img/skins/cz75-auto/army-sheen-factory-new.webp","ft":"/img/skins/cz75-auto/army-sheen-field-tested.webp"},"offers":{"normal":{"fn":316,"mw":228,"ft":196}}},"cz75-auto-emerald-quartz":{"id":"Emerald Quartz","name":"Изумрудный кварц","source":"The Norse Collection","grade":"blue","image":"/img/skins/cz75-auto/emerald-quartz.webp","market":"CZ75-Auto | Emerald Quartz","group":"The Norse Collection","colors":["green"],"tone":{"signature":"0cb1f4c65397a8b7","h":95,"c":37,"l":92},"images":{"fn":"/img/skins/cz75-auto/emerald-quartz-factory-new.webp","mw":"/img/skins/cz75-auto/emerald-quartz-factory-new.webp","ft":"/img/skins/cz75-auto/emerald-quartz-field-tested.webp","ww":"/img/skins/cz75-auto/emerald-quartz-field-tested.webp","bs":"/img/skins/cz75-auto/emerald-quartz-battle-scarred.webp"},"offers":{"normal":{"fn":8052,"mw":8060,"ft":4968,"ww":7845,"bs":6229}}},"cz75-auto-eco":{"id":"Eco","name":"Эко","source":"Horizon Case","grade":"purple","image":"/img/skins/cz75-auto/eco.webp","market":"CZ75-Auto | Eco","group":"Horizon Case","colors":["green"],"tone":{"signature":"f4d69a6d614b658f","h":100,"c":86,"l":156},"images":{"fn":"/img/skins/cz75-auto/eco-factory-new.webp","mw":"/img/skins/cz75-auto/eco-factory-new.webp","ft":"/img/skins/cz75-auto/eco-field-tested.webp","ww":"/img/skins/cz75-auto/eco-field-tested.webp","bs":"/img/skins/cz75-auto/eco-battle-scarred.webp"},"offers":{"normal":{"fn":1281,"mw":300,"ft":72,"ww":57,"bs":59},"stattrak":{"fn":1032,"mw":331,"ft":132,"ww":109,"bs":97}}},"cz75-auto-emerald":{"id":"Emerald","name":"Изумруд","source":"The Chop Shop Collection","grade":"blue","image":"/img/skins/cz75-auto/emerald.webp","market":"CZ75-Auto | Emerald","group":"The Chop Shop Collection","colors":["green"],"tone":{"signature":"135158ae19bd6a1f","h":145,"c":40,"l":71},"images":{"fn":"/img/skins/cz75-auto/emerald-factory-new.webp","mw":"/img/skins/cz75-auto/emerald-factory-new.webp"},"offers":{"normal":{"fn":2311,"mw":3699}}},"cz75-auto-polymer":{"id":"Polymer","name":"Полимер","source":"Glove Case","grade":"blue","image":"/img/skins/cz75-auto/polymer.webp","market":"CZ75-Auto | Polymer","group":"Glove Case","colors":["cyan","green"],"tone":{"signature":"c5ac9ad6fe3409f1","h":180,"c":21,"l":71},"images":{"fn":"/img/skins/cz75-auto/polymer-factory-new.webp","mw":"/img/skins/cz75-auto/polymer-factory-new.webp","ft":"/img/skins/cz75-auto/polymer-field-tested.webp","ww":"/img/skins/cz75-auto/polymer-field-tested.webp","bs":"/img/skins/cz75-auto/polymer-battle-scarred.webp"},"offers":{"normal":{"fn":318,"mw":54,"ft":50,"ww":37,"bs":38},"stattrak":{"fn":101,"mw":49,"ft":29,"ww":34,"bs":29}}},"cz75-auto-hexane":{"id":"Hexane","name":"Гексан","source":"eSports 2014 Summer Case","grade":"blue","image":"/img/skins/cz75-auto/hexane.webp","market":"CZ75-Auto | Hexane","group":"eSports 2014 Summer Case","colors":["blue"],"tone":{"signature":"fcb023c30bb82703","h":200,"c":32,"l":63},"images":{"fn":"/img/skins/cz75-auto/hexane-factory-new.webp","mw":"/img/skins/cz75-auto/hexane-factory-new.webp","ft":"/img/skins/cz75-auto/hexane-field-tested.webp","ww":"/img/skins/cz75-auto/hexane-field-tested.webp"},"offers":{"normal":{"fn":330,"mw":147,"ft":127,"ww":234},"stattrak":{"fn":596,"mw":225,"ft":127,"ww":541}}},"cz75-auto-poison-dart":{"id":"Poison Dart","name":"Отравленный дротик","source":"The Huntsman Collection","grade":"blue","image":"/img/skins/cz75-auto/poison-dart.webp","market":"CZ75-Auto | Poison Dart","group":"The Huntsman Collection","colors":["blue"],"tone":{"signature":"43ec207981163906","h":205,"c":10,"l":58},"images":{"fn":"/img/skins/cz75-auto/poison-dart-factory-new.webp","mw":"/img/skins/cz75-auto/poison-dart-factory-new.webp","ft":"/img/skins/cz75-auto/poison-dart-factory-new.webp","ww":"/img/skins/cz75-auto/poison-dart-factory-new.webp","bs":"/img/skins/cz75-auto/poison-dart-factory-new.webp"},"offers":{"normal":{"fn":666,"mw":281,"ft":146,"ww":1074,"bs":454},"stattrak":{"fn":2496,"mw":438,"ft":203,"ww":783,"bs":296}}},"cz75-auto-indigo":{"id":"Indigo","name":"Индиго","source":"The Canals Collection","grade":"white","image":"/img/skins/cz75-auto/indigo.webp","market":"CZ75-Auto | Indigo","group":"The Canals Collection","colors":["blue"],"tone":{"signature":"6d68bbd4666e96c3","h":220,"c":32,"l":96},"images":{"fn":"/img/skins/cz75-auto/indigo-factory-new.webp","mw":"/img/skins/cz75-auto/indigo-factory-new.webp","ft":"/img/skins/cz75-auto/indigo-field-tested.webp","ww":"/img/skins/cz75-auto/indigo-field-tested.webp","bs":"/img/skins/cz75-auto/indigo-battle-scarred.webp"},"offers":{"normal":{"fn":728,"mw":297,"ft":195,"ww":162,"bs":117}}},"cz75-auto-chalice":{"id":"Chalice","name":"Чаша","source":"The Cobblestone Collection","grade":"purple","image":"/img/skins/cz75-auto/chalice.webp","market":"CZ75-Auto | Chalice","group":"The Cobblestone Collection","colors":["blue"],"tone":{"signature":"59bc5182020f6fba","h":240,"c":40,"l":61},"images":{"fn":"/img/skins/cz75-auto/chalice-factory-new.webp","mw":"/img/skins/cz75-auto/chalice.webp"},"offers":{"normal":{"fn":27839,"mw":null},"souvenir":{"fn":26486,"mw":33523}}},"cz75-auto-the-fuschia-is-now":{"id":"The Fuschia Is Now","name":"Новая фуксия","source":"CS:GO Weapon Case 3","grade":"pink","image":"/img/skins/cz75-auto/the-fuschia-is-now.webp","market":"CZ75-Auto | The Fuschia Is Now","group":"CS:GO Weapon Case 3","colors":["purple"],"tone":{"signature":"71ba2de67791d6be","h":330,"c":34,"l":77},"images":{"fn":"/img/skins/cz75-auto/the-fuschia-is-now-factory-new.webp","mw":"/img/skins/cz75-auto/the-fuschia-is-now-factory-new.webp","ft":"/img/skins/cz75-auto/the-fuschia-is-now-field-tested.webp","ww":"/img/skins/cz75-auto/the-fuschia-is-now-field-tested.webp"},"offers":{"normal":{"fn":2199,"mw":1285,"ft":1103,"ww":2009},"stattrak":{"fn":4391,"mw":2367,"ft":1590,"ww":3976}}},"cz75-auto-xiangliu":{"id":"Xiangliu","name":"Сян-лю","source":"Spectrum Case","grade":"pink","image":"/img/skins/cz75-auto/xiangliu.webp","market":"CZ75-Auto | Xiangliu","group":"Spectrum Case","colors":["pink","purple"],"tone":{"signature":"36abb0d274a2a253","h":315,"c":32,"l":60},"images":{"fn":"/img/skins/cz75-auto/xiangliu-factory-new.webp","mw":"/img/skins/cz75-auto/xiangliu-factory-new.webp","ft":"/img/skins/cz75-auto/xiangliu-field-tested.webp","ww":"/img/skins/cz75-auto/xiangliu-field-tested.webp","bs":"/img/skins/cz75-auto/xiangliu-battle-scarred.webp"},"offers":{"normal":{"fn":1549,"mw":1138,"ft":1005,"ww":963,"bs":881},"stattrak":{"fn":2641,"mw":1949,"ft":1499,"ww":1903,"bs":1494}}},"cz75-auto-tacticat":{"id":"Tacticat","name":"Тактикотик","source":"Spectrum 2 Case","grade":"purple","image":"/img/skins/cz75-auto/tacticat.webp","market":"CZ75-Auto | Tacticat","group":"Spectrum 2 Case","colors":["blue","pink"],"tone":{"signature":"8ba01cebfa4ba897","h":335,"c":47,"l":81},"images":{"fn":"/img/skins/cz75-auto/tacticat-factory-new.webp","mw":"/img/skins/cz75-auto/tacticat-factory-new.webp","ft":"/img/skins/cz75-auto/tacticat-field-tested.webp","ww":"/img/skins/cz75-auto/tacticat-field-tested.webp","bs":"/img/skins/cz75-auto/tacticat-battle-scarred.webp"},"offers":{"normal":{"fn":273,"mw":139,"ft":94,"ww":91,"bs":87},"stattrak":{"fn":377,"mw":195,"ft":83,"ww":111,"bs":86}}},"cz75-auto-pink-pearl":{"id":"Pink Pearl","name":"Розовый жемчуг","source":"The Radiant Collection","grade":"white","image":"/img/skins/cz75-auto/pink-pearl.webp","market":"CZ75-Auto | Pink Pearl","group":"The Radiant Collection","colors":["black","pink"],"tone":{"signature":"35dfe2ad18ab1a4d","h":10,"c":27,"l":78},"images":{"fn":"/img/skins/cz75-auto/pink-pearl-factory-new.webp","mw":"/img/skins/cz75-auto/pink-pearl-factory-new.webp","ft":"/img/skins/cz75-auto/pink-pearl-field-tested.webp","ww":"/img/skins/cz75-auto/pink-pearl-field-tested.webp","bs":"/img/skins/cz75-auto/pink-pearl-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"cz75-auto-distressed":{"id":"Distressed","name":"Поношенный","source":"Prisma 2 Case","grade":"blue","image":"/img/skins/cz75-auto/distressed.webp","market":"CZ75-Auto | Distressed","group":"Prisma 2 Case","colors":["brown"],"tone":{"signature":"6f38efb3ff65e7bd","h":20,"c":37,"l":90},"images":{"fn":"/img/skins/cz75-auto/distressed-factory-new.webp","mw":"/img/skins/cz75-auto/distressed-factory-new.webp","ft":"/img/skins/cz75-auto/distressed-field-tested.webp","ww":"/img/skins/cz75-auto/distressed-field-tested.webp","bs":"/img/skins/cz75-auto/distressed-battle-scarred.webp"},"offers":{"normal":{"fn":111,"mw":24,"ft":23,"ww":16,"bs":18},"stattrak":{"fn":100,"mw":22,"ft":13,"ww":12,"bs":15}}},"cz75-auto-copper-fiber":{"id":"Copper Fiber","name":"Медное волокно","source":"The Train 2025 Collection","grade":"lblue","image":"/img/skins/cz75-auto/copper-fiber.webp","market":"CZ75-Auto | Copper Fiber","group":"The Train 2025 Collection","colors":["brown"],"tone":{"signature":"7fd657d1a0328d74","h":25,"c":13,"l":74},"images":{"fn":"/img/skins/cz75-auto/copper-fiber-factory-new.webp","mw":"/img/skins/cz75-auto/copper-fiber-factory-new.webp","ft":"/img/skins/cz75-auto/copper-fiber-field-tested.webp","ww":"/img/skins/cz75-auto/copper-fiber-field-tested.webp","bs":"/img/skins/cz75-auto/copper-fiber-battle-scarred.webp"},"offers":{"normal":{"fn":17,"mw":4,"ft":2,"ww":3,"bs":2}}},"cz75-auto-vendetta":{"id":"Vendetta","name":"Вендетта","source":"Operation Broken Fang Case","grade":"blue","image":"/img/skins/cz75-auto/vendetta.webp","market":"CZ75-Auto | Vendetta","group":"Operation Broken Fang Case","colors":["brown"],"tone":{"signature":"61bc4a2014c11bec","h":30,"c":31,"l":65},"images":{"fn":"/img/skins/cz75-auto/vendetta-factory-new.webp","mw":"/img/skins/cz75-auto/vendetta-factory-new.webp","ft":"/img/skins/cz75-auto/vendetta-field-tested.webp","ww":"/img/skins/cz75-auto/vendetta-field-tested.webp","bs":"/img/skins/cz75-auto/vendetta-battle-scarred.webp"},"offers":{"normal":{"fn":260,"mw":104,"ft":77,"ww":48,"bs":47},"stattrak":{"fn":365,"mw":97,"ft":58,"ww":49,"bs":46}}},"cz75-auto-slalom":{"id":"Slalom","name":"Слалом","source":"The Graphic Design Collection","grade":"purple","image":"/img/skins/cz75-auto/slalom.webp","market":"CZ75-Auto | Slalom","group":"The Graphic Design Collection","colors":["white"],"tone":{"signature":"947095296156ae75","h":175,"c":51,"l":157},"images":{"fn":"/img/skins/cz75-auto/slalom-factory-new.webp","mw":"/img/skins/cz75-auto/slalom-factory-new.webp","ft":"/img/skins/cz75-auto/slalom-field-tested.webp","ww":"/img/skins/cz75-auto/slalom-field-tested.webp","bs":"/img/skins/cz75-auto/slalom-battle-scarred.webp"},"offers":{"normal":{"fn":1360,"mw":687,"ft":447,"ww":360,"bs":284}}},"cz75-auto-framework":{"id":"Framework","name":"Фреймворк","source":"The 2021 Vertigo Collection","grade":"white","image":"/img/skins/cz75-auto/framework.webp","market":"CZ75-Auto | Framework","group":"The 2021 Vertigo Collection","colors":["gray"],"tone":{"signature":"3e25c24671248f78","h":40,"c":25,"l":126},"images":{"fn":"/img/skins/cz75-auto/framework-factory-new.webp","mw":"/img/skins/cz75-auto/framework-factory-new.webp","ft":"/img/skins/cz75-auto/framework-field-tested.webp","ww":"/img/skins/cz75-auto/framework-field-tested.webp","bs":"/img/skins/cz75-auto/framework-battle-scarred.webp"},"offers":{"normal":{"fn":190,"mw":81,"ft":52,"ww":57,"bs":39},"souvenir":{"fn":73,"mw":58,"ft":36,"ww":30,"bs":22}}},"cz75-auto-imprint":{"id":"Imprint","name":"Штамп","source":"Gamma 2 Case","grade":"blue","image":"/img/skins/cz75-auto/imprint.webp","market":"CZ75-Auto | Imprint","group":"Gamma 2 Case","colors":["gray"],"tone":{"signature":"6938d7ec37d52705","h":55,"c":13,"l":117},"images":{"fn":"/img/skins/cz75-auto/imprint-factory-new.webp","mw":"/img/skins/cz75-auto/imprint-factory-new.webp","ft":"/img/skins/cz75-auto/imprint-field-tested.webp","ww":"/img/skins/cz75-auto/imprint-field-tested.webp","bs":"/img/skins/cz75-auto/imprint-battle-scarred.webp"},"offers":{"normal":{"fn":160,"mw":32,"ft":31,"ww":23,"bs":21},"stattrak":{"fn":285,"mw":49,"ft":23,"ww":20,"bs":19}}},"cz75-auto-hydraulics":{"id":"Hydraulics","name":"Гидравлика","source":"The Spy Tech Collection","grade":"purple","image":"/img/skins/cz75-auto/hydraulics.webp","market":"CZ75-Auto | Hydraulics","group":"The Spy Tech Collection","colors":["white"],"tone":{"signature":"6334470f9ea21423","h":20,"c":35,"l":112},"images":{"fn":"/img/skins/cz75-auto/hydraulics.webp","mw":"/img/skins/cz75-auto/hydraulics.webp","ft":"/img/skins/cz75-auto/hydraulics.webp","ww":"/img/skins/cz75-auto/hydraulics.webp","bs":"/img/skins/cz75-auto/hydraulics.webp"},"offers":{"normal":{"fn":4133,"mw":2087,"ft":621,"ww":505,"bs":420}}},"cz75-auto-tuxedo":{"id":"Tuxedo","name":"Смокинг","source":"The Bank Collection","grade":"blue","image":"/img/skins/cz75-auto/tuxedo.webp","market":"CZ75-Auto | Tuxedo","group":"The Bank Collection","colors":["black","white"],"tone":{"signature":"99d3d85dccd7939b","h":50,"c":15,"l":110},"images":{"fn":"/img/skins/cz75-auto/tuxedo-factory-new.webp","mw":"/img/skins/cz75-auto/tuxedo-factory-new.webp","ft":"/img/skins/cz75-auto/tuxedo-field-tested.webp","ww":"/img/skins/cz75-auto/tuxedo-field-tested.webp","bs":"/img/skins/cz75-auto/tuxedo-battle-scarred.webp"},"offers":{"normal":{"fn":141,"mw":41,"ft":21,"ww":26,"bs":19}}},"cz75-auto-silver":{"id":"Silver","name":"Серебро","source":"The Ancient Collection","grade":"lblue","image":"/img/skins/cz75-auto/silver.webp","market":"CZ75-Auto | Silver","group":"The Ancient Collection","colors":["gray","silver"],"tone":{"signature":"03caa986c38974ca","h":35,"c":5,"l":101},"images":{"fn":"/img/skins/cz75-auto/silver-factory-new.webp","mw":"/img/skins/cz75-auto/silver-factory-new.webp"},"offers":{"normal":{"fn":258,"mw":938},"souvenir":{"fn":223,"mw":230}}},"cz75-auto-twist":{"id":"Twist","name":"Спираль","source":"Huntsman Weapon Case","grade":"blue","image":"/img/skins/cz75-auto/twist.webp","market":"CZ75-Auto | Twist","group":"Huntsman Weapon Case","colors":["black","white"],"tone":{"signature":"cc77fffbcb56512b","h":205,"c":6,"l":84},"images":{"fn":"/img/skins/cz75-auto/twist-factory-new.webp","mw":"/img/skins/cz75-auto/twist-factory-new.webp","ft":"/img/skins/cz75-auto/twist-field-tested.webp","ww":"/img/skins/cz75-auto/twist-field-tested.webp","bs":"/img/skins/cz75-auto/twist-battle-scarred.webp"},"offers":{"normal":{"fn":217,"mw":79,"ft":60,"ww":54,"bs":54},"stattrak":{"fn":343,"mw":111,"ft":85,"ww":73,"bs":67}}},"cz75-auto-midnight-palm":{"id":"Midnight Palm","name":"Полуночная пальма","source":"The 2021 Mirage Collection","grade":"lblue","image":"/img/skins/cz75-auto/midnight-palm.webp","market":"CZ75-Auto | Midnight Palm","group":"The 2021 Mirage Collection","colors":["black","gray"],"tone":{"signature":"38ae71410100770b","h":30,"c":3,"l":80},"images":{"fn":"/img/skins/cz75-auto/midnight-palm-factory-new.webp","mw":"/img/skins/cz75-auto/midnight-palm-factory-new.webp","ft":"/img/skins/cz75-auto/midnight-palm-field-tested.webp","ww":"/img/skins/cz75-auto/midnight-palm-field-tested.webp","bs":"/img/skins/cz75-auto/midnight-palm-battle-scarred.webp"},"offers":{"normal":{"fn":101,"mw":53,"ft":25,"ww":29,"bs":29},"souvenir":{"fn":93,"mw":51,"ft":19,"ww":16,"bs":17}}},"cz75-auto-tread-plate":{"id":"Tread Plate","name":"Листовая сталь","source":"CS:GO Weapon Case 3","grade":"purple","image":"/img/skins/cz75-auto/tread-plate.webp","market":"CZ75-Auto | Tread Plate","group":"CS:GO Weapon Case 3","colors":["gray"],"tone":{"signature":"0f9ea002ff9a8f26","h":30,"c":4,"l":71},"images":{"fn":"/img/skins/cz75-auto/tread-plate-factory-new.webp","mw":"/img/skins/cz75-auto/tread-plate-factory-new.webp","ft":"/img/skins/cz75-auto/tread-plate-field-tested.webp"},"offers":{"normal":{"fn":624,"mw":348,"ft":370},"stattrak":{"fn":638,"mw":365,"ft":706}}},"cz75-auto-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"CS:GO Weapon Case 3","grade":"blue","image":"/img/skins/cz75-auto/crimson-web.webp","market":"CZ75-Auto | Crimson Web","group":"CS:GO Weapon Case 3","colors":["gray"],"tone":{"signature":"527209955e460f1b","h":5,"c":38,"l":64},"images":{"fn":"/img/skins/cz75-auto/crimson-web-factory-new.webp","mw":"/img/skins/cz75-auto/crimson-web-factory-new.webp","ft":"/img/skins/cz75-auto/crimson-web-field-tested.webp","ww":"/img/skins/cz75-auto/crimson-web-field-tested.webp","bs":"/img/skins/cz75-auto/crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":1585,"mw":368,"ft":230,"ww":184,"bs":165},"stattrak":{"fn":6051,"mw":369,"ft":162,"ww":228,"bs":160}}},"cz75-auto-victoria":{"id":"Victoria","name":"Виктория","source":"CS:GO Weapon Case 3","grade":"red","image":"/img/skins/cz75-auto/victoria.webp","market":"CZ75-Auto | Victoria","group":"CS:GO Weapon Case 3","colors":["gray"],"tone":{"signature":"c699b4ad8e8aac82","h":45,"c":9,"l":61},"images":{"fn":"/img/skins/cz75-auto/victoria-factory-new.webp","mw":"/img/skins/cz75-auto/victoria-factory-new.webp","ft":"/img/skins/cz75-auto/victoria-field-tested.webp","ww":"/img/skins/cz75-auto/victoria-field-tested.webp","bs":"/img/skins/cz75-auto/victoria-battle-scarred.webp"},"offers":{"normal":{"fn":8303,"mw":6942,"ft":6528,"ww":7578,"bs":6234},"stattrak":{"fn":23287,"mw":8427,"ft":5809,"ww":7402,"bs":6883}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

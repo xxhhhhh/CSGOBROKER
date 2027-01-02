@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/mp9">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/mp9">
     <meta content="Explore the complete collection of MP9 skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="4621e3b568d2edbc53e59e572f2d26c79a6bff9d">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3244ae9cf0631745744c8ab8d81043498298ea15">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="MP9" draggable="false" src="/img/skins/mp9/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue enabled">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red enabled">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/mp9/vanilla.webp" alt="MP9" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="SMGs">
+                <strong data-en="MP9"><span>MP9</span></strong>
+                <span class="wc-type">Submachine Gun</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">47</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,245 +520,408 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin purple" skin-id="Arctic Tri-Tone" weapon="mp9">
-              <img src="/img/skins/mp9/arctic-tri-tone.webp" draggable="false" alt="MP9 | Arctic Tri-Tone">
-              <div class="skin-desc-name">MP9 | Arctic Tri-Tone</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="SMGs" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">MP9 Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin pink" skin-id="Airlock" weapon="mp9">
-              <img src="/img/skins/mp9/airlock.webp" draggable="false" alt="MP9 | Airlock">
-              <div class="skin-desc-name">MP9 | Airlock</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin red" skin-id="Starlight Protector" weapon="mp9">
-              <img src="/img/skins/mp9/starlight-protector.webp" draggable="false" alt="MP9 | Starlight Protector">
-              <div class="skin-desc-name">MP9 | Starlight Protector</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="white" data-tint="#b0c3d9">Consumer Grade</option><option value="lblue" data-tint="#5e98d9">Industrial Grade</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option><option value="red" data-tint="#eb4b4b">Covert</option></select>
             </div>
-            <div class="skin purple" skin-id="Hypnotic" weapon="mp9">
-              <img src="/img/skins/mp9/hypnotic.webp" draggable="false" alt="MP9 | Hypnotic">
-              <div class="skin-desc-name">MP9 | Hypnotic</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option><option value="souvenir">Souvenir</option></select>
             </div>
-            <div class="skin blue" skin-id="Featherweight" weapon="mp9">
-              <img src="/img/skins/mp9/featherweight.webp" draggable="false" alt="MP9 | Featherweight">
-              <div class="skin-desc-name">MP9 | Featherweight</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin blue" skin-id="Spy Prototype" weapon="mp9">
-              <img src="/img/skins/mp9/spy-prototype.webp" draggable="false" alt="MP9 | Spy Prototype">
-              <div class="skin-desc-name">MP9 | Spy Prototype</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="golden" data-tint="#e7b357">Gold</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="silver" data-tint="#bdcbd7">Silver</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin blue" skin-id="Capillary" weapon="mp9">
-              <img src="/img/skins/mp9/capillary.webp" draggable="false" alt="MP9 | Capillary">
-              <div class="skin-desc-name">MP9 | Capillary</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Dizzy" weapon="mp9">
-              <img src="/img/skins/mp9/dizzy.webp" draggable="false" alt="MP9 | Dizzy">
-              <div class="skin-desc-name">MP9 | Dizzy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dart" weapon="mp9">
-              <img src="/img/skins/mp9/dart.webp" draggable="false" alt="MP9 | Dart">
-              <div class="skin-desc-name">MP9 | Dart</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dark Age" weapon="mp9">
-              <img src="/img/skins/mp9/dark-age.webp" draggable="false" alt="MP9 | Dark Age">
-              <div class="skin-desc-name">MP9 | Dark Age</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus">
-              <div class="skin-desc-name">MP9 | Nexus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Broken Record" weapon="mp9">
-              <img src="/img/skins/mp9/broken-record.webp" draggable="false" alt="MP9 | Broken Record">
-              <div class="skin-desc-name">MP9 | Broken Record</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Goo" weapon="mp9">
-              <img src="/img/skins/mp9/goo.webp" draggable="false" alt="MP9 | Goo">
-              <div class="skin-desc-name">MP9 | Goo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Music Box" weapon="mp9">
-              <img src="/img/skins/mp9/music-box.webp" draggable="false" alt="MP9 | Music Box">
-              <div class="skin-desc-name">MP9 | Music Box</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Multi-Terrain" weapon="mp9">
-              <img src="/img/skins/mp9/multi-terrain.webp" draggable="false" alt="MP9 | Multi-Terrain">
-              <div class="skin-desc-name">MP9 | Multi-Terrain</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Sand Scale" weapon="mp9">
-              <img src="/img/skins/mp9/sand-scale.webp" draggable="false" alt="MP9 | Sand Scale">
-              <div class="skin-desc-name">MP9 | Sand Scale</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Dune Asp" weapon="mp9">
-              <img src="/img/skins/mp9/dune-asp.webp" draggable="false" alt="MP9 | Dune Asp">
-              <div class="skin-desc-name">MP9 | Dune Asp</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Sand Dashed" weapon="mp9">
-              <img src="/img/skins/mp9/sand-dashed.webp" draggable="false" alt="MP9 | Sand Dashed">
-              <div class="skin-desc-name">MP9 | Sand Dashed</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Black Sand" weapon="mp9">
-              <img src="/img/skins/mp9/black-sand.webp" draggable="false" alt="MP9 | Black Sand">
-              <div class="skin-desc-name">MP9 | Black Sand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hot Rod" weapon="mp9">
-              <img src="/img/skins/mp9/hot-rod.webp" draggable="false" alt="MP9 | Hot Rod">
-              <div class="skin-desc-name">MP9 | Hot Rod</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ruby Poison Dart" weapon="mp9">
-              <img src="/img/skins/mp9/ruby-poison-dart.webp" draggable="false" alt="MP9 | Ruby Poison Dart">
-              <div class="skin-desc-name">MP9 | Ruby Poison Dart</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Setting Sun" weapon="mp9">
-              <img src="/img/skins/mp9/setting-sun.webp" draggable="false" alt="MP9 | Setting Sun">
-              <div class="skin-desc-name">MP9 | Setting Sun</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Food Chain" weapon="mp9">
-              <img src="/img/skins/mp9/food-chain.webp" draggable="false" alt="MP9 | Food Chain">
-              <div class="skin-desc-name">MP9 | Food Chain</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Orange Peel" weapon="mp9">
-              <img src="/img/skins/mp9/orange-peel.webp" draggable="false" alt="MP9 | Orange Peel">
-              <div class="skin-desc-name">MP9 | Orange Peel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Modest Threat" weapon="mp9">
-              <img src="/img/skins/mp9/modest-threat.webp" draggable="false" alt="MP9 | Modest Threat">
-              <div class="skin-desc-name">MP9 | Modest Threat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Rose Iron" weapon="mp9">
-              <img src="/img/skins/mp9/rose-iron.webp" draggable="false" alt="MP9 | Rose Iron">
-              <div class="skin-desc-name">MP9 | Rose Iron</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Slide" weapon="mp9">
-              <img src="/img/skins/mp9/slide.webp" draggable="false" alt="MP9 | Slide">
-              <div class="skin-desc-name">MP9 | Slide</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Bee-Tron" weapon="mp9">
-              <img src="/img/skins/mp9/bee-tron.webp" draggable="false" alt="MP9 | Bee-Tron">
-              <div class="skin-desc-name">MP9 | Bee-Tron</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Bulldozer" weapon="mp9">
-              <img src="/img/skins/mp9/bulldozer.webp" draggable="false" alt="MP9 | Bulldozer">
-              <div class="skin-desc-name">MP9 | Bulldozer</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Shredded" weapon="mp9">
-              <img src="/img/skins/mp9/shredded.webp" draggable="false" alt="MP9 | Shredded">
-              <div class="skin-desc-name">MP9 | Shredded</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Dry Season" weapon="mp9">
-              <img src="/img/skins/mp9/dry-season.webp" draggable="false" alt="MP9 | Dry Season">
-              <div class="skin-desc-name">MP9 | Dry Season</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Hydra" weapon="mp9">
-              <img src="/img/skins/mp9/hydra.webp" draggable="false" alt="MP9 | Hydra">
-              <div class="skin-desc-name">MP9 | Hydra</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Pine" weapon="mp9">
-              <img src="/img/skins/mp9/pine.webp" draggable="false" alt="MP9 | Pine">
-              <div class="skin-desc-name">MP9 | Pine</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bioleak" weapon="mp9">
-              <img src="/img/skins/mp9/bioleak.webp" draggable="false" alt="MP9 | Bioleak">
-              <div class="skin-desc-name">MP9 | Bioleak</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Deadly Poison" weapon="mp9">
-              <img src="/img/skins/mp9/deadly-poison.webp" draggable="false" alt="MP9 | Deadly Poison">
-              <div class="skin-desc-name">MP9 | Deadly Poison</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Old Roots" weapon="mp9">
-              <img src="/img/skins/mp9/old-roots.webp" draggable="false" alt="MP9 | Old Roots">
-              <div class="skin-desc-name">MP9 | Old Roots</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Green Plaid" weapon="mp9">
-              <img src="/img/skins/mp9/green-plaid.webp" draggable="false" alt="MP9 | Green Plaid">
-              <div class="skin-desc-name">MP9 | Green Plaid</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Army Sheen" weapon="mp9">
-              <img src="/img/skins/mp9/army-sheen.webp" draggable="false" alt="MP9 | Army Sheen">
-              <div class="skin-desc-name">MP9 | Army Sheen</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Storm" weapon="mp9">
-              <img src="/img/skins/mp9/storm.webp" draggable="false" alt="MP9 | Storm">
-              <div class="skin-desc-name">MP9 | Storm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
-              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign">
-              <div class="skin-desc-name">MP9 | Urban Sovereign</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cobalt Paisley" weapon="mp9">
-              <img src="/img/skins/mp9/cobalt-paisley.webp" draggable="false" alt="MP9 | Cobalt Paisley">
-              <div class="skin-desc-name">MP9 | Cobalt Paisley</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Buff Blue" weapon="mp9">
-              <img src="/img/skins/mp9/buff-blue.webp" draggable="false" alt="MP9 | Buff Blue">
-              <div class="skin-desc-name">MP9 | Buff Blue</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Stained Glass" weapon="mp9">
-              <img src="/img/skins/mp9/stained.webp" draggable="false" alt="MP9 | Stained Glass">
-              <div class="skin-desc-name">MP9 | Stained Glass</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Pandora's Box" weapon="mp9">
-              <img src="/img/skins/mp9/pandoras-box.webp" draggable="false" alt="MP9 | Pandora's Box">
-              <div class="skin-desc-name">MP9 | Pandora's Box</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Wild Lily" weapon="mp9">
-              <img src="/img/skins/mp9/wild-lily.webp" draggable="false" alt="MP9 | Wild Lily">
-              <div class="skin-desc-name">MP9 | Wild Lily</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Mount Fuji" weapon="mp9">
-              <img src="/img/skins/mp9/mount-fuji.webp" draggable="false" alt="MP9 | Mount Fuji">
-              <div class="skin-desc-name">MP9 | Mount Fuji</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Latte Rush" weapon="mp9">
-              <img src="/img/skins/mp9/latte-rush.webp" draggable="false" alt="MP9 | Latte Rush">
-              <div class="skin-desc-name">MP9 | Latte Rush</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="mp9-hot-rod" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Hot Rod">
+                <div class="kc-art"><img alt="MP9 | Hot Rod" src="/img/skins/mp9/hot-rod.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hot Rod" title="MP9 | Hot Rod" href="/topic/skin/mp9-hot-rod.html"><strong>Hot Rod</strong></a>
+                <span class="kc-price"><small>from</small> $204.71</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hot Rod"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-ruby-poison-dart" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Ruby Poison Dart">
+                <div class="kc-art"><img alt="MP9 | Ruby Poison Dart" src="/img/skins/mp9/ruby-poison-dart.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ruby Poison Dart" title="MP9 | Ruby Poison Dart" href="/topic/skin/mp9-ruby-poison-dart.html"><strong>Ruby Poison Dart</strong></a>
+                <span class="kc-price"><small>from</small> $0.97</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ruby Poison Dart"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-setting-sun" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Setting Sun">
+                <div class="kc-art"><img alt="MP9 | Setting Sun" src="/img/skins/mp9/setting-sun.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Setting Sun" title="MP9 | Setting Sun" href="/topic/skin/mp9-setting-sun.html"><strong>Setting Sun</strong></a>
+                <span class="kc-price"><small>from</small> $6.63</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Setting Sun"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-shredded" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Shredded">
+                <div class="kc-art"><img alt="MP9 | Shredded" src="/img/skins/mp9/shredded.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Shredded" title="MP9 | Shredded" href="/topic/skin/mp9-shredded.html"><strong>Shredded</strong></a>
+                <span class="kc-price"><small>from</small> $0.10</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Shredded"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-food-chain" data-rarity="pink" style="--grade:#d32ce6" weapon="mp9" skin-id="Food Chain">
+                <div class="kc-art"><img alt="MP9 | Food Chain" src="/img/skins/mp9/food-chain.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Food Chain" title="MP9 | Food Chain" href="/topic/skin/mp9-food-chain.html"><strong>Food Chain</strong></a>
+                <span class="kc-price"><small>from</small> $2.66</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Food Chain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-orange-peel" data-rarity="lblue" style="--grade:#5e98d9" weapon="mp9" skin-id="Orange Peel">
+                <div class="kc-art"><img alt="MP9 | Orange Peel" src="/img/skins/mp9/orange-peel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orange Peel" title="MP9 | Orange Peel" href="/topic/skin/mp9-orange-peel.html"><strong>Orange Peel</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Orange Peel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-modest-threat" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Modest Threat">
+                <div class="kc-art"><img alt="MP9 | Modest Threat" src="/img/skins/mp9/modest-threat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Modest Threat" title="MP9 | Modest Threat" href="/topic/skin/mp9-modest-threat.html"><strong>Modest Threat</strong></a>
+                <span class="kc-price"><small>from</small> $0.20</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Modest Threat"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-rose-iron" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Rose Iron">
+                <div class="kc-art"><img alt="MP9 | Rose Iron" src="/img/skins/mp9/rose-iron.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rose Iron" title="MP9 | Rose Iron" href="/topic/skin/mp9-rose-iron.html"><strong>Rose Iron</strong></a>
+                <span class="kc-price"><small>from</small> $5.89</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rose Iron"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-sand-dashed" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Sand Dashed">
+                <div class="kc-art"><img alt="MP9 | Sand Dashed" src="/img/skins/mp9/sand-dashed.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sand Dashed" title="MP9 | Sand Dashed" href="/topic/skin/mp9-sand-dashed.html"><strong>Sand Dashed</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sand Dashed"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-dry-season" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Dry Season">
+                <div class="kc-art"><img alt="MP9 | Dry Season" src="/img/skins/mp9/dry-season.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dry Season" title="MP9 | Dry Season" href="/topic/skin/mp9-dry-season.html"><strong>Dry Season</strong></a>
+                <span class="kc-price"><small>from</small> $2.11</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dry Season"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-bee-tron" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Bee-Tron">
+                <div class="kc-art"><img alt="MP9 | Bee-Tron" src="/img/skins/mp9/bee-tron.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bee-Tron" title="MP9 | Bee-Tron" href="/topic/skin/mp9-bee-tron.html"><strong>Bee-Tron</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bee-Tron"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-bulldozer" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Bulldozer">
+                <div class="kc-art"><img alt="MP9 | Bulldozer" src="/img/skins/mp9/bulldozer.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bulldozer" title="MP9 | Bulldozer" href="/topic/skin/mp9-bulldozer.html"><strong>Bulldozer</strong></a>
+                <span class="kc-price"><small>from</small> $63.25</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bulldozer"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-hydra" data-rarity="pink" style="--grade:#d32ce6" weapon="mp9" skin-id="Hydra">
+                <div class="kc-art"><img alt="MP9 | Hydra" src="/img/skins/mp9/hydra.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hydra" title="MP9 | Hydra" href="/topic/skin/mp9-hydra.html"><strong>Hydra</strong></a>
+                <span class="kc-price"><small>from</small> $4.08</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hydra"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-old-roots" data-rarity="lblue" style="--grade:#5e98d9" weapon="mp9" skin-id="Old Roots">
+                <div class="kc-art"><img alt="MP9 | Old Roots" src="/img/skins/mp9/old-roots.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Old Roots" title="MP9 | Old Roots" href="/topic/skin/mp9-old-roots.html"><strong>Old Roots</strong></a>
+                <span class="kc-price"><small>from</small> $0.59</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Old Roots"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-pine" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Pine">
+                <div class="kc-art"><img alt="MP9 | Pine" src="/img/skins/mp9/pine.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pine" title="MP9 | Pine" href="/topic/skin/mp9-pine.html"><strong>Pine</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pine"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-deadly-poison" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Deadly Poison">
+                <div class="kc-art"><img alt="MP9 | Deadly Poison" src="/img/skins/mp9/deadly-poison.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Deadly Poison" title="MP9 | Deadly Poison" href="/topic/skin/mp9-deadly-poison.html"><strong>Deadly Poison</strong></a>
+                <span class="kc-price"><small>from</small> $0.37</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Deadly Poison"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-green-plaid" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Green Plaid">
+                <div class="kc-art"><img alt="MP9 | Green Plaid" src="/img/skins/mp9/green-plaid.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Green Plaid" title="MP9 | Green Plaid" href="/topic/skin/mp9-green-plaid.html"><strong>Green Plaid</strong></a>
+                <span class="kc-price"><small>from</small> $2.35</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Green Plaid"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-army-sheen" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Army Sheen">
+                <div class="kc-art"><img alt="MP9 | Army Sheen" src="/img/skins/mp9/army-sheen.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Army Sheen" title="MP9 | Army Sheen" href="/topic/skin/mp9-army-sheen.html"><strong>Army Sheen</strong></a>
+                <span class="kc-price"><small>from</small> $0.80</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Army Sheen"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-bioleak" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Bioleak">
+                <div class="kc-art"><img alt="MP9 | Bioleak" src="/img/skins/mp9/bioleak.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bioleak" title="MP9 | Bioleak" href="/topic/skin/mp9-bioleak.html"><strong>Bioleak</strong></a>
+                <span class="kc-price"><small>from</small> $0.29</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bioleak"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-storm" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Storm">
+                <div class="kc-art"><img alt="MP9 | Storm" src="/img/skins/mp9/storm.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Storm" title="MP9 | Storm" href="/topic/skin/mp9-storm.html"><strong>Storm</strong></a>
+                <span class="kc-price"><small>from</small> $0.35</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Storm"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-urban-sovereign" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Urban Sovereign">
+                <div class="kc-art"><img alt="MP9 | Urban Sovereign" src="/img/skins/mp9/urban-sovereign.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Sovereign" title="MP9 | Urban Sovereign" href="/topic/skin/mp9-urban-sovereign.html"><strong>Urban Sovereign</strong></a>
+                <span class="kc-price"><small>from</small> $0.56</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Urban Sovereign"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-stained-glass" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Stained Glass">
+                <div class="kc-art"><img alt="MP9 | Stained Glass" src="/img/skins/mp9/stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stained Glass" title="MP9 | Stained Glass" href="/topic/skin/mp9-stained-glass.html"><strong>Stained Glass</strong></a>
+                <span class="kc-price"><small>from</small> $77.97</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Stained Glass"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-pandora-s-box" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Pandora's Box">
+                <div class="kc-art"><img alt="MP9 | Pandora's Box" src="/img/skins/mp9/pandoras-box.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Pandora's Box" title="MP9 | Pandora's Box" href="/topic/skin/mp9-pandora-s-box.html"><strong>Pandora's Box</strong></a>
+                <span class="kc-price"><small>from</small> $95.54</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pandora's Box"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-cobalt-paisley" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Cobalt Paisley">
+                <div class="kc-art"><img alt="MP9 | Cobalt Paisley" src="/img/skins/mp9/cobalt-paisley.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cobalt Paisley" title="MP9 | Cobalt Paisley" href="/topic/skin/mp9-cobalt-paisley.html"><strong>Cobalt Paisley</strong></a>
+                <span class="kc-price"><small>from</small> $0.11</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cobalt Paisley"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-buff-blue" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Buff Blue">
+                <div class="kc-art"><img alt="MP9 | Buff Blue" src="/img/skins/mp9/buff-blue.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Buff Blue" title="MP9 | Buff Blue" href="/topic/skin/mp9-buff-blue.html"><strong>Buff Blue</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Buff Blue"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-wild-lily" data-rarity="pink" style="--grade:#d32ce6" weapon="mp9" skin-id="Wild Lily">
+                <div class="kc-art"><img alt="MP9 | Wild Lily" src="/img/skins/mp9/wild-lily.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Wild Lily" title="MP9 | Wild Lily" href="/topic/skin/mp9-wild-lily.html"><strong>Wild Lily</strong></a>
+                <span class="kc-price"><small>from</small> $1,790.00</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Wild Lily"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-mount-fuji" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Mount Fuji">
+                <div class="kc-art"><img alt="MP9 | Mount Fuji" src="/img/skins/mp9/mount-fuji.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mount Fuji" title="MP9 | Mount Fuji" href="/topic/skin/mp9-mount-fuji.html"><strong>Mount Fuji</strong></a>
+                <span class="kc-price"><small>from</small> $3.21</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mount Fuji"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-latte-rush" data-rarity="pink" style="--grade:#d32ce6" weapon="mp9" skin-id="Latte Rush">
+                <div class="kc-art"><img alt="MP9 | Latte Rush" src="/img/skins/mp9/latte-rush.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Latte Rush" title="MP9 | Latte Rush" href="/topic/skin/mp9-latte-rush.html"><strong>Latte Rush</strong></a>
+                <span class="kc-price"><small>from</small> $5.64</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Latte Rush"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-dune-asp" data-rarity="lblue" style="--grade:#5e98d9" weapon="mp9" skin-id="Dune Asp">
+                <div class="kc-art"><img alt="MP9 | Dune Asp" src="/img/skins/mp9/dune-asp.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dune Asp" title="MP9 | Dune Asp" href="/topic/skin/mp9-dune-asp.html"><strong>Dune Asp</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dune Asp"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-multi-terrain" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Multi-Terrain">
+                <div class="kc-art"><img alt="MP9 | Multi-Terrain" src="/img/skins/mp9/multi-terrain.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Multi-Terrain" title="MP9 | Multi-Terrain" href="/topic/skin/mp9-multi-terrain.html"><strong>Multi-Terrain</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Multi-Terrain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-black-sand" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Black Sand">
+                <div class="kc-art"><img alt="MP9 | Black Sand" src="/img/skins/mp9/black-sand.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Sand" title="MP9 | Black Sand" href="/topic/skin/mp9-black-sand.html"><strong>Black Sand</strong></a>
+                <span class="kc-price"><small>from</small> $0.11</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Black Sand"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-music-box" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Music Box">
+                <div class="kc-art"><img alt="MP9 | Music Box" src="/img/skins/mp9/music-box.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Music Box" title="MP9 | Music Box" href="/topic/skin/mp9-music-box.html"><strong>Music Box</strong></a>
+                <span class="kc-price"><small>from</small> $1.83</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Music Box"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-slide" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Slide">
+                <div class="kc-art"><img alt="MP9 | Slide" src="/img/skins/mp9/slide.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Slide" title="MP9 | Slide" href="/topic/skin/mp9-slide.html"><strong>Slide</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Slide"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-arctic-tri-tone" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Arctic Tri-Tone">
+                <div class="kc-art"><img alt="MP9 | Arctic Tri-Tone" src="/img/skins/mp9/arctic-tri-tone.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Arctic Tri-Tone" title="MP9 | Arctic Tri-Tone" href="/topic/skin/mp9-arctic-tri-tone.html"><strong>Arctic Tri-Tone</strong></a>
+                <span class="kc-price"><small>from</small> $1.95</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Arctic Tri-Tone"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-airlock" data-rarity="pink" style="--grade:#d32ce6" weapon="mp9" skin-id="Airlock">
+                <div class="kc-art"><img alt="MP9 | Airlock" src="/img/skins/mp9/airlock.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Airlock" title="MP9 | Airlock" href="/topic/skin/mp9-airlock.html"><strong>Airlock</strong></a>
+                <span class="kc-price"><small>from</small> $9.41</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Airlock"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-starlight-protector" data-rarity="red" style="--grade:#eb4b4b" weapon="mp9" skin-id="Starlight Protector">
+                <div class="kc-art"><img alt="MP9 | Starlight Protector" src="/img/skins/mp9/starlight-protector.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Starlight Protector" title="MP9 | Starlight Protector" href="/topic/skin/mp9-starlight-protector.html"><strong>Starlight Protector</strong></a>
+                <span class="kc-price"><small>from</small> $49.14</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Starlight Protector"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-sand-scale" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Sand Scale">
+                <div class="kc-art"><img alt="MP9 | Sand Scale" src="/img/skins/mp9/sand-scale.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sand Scale" title="MP9 | Sand Scale" href="/topic/skin/mp9-sand-scale.html"><strong>Sand Scale</strong></a>
+                <span class="kc-price"><small>from</small> $0.38</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sand Scale"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-featherweight" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Featherweight">
+                <div class="kc-art"><img alt="MP9 | Featherweight" src="/img/skins/mp9/featherweight.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Featherweight" title="MP9 | Featherweight" href="/topic/skin/mp9-featherweight.html"><strong>Featherweight</strong></a>
+                <span class="kc-price"><small>from</small> $0.03</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Featherweight"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-goo" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Goo">
+                <div class="kc-art"><img alt="MP9 | Goo" src="/img/skins/mp9/goo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Goo" title="MP9 | Goo" href="/topic/skin/mp9-goo.html"><strong>Goo</strong></a>
+                <span class="kc-price"><small>from</small> $0.84</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Goo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-dizzy" data-rarity="white" style="--grade:#b0c3d9" weapon="mp9" skin-id="Dizzy">
+                <div class="kc-art"><img alt="MP9 | Dizzy" src="/img/skins/mp9/dizzy.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dizzy" title="MP9 | Dizzy" href="/topic/skin/mp9-dizzy.html"><strong>Dizzy</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dizzy"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-capillary" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Capillary">
+                <div class="kc-art"><img alt="MP9 | Capillary" src="/img/skins/mp9/capillary.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Capillary" title="MP9 | Capillary" href="/topic/skin/mp9-capillary.html"><strong>Capillary</strong></a>
+                <span class="kc-price"><small>from</small> $0.29</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Capillary"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-hypnotic" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Hypnotic">
+                <div class="kc-art"><img alt="MP9 | Hypnotic" src="/img/skins/mp9/hypnotic.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hypnotic" title="MP9 | Hypnotic" href="/topic/skin/mp9-hypnotic.html"><strong>Hypnotic</strong></a>
+                <span class="kc-price"><small>from</small> $11.90</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hypnotic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-spy-prototype" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Spy Prototype">
+                <div class="kc-art"><img alt="MP9 | Spy Prototype" src="/img/skins/mp9/spy-prototype.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Spy Prototype" title="MP9 | Spy Prototype" href="/topic/skin/mp9-spy-prototype.html"><strong>Spy Prototype</strong></a>
+                <span class="kc-price"><small>from</small> $0.43</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Spy Prototype"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-dart" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Dart">
+                <div class="kc-art"><img alt="MP9 | Dart" src="/img/skins/mp9/dart.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dart" title="MP9 | Dart" href="/topic/skin/mp9-dart.html"><strong>Dart</strong></a>
+                <span class="kc-price"><small>from</small> $0.45</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dart"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-dark-age" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Dark Age">
+                <div class="kc-art"><img alt="MP9 | Dark Age" src="/img/skins/mp9/dark-age.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dark Age" title="MP9 | Dark Age" href="/topic/skin/mp9-dark-age.html"><strong>Dark Age</strong></a>
+                <span class="kc-price"><small>from</small> $41.47</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dark Age"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-nexus" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Nexus">
+                <div class="kc-art"><img alt="MP9 | Nexus" src="/img/skins/mp9/nexus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Nexus" title="MP9 | Nexus" href="/topic/skin/mp9-nexus.html"><strong>Nexus</strong></a>
+                <span class="kc-price"><small>from</small> $0.04</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Nexus"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-broken-record" data-rarity="blue" style="--grade:#4b69ff" weapon="mp9" skin-id="Broken Record">
+                <div class="kc-art"><img alt="MP9 | Broken Record" src="/img/skins/mp9/broken-record.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Broken Record" title="MP9 | Broken Record" href="/topic/skin/mp9-broken-record.html"><strong>Broken Record</strong></a>
+                <span class="kc-price"><small>from</small> $0.06</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Broken Record"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"mp9-hot-rod":{"id":"Hot Rod","name":"Hot Rod","source":"The Mirage Collection","grade":"blue","image":"/img/skins/mp9/hot-rod.webp","market":"MP9 | Hot Rod","group":"The Mirage Collection","colors":["red"],"tone":{"signature":"6af3cc68b275716f","h":0,"c":52,"l":41},"images":{"fn":"/img/skins/mp9/hot-rod-factory-new.webp","mw":"/img/skins/mp9/hot-rod-factory-new.webp"},"offers":{"normal":{"fn":24394,"mw":20471},"souvenir":{"fn":18202,"mw":20121}}},"mp9-ruby-poison-dart":{"id":"Ruby Poison Dart","name":"Ruby Poison Dart","source":"Falchion Case","grade":"purple","image":"/img/skins/mp9/ruby-poison-dart.webp","market":"MP9 | Ruby Poison Dart","group":"Falchion Case","colors":["red"],"tone":{"signature":"cd6e34c86e48cbba","h":10,"c":49,"l":59},"images":{"fn":"/img/skins/mp9/ruby-poison-dart-factory-new.webp","mw":"/img/skins/mp9/ruby-poison-dart-factory-new.webp","ft":"/img/skins/mp9/ruby-poison-dart-field-tested.webp","ww":"/img/skins/mp9/ruby-poison-dart-field-tested.webp","bs":"/img/skins/mp9/ruby-poison-dart-battle-scarred.webp"},"offers":{"normal":{"fn":422,"mw":166,"ft":97,"ww":127,"bs":104},"stattrak":{"fn":588,"mw":356,"ft":174,"ww":201,"bs":207}}},"mp9-setting-sun":{"id":"Setting Sun","name":"Setting Sun","source":"The Cache Collection","grade":"blue","image":"/img/skins/mp9/setting-sun.webp","market":"MP9 | Setting Sun","group":"The Cache Collection","colors":["orange"],"tone":{"signature":"05312ea72920aac9","h":10,"c":113,"l":71},"images":{"fn":"/img/skins/mp9/setting-sun-factory-new.webp","mw":"/img/skins/mp9/setting-sun-factory-new.webp","ft":"/img/skins/mp9/setting-sun-field-tested.webp","ww":"/img/skins/mp9/setting-sun-field-tested.webp","bs":"/img/skins/mp9/setting-sun-battle-scarred.webp"},"offers":{"normal":{"fn":5171,"mw":2392,"ft":1630,"ww":1132,"bs":663},"souvenir":{"fn":6679,"mw":2363,"ft":1575,"ww":1240,"bs":516}}},"mp9-shredded":{"id":"Shredded","name":"Shredded","source":"The Radiant Collection","grade":"blue","image":"/img/skins/mp9/shredded.webp","market":"MP9 | Shredded","group":"The Radiant Collection","colors":["orange"],"tone":{"signature":"94ea13a3ef4b3710","h":15,"c":46,"l":120},"images":{"fn":"/img/skins/mp9/shredded-factory-new.webp","mw":"/img/skins/mp9/shredded-factory-new.webp","ft":"/img/skins/mp9/shredded-field-tested.webp","ww":"/img/skins/mp9/shredded-field-tested.webp","bs":"/img/skins/mp9/shredded-battle-scarred.webp"},"offers":{"normal":{"fn":58,"mw":30,"ft":10,"ww":11,"bs":10}}},"mp9-food-chain":{"id":"Food Chain","name":"Food Chain","source":"Snakebite Case","grade":"pink","image":"/img/skins/mp9/food-chain.webp","market":"MP9 | Food Chain","group":"Snakebite Case","colors":["orange"],"tone":{"signature":"6855b2c3609c4b85","h":25,"c":85,"l":91},"images":{"fn":"/img/skins/mp9/food-chain-factory-new.webp","mw":"/img/skins/mp9/food-chain-factory-new.webp","ft":"/img/skins/mp9/food-chain-field-tested.webp","ww":"/img/skins/mp9/food-chain-field-tested.webp","bs":"/img/skins/mp9/food-chain-battle-scarred.webp"},"offers":{"normal":{"fn":1553,"mw":588,"ft":330,"ww":307,"bs":266},"stattrak":{"fn":2986,"mw":1328,"ft":513,"ww":343,"bs":339}}},"mp9-orange-peel":{"id":"Orange Peel","name":"Orange Peel","source":"The Safehouse Collection","grade":"lblue","image":"/img/skins/mp9/orange-peel.webp","market":"MP9 | Orange Peel","group":"The Safehouse Collection","colors":["orange"],"tone":{"signature":"d32d4dc7f492742c","h":25,"c":85,"l":89},"images":{"fn":"/img/skins/mp9/orange-peel-factory-new.webp","mw":"/img/skins/mp9/orange-peel-factory-new.webp","ft":"/img/skins/mp9/orange-peel-field-tested.webp","ww":"/img/skins/mp9/orange-peel-field-tested.webp","bs":"/img/skins/mp9/orange-peel-battle-scarred.webp"},"offers":{"normal":{"fn":289,"mw":8,"ft":2,"ww":3,"bs":3},"souvenir":{"fn":1445,"mw":800,"ft":617,"ww":371,"bs":498}}},"mp9-modest-threat":{"id":"Modest Threat","name":"Modest Threat","source":"Danger Zone Case","grade":"blue","image":"/img/skins/mp9/modest-threat.webp","market":"MP9 | Modest Threat","group":"Danger Zone Case","colors":["orange"],"tone":{"signature":"ac7fdd04bc2075bd","h":25,"c":54,"l":70},"images":{"fn":"/img/skins/mp9/modest-threat-factory-new.webp","mw":"/img/skins/mp9/modest-threat-factory-new.webp","ft":"/img/skins/mp9/modest-threat-field-tested.webp","ww":"/img/skins/mp9/modest-threat-field-tested.webp","bs":"/img/skins/mp9/modest-threat-battle-scarred.webp"},"offers":{"normal":{"fn":40,"mw":24,"ft":23,"ww":25,"bs":20},"stattrak":{"fn":70,"mw":26,"ft":16,"ww":19,"bs":15}}},"mp9-rose-iron":{"id":"Rose Iron","name":"Rose Iron","source":"Winter Offensive Weapon Case","grade":"purple","image":"/img/skins/mp9/rose-iron.webp","market":"MP9 | Rose Iron","group":"Winter Offensive Weapon Case","colors":["black","orange"],"tone":{"signature":"cb8cade01232d9d2","h":35,"c":30,"l":65},"images":{"fn":"/img/skins/mp9/rose-iron-factory-new.webp","mw":"/img/skins/mp9/rose-iron-factory-new.webp","ft":"/img/skins/mp9/rose-iron-field-tested.webp"},"offers":{"normal":{"fn":1375,"mw":608,"ft":589},"stattrak":{"fn":1350,"mw":781,"ft":719}}},"mp9-sand-dashed":{"id":"Sand Dashed","name":"Sand Dashed","source":"The Dust 2 Collection","grade":"white","image":"/img/skins/mp9/sand-dashed.webp","market":"MP9 | Sand Dashed","group":"The Dust 2 Collection","colors":["golden"],"tone":{"signature":"620c953acf747d13","h":40,"c":44,"l":95},"images":{"fn":"/img/skins/mp9/sand-dashed-factory-new.webp","mw":"/img/skins/mp9/sand-dashed-factory-new.webp","ft":"/img/skins/mp9/sand-dashed-field-tested.webp","ww":"/img/skins/mp9/sand-dashed-field-tested.webp","bs":"/img/skins/mp9/sand-dashed-battle-scarred.webp"},"offers":{"normal":{"fn":101,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":713,"mw":63,"ft":23,"ww":47,"bs":46}}},"mp9-dry-season":{"id":"Dry Season","name":"Dry Season","source":"The Alpha Collection","grade":"white","image":"/img/skins/mp9/dry-season.webp","market":"MP9 | Dry Season","group":"The Alpha Collection","colors":["brown","yellow"],"tone":{"signature":"953b78e79b5027b8","h":45,"c":49,"l":104},"images":{"fn":"/img/skins/mp9/dry-season-factory-new.webp","mw":"/img/skins/mp9/dry-season-factory-new.webp","ft":"/img/skins/mp9/dry-season-field-tested.webp","ww":"/img/skins/mp9/dry-season-field-tested.webp","bs":"/img/skins/mp9/dry-season-battle-scarred.webp"},"offers":{"normal":{"fn":6887,"mw":684,"ft":211,"ww":570,"bs":272}}},"mp9-bee-tron":{"id":"Bee-Tron","name":"Bee-Tron","source":"The Harlequin Collection","grade":"white","image":"/img/skins/mp9/bee-tron.webp","market":"MP9 | Bee-Tron","group":"The Harlequin Collection","colors":["gray","yellow"],"tone":{"signature":"5a9f25019416e92e","h":50,"c":51,"l":102},"images":{"fn":"/img/skins/mp9/bee-tron-factory-new.webp","mw":"/img/skins/mp9/bee-tron-factory-new.webp","ft":"/img/skins/mp9/bee-tron-field-tested.webp","ww":"/img/skins/mp9/bee-tron-field-tested.webp","bs":"/img/skins/mp9/bee-tron-battle-scarred.webp"},"offers":{"normal":{"fn":6,"mw":1,"ft":1,"ww":1,"bs":1}}},"mp9-bulldozer":{"id":"Bulldozer","name":"Bulldozer","source":"The Assault Collection","grade":"purple","image":"/img/skins/mp9/bulldozer.webp","market":"MP9 | Bulldozer","group":"The Assault Collection","colors":["yellow"],"tone":{"signature":"5381d1855e817400","h":55,"c":140,"l":172},"images":{"fn":"/img/skins/mp9/bulldozer-factory-new.webp","mw":"/img/skins/mp9/bulldozer-factory-new.webp","ft":"/img/skins/mp9/bulldozer-field-tested.webp","ww":"/img/skins/mp9/bulldozer-field-tested.webp","bs":"/img/skins/mp9/bulldozer-battle-scarred.webp"},"offers":{"normal":{"fn":75649,"mw":23237,"ft":7686,"ww":8286,"bs":6325}}},"mp9-hydra":{"id":"Hydra","name":"Hydra","source":"CS20 Case","grade":"pink","image":"/img/skins/mp9/hydra.webp","market":"MP9 | Hydra","group":"CS20 Case","colors":["green"],"tone":{"signature":"d61a6e690149a700","h":80,"c":69,"l":100},"images":{"fn":"/img/skins/mp9/hydra-factory-new.webp","mw":"/img/skins/mp9/hydra-factory-new.webp","ft":"/img/skins/mp9/hydra-field-tested.webp","ww":"/img/skins/mp9/hydra-field-tested.webp","bs":"/img/skins/mp9/hydra-battle-scarred.webp"},"offers":{"normal":{"fn":5044,"mw":1074,"ft":526,"ww":423,"bs":408},"stattrak":{"fn":5993,"mw":2396,"ft":1033,"ww":642,"bs":658}}},"mp9-old-roots":{"id":"Old Roots","name":"Old Roots","source":"The 2021 Dust 2 Collection","grade":"lblue","image":"/img/skins/mp9/old-roots.webp","market":"MP9 | Old Roots","group":"The 2021 Dust 2 Collection","colors":["green"],"tone":{"signature":"dd8b29ca56891ae9","h":55,"c":33,"l":84},"images":{"fn":"/img/skins/mp9/old-roots-factory-new.webp","mw":"/img/skins/mp9/old-roots-factory-new.webp","ft":"/img/skins/mp9/old-roots-field-tested.webp","ww":"/img/skins/mp9/old-roots-field-tested.webp","bs":"/img/skins/mp9/old-roots-battle-scarred.webp"},"offers":{"normal":{"fn":127,"mw":90,"ft":59,"ww":59,"bs":86},"souvenir":{"fn":92,"mw":56,"ft":53,"ww":31,"bs":44}}},"mp9-pine":{"id":"Pine","name":"Pine","source":"The Boreal Collection","grade":"white","image":"/img/skins/mp9/pine.webp","market":"MP9 | Pine","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"79509c9697de1dea","h":75,"c":36,"l":83},"images":{"fn":"/img/skins/mp9/pine-factory-new.webp","mw":"/img/skins/mp9/pine-factory-new.webp","ft":"/img/skins/mp9/pine-field-tested.webp","ww":"/img/skins/mp9/pine-field-tested.webp","bs":"/img/skins/mp9/pine-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1}}},"mp9-deadly-poison":{"id":"Deadly Poison","name":"Deadly Poison","source":"Chroma Case","grade":"blue","image":"/img/skins/mp9/deadly-poison.webp","market":"MP9 | Deadly Poison","group":"Chroma Case","colors":["green"],"tone":{"signature":"a231c94266cca1ae","h":75,"c":31,"l":80},"images":{"fn":"/img/skins/mp9/deadly-poison-factory-new.webp","mw":"/img/skins/mp9/deadly-poison-factory-new.webp","ft":"/img/skins/mp9/deadly-poison-field-tested.webp","ww":"/img/skins/mp9/deadly-poison-field-tested.webp","bs":"/img/skins/mp9/deadly-poison-battle-scarred.webp"},"offers":{"normal":{"fn":486,"mw":71,"ft":58,"ww":40,"bs":37},"stattrak":{"fn":452,"mw":103,"ft":61,"ww":42,"bs":43}}},"mp9-green-plaid":{"id":"Green Plaid","name":"Green Plaid","source":"The Baggage Collection","grade":"white","image":"/img/skins/mp9/green-plaid.webp","market":"MP9 | Green Plaid","group":"The Baggage Collection","colors":["green"],"tone":{"signature":"58e1f9ddccaa2f11","h":45,"c":19,"l":79},"images":{"fn":"/img/skins/mp9/green-plaid-factory-new.webp","mw":"/img/skins/mp9/green-plaid-factory-new.webp","ft":"/img/skins/mp9/green-plaid-field-tested.webp","ww":"/img/skins/mp9/green-plaid-field-tested.webp","bs":"/img/skins/mp9/green-plaid-battle-scarred.webp"},"offers":{"normal":{"fn":989,"mw":454,"ft":235,"ww":1100,"bs":415}}},"mp9-army-sheen":{"id":"Army Sheen","name":"Army Sheen","source":"The Control Collection","grade":"white","image":"/img/skins/mp9/army-sheen.webp","market":"MP9 | Army Sheen","group":"The Control Collection","colors":["green"],"tone":{"signature":"3ddd1dcc4cbf9f17","h":50,"c":8,"l":68},"images":{"fn":"/img/skins/mp9/army-sheen-factory-new.webp","mw":"/img/skins/mp9/army-sheen-factory-new.webp","ft":"/img/skins/mp9/army-sheen-field-tested.webp"},"offers":{"normal":{"fn":97,"mw":82,"ft":80}}},"mp9-bioleak":{"id":"Bioleak","name":"Bioleak","source":"Chroma 3 Case","grade":"blue","image":"/img/skins/mp9/bioleak.webp","market":"MP9 | Bioleak","group":"Chroma 3 Case","colors":["green"],"tone":{"signature":"d20911f76f479042","h":60,"c":36,"l":61},"images":{"fn":"/img/skins/mp9/bioleak-factory-new.webp","mw":"/img/skins/mp9/bioleak-factory-new.webp","ft":"/img/skins/mp9/bioleak-field-tested.webp","ww":"/img/skins/mp9/bioleak-field-tested.webp","bs":"/img/skins/mp9/bioleak-battle-scarred.webp"},"offers":{"normal":{"fn":50,"mw":29,"ft":31,"ww":33,"bs":33},"stattrak":{"fn":84,"mw":45,"ft":29,"ww":29,"bs":25}}},"mp9-storm":{"id":"Storm","name":"Storm","source":"The Overpass Collection","grade":"white","image":"/img/skins/mp9/storm.webp","market":"MP9 | Storm","group":"The Overpass Collection","colors":["cyan"],"tone":{"signature":"bf59a3bce7eeccbc","h":120,"c":19,"l":175},"images":{"fn":"/img/skins/mp9/storm-factory-new.webp","mw":"/img/skins/mp9/storm-factory-new.webp","ft":"/img/skins/mp9/storm-field-tested.webp","ww":"/img/skins/mp9/storm-field-tested.webp","bs":"/img/skins/mp9/storm-battle-scarred.webp"},"offers":{"normal":{"fn":2420,"mw":288,"ft":60,"ww":55,"bs":35},"souvenir":{"fn":965,"mw":172,"ft":30,"ww":28,"bs":21}}},"mp9-urban-sovereign":{"id":"Urban Sovereign","name":"Urban Sovereign","source":"Sealed Dead Hand Terminal","grade":"purple","image":"/img/skins/mp9/urban-sovereign.webp","market":"MP9 | Urban Sovereign","group":"Sealed Dead Hand Terminal","colors":["cyan"],"tone":{"signature":"91cb40f46b170d38","h":20,"c":31,"l":104},"images":{"fn":"/img/skins/mp9/urban-sovereign-factory-new.webp","mw":"/img/skins/mp9/urban-sovereign-factory-new.webp","ft":"/img/skins/mp9/urban-sovereign-field-tested.webp","ww":"/img/skins/mp9/urban-sovereign-field-tested.webp","bs":"/img/skins/mp9/urban-sovereign-battle-scarred.webp"},"offers":{"normal":{"fn":394,"mw":148,"ft":82,"ww":70,"bs":56},"stattrak":{"fn":662,"mw":268,"ft":137,"ww":134,"bs":103}}},"mp9-stained-glass":{"id":"Stained Glass","name":"Stained Glass","source":"The Canals Collection","grade":"purple","image":"/img/skins/mp9/stained.webp","market":"MP9 | Stained Glass","group":"The Canals Collection","colors":["blue","cyan"],"tone":{"signature":"87f69b5351989517","h":205,"c":42,"l":61},"images":{"fn":"/img/skins/mp9/stained-factory-new.webp","mw":"/img/skins/mp9/stained-factory-new.webp","ft":"/img/skins/mp9/stained-field-tested.webp","ww":"/img/skins/mp9/stained-field-tested.webp","bs":"/img/skins/mp9/stained-battle-scarred.webp"},"offers":{"normal":{"fn":14298,"mw":11031,"ft":7797,"ww":8260,"bs":45000}}},"mp9-pandora-s-box":{"id":"Pandora's Box","name":"Pandora's Box","source":"The Gods and Monsters Collection","grade":"blue","image":"/img/skins/mp9/pandoras-box.webp","market":"MP9 | Pandora's Box","group":"The Gods and Monsters Collection","colors":["blue"],"tone":{"signature":"eafce77371d5e183","h":215,"c":39,"l":68},"images":{"fn":"/img/skins/mp9/pandoras-box-factory-new.webp","mw":"/img/skins/mp9/pandoras-box-factory-new.webp","ft":"/img/skins/mp9/pandoras-box-field-tested.webp"},"offers":{"normal":{"fn":10561,"mw":9554,"ft":11900}}},"mp9-cobalt-paisley":{"id":"Cobalt Paisley","name":"Cobalt Paisley","source":"The Ascent Collection","grade":"blue","image":"/img/skins/mp9/cobalt-paisley.webp","market":"MP9 | Cobalt Paisley","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"dea697626750c461","h":225,"c":44,"l":80},"images":{"fn":"/img/skins/mp9/cobalt-paisley-factory-new.webp","mw":"/img/skins/mp9/cobalt-paisley-factory-new.webp","ft":"/img/skins/mp9/cobalt-paisley-field-tested.webp","ww":"/img/skins/mp9/cobalt-paisley-field-tested.webp","bs":"/img/skins/mp9/cobalt-paisley-battle-scarred.webp"},"offers":{"normal":{"fn":88,"mw":39,"ft":13,"ww":11,"bs":12}}},"mp9-buff-blue":{"id":"Buff Blue","name":"Buff Blue","source":"The Ascent Collection","grade":"white","image":"/img/skins/mp9/buff-blue.webp","market":"MP9 | Buff Blue","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"f6c70a14f157425b","h":230,"c":48,"l":67},"images":{"fn":"/img/skins/mp9/buff-blue-factory-new.webp","mw":"/img/skins/mp9/buff-blue-factory-new.webp","ft":"/img/skins/mp9/buff-blue-field-tested.webp","ww":"/img/skins/mp9/buff-blue-field-tested.webp","bs":"/img/skins/mp9/buff-blue-battle-scarred.webp"},"offers":{"normal":{"fn":4,"mw":1,"ft":1,"ww":1,"bs":1}}},"mp9-wild-lily":{"id":"Wild Lily","name":"Wild Lily","source":"The St. Marc Collection","grade":"pink","image":"/img/skins/mp9/wild-lily.webp","market":"MP9 | Wild Lily","group":"The St. Marc Collection","colors":["purple"],"tone":{"signature":"d6ba3d245471c6ba","h":305,"c":33,"l":80},"images":{"fn":"/img/skins/mp9/wild-lily-factory-new.webp","mw":"/img/skins/mp9/wild-lily-factory-new.webp","ft":"/img/skins/mp9/wild-lily-field-tested.webp","ww":"/img/skins/mp9/wild-lily-field-tested.webp","bs":"/img/skins/mp9/wild-lily-battle-scarred.webp"},"offers":{"normal":{"fn":211772,"mw":202218,"ft":179000,"ww":240933,"bs":230000}}},"mp9-mount-fuji":{"id":"Mount Fuji","name":"Mount Fuji","source":"Operation Riptide Case","grade":"purple","image":"/img/skins/mp9/mount-fuji.webp","market":"MP9 | Mount Fuji","group":"Operation Riptide Case","colors":["pink"],"tone":{"signature":"38e4cca9ed93e82a","h":345,"c":30,"l":106},"images":{"fn":"/img/skins/mp9/mount-fuji-factory-new.webp","mw":"/img/skins/mp9/mount-fuji-factory-new.webp","ft":"/img/skins/mp9/mount-fuji-field-tested.webp","ww":"/img/skins/mp9/mount-fuji-field-tested.webp","bs":"/img/skins/mp9/mount-fuji-battle-scarred.webp"},"offers":{"normal":{"fn":1364,"mw":804,"ft":468,"ww":423,"bs":321},"stattrak":{"fn":2497,"mw":1533,"ft":801,"ww":723,"bs":582}}},"mp9-latte-rush":{"id":"Latte Rush","name":"Latte Rush","source":"The Train 2025 Collection","grade":"pink","image":"/img/skins/mp9/latte-rush.webp","market":"MP9 | Latte Rush","group":"The Train 2025 Collection","colors":["pink"],"tone":{"signature":"0fac0cb631c1862d","h":0,"c":55,"l":122},"images":{"fn":"/img/skins/mp9/latte-rush-factory-new.webp","mw":"/img/skins/mp9/latte-rush-factory-new.webp","ft":"/img/skins/mp9/latte-rush-field-tested.webp","ww":"/img/skins/mp9/latte-rush-field-tested.webp","bs":"/img/skins/mp9/latte-rush-battle-scarred.webp"},"offers":{"normal":{"fn":5729,"mw":2980,"ft":886,"ww":690,"bs":564}}},"mp9-dune-asp":{"id":"Dune Asp","name":"Dune Asp","source":"The Arabesque Collection","grade":"lblue","image":"/img/skins/mp9/dune-asp.webp","market":"MP9 | Dune Asp","group":"The Arabesque Collection","colors":["brown"],"tone":{"signature":"efe1cd53b61197a5","h":35,"c":38,"l":117},"images":{"fn":"/img/skins/mp9/dune-asp.webp","mw":"/img/skins/mp9/dune-asp.webp","ft":"/img/skins/mp9/dune-asp.webp","ww":"/img/skins/mp9/dune-asp.webp","bs":"/img/skins/mp9/dune-asp.webp"},"offers":{"normal":{"fn":130,"mw":21,"ft":8,"ww":5,"bs":2}}},"mp9-multi-terrain":{"id":"Multi-Terrain","name":"Multi-Terrain","source":"The Radiant Collection","grade":"white","image":"/img/skins/mp9/multi-terrain.webp","market":"MP9 | Multi-Terrain","group":"The Radiant Collection","colors":["brown"],"tone":{"signature":"5c02436971b4f7aa","h":25,"c":41,"l":85},"images":{"fn":"/img/skins/mp9/multi-terrain-factory-new.webp","mw":"/img/skins/mp9/multi-terrain-factory-new.webp","ft":"/img/skins/mp9/multi-terrain-field-tested.webp","ww":"/img/skins/mp9/multi-terrain-field-tested.webp","bs":"/img/skins/mp9/multi-terrain-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"mp9-black-sand":{"id":"Black Sand","name":"Black Sand","source":"Clutch Case","grade":"blue","image":"/img/skins/mp9/black-sand.webp","market":"MP9 | Black Sand","group":"Clutch Case","colors":["brown"],"tone":{"signature":"8002f50f7fe18739","h":35,"c":29,"l":72},"images":{"fn":"/img/skins/mp9/black-sand-factory-new.webp","mw":"/img/skins/mp9/black-sand-factory-new.webp","ft":"/img/skins/mp9/black-sand-field-tested.webp","ww":"/img/skins/mp9/black-sand-field-tested.webp","bs":"/img/skins/mp9/black-sand-battle-scarred.webp"},"offers":{"normal":{"fn":94,"mw":18,"ft":18,"ww":11,"bs":11},"stattrak":{"fn":81,"mw":18,"ft":8,"ww":11,"bs":8}}},"mp9-music-box":{"id":"Music Box","name":"Music Box","source":"The 2021 Mirage Collection","grade":"blue","image":"/img/skins/mp9/music-box.webp","market":"MP9 | Music Box","group":"The 2021 Mirage Collection","colors":["brown"],"tone":{"signature":"1205881c3c18a8cd","h":30,"c":20,"l":61},"images":{"fn":"/img/skins/mp9/music-box-factory-new.webp","mw":"/img/skins/mp9/music-box-factory-new.webp","ft":"/img/skins/mp9/music-box-field-tested.webp","ww":"/img/skins/mp9/music-box-field-tested.webp","bs":"/img/skins/mp9/music-box-battle-scarred.webp"},"offers":{"normal":{"fn":550,"mw":278,"ft":188,"ww":183,"bs":292},"souvenir":{"fn":282,"mw":202,"ft":178,"ww":166,"bs":155}}},"mp9-slide":{"id":"Slide","name":"Slide","source":"The 2018 Inferno Collection","grade":"white","image":"/img/skins/mp9/slide.webp","market":"MP9 | Slide","group":"The 2018 Inferno Collection","colors":["brown"],"tone":{"signature":"0c764381b5c6cd77","h":20,"c":38,"l":61},"images":{"fn":"/img/skins/mp9/slide-factory-new.webp","mw":"/img/skins/mp9/slide-factory-new.webp","ft":"/img/skins/mp9/slide-field-tested.webp","ww":"/img/skins/mp9/slide-field-tested.webp","bs":"/img/skins/mp9/slide-battle-scarred.webp"},"offers":{"normal":{"fn":88,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":103,"mw":6,"ft":4,"ww":4,"bs":3}}},"mp9-arctic-tri-tone":{"id":"Arctic Tri-Tone","name":"Arctic Tri-Tone","source":"The Sport & Field Collection","grade":"purple","image":"/img/skins/mp9/arctic-tri-tone.webp","market":"MP9 | Arctic Tri-Tone","group":"The Sport & Field Collection","colors":["white"],"tone":{"signature":"531d94ad810fe8a5","h":35,"c":18,"l":149},"images":{"fn":"/img/skins/mp9/arctic-tri-tone-factory-new.webp","mw":"/img/skins/mp9/arctic-tri-tone-factory-new.webp","ft":"/img/skins/mp9/arctic-tri-tone-field-tested.webp","ww":"/img/skins/mp9/arctic-tri-tone-field-tested.webp","bs":"/img/skins/mp9/arctic-tri-tone-battle-scarred.webp"},"offers":{"normal":{"fn":466,"mw":299,"ft":195,"ww":218,"bs":208}}},"mp9-airlock":{"id":"Airlock","name":"Airlock","source":"Gamma 2 Case","grade":"pink","image":"/img/skins/mp9/airlock.webp","market":"MP9 | Airlock","group":"Gamma 2 Case","colors":["white"],"tone":{"signature":"1bb7874e413cf17c","h":10,"c":42,"l":128},"images":{"fn":"/img/skins/mp9/airlock-factory-new.webp","mw":"/img/skins/mp9/airlock-factory-new.webp","ft":"/img/skins/mp9/airlock-field-tested.webp","ww":"/img/skins/mp9/airlock-field-tested.webp","bs":"/img/skins/mp9/airlock-battle-scarred.webp"},"offers":{"normal":{"fn":2288,"mw":1061,"ft":1045,"ww":941,"bs":965},"stattrak":{"fn":2912,"mw":1364,"ft":808,"ww":720,"bs":713}}},"mp9-starlight-protector":{"id":"Starlight Protector","name":"Starlight Protector","source":"Dreams & Nightmares Case","grade":"red","image":"/img/skins/mp9/starlight-protector.webp","market":"MP9 | Starlight Protector","group":"Dreams & Nightmares Case","colors":["white"],"tone":{"signature":"a000fe2f7a3cfb5d","h":40,"c":46,"l":102},"images":{"fn":"/img/skins/mp9/starlight-protector-factory-new.webp","mw":"/img/skins/mp9/starlight-protector-factory-new.webp","ft":"/img/skins/mp9/starlight-protector-field-tested.webp","ww":"/img/skins/mp9/starlight-protector-field-tested.webp","bs":"/img/skins/mp9/starlight-protector-battle-scarred.webp"},"offers":{"normal":{"fn":8905,"mw":5636,"ft":5160,"ww":5307,"bs":4914},"stattrak":{"fn":8096,"mw":5522,"ft":4819,"ww":4992,"bs":4743}}},"mp9-sand-scale":{"id":"Sand Scale","name":"Sand Scale","source":"Glove Case","grade":"blue","image":"/img/skins/mp9/sand-scale.webp","market":"MP9 | Sand Scale","group":"Glove Case","colors":["gray"],"tone":{"signature":"a553dc5b22d33be1","h":40,"c":18,"l":93},"images":{"fn":"/img/skins/mp9/sand-scale-factory-new.webp","mw":"/img/skins/mp9/sand-scale-factory-new.webp","ft":"/img/skins/mp9/sand-scale-field-tested.webp","ww":"/img/skins/mp9/sand-scale-field-tested.webp"},"offers":{"normal":{"fn":403,"mw":49,"ft":50,"ww":38},"stattrak":{"fn":95,"mw":35,"ft":24,"ww":30}}},"mp9-featherweight":{"id":"Featherweight","name":"Featherweight","source":"Revolution Case","grade":"blue","image":"/img/skins/mp9/featherweight.webp","market":"MP9 | Featherweight","group":"Revolution Case","colors":["black","white"],"tone":{"signature":"31d6f5fdecb1f1e1","h":50,"c":3,"l":87},"images":{"fn":"/img/skins/mp9/featherweight-factory-new.webp","mw":"/img/skins/mp9/featherweight-factory-new.webp","ft":"/img/skins/mp9/featherweight-field-tested.webp","ww":"/img/skins/mp9/featherweight-field-tested.webp","bs":"/img/skins/mp9/featherweight-battle-scarred.webp"},"offers":{"normal":{"fn":79,"mw":11,"ft":4,"ww":3,"bs":3},"stattrak":{"fn":64,"mw":12,"ft":5,"ww":4,"bs":4}}},"mp9-goo":{"id":"Goo","name":"Goo","source":"Spectrum 2 Case","grade":"purple","image":"/img/skins/mp9/goo.webp","market":"MP9 | Goo","group":"Spectrum 2 Case","colors":["black"],"tone":{"signature":"734328a7f9dadf70","h":210,"c":12,"l":82},"images":{"fn":"/img/skins/mp9/goo-factory-new.webp","mw":"/img/skins/mp9/goo-factory-new.webp","ft":"/img/skins/mp9/goo-field-tested.webp","ww":"/img/skins/mp9/goo-field-tested.webp","bs":"/img/skins/mp9/goo-battle-scarred.webp"},"offers":{"normal":{"fn":317,"mw":103,"ft":92,"ww":84,"bs":100},"stattrak":{"fn":283,"mw":171,"ft":85,"ww":109,"bs":91}}},"mp9-dizzy":{"id":"Dizzy","name":"Dizzy","source":"The Achroma Collection","grade":"white","image":"/img/skins/mp9/dizzy.webp","market":"MP9 | Dizzy","group":"The Achroma Collection","colors":["gray"],"tone":{"signature":"305ab9a32c8a6618","h":45,"c":2,"l":77},"images":{"fn":"/img/skins/mp9/dizzy-factory-new.webp","mw":"/img/skins/mp9/dizzy-factory-new.webp","ft":"/img/skins/mp9/dizzy-field-tested.webp","ww":"/img/skins/mp9/dizzy-field-tested.webp","bs":"/img/skins/mp9/dizzy-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"mp9-capillary":{"id":"Capillary","name":"Capillary","source":"Horizon Case","grade":"blue","image":"/img/skins/mp9/capillary.webp","market":"MP9 | Capillary","group":"Horizon Case","colors":["gray"],"tone":{"signature":"35cfc39fe22b06a9","h":5,"c":35,"l":76},"images":{"fn":"/img/skins/mp9/capillary-factory-new.webp","mw":"/img/skins/mp9/capillary-factory-new.webp","ft":"/img/skins/mp9/capillary-field-tested.webp","ww":"/img/skins/mp9/capillary-field-tested.webp","bs":"/img/skins/mp9/capillary-battle-scarred.webp"},"offers":{"normal":{"fn":94,"mw":40,"ft":34,"ww":34,"bs":29},"stattrak":{"fn":148,"mw":74,"ft":31,"ww":35,"bs":26}}},"mp9-hypnotic":{"id":"Hypnotic","name":"Hypnotic","source":"CS:GO Weapon Case 2","grade":"purple","image":"/img/skins/mp9/hypnotic.webp","market":"MP9 | Hypnotic","group":"CS:GO Weapon Case 2","colors":["black","silver","white"],"tone":{"signature":"51c88547708b823a","h":35,"c":3,"l":75},"images":{"fn":"/img/skins/mp9/hypnotic-factory-new.webp","mw":"/img/skins/mp9/hypnotic-factory-new.webp"},"offers":{"normal":{"fn":1190,"mw":1625},"stattrak":{"fn":2427,"mw":3949}}},"mp9-spy-prototype":{"id":"Spy Prototype","name":"Spy Prototype","source":"The Spy Tech Collection","grade":"blue","image":"/img/skins/mp9/spy-prototype.webp","market":"MP9 | Spy Prototype","group":"The Spy Tech Collection","colors":["white","black","gray"],"tone":{"signature":"ebb1d11f9207eee5","h":195,"c":4,"l":75},"images":{"fn":"/img/skins/mp9/spy-prototype.webp","mw":"/img/skins/mp9/spy-prototype.webp","ft":"/img/skins/mp9/spy-prototype.webp","ww":"/img/skins/mp9/spy-prototype.webp","bs":"/img/skins/mp9/spy-prototype.webp"},"offers":{"normal":{"fn":612,"mw":272,"ft":69,"ww":48,"bs":43}}},"mp9-dart":{"id":"Dart","name":"Dart","source":"Operation Vanguard Weapon Case","grade":"blue","image":"/img/skins/mp9/dart.webp","market":"MP9 | Dart","group":"Operation Vanguard Weapon Case","colors":["black","gray"],"tone":{"signature":"fbdd339f9a3754a2","h":45,"c":2,"l":72},"images":{"fn":"/img/skins/mp9/dart-factory-new.webp","mw":"/img/skins/mp9/dart-factory-new.webp","ft":"/img/skins/mp9/dart-field-tested.webp","ww":"/img/skins/mp9/dart-field-tested.webp","bs":"/img/skins/mp9/dart-battle-scarred.webp"},"offers":{"normal":{"fn":588,"mw":94,"ft":49,"ww":45,"bs":193},"stattrak":{"fn":152,"mw":110,"ft":87,"ww":87,"bs":681}}},"mp9-dark-age":{"id":"Dark Age","name":"Dark Age","source":"The Cobblestone Collection","grade":"blue","image":"/img/skins/mp9/dark-age.webp","market":"MP9 | Dark Age","group":"The Cobblestone Collection","colors":["gray"],"tone":{"signature":"da8c5d2655ed1726","h":55,"c":3,"l":66},"images":{"fn":"/img/skins/mp9/dark-age-factory-new.webp","mw":"/img/skins/mp9/dark-age-factory-new.webp","ft":"/img/skins/mp9/dark-age.webp"},"offers":{"normal":{"fn":7927,"mw":4147,"ft":null},"souvenir":{"fn":8286,"mw":3296,"ft":3373}}},"mp9-nexus":{"id":"Nexus","name":"Nexus","source":"Fever Case","grade":"blue","image":"/img/skins/mp9/nexus.webp","market":"MP9 | Nexus","group":"Fever Case","colors":["black"],"tone":{"signature":"424e2c28d624058c","h":220,"c":16,"l":65},"images":{"fn":"/img/skins/mp9/nexus-factory-new.webp","mw":"/img/skins/mp9/nexus-factory-new.webp","ft":"/img/skins/mp9/nexus-field-tested.webp","ww":"/img/skins/mp9/nexus-field-tested.webp","bs":"/img/skins/mp9/nexus-battle-scarred.webp"},"offers":{"normal":{"fn":90,"mw":14,"ft":7,"ww":4,"bs":4},"stattrak":{"fn":157,"mw":34,"ft":8,"ww":5,"bs":5}}},"mp9-broken-record":{"id":"Broken Record","name":"Broken Record","source":"Sealed Genesis Terminal","grade":"blue","image":"/img/skins/mp9/broken-record.webp","market":"MP9 | Broken Record","group":"Sealed Genesis Terminal","colors":["gray"],"tone":{"signature":"43feee865e09c96a","h":35,"c":11,"l":62},"images":{"fn":"/img/skins/mp9/broken-record-factory-new.webp","mw":"/img/skins/mp9/broken-record-factory-new.webp","ft":"/img/skins/mp9/broken-record-field-tested.webp","ww":"/img/skins/mp9/broken-record-field-tested.webp","bs":"/img/skins/mp9/broken-record-battle-scarred.webp"},"offers":{"normal":{"fn":86,"mw":21,"ft":8,"ww":6,"bs":6},"stattrak":{"fn":148,"mw":43,"ft":18,"ww":18,"bs":13}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

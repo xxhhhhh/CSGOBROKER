@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/five-seven">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/five-seven">
     <meta name="description" content="Исследуйте полную коллекцию Скинов для CS2, доступных на Five-SeveN. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3e2c8b2360a1d5f5d7d81f0820cfc60038e96110">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="cf404b03a14bd0c4915821240191c6978feca989">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/five-seven/vanilla.webp" draggable="false" alt="Five-SeveN">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/five-seven/vanilla.webp" alt="Five-SeveN" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Pistols">
+                <strong data-en="Five-SeveN"><span>Five-SeveN</span></strong>
+                <span class="wc-type">Пистолет</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">42</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,219 +525,373 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Kami" weapon="five-seven">
-              <img src="/img/skins/five-seven/kami.webp" draggable="false" alt="Five-SeveN | Kami">
-              <div class="skin-desc-name">Five-SeveN | Kami</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Pistols" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Five-SeveN</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin blue" skin-id="Silver Quartz" weapon="five-seven">
-              <img src="/img/skins/five-seven/silver-quartz.webp" draggable="false" alt="Five-SeveN | Silver Quartz">
-              <div class="skin-desc-name">Five-SeveN | Silver Quartz</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Scumbria" weapon="five-seven">
-              <img src="/img/skins/five-seven/scumbria.webp" draggable="false" alt="Five-SeveN | Scumbria">
-              <div class="skin-desc-name">Five-SeveN | Scumbria</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin white" skin-id="Anodized Gunmetal" weapon="five-seven">
-              <img src="/img/skins/five-seven/anodized-gunmetal.webp" draggable="false" alt="Five-SeveN | Anodized Gunmetal">
-              <div class="skin-desc-name">Five-SeveN | Anodized Gunmetal</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin blue" skin-id="Capillary" weapon="five-seven">
-              <img src="/img/skins/five-seven/capillary.webp" draggable="false" alt="Five-SeveN | Capillary">
-              <div class="skin-desc-name">Five-SeveN | Capillary</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin white" skin-id="Autumn Thicket" weapon="five-seven">
-              <img src="/img/skins/five-seven/autumn-thicket.webp" draggable="false" alt="Five-SeveN | Autumn Thicket">
-              <div class="skin-desc-name">Five-SeveN | Autumn Thicket</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="silver" data-tint="#bdcbd7">Серебряные</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin purple" skin-id="Copper Galaxy" weapon="five-seven">
-              <img src="/img/skins/five-seven/copper-galaxy.webp" draggable="false" alt="Five-SeveN | Copper Galaxy">
-              <div class="skin-desc-name">Five-SeveN | Copper Galaxy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Candy Apple" weapon="five-seven">
-              <img src="/img/skins/five-seven/candy-apple.webp" draggable="false" alt="Five-SeveN | Candy Apple">
-              <div class="skin-desc-name">Five-SeveN | Candy Apple</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Urban Hazard" weapon="five-seven">
-              <img src="/img/skins/five-seven/urban-hazard.webp" draggable="false" alt="Five-SeveN | Urban Hazard">
-              <div class="skin-desc-name">Five-SeveN | Urban Hazard</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Berries And Cherries" weapon="five-seven">
-              <img src="/img/skins/five-seven/berries.webp" draggable="false" alt="Five-SeveN | Berries And Cherries">
-              <div class="skin-desc-name">Five-SeveN | Berries And Cherries</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Boost Protocol" weapon="five-seven">
-              <img src="/img/skins/five-seven/boost-protocol.webp" draggable="false" alt="Five-SeveN | Boost Protocol">
-              <div class="skin-desc-name">Five-SeveN | Boost Protocol</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Crimson Blossom" weapon="five-seven">
-              <img src="/img/skins/five-seven/crimson-blossom.webp" draggable="false" alt="Five-SeveN | Crimson Blossom">
-              <div class="skin-desc-name">Five-SeveN | Crimson Blossom</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Hyper Beast" weapon="five-seven">
-              <img src="/img/skins/five-seven/hyper-beast.webp" draggable="false" alt="Five-SeveN | Hyper Beast">
-              <div class="skin-desc-name">Five-SeveN | Hyper Beast</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Angry Mob" weapon="five-seven">
-              <img src="/img/skins/five-seven/angry-mob.webp" draggable="false" alt="Five-SeveN | Angry Mob">
-              <div class="skin-desc-name">Five-SeveN | Angry Mob</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fall Hazard" weapon="five-seven">
-              <img src="/img/skins/five-seven/fall-hazard.webp" draggable="false" alt="Five-SeveN | Fall Hazard">
-              <div class="skin-desc-name">Five-SeveN | Fall Hazard</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nitro" weapon="five-seven">
-              <img src="/img/skins/five-seven/nitro.webp" draggable="false" alt="Five-SeveN | Nitro">
-              <div class="skin-desc-name">Five-SeveN | Nitro</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Orange Peel" weapon="five-seven">
-              <img src="/img/skins/five-seven/orange-peel.webp" draggable="false" alt="Five-SeveN | Orange Peel">
-              <div class="skin-desc-name">Five-SeveN | Orange Peel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Retrobution" weapon="five-seven">
-              <img src="/img/skins/five-seven/retrobution.webp" draggable="false" alt="Five-SeveN | Retrobution">
-              <div class="skin-desc-name">Five-SeveN | Retrobution</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Contractor" weapon="five-seven">
-              <img src="/img/skins/five-seven/contractor.webp" draggable="false" alt="Five-SeveN | Contractor">
-              <div class="skin-desc-name">Five-SeveN | Contractor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Buddy" weapon="five-seven">
-              <img src="/img/skins/five-seven/buddy.webp" draggable="false" alt="Five-SeveN | Buddy">
-              <div class="skin-desc-name">Five-SeveN | Buddy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Triumvirate" weapon="five-seven">
-              <img src="/img/skins/five-seven/triumvirate.webp" draggable="false" alt="Five-SeveN | Triumvirate">
-              <div class="skin-desc-name">Five-SeveN | Triumvirate</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Monkey Business" weapon="five-seven">
-              <img src="/img/skins/five-seven/monkey-business.webp" draggable="false" alt="Five-SeveN | Monkey Business">
-              <div class="skin-desc-name">Five-SeveN | Monkey Business</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl">
-              <div class="skin-desc-name">Five-SeveN | Scrawl</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Coolant" weapon="five-seven">
-              <img src="/img/skins/five-seven/coolant.webp" draggable="false" alt="Five-SeveN | Coolant">
-              <div class="skin-desc-name">Five-SeveN | Coolant</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Hot Shot" weapon="five-seven">
-              <img src="/img/skins/five-seven/hot-shot.webp" draggable="false" alt="Five-SeveN | Hot Shot">
-              <div class="skin-desc-name">Five-SeveN | Hot Shot</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Neon Kimono" weapon="five-seven">
-              <img src="/img/skins/five-seven/neon-kimono.webp" draggable="false" alt="Five-SeveN | Neon Kimono">
-              <div class="skin-desc-name">Five-SeveN | Neon Kimono</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Jungle" weapon="five-seven">
-              <img src="/img/skins/five-seven/jungle.webp" draggable="false" alt="Five-SeveN | Jungle">
-              <div class="skin-desc-name">Five-SeveN | Jungle</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fowl Play" weapon="five-seven">
-              <img src="/img/skins/five-seven/fowl-play.webp" draggable="false" alt="Five-SeveN | Fowl Play">
-              <div class="skin-desc-name">Five-SeveN | Fowl Play</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Forest Night" weapon="five-seven">
-              <img src="/img/skins/five-seven/forest-night.webp" draggable="false" alt="Five-SeveN | Forest Night">
-              <div class="skin-desc-name">Five-SeveN | Forest Night</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nightshade" weapon="five-seven">
-              <img src="/img/skins/five-seven/nightshade.webp" draggable="false" alt="Five-SeveN | Nightshade">
-              <div class="skin-desc-name">Five-SeveN | Nightshade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Midnight Paintover" weapon="five-seven">
-              <img src="/img/skins/five-seven/midnight-paintover.webp" draggable="false" alt="Five-SeveN | Midnight Paintover">
-              <div class="skin-desc-name">Five-SeveN | Midnight Paintover</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Sky Blue" weapon="five-seven">
-              <img src="/img/skins/five-seven/sky-blue.webp" draggable="false" alt="Five-SeveN | Sky Blue">
-              <div class="skin-desc-name">Five-SeveN | Sky Blue</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Case Hardened" weapon="five-seven">
-              <img src="/img/skins/five-seven/case-hardened.webp" draggable="false" alt="Five-SeveN | Case Hardened">
-              <div class="skin-desc-name">Five-SeveN | Case Hardened</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Heat Treated" weapon="five-seven">
-              <img src="/img/skins/five-seven/heat-treated.webp" draggable="false" alt="Five-SeveN | Heat Treated">
-              <div class="skin-desc-name">Five-SeveN | Heat Treated</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Withered Vine" weapon="five-seven">
-              <img src="/img/skins/five-seven/withered-vine.webp" draggable="false" alt="Five-SeveN | Withered Vine">
-              <div class="skin-desc-name">Five-SeveN | Withered Vine</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Desert Seal" weapon="five-seven">
-              <img src="/img/skins/five-seven/desert-seal.webp" draggable="false" alt="Five-SeveN | Desert Seal">
-              <div class="skin-desc-name">Five-SeveN | Desert Seal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hybrid" weapon="five-seven">
-              <img src="/img/skins/five-seven/hybrid.webp" draggable="false" alt="Five-SeveN | Hybrid">
-              <div class="skin-desc-name">Five-SeveN | Hybrid</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fairy Tale" weapon="five-seven">
-              <img src="/img/skins/five-seven/fairy-tale.webp" draggable="false" alt="Five-SeveN | Fairy Tale">
-              <div class="skin-desc-name">Five-SeveN | Fairy Tale</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Violent Daimyo" weapon="five-seven">
-              <img src="/img/skins/five-seven/violent-daimyo.webp" draggable="false" alt="Five-SeveN | Violent Daimyo">
-              <div class="skin-desc-name">Five-SeveN | Violent Daimyo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dark Polymer" weapon="five-seven">
-              <img src="/img/skins/five-seven/dark-polymer.webp" draggable="false" alt="Five-SeveN | Dark Polymer">
-              <div class="skin-desc-name">Five-SeveN | Dark Polymer</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Flame Test" weapon="five-seven">
-              <img src="/img/skins/five-seven/flame-test.webp" draggable="false" alt="Five-SeveN | Flame Test">
-              <div class="skin-desc-name">Five-SeveN | Flame Test</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fraise Crane" weapon="five-seven">
-              <img src="/img/skins/five-seven/fraise-crane.webp" draggable="false" alt="Five-SeveN | Fraise Crane">
-              <div class="skin-desc-name">Five-SeveN | Fraise Crane</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="five-seven-crimson-blossom" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Crimson Blossom">
+                <div class="kc-art"><img alt="Five-SeveN | Crimson Blossom" src="/img/skins/five-seven/crimson-blossom.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Blossom" title="Five-SeveN | Crimson Blossom" href="/ru/topic/skin/five-seven-crimson-blossom"><strong>Багровое цветение</strong></a>
+                <span class="kc-price"><small>от</small> $57,79</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Багровое цветение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-candy-apple" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Candy Apple">
+                <div class="kc-art"><img alt="Five-SeveN | Candy Apple" src="/img/skins/five-seven/candy-apple.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Candy Apple" title="Five-SeveN | Candy Apple" href="/ru/topic/skin/five-seven-candy-apple"><strong>Карамельное яблоко</strong></a>
+                <span class="kc-price"><small>от</small> $42,52</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Карамельное яблоко"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-berries-and-cherries" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Berries And Cherries">
+                <div class="kc-art"><img alt="Five-SeveN | Berries And Cherries" src="/img/skins/five-seven/berries.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Berries And Cherries" title="Five-SeveN | Berries And Cherries" href="/ru/topic/skin/five-seven-berries-and-cherries"><strong>Мигалка</strong></a>
+                <span class="kc-price"><small>от</small> $101,14</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мигалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-boost-protocol" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Boost Protocol">
+                <div class="kc-art"><img alt="Five-SeveN | Boost Protocol" src="/img/skins/five-seven/boost-protocol.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boost Protocol" title="Five-SeveN | Boost Protocol" href="/ru/topic/skin/five-seven-boost-protocol"><strong>Протокол «Подъём»</strong></a>
+                <span class="kc-price"><small>от</small> $2,48</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Протокол «Подъём»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-urban-hazard" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Urban Hazard">
+                <div class="kc-art"><img alt="Five-SeveN | Urban Hazard" src="/img/skins/five-seven/urban-hazard.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Urban Hazard" title="Five-SeveN | Urban Hazard" href="/ru/topic/skin/five-seven-urban-hazard"><strong>Городская опасность</strong></a>
+                <span class="kc-price"><small>от</small> $2,66</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городская опасность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-nitro" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Nitro">
+                <div class="kc-art"><img alt="Five-SeveN | Nitro" src="/img/skins/five-seven/nitro.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nitro" title="Five-SeveN | Nitro" href="/ru/topic/skin/five-seven-nitro"><strong>Нитро</strong></a>
+                <span class="kc-price"><small>от</small> $21,08</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нитро"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-angry-mob" data-rarity="red" style="--grade:#eb4b4b" weapon="five-seven" skin-id="Angry Mob">
+                <div class="kc-art"><img alt="Five-SeveN | Angry Mob" src="/img/skins/five-seven/angry-mob.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Angry Mob" title="Five-SeveN | Angry Mob" href="/ru/topic/skin/five-seven-angry-mob"><strong>Разъярённая толпа</strong></a>
+                <span class="kc-price"><small>от</small> $43,49</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Разъярённая толпа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-orange-peel" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Orange Peel">
+                <div class="kc-art"><img alt="Five-SeveN | Orange Peel" src="/img/skins/five-seven/orange-peel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orange Peel" title="Five-SeveN | Orange Peel" href="/ru/topic/skin/five-seven-orange-peel"><strong>Апельсиновая корка</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Апельсиновая корка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-contractor" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Contractor">
+                <div class="kc-art"><img alt="Five-SeveN | Contractor" src="/img/skins/five-seven/contractor.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Contractor" title="Five-SeveN | Contractor" href="/ru/topic/skin/five-seven-contractor"><strong>Наемник</strong></a>
+                <span class="kc-price"><small>от</small> $1,65</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Наемник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-buddy" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Buddy">
+                <div class="kc-art"><img alt="Five-SeveN | Buddy" src="/img/skins/five-seven/buddy.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Buddy" title="Five-SeveN | Buddy" href="/ru/topic/skin/five-seven-buddy"><strong>Приятель</strong></a>
+                <span class="kc-price"><small>от</small> $0,43</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Приятель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-monkey-business" data-rarity="pink" style="--grade:#d32ce6" weapon="five-seven" skin-id="Monkey Business">
+                <div class="kc-art"><img alt="Five-SeveN | Monkey Business" src="/img/skins/five-seven/monkey-business.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Monkey Business" title="Five-SeveN | Monkey Business" href="/ru/topic/skin/five-seven-monkey-business"><strong>Обезьянье дело</strong></a>
+                <span class="kc-price"><small>от</small> $10,05</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Обезьянье дело"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-hot-shot" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Hot Shot">
+                <div class="kc-art"><img alt="Five-SeveN | Hot Shot" src="/img/skins/five-seven/hot-shot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hot Shot" title="Five-SeveN | Hot Shot" href="/ru/topic/skin/five-seven-hot-shot"><strong>Лихач</strong></a>
+                <span class="kc-price"><small>от</small> $1,50</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лихач"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-neon-kimono" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Neon Kimono">
+                <div class="kc-art"><img alt="Five-SeveN | Neon Kimono" src="/img/skins/five-seven/neon-kimono.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Neon Kimono" title="Five-SeveN | Neon Kimono" href="/ru/topic/skin/five-seven-neon-kimono"><strong>Неоновое кимоно</strong></a>
+                <span class="kc-price"><small>от</small> $278,66</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неоновое кимоно"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-jungle" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Jungle">
+                <div class="kc-art"><img alt="Five-SeveN | Jungle" src="/img/skins/five-seven/jungle.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jungle" title="Five-SeveN | Jungle" href="/ru/topic/skin/five-seven-jungle"><strong>Джунгли</strong></a>
+                <span class="kc-price"><small>от</small> $1,44</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Джунгли"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-scrawl" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Scrawl">
+                <div class="kc-art"><img alt="Five-SeveN | Scrawl" src="/img/skins/five-seven/scrawl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Scrawl" title="Five-SeveN | Scrawl" href="/ru/topic/skin/five-seven-scrawl"><strong>Каракули</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Каракули"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-coolant" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Coolant">
+                <div class="kc-art"><img alt="Five-SeveN | Coolant" src="/img/skins/five-seven/coolant.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Coolant" title="Five-SeveN | Coolant" href="/ru/topic/skin/five-seven-coolant"><strong>Хладагент</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хладагент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-fowl-play" data-rarity="pink" style="--grade:#d32ce6" weapon="five-seven" skin-id="Fowl Play">
+                <div class="kc-art"><img alt="Five-SeveN | Fowl Play" src="/img/skins/five-seven/fowl-play.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fowl Play" title="Five-SeveN | Fowl Play" href="/ru/topic/skin/five-seven-fowl-play"><strong>Птичьи игры</strong></a>
+                <span class="kc-price"><small>от</small> $16,05</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Птичьи игры"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-nightshade" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Nightshade">
+                <div class="kc-art"><img alt="Five-SeveN | Nightshade" src="/img/skins/five-seven/nightshade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nightshade" title="Five-SeveN | Nightshade" href="/ru/topic/skin/five-seven-nightshade"><strong>Паслен</strong></a>
+                <span class="kc-price"><small>от</small> $1,50</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Паслен"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-fall-hazard" data-rarity="red" style="--grade:#eb4b4b" weapon="five-seven" skin-id="Fall Hazard">
+                <div class="kc-art"><img alt="Five-SeveN | Fall Hazard" src="/img/skins/five-seven/fall-hazard.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fall Hazard" title="Five-SeveN | Fall Hazard" href="/ru/topic/skin/five-seven-fall-hazard"><strong>Береги голову</strong></a>
+                <span class="kc-price"><small>от</small> $161,83</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Береги голову"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-forest-night" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Forest Night">
+                <div class="kc-art"><img alt="Five-SeveN | Forest Night" src="/img/skins/five-seven/forest-night.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Forest Night" title="Five-SeveN | Forest Night" href="/ru/topic/skin/five-seven-forest-night"><strong>Лесная ночь</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лесная ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-midnight-paintover" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Midnight Paintover">
+                <div class="kc-art"><img alt="Five-SeveN | Midnight Paintover" src="/img/skins/five-seven/midnight-paintover.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Midnight Paintover" title="Five-SeveN | Midnight Paintover" href="/ru/topic/skin/five-seven-midnight-paintover"><strong>Полуночное перекрытие</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полуночное перекрытие"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-sky-blue" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Sky Blue">
+                <div class="kc-art"><img alt="Five-SeveN | Sky Blue" src="/img/skins/five-seven/sky-blue.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sky Blue" title="Five-SeveN | Sky Blue" href="/ru/topic/skin/five-seven-sky-blue"><strong>Небесная голубизна</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Небесная голубизна"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-case-hardened" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="Five-SeveN | Case Hardened" src="/img/skins/five-seven/case-hardened.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Case Hardened" title="Five-SeveN | Case Hardened" href="/ru/topic/skin/five-seven-case-hardened"><strong>Поверхностная закалка</strong></a>
+                <span class="kc-price"><small>от</small> $8,95</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поверхностная закалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-heat-treated" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Heat Treated">
+                <div class="kc-art"><img alt="Five-SeveN | Heat Treated" src="/img/skins/five-seven/heat-treated.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Heat Treated" title="Five-SeveN | Heat Treated" href="/ru/topic/skin/five-seven-heat-treated"><strong>Термическая обработка</strong></a>
+                <span class="kc-price"><small>от</small> $2,07</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Термическая обработка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-triumvirate" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Triumvirate">
+                <div class="kc-art"><img alt="Five-SeveN | Triumvirate" src="/img/skins/five-seven/triumvirate.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Triumvirate" title="Five-SeveN | Triumvirate" href="/ru/topic/skin/five-seven-triumvirate"><strong>Триумвират</strong></a>
+                <span class="kc-price"><small>от</small> $1,21</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Триумвират"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-dark-polymer" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Dark Polymer">
+                <div class="kc-art"><img alt="Five-SeveN | Dark Polymer" src="/img/skins/five-seven/dark-polymer.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dark Polymer" title="Five-SeveN | Dark Polymer" href="/ru/topic/skin/five-seven-dark-polymer"><strong>Тёмный полимер</strong></a>
+                <span class="kc-price"><small>от</small> $0,05</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тёмный полимер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-flame-test" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Flame Test">
+                <div class="kc-art"><img alt="Five-SeveN | Flame Test" src="/img/skins/five-seven/flame-test.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Flame Test" title="Five-SeveN | Flame Test" href="/ru/topic/skin/five-seven-flame-test"><strong>Испытание огнём</strong></a>
+                <span class="kc-price"><small>от</small> $0,13</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Испытание огнём"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-hybrid" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Hybrid">
+                <div class="kc-art"><img alt="Five-SeveN | Hybrid" src="/img/skins/five-seven/hybrid.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hybrid" title="Five-SeveN | Hybrid" href="/ru/topic/skin/five-seven-hybrid"><strong>Гибрид</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гибрид"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-violent-daimyo" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Violent Daimyo">
+                <div class="kc-art"><img alt="Five-SeveN | Violent Daimyo" src="/img/skins/five-seven/violent-daimyo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Violent Daimyo" title="Five-SeveN | Violent Daimyo" href="/ru/topic/skin/five-seven-violent-daimyo"><strong>Неистовый даймё</strong></a>
+                <span class="kc-price"><small>от</small> $0,33</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неистовый даймё"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-desert-seal" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Desert Seal">
+                <div class="kc-art"><img alt="Five-SeveN | Desert Seal" src="/img/skins/five-seven/desert-seal.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Desert Seal" title="Five-SeveN | Desert Seal" href="/ru/topic/skin/five-seven-desert-seal"><strong>Печать пустыни</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Печать пустыни"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-withered-vine" data-rarity="lblue" style="--grade:#5e98d9" weapon="five-seven" skin-id="Withered Vine">
+                <div class="kc-art"><img alt="Five-SeveN | Withered Vine" src="/img/skins/five-seven/withered-vine.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Withered Vine" title="Five-SeveN | Withered Vine" href="/ru/topic/skin/five-seven-withered-vine"><strong>Увядшая лоза</strong></a>
+                <span class="kc-price"><small>от</small> $0,60</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Увядшая лоза"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-fairy-tale" data-rarity="pink" style="--grade:#d32ce6" weapon="five-seven" skin-id="Fairy Tale">
+                <div class="kc-art"><img alt="Five-SeveN | Fairy Tale" src="/img/skins/five-seven/fairy-tale.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fairy Tale" title="Five-SeveN | Fairy Tale" href="/ru/topic/skin/five-seven-fairy-tale"><strong>Сказка</strong></a>
+                <span class="kc-price"><small>от</small> $20,01</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сказка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-fraise-crane" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Fraise Crane">
+                <div class="kc-art"><img alt="Five-SeveN | Fraise Crane" src="/img/skins/five-seven/fraise-crane.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fraise Crane" title="Five-SeveN | Fraise Crane" href="/ru/topic/skin/five-seven-fraise-crane"><strong>Клубничный журавль</strong></a>
+                <span class="kc-price"><small>от</small> $0,13</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Клубничный журавль"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-hyper-beast" data-rarity="red" style="--grade:#eb4b4b" weapon="five-seven" skin-id="Hyper Beast">
+                <div class="kc-art"><img alt="Five-SeveN | Hyper Beast" src="/img/skins/five-seven/hyper-beast.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hyper Beast" title="Five-SeveN | Hyper Beast" href="/ru/topic/skin/five-seven-hyper-beast"><strong>Скоростной зверь</strong></a>
+                <span class="kc-price"><small>от</small> $211,92</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Скоростной зверь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-autumn-thicket" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Autumn Thicket">
+                <div class="kc-art"><img alt="Five-SeveN | Autumn Thicket" src="/img/skins/five-seven/autumn-thicket.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Autumn Thicket" title="Five-SeveN | Autumn Thicket" href="/ru/topic/skin/five-seven-autumn-thicket"><strong>Осенняя чаща</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Осенняя чаща"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-copper-galaxy" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Copper Galaxy">
+                <div class="kc-art"><img alt="Five-SeveN | Copper Galaxy" src="/img/skins/five-seven/copper-galaxy.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Copper Galaxy" title="Five-SeveN | Copper Galaxy" href="/ru/topic/skin/five-seven-copper-galaxy"><strong>Медная галактика</strong></a>
+                <span class="kc-price"><small>от</small> $8,79</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Медная галактика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-retrobution" data-rarity="purple" style="--grade:#8847ff" weapon="five-seven" skin-id="Retrobution">
+                <div class="kc-art"><img alt="Five-SeveN | Retrobution" src="/img/skins/five-seven/retrobution.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Retrobution" title="Five-SeveN | Retrobution" href="/ru/topic/skin/five-seven-retrobution"><strong>Дань прошлому</strong></a>
+                <span class="kc-price"><small>от</small> $0,85</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дань прошлому"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-kami" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Kami">
+                <div class="kc-art"><img alt="Five-SeveN | Kami" src="/img/skins/five-seven/kami.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Kami" title="Five-SeveN | Kami" href="/ru/topic/skin/five-seven-kami"><strong>Ками</strong></a>
+                <span class="kc-price"><small>от</small> $2,20</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ками"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-capillary" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Capillary">
+                <div class="kc-art"><img alt="Five-SeveN | Capillary" src="/img/skins/five-seven/capillary.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Capillary" title="Five-SeveN | Capillary" href="/ru/topic/skin/five-seven-capillary"><strong>Капилляры</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Капилляры"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-silver-quartz" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Silver Quartz">
+                <div class="kc-art"><img alt="Five-SeveN | Silver Quartz" src="/img/skins/five-seven/silver-quartz.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Silver Quartz" title="Five-SeveN | Silver Quartz" href="/ru/topic/skin/five-seven-silver-quartz"><strong>Серебряный кварц</strong></a>
+                <span class="kc-price"><small>от</small> $0,08</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Серебряный кварц"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-anodized-gunmetal" data-rarity="white" style="--grade:#b0c3d9" weapon="five-seven" skin-id="Anodized Gunmetal">
+                <div class="kc-art"><img alt="Five-SeveN | Anodized Gunmetal" src="/img/skins/five-seven/anodized-gunmetal.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Anodized Gunmetal" title="Five-SeveN | Anodized Gunmetal" href="/ru/topic/skin/five-seven-anodized-gunmetal"><strong>Анодированный металл</strong></a>
+                <span class="kc-price"><small>от</small> $11,13</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Анодированный металл"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-scumbria" data-rarity="blue" style="--grade:#4b69ff" weapon="five-seven" skin-id="Scumbria">
+                <div class="kc-art"><img alt="Five-SeveN | Scumbria" src="/img/skins/five-seven/scumbria.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scumbria" title="Five-SeveN | Scumbria" href="/ru/topic/skin/five-seven-scumbria"><strong>Скумбрия</strong></a>
+                <span class="kc-price"><small>от</small> $0,21</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Скумбрия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"five-seven-crimson-blossom":{"id":"Crimson Blossom","name":"Багровое цветение","source":"The St. Marc Collection","grade":"blue","image":"/img/skins/five-seven/crimson-blossom.webp","market":"Five-SeveN | Crimson Blossom","group":"The St. Marc Collection","colors":["red"],"tone":{"signature":"5b8f532c1510d440","h":345,"c":52,"l":53},"images":{"fn":"/img/skins/five-seven/crimson-blossom-factory-new.webp","mw":"/img/skins/five-seven/crimson-blossom-factory-new.webp","ft":"/img/skins/five-seven/crimson-blossom-field-tested.webp","ww":"/img/skins/five-seven/crimson-blossom-field-tested.webp","bs":"/img/skins/five-seven/crimson-blossom-battle-scarred.webp"},"offers":{"normal":{"fn":7857,"mw":5995,"ft":5779,"ww":6900,"bs":6000}}},"five-seven-candy-apple":{"id":"Candy Apple","name":"Карамельное яблоко","source":"The Assault Collection","grade":"lblue","image":"/img/skins/five-seven/candy-apple.webp","market":"Five-SeveN | Candy Apple","group":"The Assault Collection","colors":["black","red"],"tone":{"signature":"edbec1ba16e5dd4b","h":0,"c":107,"l":85},"images":{"fn":"/img/skins/five-seven/candy-apple-factory-new.webp","mw":"/img/skins/five-seven/candy-apple-factory-new.webp","ft":"/img/skins/five-seven/candy-apple-field-tested.webp"},"offers":{"normal":{"fn":5976,"mw":4252,"ft":6518}}},"five-seven-berries-and-cherries":{"id":"Berries And Cherries","name":"Мигалка","source":"The Control Collection","grade":"purple","image":"/img/skins/five-seven/berries.webp","market":"Five-SeveN | Berries And Cherries","group":"The Control Collection","colors":["blue","red"],"tone":{"signature":"d79566e807b7f9e0","h":0,"c":39,"l":56},"images":{"fn":"/img/skins/five-seven/berries-factory-new.webp","mw":"/img/skins/five-seven/berries-factory-new.webp"},"offers":{"normal":{"fn":10114,"mw":12274}}},"five-seven-boost-protocol":{"id":"Boost Protocol","name":"Протокол «Подъём»","source":"Operation Riptide Case","grade":"purple","image":"/img/skins/five-seven/boost-protocol.webp","market":"Five-SeveN | Boost Protocol","group":"Operation Riptide Case","colors":["red","white"],"tone":{"signature":"2cca0b449d9b2201","h":5,"c":34,"l":93},"images":{"fn":"/img/skins/five-seven/boost-protocol-factory-new.webp","mw":"/img/skins/five-seven/boost-protocol-factory-new.webp","ft":"/img/skins/five-seven/boost-protocol-field-tested.webp","ww":"/img/skins/five-seven/boost-protocol-field-tested.webp"},"offers":{"normal":{"fn":834,"mw":474,"ft":304,"ww":248},"stattrak":{"fn":1537,"mw":903,"ft":629,"ww":710}}},"five-seven-urban-hazard":{"id":"Urban Hazard","name":"Городская опасность","source":"Operation Vanguard Weapon Case","grade":"blue","image":"/img/skins/five-seven/urban-hazard.webp","market":"Five-SeveN | Urban Hazard","group":"Operation Vanguard Weapon Case","colors":["black","red"],"tone":{"signature":"6e0ff1dff1d0a23a","h":5,"c":91,"l":83},"images":{"fn":"/img/skins/five-seven/urban-hazard-factory-new.webp","mw":"/img/skins/five-seven/urban-hazard-factory-new.webp","ft":"/img/skins/five-seven/urban-hazard-field-tested.webp"},"offers":{"normal":{"fn":312,"mw":267,"ft":266},"stattrak":{"fn":556,"mw":383,"ft":269}}},"five-seven-nitro":{"id":"Nitro","name":"Нитро","source":"The Chop Shop Collection","grade":"blue","image":"/img/skins/five-seven/nitro.webp","market":"Five-SeveN | Nitro","group":"The Chop Shop Collection","colors":["black","orange"],"tone":{"signature":"c8ab9114e1065363","h":20,"c":108,"l":123},"images":{"fn":"/img/skins/five-seven/nitro-factory-new.webp","mw":"/img/skins/five-seven/nitro-factory-new.webp","ft":"/img/skins/five-seven/nitro-field-tested.webp","ww":"/img/skins/five-seven/nitro-field-tested.webp","bs":"/img/skins/five-seven/nitro-battle-scarred.webp"},"offers":{"normal":{"fn":3943,"mw":2472,"ft":2108,"ww":2350,"bs":2863}}},"five-seven-angry-mob":{"id":"Angry Mob","name":"Разъярённая толпа","source":"Prisma Case","grade":"red","image":"/img/skins/five-seven/angry-mob.webp","market":"Five-SeveN | Angry Mob","group":"Prisma Case","colors":["blue","orange"],"tone":{"signature":"0eece9707d67e888","h":25,"c":104,"l":111},"images":{"fn":"/img/skins/five-seven/angry-mob-factory-new.webp","mw":"/img/skins/five-seven/angry-mob-factory-new.webp","ft":"/img/skins/five-seven/angry-mob-field-tested.webp","ww":"/img/skins/five-seven/angry-mob-field-tested.webp","bs":"/img/skins/five-seven/angry-mob-battle-scarred.webp"},"offers":{"normal":{"fn":7944,"mw":5066,"ft":4475,"ww":4449,"bs":4349},"stattrak":{"fn":7142,"mw":4877,"ft":4515,"ww":4719,"bs":4408}}},"five-seven-orange-peel":{"id":"Orange Peel","name":"Апельсиновая корка","source":"The Dust 2 Collection","grade":"lblue","image":"/img/skins/five-seven/orange-peel.webp","market":"Five-SeveN | Orange Peel","group":"The Dust 2 Collection","colors":["orange"],"tone":{"signature":"35cc8227da34f112","h":25,"c":106,"l":101},"images":{"fn":"/img/skins/five-seven/orange-peel-factory-new.webp","mw":"/img/skins/five-seven/orange-peel-factory-new.webp","ft":"/img/skins/five-seven/orange-peel-field-tested.webp","ww":"/img/skins/five-seven/orange-peel-field-tested.webp","bs":"/img/skins/five-seven/orange-peel-battle-scarred.webp"},"offers":{"normal":{"fn":318,"mw":12,"ft":2,"ww":2,"bs":2},"souvenir":{"fn":798,"mw":254,"ft":92,"ww":244,"bs":161}}},"five-seven-contractor":{"id":"Contractor","name":"Наемник","source":"The Mirage Collection","grade":"white","image":"/img/skins/five-seven/contractor.webp","market":"Five-SeveN | Contractor","group":"The Mirage Collection","colors":["golden"],"tone":{"signature":"213626611990be3b","h":35,"c":51,"l":128},"images":{"fn":"/img/skins/five-seven/contractor-factory-new.webp","mw":"/img/skins/five-seven/contractor-factory-new.webp","ft":"/img/skins/five-seven/contractor-field-tested.webp","ww":"/img/skins/five-seven/contractor-field-tested.webp","bs":"/img/skins/five-seven/contractor-battle-scarred.webp"},"offers":{"normal":{"fn":2389,"mw":194,"ft":190,"ww":190,"bs":165},"souvenir":{"fn":1491,"mw":180,"ft":128,"ww":138,"bs":128}}},"five-seven-buddy":{"id":"Buddy","name":"Приятель","source":"CS20 Case","grade":"purple","image":"/img/skins/five-seven/buddy.webp","market":"Five-SeveN | Buddy","group":"CS20 Case","colors":["blue","brown","yellow"],"tone":{"signature":"296b8ce319a7e9b3","h":40,"c":40,"l":95},"images":{"fn":"/img/skins/five-seven/buddy-factory-new.webp","mw":"/img/skins/five-seven/buddy-factory-new.webp","ft":"/img/skins/five-seven/buddy-field-tested.webp","ww":"/img/skins/five-seven/buddy-field-tested.webp","bs":"/img/skins/five-seven/buddy-battle-scarred.webp"},"offers":{"normal":{"fn":392,"mw":97,"ft":43,"ww":59,"bs":50},"stattrak":{"fn":382,"mw":261,"ft":86,"ww":118,"bs":92}}},"five-seven-monkey-business":{"id":"Monkey Business","name":"Обезьянье дело","source":"Chroma 2 Case","grade":"pink","image":"/img/skins/five-seven/monkey-business.webp","market":"Five-SeveN | Monkey Business","group":"Chroma 2 Case","colors":["yellow"],"tone":{"signature":"9700592a3db21895","h":50,"c":127,"l":122},"images":{"mw":"/img/skins/five-seven/monkey-business-minimal-wear.webp","ft":"/img/skins/five-seven/monkey-business-field-tested.webp","ww":"/img/skins/five-seven/monkey-business-field-tested.webp","bs":"/img/skins/five-seven/monkey-business-battle-scarred.webp"},"offers":{"normal":{"mw":3417,"ft":1047,"ww":1050,"bs":1005},"stattrak":{"mw":4671,"ft":1136,"ww":967,"bs":905}}},"five-seven-hot-shot":{"id":"Hot Shot","name":"Лихач","source":"The Cache Collection","grade":"lblue","image":"/img/skins/five-seven/hot-shot.webp","market":"Five-SeveN | Hot Shot","group":"The Cache Collection","colors":["green"],"tone":{"signature":"fd1aafd8061db2d4","h":70,"c":76,"l":172},"images":{"fn":"/img/skins/five-seven/hot-shot-factory-new.webp","mw":"/img/skins/five-seven/hot-shot-factory-new.webp","ft":"/img/skins/five-seven/hot-shot-field-tested.webp","ww":"/img/skins/five-seven/hot-shot-field-tested.webp","bs":"/img/skins/five-seven/hot-shot-battle-scarred.webp"},"offers":{"normal":{"fn":4598,"mw":705,"ft":300,"ww":212,"bs":150},"souvenir":{"fn":3594,"mw":735,"ft":378,"ww":241,"bs":157}}},"five-seven-neon-kimono":{"id":"Neon Kimono","name":"Неоновое кимоно","source":"The Rising Sun Collection","grade":"purple","image":"/img/skins/five-seven/neon-kimono.webp","market":"Five-SeveN | Neon Kimono","group":"The Rising Sun Collection","colors":["green"],"tone":{"signature":"df7df87d64c593c3","h":65,"c":97,"l":166},"images":{"fn":"/img/skins/five-seven/neon-kimono-factory-new.webp","mw":"/img/skins/five-seven/neon-kimono-factory-new.webp","ft":"/img/skins/five-seven/neon-kimono-field-tested.webp","ww":"/img/skins/five-seven/neon-kimono.webp","bs":"/img/skins/five-seven/neon-kimono-battle-scarred.webp"},"offers":{"normal":{"fn":59999,"mw":53618,"ft":47793,"ww":null,"bs":27866}}},"five-seven-jungle":{"id":"Jungle","name":"Джунгли","source":"The Aztec Collection","grade":"white","image":"/img/skins/five-seven/jungle.webp","market":"Five-SeveN | Jungle","group":"The Aztec Collection","colors":["green"],"tone":{"signature":"2f9b55dddb1808f6","h":60,"c":67,"l":152},"images":{"fn":"/img/skins/five-seven/jungle-factory-new.webp","mw":"/img/skins/five-seven/jungle-factory-new.webp","ft":"/img/skins/five-seven/jungle-field-tested.webp","ww":"/img/skins/five-seven/jungle-field-tested.webp","bs":"/img/skins/five-seven/jungle-battle-scarred.webp"},"offers":{"normal":{"fn":4193,"mw":690,"ft":220,"ww":237,"bs":144}}},"five-seven-scrawl":{"id":"Scrawl","name":"Каракули","source":"Dreams & Nightmares Case","grade":"blue","image":"/img/skins/five-seven/scrawl.webp","market":"Five-SeveN | Scrawl","group":"Dreams & Nightmares Case","colors":["green"],"tone":{"signature":"1ddbccf8adc99af2","h":50,"c":40,"l":122},"images":{"fn":"/img/skins/five-seven/scrawl-factory-new.webp","mw":"/img/skins/five-seven/scrawl-factory-new.webp","ft":"/img/skins/five-seven/scrawl-field-tested.webp","ww":"/img/skins/five-seven/scrawl-field-tested.webp","bs":"/img/skins/five-seven/scrawl-battle-scarred.webp"},"offers":{"normal":{"fn":84,"mw":12,"ft":5,"ww":4,"bs":5},"stattrak":{"fn":95,"mw":17,"ft":5,"ww":5,"bs":5}}},"five-seven-coolant":{"id":"Coolant","name":"Хладагент","source":"The 2018 Nuke Collection","grade":"white","image":"/img/skins/five-seven/coolant.webp","market":"Five-SeveN | Coolant","group":"The 2018 Nuke Collection","colors":["cyan"],"tone":{"signature":"4f568de02ce81bda","h":55,"c":49,"l":136},"images":{"fn":"/img/skins/five-seven/coolant-factory-new.webp","mw":"/img/skins/five-seven/coolant-factory-new.webp","ft":"/img/skins/five-seven/coolant-field-tested.webp","ww":"/img/skins/five-seven/coolant-field-tested.webp","bs":"/img/skins/five-seven/coolant-battle-scarred.webp"},"offers":{"normal":{"fn":3,"mw":1,"ft":1,"ww":2,"bs":2},"souvenir":{"fn":40,"mw":23,"ft":4,"ww":13,"bs":9}}},"five-seven-fowl-play":{"id":"Fowl Play","name":"Птичьи игры","source":"Operation Breakout Weapon Case","grade":"pink","image":"/img/skins/five-seven/fowl-play.webp","market":"Five-SeveN | Fowl Play","group":"Operation Breakout Weapon Case","colors":["cyan"],"tone":{"signature":"6c8b324347c46779","h":180,"c":16,"l":74},"images":{"fn":"/img/skins/five-seven/fowl-play-factory-new.webp","mw":"/img/skins/five-seven/fowl-play-factory-new.webp","ft":"/img/skins/five-seven/fowl-play-field-tested.webp","ww":"/img/skins/five-seven/fowl-play-field-tested.webp","bs":"/img/skins/five-seven/fowl-play-battle-scarred.webp"},"offers":{"normal":{"fn":6811,"mw":1999,"ft":1735,"ww":1624,"bs":1605},"stattrak":{"fn":2571,"mw":1743,"ft":1421,"ww":1239,"bs":1170}}},"five-seven-nightshade":{"id":"Nightshade","name":"Паслен","source":"eSports 2013 Winter Case","grade":"blue","image":"/img/skins/five-seven/nightshade.webp","market":"Five-SeveN | Nightshade","group":"eSports 2013 Winter Case","colors":["cyan"],"tone":{"signature":"61893c43983449e8","h":195,"c":21,"l":93},"images":{"fn":"/img/skins/five-seven/nightshade-factory-new.webp","mw":"/img/skins/five-seven/nightshade-factory-new.webp","ft":"/img/skins/five-seven/nightshade-field-tested.webp","ww":"/img/skins/five-seven/nightshade-field-tested.webp","bs":"/img/skins/five-seven/nightshade-battle-scarred.webp"},"offers":{"normal":{"fn":1475,"mw":174,"ft":150,"ww":155,"bs":176},"stattrak":{"fn":429,"mw":289,"ft":197,"ww":349,"bs":295}}},"five-seven-fall-hazard":{"id":"Fall Hazard","name":"Береги голову","source":"The 2021 Vertigo Collection","grade":"red","image":"/img/skins/five-seven/fall-hazard.webp","market":"Five-SeveN | Fall Hazard","group":"The 2021 Vertigo Collection","colors":["blue","green"],"tone":{"signature":"81d241f68ff68c1c","h":190,"c":78,"l":110},"images":{"fn":"/img/skins/five-seven/fall-hazard-factory-new.webp","mw":"/img/skins/five-seven/fall-hazard-factory-new.webp","ft":"/img/skins/five-seven/fall-hazard-field-tested.webp","ww":"/img/skins/five-seven/fall-hazard.webp","bs":"/img/skins/five-seven/fall-hazard-battle-scarred.webp"},"offers":{"normal":{"fn":18519,"mw":16587,"ft":16183,"ww":null,"bs":30388},"souvenir":{"fn":13992,"mw":9189,"ft":7094,"ww":16435,"bs":7805}}},"five-seven-forest-night":{"id":"Forest Night","name":"Лесная ночь","source":"The Train Collection","grade":"white","image":"/img/skins/five-seven/forest-night.webp","market":"Five-SeveN | Forest Night","group":"The Train Collection","colors":["blue"],"tone":{"signature":"0f213d0daaf04d1f","h":195,"c":25,"l":111},"images":{"fn":"/img/skins/five-seven/forest-night-factory-new.webp","mw":"/img/skins/five-seven/forest-night-factory-new.webp","ft":"/img/skins/five-seven/forest-night-field-tested.webp","ww":"/img/skins/five-seven/forest-night-field-tested.webp","bs":"/img/skins/five-seven/forest-night-battle-scarred.webp"},"offers":{"normal":{"fn":142,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":540,"mw":120,"ft":45,"ww":67,"bs":50}}},"five-seven-midnight-paintover":{"id":"Midnight Paintover","name":"Полуночное перекрытие","source":"The Overpass 2024 Collection","grade":"lblue","image":"/img/skins/five-seven/midnight-paintover.webp","market":"Five-SeveN | Midnight Paintover","group":"The Overpass 2024 Collection","colors":["blue"],"tone":{"signature":"9c894f6b3b3ee193","h":195,"c":22,"l":64},"images":{"fn":"/img/skins/five-seven/midnight-paintover-factory-new.webp","mw":"/img/skins/five-seven/midnight-paintover-factory-new.webp","ft":"/img/skins/five-seven/midnight-paintover-field-tested.webp","ww":"/img/skins/five-seven/midnight-paintover-field-tested.webp","bs":"/img/skins/five-seven/midnight-paintover-battle-scarred.webp"},"offers":{"normal":{"fn":13,"mw":3,"ft":2,"ww":3,"bs":2}}},"five-seven-sky-blue":{"id":"Sky Blue","name":"Небесная голубизна","source":"The Ascent Collection","grade":"lblue","image":"/img/skins/five-seven/sky-blue.webp","market":"Five-SeveN | Sky Blue","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"32b6d99f80d0f266","h":205,"c":75,"l":81},"images":{"fn":"/img/skins/five-seven/sky-blue-factory-new.webp","mw":"/img/skins/five-seven/sky-blue-factory-new.webp","ft":"/img/skins/five-seven/sky-blue-field-tested.webp","ww":"/img/skins/five-seven/sky-blue-field-tested.webp","bs":"/img/skins/five-seven/sky-blue-battle-scarred.webp"},"offers":{"normal":{"fn":16,"mw":4,"ft":1,"ww":2,"bs":2}}},"five-seven-case-hardened":{"id":"Case Hardened","name":"Поверхностная закалка","source":"Case Hardened","grade":"purple","image":"/img/skins/five-seven/case-hardened.webp","market":"Five-SeveN | Case Hardened","group":"Case Hardened","colors":["blue"],"tone":{"signature":"ff309901adcc1814","h":210,"c":19,"l":74},"images":{"fn":"/img/skins/five-seven/case-hardened-factory-new.webp","mw":"/img/skins/five-seven/case-hardened-factory-new.webp","ft":"/img/skins/five-seven/case-hardened-field-tested.webp","ww":"/img/skins/five-seven/case-hardened-field-tested.webp","bs":"/img/skins/five-seven/case-hardened-battle-scarred.webp"},"offers":{"normal":{"fn":5524,"mw":1219,"ft":994,"ww":908,"bs":895},"stattrak":{"fn":7830,"mw":3226,"ft":1976,"ww":1640,"bs":1694}}},"five-seven-heat-treated":{"id":"Heat Treated","name":"Термическая обработка","source":"The Sport & Field Collection","grade":"purple","image":"/img/skins/five-seven/heat-treated.webp","market":"Five-SeveN | Heat Treated","group":"The Sport & Field Collection","colors":["blue"],"tone":{"signature":"5b969acd42b37f02","h":210,"c":16,"l":68},"images":{"fn":"/img/skins/five-seven/heat-treated-factory-new.webp","mw":"/img/skins/five-seven/heat-treated-factory-new.webp","ft":"/img/skins/five-seven/heat-treated-field-tested.webp","ww":"/img/skins/five-seven/heat-treated-field-tested.webp","bs":"/img/skins/five-seven/heat-treated-battle-scarred.webp"},"offers":{"normal":{"fn":3274,"mw":284,"ft":209,"ww":213,"bs":207}}},"five-seven-triumvirate":{"id":"Triumvirate","name":"Триумвират","source":"Operation Wildfire Case","grade":"purple","image":"/img/skins/five-seven/triumvirate.webp","market":"Five-SeveN | Triumvirate","group":"Operation Wildfire Case","colors":["blue"],"tone":{"signature":"4cc3818ca054bcff","h":35,"c":55,"l":113},"images":{"fn":"/img/skins/five-seven/triumvirate-factory-new.webp","mw":"/img/skins/five-seven/triumvirate-factory-new.webp","ft":"/img/skins/five-seven/triumvirate-field-tested.webp","ww":"/img/skins/five-seven/triumvirate-field-tested.webp","bs":"/img/skins/five-seven/triumvirate-battle-scarred.webp"},"offers":{"normal":{"fn":1505,"mw":225,"ft":121,"ww":145,"bs":127},"stattrak":{"fn":780,"mw":422,"ft":241,"ww":319,"bs":260}}},"five-seven-dark-polymer":{"id":"Dark Polymer","name":"Тёмный полимер","source":"Sealed Dead Hand Terminal","grade":"blue","image":"/img/skins/five-seven/dark-polymer.webp","market":"Five-SeveN | Dark Polymer","group":"Sealed Dead Hand Terminal","colors":["purple","pink"],"tone":{"signature":"17f0fe6fd56ddc2f","h":240,"c":29,"l":112},"images":{"fn":"/img/skins/five-seven/dark-polymer-factory-new.webp","mw":"/img/skins/five-seven/dark-polymer-factory-new.webp","ft":"/img/skins/five-seven/dark-polymer-field-tested.webp","ww":"/img/skins/five-seven/dark-polymer-field-tested.webp","bs":"/img/skins/five-seven/dark-polymer-battle-scarred.webp"},"offers":{"normal":{"fn":115,"mw":24,"ft":8,"ww":7,"bs":5},"stattrak":{"fn":218,"mw":70,"ft":23,"ww":18,"bs":13}}},"five-seven-flame-test":{"id":"Flame Test","name":"Испытание огнём","source":"Clutch Case","grade":"blue","image":"/img/skins/five-seven/flame-test.webp","market":"Five-SeveN | Flame Test","group":"Clutch Case","colors":["purple"],"tone":{"signature":"278a1c6a5b609158","h":225,"c":6,"l":56},"images":{"fn":"/img/skins/five-seven/flame-test-factory-new.webp","mw":"/img/skins/five-seven/flame-test-factory-new.webp","ft":"/img/skins/five-seven/flame-test-field-tested.webp","ww":"/img/skins/five-seven/flame-test-field-tested.webp","bs":"/img/skins/five-seven/flame-test-battle-scarred.webp"},"offers":{"normal":{"fn":53,"mw":19,"ft":15,"ww":16,"bs":13},"stattrak":{"fn":90,"mw":47,"ft":16,"ww":19,"bs":15}}},"five-seven-hybrid":{"id":"Hybrid","name":"Гибрид","source":"Kilowatt Case","grade":"purple","image":"/img/skins/five-seven/hybrid.webp","market":"Five-SeveN | Hybrid","group":"Kilowatt Case","colors":["purple"],"tone":{"signature":"7f728994faeeeab5","h":275,"c":28,"l":69},"images":{"fn":"/img/skins/five-seven/hybrid-factory-new.webp","mw":"/img/skins/five-seven/hybrid-factory-new.webp","ft":"/img/skins/five-seven/hybrid-field-tested.webp","ww":"/img/skins/five-seven/hybrid-field-tested.webp","bs":"/img/skins/five-seven/hybrid-battle-scarred.webp"},"offers":{"normal":{"fn":350,"mw":78,"ft":34,"ww":29,"bs":29},"stattrak":{"fn":430,"mw":127,"ft":68,"ww":60,"bs":58}}},"five-seven-violent-daimyo":{"id":"Violent Daimyo","name":"Неистовый даймё","source":"Gamma Case","grade":"blue","image":"/img/skins/five-seven/violent-daimyo.webp","market":"Five-SeveN | Violent Daimyo","group":"Gamma Case","colors":["purple"],"tone":{"signature":"825de09ce5c00919","h":305,"c":46,"l":66},"images":{"fn":"/img/skins/five-seven/violent-daimyo-factory-new.webp","mw":"/img/skins/five-seven/violent-daimyo-factory-new.webp","ft":"/img/skins/five-seven/violent-daimyo-field-tested.webp","ww":"/img/skins/five-seven/violent-daimyo-field-tested.webp","bs":"/img/skins/five-seven/violent-daimyo-battle-scarred.webp"},"offers":{"normal":{"fn":170,"mw":55,"ft":42,"ww":44,"bs":33},"stattrak":{"fn":299,"mw":147,"ft":56,"ww":82,"bs":49}}},"five-seven-desert-seal":{"id":"Desert Seal","name":"Печать пустыни","source":"The Arabesque Collection","grade":"lblue","image":"/img/skins/five-seven/desert-seal.webp","market":"Five-SeveN | Desert Seal","group":"The Arabesque Collection","colors":["purple"],"tone":{"signature":"8596a8ca9899eea6","h":40,"c":5,"l":94},"images":{"fn":"/img/skins/five-seven/desert-seal.webp","mw":"/img/skins/five-seven/desert-seal.webp","ft":"/img/skins/five-seven/desert-seal.webp","ww":"/img/skins/five-seven/desert-seal.webp","bs":"/img/skins/five-seven/desert-seal.webp"},"offers":{"normal":{"fn":174,"mw":21,"ft":2,"ww":5,"bs":1}}},"five-seven-withered-vine":{"id":"Withered Vine","name":"Увядшая лоза","source":"The 2021 Dust 2 Collection","grade":"lblue","image":"/img/skins/five-seven/withered-vine.webp","market":"Five-SeveN | Withered Vine","group":"The 2021 Dust 2 Collection","colors":["purple"],"tone":{"signature":"f31a70997c052836","h":40,"c":26,"l":92},"images":{"fn":"/img/skins/five-seven/withered-vine-factory-new.webp","mw":"/img/skins/five-seven/withered-vine-factory-new.webp","ft":"/img/skins/five-seven/withered-vine-field-tested.webp","ww":"/img/skins/five-seven/withered-vine-field-tested.webp","bs":"/img/skins/five-seven/withered-vine-battle-scarred.webp"},"offers":{"normal":{"fn":252,"mw":89,"ft":61,"ww":60,"bs":70},"souvenir":{"fn":102,"mw":79,"ft":51,"ww":46,"bs":49}}},"five-seven-fairy-tale":{"id":"Fairy Tale","name":"Сказка","source":"Operation Broken Fang Case","grade":"pink","image":"/img/skins/five-seven/fairy-tale.webp","market":"Five-SeveN | Fairy Tale","group":"Operation Broken Fang Case","colors":["pink","purple","white"],"tone":{"signature":"b7c5c18246926639","h":315,"c":62,"l":130},"images":{"fn":"/img/skins/five-seven/fairy-tale-factory-new.webp","mw":"/img/skins/five-seven/fairy-tale-factory-new.webp","ft":"/img/skins/five-seven/fairy-tale-field-tested.webp","ww":"/img/skins/five-seven/fairy-tale-field-tested.webp","bs":"/img/skins/five-seven/fairy-tale-battle-scarred.webp"},"offers":{"normal":{"fn":40885,"mw":5183,"ft":2370,"ww":2001,"bs":2039},"stattrak":{"fn":17095,"mw":6248,"ft":3233,"ww":2502,"bs":2268}}},"five-seven-fraise-crane":{"id":"Fraise Crane","name":"Клубничный журавль","source":"The Harlequin Collection","grade":"blue","image":"/img/skins/five-seven/fraise-crane.webp","market":"Five-SeveN | Fraise Crane","group":"The Harlequin Collection","colors":["pink"],"tone":{"signature":"1b692db74ebc3ea2","h":340,"c":64,"l":120},"images":{"fn":"/img/skins/five-seven/fraise-crane-factory-new.webp","mw":"/img/skins/five-seven/fraise-crane-factory-new.webp","ft":"/img/skins/five-seven/fraise-crane-field-tested.webp","ww":"/img/skins/five-seven/fraise-crane-field-tested.webp","bs":"/img/skins/five-seven/fraise-crane-battle-scarred.webp"},"offers":{"normal":{"fn":238,"mw":107,"ft":14,"ww":13,"bs":13}}},"five-seven-hyper-beast":{"id":"Hyper Beast","name":"Скоростной зверь","source":"Operation Hydra Case","grade":"red","image":"/img/skins/five-seven/hyper-beast.webp","market":"Five-SeveN | Hyper Beast","group":"Operation Hydra Case","colors":["green","pink"],"tone":{"signature":"e193f68264e16a4a","h":340,"c":78,"l":100},"images":{"fn":"/img/skins/five-seven/hyper-beast-factory-new.webp","mw":"/img/skins/five-seven/hyper-beast-factory-new.webp","ft":"/img/skins/five-seven/hyper-beast-field-tested.webp","ww":"/img/skins/five-seven/hyper-beast-field-tested.webp","bs":"/img/skins/five-seven/hyper-beast-battle-scarred.webp"},"offers":{"normal":{"fn":38744,"mw":33846,"ft":25621,"ww":21192,"bs":22323},"stattrak":{"fn":71921,"mw":22340,"ft":17611,"ww":12799,"bs":10732}}},"five-seven-autumn-thicket":{"id":"Autumn Thicket","name":"Осенняя чаща","source":"The Radiant Collection","grade":"white","image":"/img/skins/five-seven/autumn-thicket.webp","market":"Five-SeveN | Autumn Thicket","group":"The Radiant Collection","colors":["brown"],"tone":{"signature":"16aad0099ffcb108","h":25,"c":50,"l":89},"images":{"fn":"/img/skins/five-seven/autumn-thicket-factory-new.webp","mw":"/img/skins/five-seven/autumn-thicket-factory-new.webp","ft":"/img/skins/five-seven/autumn-thicket-field-tested.webp","ww":"/img/skins/five-seven/autumn-thicket-field-tested.webp","bs":"/img/skins/five-seven/autumn-thicket-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"five-seven-copper-galaxy":{"id":"Copper Galaxy","name":"Медная галактика","source":"CS:GO Weapon Case 3","grade":"purple","image":"/img/skins/five-seven/copper-galaxy.webp","market":"Five-SeveN | Copper Galaxy","group":"CS:GO Weapon Case 3","colors":["brown"],"tone":{"signature":"ff771af895564162","h":25,"c":27,"l":58},"images":{"fn":"/img/skins/five-seven/copper-galaxy-factory-new.webp","mw":"/img/skins/five-seven/copper-galaxy-factory-new.webp","ft":"/img/skins/five-seven/copper-galaxy-field-tested.webp"},"offers":{"normal":{"fn":1629,"mw":879,"ft":892},"stattrak":{"fn":2059,"mw":1627,"ft":1642}}},"five-seven-retrobution":{"id":"Retrobution","name":"Дань прошлому","source":"Revolver Case","grade":"purple","image":"/img/skins/five-seven/retrobution.webp","market":"Five-SeveN | Retrobution","group":"Revolver Case","colors":["white"],"tone":{"signature":"27956651f16c07f1","h":10,"c":72,"l":152},"images":{"fn":"/img/skins/five-seven/retrobution-factory-new.webp","mw":"/img/skins/five-seven/retrobution-factory-new.webp","ft":"/img/skins/five-seven/retrobution-field-tested.webp","ww":"/img/skins/five-seven/retrobution-field-tested.webp","bs":"/img/skins/five-seven/retrobution-battle-scarred.webp"},"offers":{"normal":{"fn":1675,"mw":270,"ft":103,"ww":87,"bs":85},"stattrak":{"fn":1019,"mw":486,"ft":231,"ww":136,"bs":130}}},"five-seven-kami":{"id":"Kami","name":"Ками","source":"Winter Offensive Weapon Case","grade":"blue","image":"/img/skins/five-seven/kami.webp","market":"Five-SeveN | Kami","group":"Winter Offensive Weapon Case","colors":["white"],"tone":{"signature":"28dd51ada165aa97","h":50,"c":25,"l":119},"images":{"fn":"/img/skins/five-seven/kami-factory-new.webp","mw":"/img/skins/five-seven/kami-factory-new.webp","ft":"/img/skins/five-seven/kami-field-tested.webp"},"offers":{"normal":{"fn":634,"mw":242,"ft":220},"stattrak":{"fn":480,"mw":291,"ft":222}}},"five-seven-capillary":{"id":"Capillary","name":"Капилляры","source":"Spectrum Case","grade":"blue","image":"/img/skins/five-seven/capillary.webp","market":"Five-SeveN | Capillary","group":"Spectrum Case","colors":["gray"],"tone":{"signature":"ee51445d79f1d63c","h":5,"c":25,"l":84},"images":{"fn":"/img/skins/five-seven/capillary-factory-new.webp","mw":"/img/skins/five-seven/capillary-factory-new.webp","ft":"/img/skins/five-seven/capillary-field-tested.webp","ww":"/img/skins/five-seven/capillary-field-tested.webp","bs":"/img/skins/five-seven/capillary-battle-scarred.webp"},"offers":{"normal":{"fn":185,"mw":41,"ft":31,"ww":33,"bs":29},"stattrak":{"fn":143,"mw":69,"ft":32,"ww":40,"bs":30}}},"five-seven-silver-quartz":{"id":"Silver Quartz","name":"Серебряный кварц","source":"The Safehouse Collection","grade":"blue","image":"/img/skins/five-seven/silver-quartz.webp","market":"Five-SeveN | Silver Quartz","group":"The Safehouse Collection","colors":["gray"],"tone":{"signature":"7655a0322a67a027","h":200,"c":4,"l":69},"images":{"fn":"/img/skins/five-seven/silver-quartz-factory-new.webp","mw":"/img/skins/five-seven/silver-quartz-factory-new.webp","ft":"/img/skins/five-seven/silver-quartz-field-tested.webp","ww":"/img/skins/five-seven/silver-quartz-field-tested.webp"},"offers":{"normal":{"fn":49,"mw":14,"ft":8,"ww":14},"souvenir":{"fn":1633,"mw":533,"ft":535,"ww":null}}},"five-seven-anodized-gunmetal":{"id":"Anodized Gunmetal","name":"Анодированный металл","source":"The Alpha Collection","grade":"white","image":"/img/skins/five-seven/anodized-gunmetal.webp","market":"Five-SeveN | Anodized Gunmetal","group":"The Alpha Collection","colors":["gray","silver"],"tone":{"signature":"a3629f3e3e943af9","h":35,"c":1,"l":68},"images":{"fn":"/img/skins/five-seven/anodized-gunmetal-factory-new.webp","mw":"/img/skins/five-seven/anodized-gunmetal-factory-new.webp"},"offers":{"normal":{"fn":1113,"mw":2062}}},"five-seven-scumbria":{"id":"Scumbria","name":"Скумбрия","source":"Gamma 2 Case","grade":"blue","image":"/img/skins/five-seven/scumbria.webp","market":"Five-SeveN | Scumbria","group":"Gamma 2 Case","colors":["gray"],"tone":{"signature":"8cb9dafc28152696","h":205,"c":5,"l":65},"images":{"fn":"/img/skins/five-seven/scumbria-factory-new.webp","mw":"/img/skins/five-seven/scumbria-factory-new.webp","ft":"/img/skins/five-seven/scumbria-field-tested.webp","ww":"/img/skins/five-seven/scumbria-field-tested.webp","bs":"/img/skins/five-seven/scumbria-battle-scarred.webp"},"offers":{"normal":{"fn":757,"mw":32,"ft":28,"ww":25,"bs":21},"stattrak":{"fn":264,"mw":50,"ft":22,"ww":20,"bs":17}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

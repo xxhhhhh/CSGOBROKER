@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/copenhagen-2024-champions-autograph-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/copenhagen-2024-champions-autograph-capsule">
     <meta content="Содержит автографы чемпионов мейджора Copenhagen 2024, прошедших путь до финала и завоевавших титул. Капсула вышла 2 Апреля 2024 года в честь победителей турнира." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="9565e6f26546177996a9a1ab9e153d1a77a2e804">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="a15a0321667c57a15c0f0149d7615b6d33737496">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Copenhagen 2024 Champions Autograph Capsule" draggable="false" src="/img/skins/sticker-capsules/copenhagen-2024-champions-autograph-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/copenhagen-2024-champions-autograph-capsule.webp" alt="Copenhagen 2024 Champions" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Copenhagen 2024 Champions"><span>Copenhagen 2024 Champions</span></strong>
+                <span class="wc-type">Капсула с автографами</span><a class="wc-quote" href="/ru/topic/skin/copenhagen-2024-champions-autograph-capsule.html" title="Цена капсулы · Copenhagen 2024 Champions Autograph Capsule" aria-label="Цена капсулы от $0,28">
+                <small>от</small> $0,28<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">20</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,110 +525,205 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Aleksib (Gold, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/aleksib-gold-champion-copenhagen-2024.webp" draggable="false" alt="Aleksib (Gold, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">Aleksib (Gold, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Copenhagen 2024 Champions</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="b1t (Gold, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/b1t-gold-champion-copenhagen-2024.webp" draggable="false" alt="b1t (Gold, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">b1t (Gold, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin red" skin-id="iM (Gold, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/im-gold-champion-copenhagen-2024.webp" draggable="false" alt="iM (Gold, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">iM (Gold, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
             </div>
-            <div class="skin red" skin-id="jL (Gold, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/jl-gold-champion-copenhagen-2024.webp" draggable="false" alt="jL (Gold, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">jL (Gold, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="glitter">С блёстками</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin red" skin-id="w0nderful (Gold, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/w0nderful-gold-champion-copenhagen-2024.webp" draggable="false" alt="w0nderful (Gold, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">w0nderful (Gold, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Aleksib (Holo, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/aleksib-holo-champion-copenhagen-2024.webp" draggable="false" alt="Aleksib (Holo, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">Aleksib (Holo, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="b1t (Holo, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/b1t-holo-champion-copenhagen-2024.webp" draggable="false" alt="b1t (Holo, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">b1t (Holo, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="iM (Holo, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/im-holo-champion-copenhagen-2024.webp" draggable="false" alt="iM (Holo, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">iM (Holo, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="jL (Holo, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/jl-holo-champion-copenhagen-2024.webp" draggable="false" alt="jL (Holo, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">jL (Holo, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="w0nderful (Holo, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/w0nderful-holo-champion-copenhagen-2024.webp" draggable="false" alt="w0nderful (Holo, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">w0nderful (Holo, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Aleksib (Glitter, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/aleksib-glitter-champion-copenhagen-2024.webp" draggable="false" alt="Aleksib (Glitter, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">Aleksib (Glitter, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="b1t (Glitter, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/b1t-glitter-champion-copenhagen-2024.webp" draggable="false" alt="b1t (Glitter, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">b1t (Glitter, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="iM (Glitter, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/im-glitter-champion-copenhagen-2024.webp" draggable="false" alt="iM (Glitter, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">iM (Glitter, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="jL (Glitter, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/jl-glitter-champion-copenhagen-2024.webp" draggable="false" alt="jL (Glitter, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">jL (Glitter, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="w0nderful (Glitter, Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/w0nderful-glitter-champion-copenhagen-2024.webp" draggable="false" alt="w0nderful (Glitter, Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">w0nderful (Glitter, Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Aleksib (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/aleksib-champion-copenhagen-2024.webp" draggable="false" alt="Aleksib (Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">Aleksib (Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="b1t (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/b1t-champion-copenhagen-2024.webp" draggable="false" alt="b1t (Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">b1t (Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="iM (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/im-champion-copenhagen-2024.webp" draggable="false" alt="iM (Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">iM (Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="jL (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/jl-champion-copenhagen-2024.webp" draggable="false" alt="jL (Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">jL (Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="w0nderful (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/w0nderful-champion-copenhagen-2024.webp" draggable="false" alt="w0nderful (Champion) | Copenhagen 2024">
-              <div class="skin-desc-name">w0nderful (Champion) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-aleksib-gold-champion-copenhagen-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="Aleksib (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | Aleksib (Gold, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/aleksib-gold-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aleksib" title="Sticker | Aleksib (Gold, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-aleksib-gold-champion-copenhagen-2024.html"><strong>Aleksib</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $4,16</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Aleksib"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b1t-gold-champion-copenhagen-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="b1t (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | b1t (Gold, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/b1t-gold-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t" title="Sticker | b1t (Gold, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-b1t-gold-champion-copenhagen-2024.html"><strong>b1t</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $3,47</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-im-gold-champion-copenhagen-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="iM (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | iM (Gold, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/im-gold-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="iM" title="Sticker | iM (Gold, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-im-gold-champion-copenhagen-2024.html"><strong>iM</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $2,05</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть iM"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jl-gold-champion-copenhagen-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="jL (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | jL (Gold, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/jl-gold-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="jL" title="Sticker | jL (Gold, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-jl-gold-champion-copenhagen-2024.html"><strong>jL</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $6,41</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jL"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-w0nderful-gold-champion-copenhagen-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="w0nderful (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | w0nderful (Gold, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/w0nderful-gold-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="w0nderful" title="Sticker | w0nderful (Gold, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-w0nderful-gold-champion-copenhagen-2024.html"><strong>w0nderful</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $5,43</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть w0nderful"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aleksib-holo-champion-copenhagen-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="Aleksib (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | Aleksib (Holo, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/aleksib-holo-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aleksib" title="Sticker | Aleksib (Holo, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-aleksib-holo-champion-copenhagen-2024.html"><strong>Aleksib</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $0,78</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Aleksib"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b1t-holo-champion-copenhagen-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="b1t (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | b1t (Holo, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/b1t-holo-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t" title="Sticker | b1t (Holo, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-b1t-holo-champion-copenhagen-2024.html"><strong>b1t</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $0,79</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-im-holo-champion-copenhagen-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="iM (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | iM (Holo, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/im-holo-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="iM" title="Sticker | iM (Holo, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-im-holo-champion-copenhagen-2024.html"><strong>iM</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $0,73</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть iM"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jl-holo-champion-copenhagen-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="jL (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | jL (Holo, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/jl-holo-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="jL" title="Sticker | jL (Holo, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-jl-holo-champion-copenhagen-2024.html"><strong>jL</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $1,01</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jL"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-w0nderful-holo-champion-copenhagen-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="w0nderful (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | w0nderful (Holo, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/w0nderful-holo-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="w0nderful" title="Sticker | w0nderful (Holo, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-w0nderful-holo-champion-copenhagen-2024.html"><strong>w0nderful</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $1,13</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть w0nderful"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aleksib-glitter-champion-copenhagen-2024" data-rarity="purple" style="--grade:#8847ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="Aleksib (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | Aleksib (Glitter, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/aleksib-glitter-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aleksib" title="Sticker | Aleksib (Glitter, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-aleksib-glitter-champion-copenhagen-2024.html"><strong>Aleksib</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,07</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Aleksib"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b1t-glitter-champion-copenhagen-2024" data-rarity="purple" style="--grade:#8847ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="b1t (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | b1t (Glitter, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/b1t-glitter-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t" title="Sticker | b1t (Glitter, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-b1t-glitter-champion-copenhagen-2024.html"><strong>b1t</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-im-glitter-champion-copenhagen-2024" data-rarity="purple" style="--grade:#8847ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="iM (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | iM (Glitter, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/im-glitter-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="iM" title="Sticker | iM (Glitter, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-im-glitter-champion-copenhagen-2024.html"><strong>iM</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть iM"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jl-glitter-champion-copenhagen-2024" data-rarity="purple" style="--grade:#8847ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="jL (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | jL (Glitter, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/jl-glitter-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="jL" title="Sticker | jL (Glitter, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-jl-glitter-champion-copenhagen-2024.html"><strong>jL</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,14</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jL"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-w0nderful-glitter-champion-copenhagen-2024" data-rarity="purple" style="--grade:#8847ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="w0nderful (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | w0nderful (Glitter, Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/w0nderful-glitter-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="w0nderful" title="Sticker | w0nderful (Glitter, Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-w0nderful-glitter-champion-copenhagen-2024.html"><strong>w0nderful</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть w0nderful"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aleksib-champion-copenhagen-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="Aleksib (Champion)">
+                <div class="kc-art"><img alt="Sticker | Aleksib (Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/aleksib-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aleksib (Champion)" title="Sticker | Aleksib (Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-aleksib-champion-copenhagen-2024.html"><strong>Aleksib (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Aleksib (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b1t-champion-copenhagen-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="b1t (Champion)">
+                <div class="kc-art"><img alt="Sticker | b1t (Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/b1t-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t (Champion)" title="Sticker | b1t (Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-b1t-champion-copenhagen-2024.html"><strong>b1t (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-im-champion-copenhagen-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="iM (Champion)">
+                <div class="kc-art"><img alt="Sticker | iM (Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/im-champion-copenhagen-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="iM (Champion)" title="Sticker | iM (Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-im-champion-copenhagen-2024.html"><strong>iM (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть iM (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jl-champion-copenhagen-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="jL (Champion)">
+                <div class="kc-art"><img alt="Sticker | jL (Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/jl-champion-copenhagen-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="jL (Champion)" title="Sticker | jL (Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-jl-champion-copenhagen-2024.html"><strong>jL (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jL (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-w0nderful-champion-copenhagen-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="copenhagen-2024-champions-autograph-capsule" skin-id="w0nderful (Champion)">
+                <div class="kc-art"><img alt="Sticker | w0nderful (Champion) | Copenhagen 2024" src="/img/skins/stickers/copenhagen-2024/w0nderful-champion-copenhagen-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="w0nderful (Champion)" title="Sticker | w0nderful (Champion) | Copenhagen 2024" href="/ru/topic/skin/sticker-w0nderful-champion-copenhagen-2024.html"><strong>w0nderful (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть w0nderful (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-aleksib-gold-champion-copenhagen-2024":{"id":"Aleksib (Gold, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"red","market":"Sticker | Aleksib (Gold, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/aleksib-gold-champion-copenhagen-2024.webp","name":"Aleksib","en":"Aleksib","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":416,"kind":"Champion"},"sticker-b1t-gold-champion-copenhagen-2024":{"id":"b1t (Gold, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"red","market":"Sticker | b1t (Gold, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/b1t-gold-champion-copenhagen-2024.webp","name":"b1t","en":"b1t","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":347,"kind":"Champion"},"sticker-im-gold-champion-copenhagen-2024":{"id":"iM (Gold, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"red","market":"Sticker | iM (Gold, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/im-gold-champion-copenhagen-2024.webp","name":"iM","en":"iM","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":205,"kind":"Champion"},"sticker-jl-gold-champion-copenhagen-2024":{"id":"jL (Gold, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"red","market":"Sticker | jL (Gold, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/jl-gold-champion-copenhagen-2024.webp","name":"jL","en":"jL","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":641,"kind":"Champion"},"sticker-w0nderful-gold-champion-copenhagen-2024":{"id":"w0nderful (Gold, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"red","market":"Sticker | w0nderful (Gold, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/w0nderful-gold-champion-copenhagen-2024.webp","name":"w0nderful","en":"w0nderful","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":543,"kind":"Champion"},"sticker-aleksib-holo-champion-copenhagen-2024":{"id":"Aleksib (Holo, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"pink","market":"Sticker | Aleksib (Holo, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/aleksib-holo-champion-copenhagen-2024.webp","name":"Aleksib","en":"Aleksib","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":78,"kind":"Champion"},"sticker-b1t-holo-champion-copenhagen-2024":{"id":"b1t (Holo, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"pink","market":"Sticker | b1t (Holo, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/b1t-holo-champion-copenhagen-2024.webp","name":"b1t","en":"b1t","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":79,"kind":"Champion"},"sticker-im-holo-champion-copenhagen-2024":{"id":"iM (Holo, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"pink","market":"Sticker | iM (Holo, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/im-holo-champion-copenhagen-2024.webp","name":"iM","en":"iM","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":73,"kind":"Champion"},"sticker-jl-holo-champion-copenhagen-2024":{"id":"jL (Holo, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"pink","market":"Sticker | jL (Holo, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/jl-holo-champion-copenhagen-2024.webp","name":"jL","en":"jL","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":101,"kind":"Champion"},"sticker-w0nderful-holo-champion-copenhagen-2024":{"id":"w0nderful (Holo, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"pink","market":"Sticker | w0nderful (Holo, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/w0nderful-holo-champion-copenhagen-2024.webp","name":"w0nderful","en":"w0nderful","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":113,"kind":"Champion"},"sticker-aleksib-glitter-champion-copenhagen-2024":{"id":"Aleksib (Glitter, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"purple","market":"Sticker | Aleksib (Glitter, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/aleksib-glitter-champion-copenhagen-2024.webp","name":"Aleksib","en":"Aleksib","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":7,"kind":"Champion"},"sticker-b1t-glitter-champion-copenhagen-2024":{"id":"b1t (Glitter, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"purple","market":"Sticker | b1t (Glitter, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/b1t-glitter-champion-copenhagen-2024.webp","name":"b1t","en":"b1t","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":5,"kind":"Champion"},"sticker-im-glitter-champion-copenhagen-2024":{"id":"iM (Glitter, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"purple","market":"Sticker | iM (Glitter, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/im-glitter-champion-copenhagen-2024.webp","name":"iM","en":"iM","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":3,"kind":"Champion"},"sticker-jl-glitter-champion-copenhagen-2024":{"id":"jL (Glitter, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"purple","market":"Sticker | jL (Glitter, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/jl-glitter-champion-copenhagen-2024.webp","name":"jL","en":"jL","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":14,"kind":"Champion"},"sticker-w0nderful-glitter-champion-copenhagen-2024":{"id":"w0nderful (Glitter, Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"purple","market":"Sticker | w0nderful (Glitter, Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/w0nderful-glitter-champion-copenhagen-2024.webp","name":"w0nderful","en":"w0nderful","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":5,"kind":"Champion"},"sticker-aleksib-champion-copenhagen-2024":{"id":"Aleksib (Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"blue","market":"Sticker | Aleksib (Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/aleksib-champion-copenhagen-2024.webp","name":"Aleksib (чемпион)","en":"Aleksib (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1,"kind":"Champion"},"sticker-b1t-champion-copenhagen-2024":{"id":"b1t (Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"blue","market":"Sticker | b1t (Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/b1t-champion-copenhagen-2024.webp","name":"b1t (чемпион)","en":"b1t (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1,"kind":"Champion"},"sticker-im-champion-copenhagen-2024":{"id":"iM (Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"blue","market":"Sticker | iM (Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/im-champion-copenhagen-2024.webp","name":"iM (чемпион)","en":"iM (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1,"kind":"Champion"},"sticker-jl-champion-copenhagen-2024":{"id":"jL (Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"blue","market":"Sticker | jL (Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/jl-champion-copenhagen-2024.webp","name":"jL (чемпион)","en":"jL (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2,"kind":"Champion"},"sticker-w0nderful-champion-copenhagen-2024":{"id":"w0nderful (Champion)","weapon":"copenhagen-2024-champions-autograph-capsule","grade":"blue","market":"Sticker | w0nderful (Champion) | Copenhagen 2024","image":"/img/skins/stickers/copenhagen-2024/w0nderful-champion-copenhagen-2024.webp","name":"w0nderful (чемпион)","en":"w0nderful (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1,"kind":"Champion"}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

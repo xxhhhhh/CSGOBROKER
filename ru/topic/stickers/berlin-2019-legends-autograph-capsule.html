@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/berlin-2019-legends-autograph-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/berlin-2019-legends-autograph-capsule">
     <meta content="Капсула содержит автографы профессиональных игроков команд со статусом Legends, участвовавших в мейджоре Berlin 2019. Выпущена 14 Августа 2019 года вместе с обновлением «Berlin 2019 - Tournament Items»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="226c50b458319d242a6e049b544d03d3fbfd9031">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="c1e60f4d2fbdfcec2ca3ebcfa2672c0205210666">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Berlin 2019 Legends Autograph Capsule" draggable="false" src="/img/skins/sticker-capsules/berlin-2019-legends-autograph-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/berlin-2019-legends-autograph-capsule.webp" alt="Berlin 2019 Legends" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Berlin 2019 Legends"><span>Berlin 2019 Legends</span></strong>
+                <span class="wc-type">Капсула с автографами</span><a class="wc-quote" href="/ru/topic/skin/berlin-2019-legends-autograph-capsule.html" title="Цена капсулы · Berlin 2019 Legends Autograph Capsule" aria-label="Цена капсулы от $1,05">
+                <small>от</small> $1,05<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">120</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,420 +525,318 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Aerial (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/aerial-gold-berlin-2019.webp" draggable="false" alt="Aerial (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Aerial (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Aleksib (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/aleksib-gold-berlin-2019.webp" draggable="false" alt="Aleksib (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Aleksib (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="allu (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/allu-gold-berlin-2019.webp" draggable="false" alt="allu (Gold) | Berlin 2019">
-              <div class="skin-desc-name">allu (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="AZR (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/azr-gold-berlin-2019.webp" draggable="false" alt="AZR (Gold) | Berlin 2019">
-              <div class="skin-desc-name">AZR (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Boombl4 (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/boombl4-gold-berlin-2019.webp" draggable="false" alt="Boombl4 (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Boombl4 (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="coldzera (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/coldzera-gold-berlin-2019.webp" draggable="false" alt="coldzera (Gold) | Berlin 2019">
-              <div class="skin-desc-name">coldzera (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="device (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/device-gold-berlin-2019.webp" draggable="false" alt="device (Gold) | Berlin 2019">
-              <div class="skin-desc-name">device (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="dupreeh (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/dupreeh-gold-berlin-2019.webp" draggable="false" alt="dupreeh (Gold) | Berlin 2019">
-              <div class="skin-desc-name">dupreeh (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="electronic (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/electronic-gold-berlin-2019.webp" draggable="false" alt="electronic (Gold) | Berlin 2019">
-              <div class="skin-desc-name">electronic (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="EliGE (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/elige-gold-berlin-2019.webp" draggable="false" alt="EliGE (Gold) | Berlin 2019">
-              <div class="skin-desc-name">EliGE (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="f0rest (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/f0rest-gold-berlin-2019.webp" draggable="false" alt="f0rest (Gold) | Berlin 2019">
-              <div class="skin-desc-name">f0rest (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="FalleN (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/fallen-gold-berlin-2019.webp" draggable="false" alt="FalleN (Gold) | Berlin 2019">
-              <div class="skin-desc-name">FalleN (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="fer (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/fer-gold-berlin-2019.webp" draggable="false" alt="fer (Gold) | Berlin 2019">
-              <div class="skin-desc-name">fer (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="flamie (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/flamie-gold-berlin-2019.webp" draggable="false" alt="flamie (Gold) | Berlin 2019">
-              <div class="skin-desc-name">flamie (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="GeT_RiGhT (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/get-right-gold-berlin-2019.webp" draggable="false" alt="GeT_RiGhT (Gold) | Berlin 2019">
-              <div class="skin-desc-name">GeT_RiGhT (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="gla1ve (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/gla1ve-gold-berlin-2019.webp" draggable="false" alt="gla1ve (Gold) | Berlin 2019">
-              <div class="skin-desc-name">gla1ve (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Golden (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/golden-gold-berlin-2019.webp" draggable="false" alt="Golden (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Golden (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gratisfaction (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/gratisfaction-gold-berlin-2019.webp" draggable="false" alt="Gratisfaction (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Gratisfaction (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="GuardiaN (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/guardian-gold-berlin-2019.webp" draggable="false" alt="GuardiaN (Gold) | Berlin 2019">
-              <div class="skin-desc-name">GuardiaN (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="jkaem (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/jkaem-gold-berlin-2019.webp" draggable="false" alt="jkaem (Gold) | Berlin 2019">
-              <div class="skin-desc-name">jkaem (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="jks (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/jks-gold-berlin-2019.webp" draggable="false" alt="jks (Gold) | Berlin 2019">
-              <div class="skin-desc-name">jks (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Lekr0 (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/lekr0-gold-berlin-2019.webp" draggable="false" alt="Lekr0 (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Lekr0 (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Liazz (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/liazz-gold-berlin-2019.webp" draggable="false" alt="Liazz (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Liazz (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="LUCAS1 (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/lucas1-gold-berlin-2019.webp" draggable="false" alt="LUCAS1 (Gold) | Berlin 2019">
-              <div class="skin-desc-name">LUCAS1 (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Magisk (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/magisk-gold-berlin-2019.webp" draggable="false" alt="Magisk (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Magisk (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="NAF (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/naf-gold-berlin-2019.webp" draggable="false" alt="NAF (Gold) | Berlin 2019">
-              <div class="skin-desc-name">NAF (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="NEO (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/neo-gold-berlin-2019.webp" draggable="false" alt="NEO (Gold) | Berlin 2019">
-              <div class="skin-desc-name">NEO (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="NiKo (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/niko-gold-berlin-2019.webp" draggable="false" alt="NiKo (Gold) | Berlin 2019">
-              <div class="skin-desc-name">NiKo (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="nitr0 (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/nitr0-gold-berlin-2019.webp" draggable="false" alt="nitr0 (Gold) | Berlin 2019">
-              <div class="skin-desc-name">nitr0 (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="olofmeister (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/olofmeister-gold-berlin-2019.webp" draggable="false" alt="olofmeister (Gold) | Berlin 2019">
-              <div class="skin-desc-name">olofmeister (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="rain (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/rain-gold-berlin-2019.webp" draggable="false" alt="rain (Gold) | Berlin 2019">
-              <div class="skin-desc-name">rain (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="REZ (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/rez-gold-berlin-2019.webp" draggable="false" alt="REZ (Gold) | Berlin 2019">
-              <div class="skin-desc-name">REZ (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="s1mple (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/s1mple-gold-berlin-2019.webp" draggable="false" alt="s1mple (Gold) | Berlin 2019">
-              <div class="skin-desc-name">s1mple (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="sergej (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/sergej-gold-berlin-2019.webp" draggable="false" alt="sergej (Gold) | Berlin 2019">
-              <div class="skin-desc-name">sergej (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Stewie2K (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/stewie2k-gold-berlin-2019.webp" draggable="false" alt="Stewie2K (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Stewie2K (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="TACO (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/taco-gold-berlin-2019.webp" draggable="false" alt="TACO (Gold) | Berlin 2019">
-              <div class="skin-desc-name">TACO (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Twistzz (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/twistzz-gold-berlin-2019.webp" draggable="false" alt="Twistzz (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Twistzz (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="xseveN (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/xseven-gold-berlin-2019.webp" draggable="false" alt="xseveN (Gold) | Berlin 2019">
-              <div class="skin-desc-name">xseveN (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Xyp9x (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/xyp9x-gold-berlin-2019.webp" draggable="false" alt="Xyp9x (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Xyp9x (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Zeus (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/zeus-gold-berlin-2019.webp" draggable="false" alt="Zeus (Gold) | Berlin 2019">
-              <div class="skin-desc-name">Zeus (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Aerial (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/aerial-foil-berlin-2019.webp" draggable="false" alt="Aerial (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Aerial (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Aleksib (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/aleksib-foil-berlin-2019.webp" draggable="false" alt="Aleksib (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Aleksib (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="allu (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/allu-foil-berlin-2019.webp" draggable="false" alt="allu (Foil) | Berlin 2019">
-              <div class="skin-desc-name">allu (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="AZR (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/azr-foil-berlin-2019.webp" draggable="false" alt="AZR (Foil) | Berlin 2019">
-              <div class="skin-desc-name">AZR (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Boombl4 (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/boombl4-foil-berlin-2019.webp" draggable="false" alt="Boombl4 (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Boombl4 (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="coldzera (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/coldzera-foil-berlin-2019.webp" draggable="false" alt="coldzera (Foil) | Berlin 2019">
-              <div class="skin-desc-name">coldzera (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="device (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/device-foil-berlin-2019.webp" draggable="false" alt="device (Foil) | Berlin 2019">
-              <div class="skin-desc-name">device (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="dupreeh (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/dupreeh-foil-berlin-2019.webp" draggable="false" alt="dupreeh (Foil) | Berlin 2019">
-              <div class="skin-desc-name">dupreeh (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="electronic (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/electronic-foil-berlin-2019.webp" draggable="false" alt="electronic (Foil) | Berlin 2019">
-              <div class="skin-desc-name">electronic (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="EliGE (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/elige-foil-berlin-2019.webp" draggable="false" alt="EliGE (Foil) | Berlin 2019">
-              <div class="skin-desc-name">EliGE (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="f0rest (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/f0rest-foil-berlin-2019.webp" draggable="false" alt="f0rest (Foil) | Berlin 2019">
-              <div class="skin-desc-name">f0rest (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="FalleN (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/fallen-foil-berlin-2019.webp" draggable="false" alt="FalleN (Foil) | Berlin 2019">
-              <div class="skin-desc-name">FalleN (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="fer (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/fer-foil-berlin-2019.webp" draggable="false" alt="fer (Foil) | Berlin 2019">
-              <div class="skin-desc-name">fer (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="flamie (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/flamie-foil-berlin-2019.webp" draggable="false" alt="flamie (Foil) | Berlin 2019">
-              <div class="skin-desc-name">flamie (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="GeT_RiGhT (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/get-right-foil-berlin-2019.webp" draggable="false" alt="GeT_RiGhT (Foil) | Berlin 2019">
-              <div class="skin-desc-name">GeT_RiGhT (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="gla1ve (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/gla1ve-foil-berlin-2019.webp" draggable="false" alt="gla1ve (Foil) | Berlin 2019">
-              <div class="skin-desc-name">gla1ve (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Golden (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/golden-foil-berlin-2019.webp" draggable="false" alt="Golden (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Golden (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Gratisfaction (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/gratisfaction-foil-berlin-2019.webp" draggable="false" alt="Gratisfaction (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Gratisfaction (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="GuardiaN (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/guardian-foil-berlin-2019.webp" draggable="false" alt="GuardiaN (Foil) | Berlin 2019">
-              <div class="skin-desc-name">GuardiaN (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="jkaem (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/jkaem-foil-berlin-2019.webp" draggable="false" alt="jkaem (Foil) | Berlin 2019">
-              <div class="skin-desc-name">jkaem (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="jks (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/jks-foil-berlin-2019.webp" draggable="false" alt="jks (Foil) | Berlin 2019">
-              <div class="skin-desc-name">jks (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Lekr0 (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/lekr0-foil-berlin-2019.webp" draggable="false" alt="Lekr0 (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Lekr0 (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Liazz (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/liazz-foil-berlin-2019.webp" draggable="false" alt="Liazz (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Liazz (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="LUCAS1 (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/lucas1-foil-berlin-2019.webp" draggable="false" alt="LUCAS1 (Foil) | Berlin 2019">
-              <div class="skin-desc-name">LUCAS1 (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Magisk (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/magisk-foil-berlin-2019.webp" draggable="false" alt="Magisk (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Magisk (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="NAF (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/naf-foil-berlin-2019.webp" draggable="false" alt="NAF (Foil) | Berlin 2019">
-              <div class="skin-desc-name">NAF (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="NEO (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/neo-foil-berlin-2019.webp" draggable="false" alt="NEO (Foil) | Berlin 2019">
-              <div class="skin-desc-name">NEO (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="NiKo (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/niko-foil-berlin-2019.webp" draggable="false" alt="NiKo (Foil) | Berlin 2019">
-              <div class="skin-desc-name">NiKo (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="nitr0 (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/nitr0-foil-berlin-2019.webp" draggable="false" alt="nitr0 (Foil) | Berlin 2019">
-              <div class="skin-desc-name">nitr0 (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="olofmeister (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/olofmeister-foil-berlin-2019.webp" draggable="false" alt="olofmeister (Foil) | Berlin 2019">
-              <div class="skin-desc-name">olofmeister (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="rain (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/rain-foil-berlin-2019.webp" draggable="false" alt="rain (Foil) | Berlin 2019">
-              <div class="skin-desc-name">rain (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="REZ (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/rez-foil-berlin-2019.webp" draggable="false" alt="REZ (Foil) | Berlin 2019">
-              <div class="skin-desc-name">REZ (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="s1mple (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/s1mple-foil-berlin-2019.webp" draggable="false" alt="s1mple (Foil) | Berlin 2019">
-              <div class="skin-desc-name">s1mple (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="sergej (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/sergej-foil-berlin-2019.webp" draggable="false" alt="sergej (Foil) | Berlin 2019">
-              <div class="skin-desc-name">sergej (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Stewie2K (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/stewie2k-foil-berlin-2019.webp" draggable="false" alt="Stewie2K (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Stewie2K (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="TACO (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/taco-foil-berlin-2019.webp" draggable="false" alt="TACO (Foil) | Berlin 2019">
-              <div class="skin-desc-name">TACO (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Twistzz (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/twistzz-foil-berlin-2019.webp" draggable="false" alt="Twistzz (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Twistzz (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="xseveN (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/xseven-foil-berlin-2019.webp" draggable="false" alt="xseveN (Foil) | Berlin 2019">
-              <div class="skin-desc-name">xseveN (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Xyp9x (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/xyp9x-foil-berlin-2019.webp" draggable="false" alt="Xyp9x (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Xyp9x (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Zeus (Foil)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/zeus-foil-berlin-2019.webp" draggable="false" alt="Zeus (Foil) | Berlin 2019">
-              <div class="skin-desc-name">Zeus (Foil) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin expander topic-static-expander" data-no-preview="1" data-topic-static-list="stickers-berlin-2019-legends-autograph-capsule-0">
-              <i class="officon click"></i>
-              <div class="skin-expander-text">
-                <span>40 items</span>
-                <span>show more</span>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Berlin 2019 Legends</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="foil">Металлическая</option><option value="gold">Золотая</option></select>
+            </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
               </div>
-            </div>
-            <script type="application/json" class="topic-static-deferred-items" data-topic-static-list="stickers-berlin-2019-legends-autograph-capsule-0">
-            ["            \u003cdiv class=\"skin blue\" skin-id=\"Aerial\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/aerial-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Aerial | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eAerial | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Aleksib\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/aleksib-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Aleksib | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eAleksib | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"allu\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/allu-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"allu | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eallu | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"AZR\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/azr-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"AZR | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eAZR | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Boombl4\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/boombl4-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Boombl4 | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eBoombl4 | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"coldzera\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/coldzera-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"coldzera | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ecoldzera | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"device\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/device-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"device | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003edevice | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"dupreeh\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/dupreeh-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"dupreeh | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003edupreeh | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"electronic\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/electronic-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"electronic | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eelectronic | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"EliGE\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/elige-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"EliGE | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eEliGE | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"f0rest\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/f0rest-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"f0rest | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ef0rest | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"FalleN\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/fallen-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"FalleN | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eFalleN | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"fer\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/fer-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"fer | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003efer | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"flamie\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/flamie-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"flamie | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eflamie | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"GeT_RiGhT\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/get-right-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"GeT_RiGhT | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eGeT_RiGhT | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"gla1ve\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/gla1ve-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"gla1ve | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003egla1ve | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Golden\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/golden-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Golden | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eGolden | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Gratisfaction\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/gratisfaction-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Gratisfaction | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eGratisfaction | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"GuardiaN\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/guardian-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"GuardiaN | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eGuardiaN | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"jkaem\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/jkaem-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"jkaem | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ejkaem | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"jks\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/jks-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"jks | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ejks | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Lekr0\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/lekr0-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Lekr0 | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eLekr0 | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Liazz\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/liazz-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Liazz | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eLiazz | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"LUCAS1\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/lucas1-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"LUCAS1 | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eLUCAS1 | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Magisk\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/magisk-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Magisk | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eMagisk | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"NAF\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/naf-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"NAF | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eNAF | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"NEO\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/neo-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"NEO | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eNEO | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"NiKo\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/niko-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"NiKo | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eNiKo | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"nitr0\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/nitr0-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"nitr0 | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003enitr0 | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"olofmeister\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/olofmeister-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"olofmeister | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eolofmeister | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"rain\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/rain-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"rain | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003erain | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"REZ\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/rez-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"REZ | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eREZ | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"s1mple\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/s1mple-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"s1mple | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003es1mple | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"sergej\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/sergej-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"sergej | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003esergej | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Stewie2K\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/stewie2k-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Stewie2K | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eStewie2K | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"TACO\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/taco-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"TACO | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eTACO | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Twistzz\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/twistzz-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Twistzz | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eTwistzz | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"xseveN\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/xseven-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"xseveN | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003exseveN | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Xyp9x\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/xyp9x-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Xyp9x | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eXyp9x | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Zeus\" weapon=\"berlin-2019-legends-autograph-capsule\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/berlin-2019/zeus-berlin-2019.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Zeus | Berlin 2019\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eZeus | Berlin 2019\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e"]
-            </script>
-</div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-aerial-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Aerial (Gold)">
+                <div class="kc-art"><img alt="Sticker | Aerial (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/aerial-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aerial" title="Sticker | Aerial (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-aerial-gold-berlin-2019.html"><strong>Aerial</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $11,21</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Aerial"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aleksib-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Aleksib (Gold)">
+                <div class="kc-art"><img alt="Sticker | Aleksib (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/aleksib-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aleksib" title="Sticker | Aleksib (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-aleksib-gold-berlin-2019.html"><strong>Aleksib</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $15,88</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Aleksib"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-allu-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="allu (Gold)">
+                <div class="kc-art"><img alt="Sticker | allu (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/allu-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="allu" title="Sticker | allu (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-allu-gold-berlin-2019.html"><strong>allu</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $6,41</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть allu"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-azr-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="AZR (Gold)">
+                <div class="kc-art"><img alt="Sticker | AZR (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/azr-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="AZR" title="Sticker | AZR (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-azr-gold-berlin-2019.html"><strong>AZR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $3,01</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть AZR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-boombl4-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Boombl4 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Boombl4 (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/boombl4-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boombl4" title="Sticker | Boombl4 (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-boombl4-gold-berlin-2019.html"><strong>Boombl4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $4,95</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Boombl4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-coldzera-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="coldzera (Gold)">
+                <div class="kc-art"><img alt="Sticker | coldzera (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/coldzera-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="coldzera" title="Sticker | coldzera (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-coldzera-gold-berlin-2019.html"><strong>coldzera</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $9,18</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть coldzera"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-device-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="device (Gold)">
+                <div class="kc-art"><img alt="Sticker | device (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/device-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="device" title="Sticker | device (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-device-gold-berlin-2019.html"><strong>device</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $41,02</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть device"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dupreeh-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="dupreeh (Gold)">
+                <div class="kc-art"><img alt="Sticker | dupreeh (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/dupreeh-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="dupreeh" title="Sticker | dupreeh (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-dupreeh-gold-berlin-2019.html"><strong>dupreeh</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $9,08</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть dupreeh"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-electronic-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="electronic (Gold)">
+                <div class="kc-art"><img alt="Sticker | electronic (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/electronic-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="electronic" title="Sticker | electronic (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-electronic-gold-berlin-2019.html"><strong>electronic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $5,60</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть electronic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-elige-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="EliGE (Gold)">
+                <div class="kc-art"><img alt="Sticker | EliGE (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/elige-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="EliGE" title="Sticker | EliGE (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-elige-gold-berlin-2019.html"><strong>EliGE</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $15,89</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть EliGE"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-f0rest-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="f0rest (Gold)">
+                <div class="kc-art"><img alt="Sticker | f0rest (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/f0rest-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="f0rest" title="Sticker | f0rest (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-f0rest-gold-berlin-2019.html"><strong>f0rest</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $17,11</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть f0rest"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fallen-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="FalleN (Gold)">
+                <div class="kc-art"><img alt="Sticker | FalleN (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/fallen-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FalleN" title="Sticker | FalleN (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-fallen-gold-berlin-2019.html"><strong>FalleN</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $17,93</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FalleN"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fer-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="fer (Gold)">
+                <div class="kc-art"><img alt="Sticker | fer (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/fer-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="fer" title="Sticker | fer (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-fer-gold-berlin-2019.html"><strong>fer</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $11,57</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть fer"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-flamie-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="flamie (Gold)">
+                <div class="kc-art"><img alt="Sticker | flamie (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/flamie-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="flamie" title="Sticker | flamie (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-flamie-gold-berlin-2019.html"><strong>flamie</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $4,33</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть flamie"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-get-right-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="GeT_RiGhT (Gold)">
+                <div class="kc-art"><img alt="Sticker | GeT_RiGhT (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/get-right-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="GeT_RiGhT" title="Sticker | GeT_RiGhT (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-get-right-gold-berlin-2019.html"><strong>GeT_RiGhT</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $21,10</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть GeT_RiGhT"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-gla1ve-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="gla1ve (Gold)">
+                <div class="kc-art"><img alt="Sticker | gla1ve (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/gla1ve-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="gla1ve" title="Sticker | gla1ve (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-gla1ve-gold-berlin-2019.html"><strong>gla1ve</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $8,03</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть gla1ve"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-golden-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Golden (Gold)">
+                <div class="kc-art"><img alt="Sticker | Golden (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/golden-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Golden" title="Sticker | Golden (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-golden-gold-berlin-2019.html"><strong>Golden</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $16,26</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Golden"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-gratisfaction-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Gratisfaction (Gold)">
+                <div class="kc-art"><img alt="Sticker | Gratisfaction (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/gratisfaction-gold-berlin-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gratisfaction" title="Sticker | Gratisfaction (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-gratisfaction-gold-berlin-2019.html"><strong>Gratisfaction</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $7,54</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Gratisfaction"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-guardian-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="GuardiaN (Gold)">
+                <div class="kc-art"><img alt="Sticker | GuardiaN (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/guardian-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="GuardiaN" title="Sticker | GuardiaN (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-guardian-gold-berlin-2019.html"><strong>GuardiaN</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $18,64</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть GuardiaN"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jkaem-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="jkaem (Gold)">
+                <div class="kc-art"><img alt="Sticker | jkaem (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/jkaem-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="jkaem" title="Sticker | jkaem (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-jkaem-gold-berlin-2019.html"><strong>jkaem</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $4,89</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jkaem"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jks-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="jks (Gold)">
+                <div class="kc-art"><img alt="Sticker | jks (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/jks-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="jks" title="Sticker | jks (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-jks-gold-berlin-2019.html"><strong>jks</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $15,49</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jks"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-lekr0-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Lekr0 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Lekr0 (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/lekr0-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Lekr0" title="Sticker | Lekr0 (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-lekr0-gold-berlin-2019.html"><strong>Lekr0</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $6,79</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Lekr0"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-liazz-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Liazz (Gold)">
+                <div class="kc-art"><img alt="Sticker | Liazz (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/liazz-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Liazz" title="Sticker | Liazz (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-liazz-gold-berlin-2019.html"><strong>Liazz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $7,08</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Liazz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-lucas1-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="LUCAS1 (Gold)">
+                <div class="kc-art"><img alt="Sticker | LUCAS1 (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/lucas1-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="LUCAS1" title="Sticker | LUCAS1 (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-lucas1-gold-berlin-2019.html"><strong>LUCAS1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $16,40</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть LUCAS1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-magisk-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Magisk (Gold)">
+                <div class="kc-art"><img alt="Sticker | Magisk (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/magisk-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Magisk" title="Sticker | Magisk (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-magisk-gold-berlin-2019.html"><strong>Magisk</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $9,99</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Magisk"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-naf-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="NAF (Gold)">
+                <div class="kc-art"><img alt="Sticker | NAF (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/naf-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="NAF" title="Sticker | NAF (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-naf-gold-berlin-2019.html"><strong>NAF</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $18,62</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть NAF"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-neo-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="NEO (Gold)">
+                <div class="kc-art"><img alt="Sticker | NEO (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/neo-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="NEO" title="Sticker | NEO (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-neo-gold-berlin-2019.html"><strong>NEO</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $10,26</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть NEO"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-niko-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="NiKo (Gold)">
+                <div class="kc-art"><img alt="Sticker | NiKo (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/niko-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="NiKo" title="Sticker | NiKo (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-niko-gold-berlin-2019.html"><strong>NiKo</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $38,34</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть NiKo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-nitr0-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="nitr0 (Gold)">
+                <div class="kc-art"><img alt="Sticker | nitr0 (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/nitr0-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="nitr0" title="Sticker | nitr0 (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-nitr0-gold-berlin-2019.html"><strong>nitr0</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $9,76</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть nitr0"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-olofmeister-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="olofmeister (Gold)">
+                <div class="kc-art"><img alt="Sticker | olofmeister (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/olofmeister-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="olofmeister" title="Sticker | olofmeister (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-olofmeister-gold-berlin-2019.html"><strong>olofmeister</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $14,14</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть olofmeister"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rain-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="rain (Gold)">
+                <div class="kc-art"><img alt="Sticker | rain (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/rain-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="rain" title="Sticker | rain (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-rain-gold-berlin-2019.html"><strong>rain</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $23,50</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть rain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rez-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="REZ (Gold)">
+                <div class="kc-art"><img alt="Sticker | REZ (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/rez-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="REZ" title="Sticker | REZ (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-rez-gold-berlin-2019.html"><strong>REZ</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $4,96</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть REZ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-s1mple-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="s1mple (Gold)">
+                <div class="kc-art"><img alt="Sticker | s1mple (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/s1mple-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="s1mple" title="Sticker | s1mple (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-s1mple-gold-berlin-2019.html"><strong>s1mple</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $29,34</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть s1mple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-sergej-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="sergej (Gold)">
+                <div class="kc-art"><img alt="Sticker | sergej (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/sergej-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="sergej" title="Sticker | sergej (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-sergej-gold-berlin-2019.html"><strong>sergej</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $4,07</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть sergej"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-stewie2k-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="Stewie2K (Gold)">
+                <div class="kc-art"><img alt="Sticker | Stewie2K (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/stewie2k-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stewie2K" title="Sticker | Stewie2K (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-stewie2k-gold-berlin-2019.html"><strong>Stewie2K</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $14,79</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Stewie2K"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-taco-gold-berlin-2019" data-rarity="red" style="--grade:#eb4b4b" weapon="berlin-2019-legends-autograph-capsule" skin-id="TACO (Gold)">
+                <div class="kc-art"><img alt="Sticker | TACO (Gold) | Berlin 2019" src="/img/skins/stickers/berlin-2019/taco-gold-berlin-2019.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="TACO" title="Sticker | TACO (Gold) | Berlin 2019" href="/ru/topic/skin/sticker-taco-gold-berlin-2019.html"><strong>TACO</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $11,75</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть TACO"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-aerial-gold-berlin-2019":{"id":"Aerial (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Aerial (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/aerial-gold-berlin-2019.webp","name":"Aerial","en":"Aerial","sub":"Золотая","subEn":"Gold","effect":"gold","min":1121},"sticker-aleksib-gold-berlin-2019":{"id":"Aleksib (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Aleksib (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/aleksib-gold-berlin-2019.webp","name":"Aleksib","en":"Aleksib","sub":"Золотая","subEn":"Gold","effect":"gold","min":1588},"sticker-allu-gold-berlin-2019":{"id":"allu (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | allu (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/allu-gold-berlin-2019.webp","name":"allu","en":"allu","sub":"Золотая","subEn":"Gold","effect":"gold","min":641},"sticker-azr-gold-berlin-2019":{"id":"AZR (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | AZR (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/azr-gold-berlin-2019.webp","name":"AZR","en":"AZR","sub":"Золотая","subEn":"Gold","effect":"gold","min":301},"sticker-boombl4-gold-berlin-2019":{"id":"Boombl4 (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Boombl4 (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/boombl4-gold-berlin-2019.webp","name":"Boombl4","en":"Boombl4","sub":"Золотая","subEn":"Gold","effect":"gold","min":495},"sticker-coldzera-gold-berlin-2019":{"id":"coldzera (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | coldzera (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/coldzera-gold-berlin-2019.webp","name":"coldzera","en":"coldzera","sub":"Золотая","subEn":"Gold","effect":"gold","min":918},"sticker-device-gold-berlin-2019":{"id":"device (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | device (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/device-gold-berlin-2019.webp","name":"device","en":"device","sub":"Золотая","subEn":"Gold","effect":"gold","min":4102},"sticker-dupreeh-gold-berlin-2019":{"id":"dupreeh (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | dupreeh (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/dupreeh-gold-berlin-2019.webp","name":"dupreeh","en":"dupreeh","sub":"Золотая","subEn":"Gold","effect":"gold","min":908},"sticker-electronic-gold-berlin-2019":{"id":"electronic (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | electronic (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/electronic-gold-berlin-2019.webp","name":"electronic","en":"electronic","sub":"Золотая","subEn":"Gold","effect":"gold","min":560},"sticker-elige-gold-berlin-2019":{"id":"EliGE (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | EliGE (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/elige-gold-berlin-2019.webp","name":"EliGE","en":"EliGE","sub":"Золотая","subEn":"Gold","effect":"gold","min":1589},"sticker-f0rest-gold-berlin-2019":{"id":"f0rest (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | f0rest (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/f0rest-gold-berlin-2019.webp","name":"f0rest","en":"f0rest","sub":"Золотая","subEn":"Gold","effect":"gold","min":1711},"sticker-fallen-gold-berlin-2019":{"id":"FalleN (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | FalleN (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/fallen-gold-berlin-2019.webp","name":"FalleN","en":"FalleN","sub":"Золотая","subEn":"Gold","effect":"gold","min":1793},"sticker-fer-gold-berlin-2019":{"id":"fer (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | fer (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/fer-gold-berlin-2019.webp","name":"fer","en":"fer","sub":"Золотая","subEn":"Gold","effect":"gold","min":1157},"sticker-flamie-gold-berlin-2019":{"id":"flamie (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | flamie (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/flamie-gold-berlin-2019.webp","name":"flamie","en":"flamie","sub":"Золотая","subEn":"Gold","effect":"gold","min":433},"sticker-get-right-gold-berlin-2019":{"id":"GeT_RiGhT (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | GeT_RiGhT (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/get-right-gold-berlin-2019.webp","name":"GeT_RiGhT","en":"GeT_RiGhT","sub":"Золотая","subEn":"Gold","effect":"gold","min":2110},"sticker-gla1ve-gold-berlin-2019":{"id":"gla1ve (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | gla1ve (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/gla1ve-gold-berlin-2019.webp","name":"gla1ve","en":"gla1ve","sub":"Золотая","subEn":"Gold","effect":"gold","min":803},"sticker-golden-gold-berlin-2019":{"id":"Golden (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Golden (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/golden-gold-berlin-2019.webp","name":"Golden","en":"Golden","sub":"Золотая","subEn":"Gold","effect":"gold","min":1626},"sticker-gratisfaction-gold-berlin-2019":{"id":"Gratisfaction (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Gratisfaction (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/gratisfaction-gold-berlin-2019.webp","name":"Gratisfaction","en":"Gratisfaction","sub":"Золотая","subEn":"Gold","effect":"gold","min":754},"sticker-guardian-gold-berlin-2019":{"id":"GuardiaN (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | GuardiaN (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/guardian-gold-berlin-2019.webp","name":"GuardiaN","en":"GuardiaN","sub":"Золотая","subEn":"Gold","effect":"gold","min":1864},"sticker-jkaem-gold-berlin-2019":{"id":"jkaem (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | jkaem (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/jkaem-gold-berlin-2019.webp","name":"jkaem","en":"jkaem","sub":"Золотая","subEn":"Gold","effect":"gold","min":489},"sticker-jks-gold-berlin-2019":{"id":"jks (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | jks (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/jks-gold-berlin-2019.webp","name":"jks","en":"jks","sub":"Золотая","subEn":"Gold","effect":"gold","min":1549},"sticker-lekr0-gold-berlin-2019":{"id":"Lekr0 (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Lekr0 (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/lekr0-gold-berlin-2019.webp","name":"Lekr0","en":"Lekr0","sub":"Золотая","subEn":"Gold","effect":"gold","min":679},"sticker-liazz-gold-berlin-2019":{"id":"Liazz (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Liazz (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/liazz-gold-berlin-2019.webp","name":"Liazz","en":"Liazz","sub":"Золотая","subEn":"Gold","effect":"gold","min":708},"sticker-lucas1-gold-berlin-2019":{"id":"LUCAS1 (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | LUCAS1 (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/lucas1-gold-berlin-2019.webp","name":"LUCAS1","en":"LUCAS1","sub":"Золотая","subEn":"Gold","effect":"gold","min":1640},"sticker-magisk-gold-berlin-2019":{"id":"Magisk (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Magisk (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/magisk-gold-berlin-2019.webp","name":"Magisk","en":"Magisk","sub":"Золотая","subEn":"Gold","effect":"gold","min":999},"sticker-naf-gold-berlin-2019":{"id":"NAF (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | NAF (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/naf-gold-berlin-2019.webp","name":"NAF","en":"NAF","sub":"Золотая","subEn":"Gold","effect":"gold","min":1862},"sticker-neo-gold-berlin-2019":{"id":"NEO (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | NEO (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/neo-gold-berlin-2019.webp","name":"NEO","en":"NEO","sub":"Золотая","subEn":"Gold","effect":"gold","min":1026},"sticker-niko-gold-berlin-2019":{"id":"NiKo (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | NiKo (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/niko-gold-berlin-2019.webp","name":"NiKo","en":"NiKo","sub":"Золотая","subEn":"Gold","effect":"gold","min":3834},"sticker-nitr0-gold-berlin-2019":{"id":"nitr0 (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | nitr0 (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/nitr0-gold-berlin-2019.webp","name":"nitr0","en":"nitr0","sub":"Золотая","subEn":"Gold","effect":"gold","min":976},"sticker-olofmeister-gold-berlin-2019":{"id":"olofmeister (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | olofmeister (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/olofmeister-gold-berlin-2019.webp","name":"olofmeister","en":"olofmeister","sub":"Золотая","subEn":"Gold","effect":"gold","min":1414},"sticker-rain-gold-berlin-2019":{"id":"rain (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | rain (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/rain-gold-berlin-2019.webp","name":"rain","en":"rain","sub":"Золотая","subEn":"Gold","effect":"gold","min":2350},"sticker-rez-gold-berlin-2019":{"id":"REZ (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | REZ (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/rez-gold-berlin-2019.webp","name":"REZ","en":"REZ","sub":"Золотая","subEn":"Gold","effect":"gold","min":496},"sticker-s1mple-gold-berlin-2019":{"id":"s1mple (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | s1mple (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/s1mple-gold-berlin-2019.webp","name":"s1mple","en":"s1mple","sub":"Золотая","subEn":"Gold","effect":"gold","min":2934},"sticker-sergej-gold-berlin-2019":{"id":"sergej (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | sergej (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/sergej-gold-berlin-2019.webp","name":"sergej","en":"sergej","sub":"Золотая","subEn":"Gold","effect":"gold","min":407},"sticker-stewie2k-gold-berlin-2019":{"id":"Stewie2K (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Stewie2K (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/stewie2k-gold-berlin-2019.webp","name":"Stewie2K","en":"Stewie2K","sub":"Золотая","subEn":"Gold","effect":"gold","min":1479},"sticker-taco-gold-berlin-2019":{"id":"TACO (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | TACO (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/taco-gold-berlin-2019.webp","name":"TACO","en":"TACO","sub":"Золотая","subEn":"Gold","effect":"gold","min":1175},"sticker-twistzz-gold-berlin-2019":{"id":"Twistzz (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Twistzz (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/twistzz-gold-berlin-2019.webp","name":"Twistzz","en":"Twistzz","sub":"Золотая","subEn":"Gold","effect":"gold","min":4334},"sticker-xseven-gold-berlin-2019":{"id":"xseveN (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | xseveN (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/xseven-gold-berlin-2019.webp","name":"xseveN","en":"xseveN","sub":"Золотая","subEn":"Gold","effect":"gold","min":549},"sticker-xyp9x-gold-berlin-2019":{"id":"Xyp9x (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Xyp9x (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/xyp9x-gold-berlin-2019.webp","name":"Xyp9x","en":"Xyp9x","sub":"Золотая","subEn":"Gold","effect":"gold","min":979},"sticker-zeus-gold-berlin-2019":{"id":"Zeus (Gold)","weapon":"berlin-2019-legends-autograph-capsule","grade":"red","market":"Sticker | Zeus (Gold) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/zeus-gold-berlin-2019.webp","name":"Zeus","en":"Zeus","sub":"Золотая","subEn":"Gold","effect":"gold","min":776},"sticker-aerial-foil-berlin-2019":{"id":"Aerial (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Aerial (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/aerial-foil-berlin-2019.webp","name":"Aerial","en":"Aerial","sub":"Металлическая","subEn":"Foil","effect":"foil","min":49},"sticker-aleksib-foil-berlin-2019":{"id":"Aleksib (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Aleksib (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/aleksib-foil-berlin-2019.webp","name":"Aleksib","en":"Aleksib","sub":"Металлическая","subEn":"Foil","effect":"foil","min":42},"sticker-allu-foil-berlin-2019":{"id":"allu (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | allu (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/allu-foil-berlin-2019.webp","name":"allu","en":"allu","sub":"Металлическая","subEn":"Foil","effect":"foil","min":27},"sticker-azr-foil-berlin-2019":{"id":"AZR (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | AZR (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/azr-foil-berlin-2019.webp","name":"AZR","en":"AZR","sub":"Металлическая","subEn":"Foil","effect":"foil","min":19},"sticker-boombl4-foil-berlin-2019":{"id":"Boombl4 (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Boombl4 (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/boombl4-foil-berlin-2019.webp","name":"Boombl4","en":"Boombl4","sub":"Металлическая","subEn":"Foil","effect":"foil","min":26},"sticker-coldzera-foil-berlin-2019":{"id":"coldzera (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | coldzera (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/coldzera-foil-berlin-2019.webp","name":"coldzera","en":"coldzera","sub":"Металлическая","subEn":"Foil","effect":"foil","min":65},"sticker-device-foil-berlin-2019":{"id":"device (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | device (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/device-foil-berlin-2019.webp","name":"device","en":"device","sub":"Металлическая","subEn":"Foil","effect":"foil","min":220},"sticker-dupreeh-foil-berlin-2019":{"id":"dupreeh (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | dupreeh (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/dupreeh-foil-berlin-2019.webp","name":"dupreeh","en":"dupreeh","sub":"Металлическая","subEn":"Foil","effect":"foil","min":63},"sticker-electronic-foil-berlin-2019":{"id":"electronic (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | electronic (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/electronic-foil-berlin-2019.webp","name":"electronic","en":"electronic","sub":"Металлическая","subEn":"Foil","effect":"foil","min":39},"sticker-elige-foil-berlin-2019":{"id":"EliGE (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | EliGE (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/elige-foil-berlin-2019.webp","name":"EliGE","en":"EliGE","sub":"Металлическая","subEn":"Foil","effect":"foil","min":60},"sticker-f0rest-foil-berlin-2019":{"id":"f0rest (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | f0rest (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/f0rest-foil-berlin-2019.webp","name":"f0rest","en":"f0rest","sub":"Металлическая","subEn":"Foil","effect":"foil","min":43},"sticker-fallen-foil-berlin-2019":{"id":"FalleN (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | FalleN (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/fallen-foil-berlin-2019.webp","name":"FalleN","en":"FalleN","sub":"Металлическая","subEn":"Foil","effect":"foil","min":189},"sticker-fer-foil-berlin-2019":{"id":"fer (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | fer (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/fer-foil-berlin-2019.webp","name":"fer","en":"fer","sub":"Металлическая","subEn":"Foil","effect":"foil","min":115},"sticker-flamie-foil-berlin-2019":{"id":"flamie (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | flamie (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/flamie-foil-berlin-2019.webp","name":"flamie","en":"flamie","sub":"Металлическая","subEn":"Foil","effect":"foil","min":23},"sticker-get-right-foil-berlin-2019":{"id":"GeT_RiGhT (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | GeT_RiGhT (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/get-right-foil-berlin-2019.webp","name":"GeT_RiGhT","en":"GeT_RiGhT","sub":"Металлическая","subEn":"Foil","effect":"foil","min":50},"sticker-gla1ve-foil-berlin-2019":{"id":"gla1ve (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | gla1ve (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/gla1ve-foil-berlin-2019.webp","name":"gla1ve","en":"gla1ve","sub":"Металлическая","subEn":"Foil","effect":"foil","min":26},"sticker-golden-foil-berlin-2019":{"id":"Golden (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Golden (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/golden-foil-berlin-2019.webp","name":"Golden","en":"Golden","sub":"Металлическая","subEn":"Foil","effect":"foil","min":42},"sticker-gratisfaction-foil-berlin-2019":{"id":"Gratisfaction (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Gratisfaction (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/gratisfaction-foil-berlin-2019.webp","name":"Gratisfaction","en":"Gratisfaction","sub":"Металлическая","subEn":"Foil","effect":"foil","min":16},"sticker-guardian-foil-berlin-2019":{"id":"GuardiaN (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | GuardiaN (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/guardian-foil-berlin-2019.webp","name":"GuardiaN","en":"GuardiaN","sub":"Металлическая","subEn":"Foil","effect":"foil","min":76},"sticker-jkaem-foil-berlin-2019":{"id":"jkaem (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | jkaem (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/jkaem-foil-berlin-2019.webp","name":"jkaem","en":"jkaem","sub":"Металлическая","subEn":"Foil","effect":"foil","min":23},"sticker-jks-foil-berlin-2019":{"id":"jks (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | jks (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/jks-foil-berlin-2019.webp","name":"jks","en":"jks","sub":"Металлическая","subEn":"Foil","effect":"foil","min":103},"sticker-lekr0-foil-berlin-2019":{"id":"Lekr0 (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Lekr0 (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/lekr0-foil-berlin-2019.webp","name":"Lekr0","en":"Lekr0","sub":"Металлическая","subEn":"Foil","effect":"foil","min":23},"sticker-liazz-foil-berlin-2019":{"id":"Liazz (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Liazz (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/liazz-foil-berlin-2019.webp","name":"Liazz","en":"Liazz","sub":"Металлическая","subEn":"Foil","effect":"foil","min":58},"sticker-lucas1-foil-berlin-2019":{"id":"LUCAS1 (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | LUCAS1 (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/lucas1-foil-berlin-2019.webp","name":"LUCAS1","en":"LUCAS1","sub":"Металлическая","subEn":"Foil","effect":"foil","min":92},"sticker-magisk-foil-berlin-2019":{"id":"Magisk (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Magisk (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/magisk-foil-berlin-2019.webp","name":"Magisk","en":"Magisk","sub":"Металлическая","subEn":"Foil","effect":"foil","min":37},"sticker-naf-foil-berlin-2019":{"id":"NAF (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | NAF (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/naf-foil-berlin-2019.webp","name":"NAF","en":"NAF","sub":"Металлическая","subEn":"Foil","effect":"foil","min":23},"sticker-neo-foil-berlin-2019":{"id":"NEO (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | NEO (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/neo-foil-berlin-2019.webp","name":"NEO","en":"NEO","sub":"Металлическая","subEn":"Foil","effect":"foil","min":85},"sticker-niko-foil-berlin-2019":{"id":"NiKo (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | NiKo (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/niko-foil-berlin-2019.webp","name":"NiKo","en":"NiKo","sub":"Металлическая","subEn":"Foil","effect":"foil","min":418},"sticker-nitr0-foil-berlin-2019":{"id":"nitr0 (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | nitr0 (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/nitr0-foil-berlin-2019.webp","name":"nitr0","en":"nitr0","sub":"Металлическая","subEn":"Foil","effect":"foil","min":31},"sticker-olofmeister-foil-berlin-2019":{"id":"olofmeister (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | olofmeister (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/olofmeister-foil-berlin-2019.webp","name":"olofmeister","en":"olofmeister","sub":"Металлическая","subEn":"Foil","effect":"foil","min":72},"sticker-rain-foil-berlin-2019":{"id":"rain (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | rain (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/rain-foil-berlin-2019.webp","name":"rain","en":"rain","sub":"Металлическая","subEn":"Foil","effect":"foil","min":199},"sticker-rez-foil-berlin-2019":{"id":"REZ (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | REZ (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/rez-foil-berlin-2019.webp","name":"REZ","en":"REZ","sub":"Металлическая","subEn":"Foil","effect":"foil","min":39},"sticker-s1mple-foil-berlin-2019":{"id":"s1mple (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | s1mple (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/s1mple-foil-berlin-2019.webp","name":"s1mple","en":"s1mple","sub":"Металлическая","subEn":"Foil","effect":"foil","min":269},"sticker-sergej-foil-berlin-2019":{"id":"sergej (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | sergej (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/sergej-foil-berlin-2019.webp","name":"sergej","en":"sergej","sub":"Металлическая","subEn":"Foil","effect":"foil","min":26},"sticker-stewie2k-foil-berlin-2019":{"id":"Stewie2K (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Stewie2K (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/stewie2k-foil-berlin-2019.webp","name":"Stewie2K","en":"Stewie2K","sub":"Металлическая","subEn":"Foil","effect":"foil","min":50},"sticker-taco-foil-berlin-2019":{"id":"TACO (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | TACO (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/taco-foil-berlin-2019.webp","name":"TACO","en":"TACO","sub":"Металлическая","subEn":"Foil","effect":"foil","min":61},"sticker-twistzz-foil-berlin-2019":{"id":"Twistzz (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Twistzz (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/twistzz-foil-berlin-2019.webp","name":"Twistzz","en":"Twistzz","sub":"Металлическая","subEn":"Foil","effect":"foil","min":287},"sticker-xseven-foil-berlin-2019":{"id":"xseveN (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | xseveN (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/xseven-foil-berlin-2019.webp","name":"xseveN","en":"xseveN","sub":"Металлическая","subEn":"Foil","effect":"foil","min":34},"sticker-xyp9x-foil-berlin-2019":{"id":"Xyp9x (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Xyp9x (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/xyp9x-foil-berlin-2019.webp","name":"Xyp9x","en":"Xyp9x","sub":"Металлическая","subEn":"Foil","effect":"foil","min":35},"sticker-zeus-foil-berlin-2019":{"id":"Zeus (Foil)","weapon":"berlin-2019-legends-autograph-capsule","grade":"purple","market":"Sticker | Zeus (Foil) | Berlin 2019","image":"/img/skins/stickers/berlin-2019/zeus-foil-berlin-2019.webp","name":"Zeus","en":"Zeus","sub":"Металлическая","subEn":"Foil","effect":"foil","min":26},"sticker-aerial-berlin-2019":{"id":"Aerial","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Aerial | Berlin 2019","image":"/img/skins/stickers/berlin-2019/aerial-berlin-2019.webp","name":"Aerial","en":"Aerial","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-aleksib-berlin-2019":{"id":"Aleksib","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Aleksib | Berlin 2019","image":"/img/skins/stickers/berlin-2019/aleksib-berlin-2019.webp","name":"Aleksib","en":"Aleksib","sub":"Бумажная","subEn":"Paper","effect":"paper","min":9},"sticker-allu-berlin-2019":{"id":"allu","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | allu | Berlin 2019","image":"/img/skins/stickers/berlin-2019/allu-berlin-2019.webp","name":"allu","en":"allu","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-azr-berlin-2019":{"id":"AZR","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | AZR | Berlin 2019","image":"/img/skins/stickers/berlin-2019/azr-berlin-2019.webp","name":"AZR","en":"AZR","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-boombl4-berlin-2019":{"id":"Boombl4","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Boombl4 | Berlin 2019","image":"/img/skins/stickers/berlin-2019/boombl4-berlin-2019.webp","name":"Boombl4","en":"Boombl4","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-coldzera-berlin-2019":{"id":"coldzera","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | coldzera | Berlin 2019","image":"/img/skins/stickers/berlin-2019/coldzera-berlin-2019.webp","name":"coldzera","en":"coldzera","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-device-berlin-2019":{"id":"device","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | device | Berlin 2019","image":"/img/skins/stickers/berlin-2019/device-berlin-2019.webp","name":"device","en":"device","sub":"Бумажная","subEn":"Paper","effect":"paper","min":52},"sticker-dupreeh-berlin-2019":{"id":"dupreeh","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | dupreeh | Berlin 2019","image":"/img/skins/stickers/berlin-2019/dupreeh-berlin-2019.webp","name":"dupreeh","en":"dupreeh","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-electronic-berlin-2019":{"id":"electronic","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | electronic | Berlin 2019","image":"/img/skins/stickers/berlin-2019/electronic-berlin-2019.webp","name":"electronic","en":"electronic","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-elige-berlin-2019":{"id":"EliGE","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | EliGE | Berlin 2019","image":"/img/skins/stickers/berlin-2019/elige-berlin-2019.webp","name":"EliGE","en":"EliGE","sub":"Бумажная","subEn":"Paper","effect":"paper","min":13},"sticker-f0rest-berlin-2019":{"id":"f0rest","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | f0rest | Berlin 2019","image":"/img/skins/stickers/berlin-2019/f0rest-berlin-2019.webp","name":"f0rest","en":"f0rest","sub":"Бумажная","subEn":"Paper","effect":"paper","min":10},"sticker-fallen-berlin-2019":{"id":"FalleN","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | FalleN | Berlin 2019","image":"/img/skins/stickers/berlin-2019/fallen-berlin-2019.webp","name":"FalleN","en":"FalleN","sub":"Бумажная","subEn":"Paper","effect":"paper","min":33},"sticker-fer-berlin-2019":{"id":"fer","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | fer | Berlin 2019","image":"/img/skins/stickers/berlin-2019/fer-berlin-2019.webp","name":"fer","en":"fer","sub":"Бумажная","subEn":"Paper","effect":"paper","min":102},"sticker-flamie-berlin-2019":{"id":"flamie","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | flamie | Berlin 2019","image":"/img/skins/stickers/berlin-2019/flamie-berlin-2019.webp","name":"flamie","en":"flamie","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-get-right-berlin-2019":{"id":"GeT_RiGhT","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | GeT_RiGhT | Berlin 2019","image":"/img/skins/stickers/berlin-2019/get-right-berlin-2019.webp","name":"GeT_RiGhT","en":"GeT_RiGhT","sub":"Бумажная","subEn":"Paper","effect":"paper","min":10},"sticker-gla1ve-berlin-2019":{"id":"gla1ve","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | gla1ve | Berlin 2019","image":"/img/skins/stickers/berlin-2019/gla1ve-berlin-2019.webp","name":"gla1ve","en":"gla1ve","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-golden-berlin-2019":{"id":"Golden","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Golden | Berlin 2019","image":"/img/skins/stickers/berlin-2019/golden-berlin-2019.webp","name":"Golden","en":"Golden","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-gratisfaction-berlin-2019":{"id":"Gratisfaction","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Gratisfaction | Berlin 2019","image":"/img/skins/stickers/berlin-2019/gratisfaction-berlin-2019.webp","name":"Gratisfaction","en":"Gratisfaction","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-guardian-berlin-2019":{"id":"GuardiaN","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | GuardiaN | Berlin 2019","image":"/img/skins/stickers/berlin-2019/guardian-berlin-2019.webp","name":"GuardiaN","en":"GuardiaN","sub":"Бумажная","subEn":"Paper","effect":"paper","min":19},"sticker-jkaem-berlin-2019":{"id":"jkaem","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | jkaem | Berlin 2019","image":"/img/skins/stickers/berlin-2019/jkaem-berlin-2019.webp","name":"jkaem","en":"jkaem","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-jks-berlin-2019":{"id":"jks","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | jks | Berlin 2019","image":"/img/skins/stickers/berlin-2019/jks-berlin-2019.webp","name":"jks","en":"jks","sub":"Бумажная","subEn":"Paper","effect":"paper","min":17},"sticker-lekr0-berlin-2019":{"id":"Lekr0","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Lekr0 | Berlin 2019","image":"/img/skins/stickers/berlin-2019/lekr0-berlin-2019.webp","name":"Lekr0","en":"Lekr0","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-liazz-berlin-2019":{"id":"Liazz","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Liazz | Berlin 2019","image":"/img/skins/stickers/berlin-2019/liazz-berlin-2019.webp","name":"Liazz","en":"Liazz","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-lucas1-berlin-2019":{"id":"LUCAS1","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | LUCAS1 | Berlin 2019","image":"/img/skins/stickers/berlin-2019/lucas1-berlin-2019.webp","name":"LUCAS1","en":"LUCAS1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":16},"sticker-magisk-berlin-2019":{"id":"Magisk","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Magisk | Berlin 2019","image":"/img/skins/stickers/berlin-2019/magisk-berlin-2019.webp","name":"Magisk","en":"Magisk","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-naf-berlin-2019":{"id":"NAF","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | NAF | Berlin 2019","image":"/img/skins/stickers/berlin-2019/naf-berlin-2019.webp","name":"NAF","en":"NAF","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-neo-berlin-2019":{"id":"NEO","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | NEO | Berlin 2019","image":"/img/skins/stickers/berlin-2019/neo-berlin-2019.webp","name":"NEO","en":"NEO","sub":"Бумажная","subEn":"Paper","effect":"paper","min":14},"sticker-niko-berlin-2019":{"id":"NiKo","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | NiKo | Berlin 2019","image":"/img/skins/stickers/berlin-2019/niko-berlin-2019.webp","name":"NiKo","en":"NiKo","sub":"Бумажная","subEn":"Paper","effect":"paper","min":108},"sticker-nitr0-berlin-2019":{"id":"nitr0","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | nitr0 | Berlin 2019","image":"/img/skins/stickers/berlin-2019/nitr0-berlin-2019.webp","name":"nitr0","en":"nitr0","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-olofmeister-berlin-2019":{"id":"olofmeister","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | olofmeister | Berlin 2019","image":"/img/skins/stickers/berlin-2019/olofmeister-berlin-2019.webp","name":"olofmeister","en":"olofmeister","sub":"Бумажная","subEn":"Paper","effect":"paper","min":13},"sticker-rain-berlin-2019":{"id":"rain","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | rain | Berlin 2019","image":"/img/skins/stickers/berlin-2019/rain-berlin-2019.webp","name":"rain","en":"rain","sub":"Бумажная","subEn":"Paper","effect":"paper","min":28},"sticker-rez-berlin-2019":{"id":"REZ","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | REZ | Berlin 2019","image":"/img/skins/stickers/berlin-2019/rez-berlin-2019.webp","name":"REZ","en":"REZ","sub":"Бумажная","subEn":"Paper","effect":"paper","min":13},"sticker-s1mple-berlin-2019":{"id":"s1mple","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | s1mple | Berlin 2019","image":"/img/skins/stickers/berlin-2019/s1mple-berlin-2019.webp","name":"s1mple","en":"s1mple","sub":"Бумажная","subEn":"Paper","effect":"paper","min":67},"sticker-sergej-berlin-2019":{"id":"sergej","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | sergej | Berlin 2019","image":"/img/skins/stickers/berlin-2019/sergej-berlin-2019.webp","name":"sergej","en":"sergej","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-stewie2k-berlin-2019":{"id":"Stewie2K","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Stewie2K | Berlin 2019","image":"/img/skins/stickers/berlin-2019/stewie2k-berlin-2019.webp","name":"Stewie2K","en":"Stewie2K","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-taco-berlin-2019":{"id":"TACO","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | TACO | Berlin 2019","image":"/img/skins/stickers/berlin-2019/taco-berlin-2019.webp","name":"TACO","en":"TACO","sub":"Бумажная","subEn":"Paper","effect":"paper","min":15},"sticker-twistzz-berlin-2019":{"id":"Twistzz","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Twistzz | Berlin 2019","image":"/img/skins/stickers/berlin-2019/twistzz-berlin-2019.webp","name":"Twistzz","en":"Twistzz","sub":"Бумажная","subEn":"Paper","effect":"paper","min":32},"sticker-xseven-berlin-2019":{"id":"xseveN","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | xseveN | Berlin 2019","image":"/img/skins/stickers/berlin-2019/xseven-berlin-2019.webp","name":"xseveN","en":"xseveN","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-xyp9x-berlin-2019":{"id":"Xyp9x","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Xyp9x | Berlin 2019","image":"/img/skins/stickers/berlin-2019/xyp9x-berlin-2019.webp","name":"Xyp9x","en":"Xyp9x","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-zeus-berlin-2019":{"id":"Zeus","weapon":"berlin-2019-legends-autograph-capsule","grade":"blue","market":"Sticker | Zeus | Berlin 2019","image":"/img/skins/stickers/berlin-2019/zeus-berlin-2019.webp","name":"Zeus","en":"Zeus","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8}}</script>
+              <button class="wc-more" type="button" hidden data-step-size="36">Показать ещё <span></span><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><noscript><div class="wc-index"><a href="/ru/topic/skin/sticker-twistzz-gold-berlin-2019.html">Sticker | Twistzz (Gold) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-xseven-gold-berlin-2019.html">Sticker | xseveN (Gold) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-xyp9x-gold-berlin-2019.html">Sticker | Xyp9x (Gold) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-zeus-gold-berlin-2019.html">Sticker | Zeus (Gold) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-aerial-foil-berlin-2019.html">Sticker | Aerial (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-aleksib-foil-berlin-2019.html">Sticker | Aleksib (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-allu-foil-berlin-2019.html">Sticker | allu (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-azr-foil-berlin-2019.html">Sticker | AZR (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-boombl4-foil-berlin-2019.html">Sticker | Boombl4 (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-coldzera-foil-berlin-2019.html">Sticker | coldzera (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-device-foil-berlin-2019.html">Sticker | device (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-dupreeh-foil-berlin-2019.html">Sticker | dupreeh (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-electronic-foil-berlin-2019.html">Sticker | electronic (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-elige-foil-berlin-2019.html">Sticker | EliGE (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-f0rest-foil-berlin-2019.html">Sticker | f0rest (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-fallen-foil-berlin-2019.html">Sticker | FalleN (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-fer-foil-berlin-2019.html">Sticker | fer (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-flamie-foil-berlin-2019.html">Sticker | flamie (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-get-right-foil-berlin-2019.html">Sticker | GeT_RiGhT (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-gla1ve-foil-berlin-2019.html">Sticker | gla1ve (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-golden-foil-berlin-2019.html">Sticker | Golden (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-gratisfaction-foil-berlin-2019.html">Sticker | Gratisfaction (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-guardian-foil-berlin-2019.html">Sticker | GuardiaN (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-jkaem-foil-berlin-2019.html">Sticker | jkaem (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-jks-foil-berlin-2019.html">Sticker | jks (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-lekr0-foil-berlin-2019.html">Sticker | Lekr0 (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-liazz-foil-berlin-2019.html">Sticker | Liazz (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-lucas1-foil-berlin-2019.html">Sticker | LUCAS1 (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-magisk-foil-berlin-2019.html">Sticker | Magisk (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-naf-foil-berlin-2019.html">Sticker | NAF (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-neo-foil-berlin-2019.html">Sticker | NEO (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-niko-foil-berlin-2019.html">Sticker | NiKo (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-nitr0-foil-berlin-2019.html">Sticker | nitr0 (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-olofmeister-foil-berlin-2019.html">Sticker | olofmeister (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-rain-foil-berlin-2019.html">Sticker | rain (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-rez-foil-berlin-2019.html">Sticker | REZ (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-s1mple-foil-berlin-2019.html">Sticker | s1mple (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-sergej-foil-berlin-2019.html">Sticker | sergej (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-stewie2k-foil-berlin-2019.html">Sticker | Stewie2K (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-taco-foil-berlin-2019.html">Sticker | TACO (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-twistzz-foil-berlin-2019.html">Sticker | Twistzz (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-xseven-foil-berlin-2019.html">Sticker | xseveN (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-xyp9x-foil-berlin-2019.html">Sticker | Xyp9x (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-zeus-foil-berlin-2019.html">Sticker | Zeus (Foil) | Berlin 2019</a> <a href="/ru/topic/skin/sticker-aerial-berlin-2019.html">Sticker | Aerial | Berlin 2019</a> <a href="/ru/topic/skin/sticker-aleksib-berlin-2019.html">Sticker | Aleksib | Berlin 2019</a> <a href="/ru/topic/skin/sticker-allu-berlin-2019.html">Sticker | allu | Berlin 2019</a> <a href="/ru/topic/skin/sticker-azr-berlin-2019.html">Sticker | AZR | Berlin 2019</a> <a href="/ru/topic/skin/sticker-boombl4-berlin-2019.html">Sticker | Boombl4 | Berlin 2019</a> <a href="/ru/topic/skin/sticker-coldzera-berlin-2019.html">Sticker | coldzera | Berlin 2019</a> <a href="/ru/topic/skin/sticker-device-berlin-2019.html">Sticker | device | Berlin 2019</a> <a href="/ru/topic/skin/sticker-dupreeh-berlin-2019.html">Sticker | dupreeh | Berlin 2019</a> <a href="/ru/topic/skin/sticker-electronic-berlin-2019.html">Sticker | electronic | Berlin 2019</a> <a href="/ru/topic/skin/sticker-elige-berlin-2019.html">Sticker | EliGE | Berlin 2019</a> <a href="/ru/topic/skin/sticker-f0rest-berlin-2019.html">Sticker | f0rest | Berlin 2019</a> <a href="/ru/topic/skin/sticker-fallen-berlin-2019.html">Sticker | FalleN | Berlin 2019</a> <a href="/ru/topic/skin/sticker-fer-berlin-2019.html">Sticker | fer | Berlin 2019</a> <a href="/ru/topic/skin/sticker-flamie-berlin-2019.html">Sticker | flamie | Berlin 2019</a> <a href="/ru/topic/skin/sticker-get-right-berlin-2019.html">Sticker | GeT_RiGhT | Berlin 2019</a> <a href="/ru/topic/skin/sticker-gla1ve-berlin-2019.html">Sticker | gla1ve | Berlin 2019</a> <a href="/ru/topic/skin/sticker-golden-berlin-2019.html">Sticker | Golden | Berlin 2019</a> <a href="/ru/topic/skin/sticker-gratisfaction-berlin-2019.html">Sticker | Gratisfaction | Berlin 2019</a> <a href="/ru/topic/skin/sticker-guardian-berlin-2019.html">Sticker | GuardiaN | Berlin 2019</a> <a href="/ru/topic/skin/sticker-jkaem-berlin-2019.html">Sticker | jkaem | Berlin 2019</a> <a href="/ru/topic/skin/sticker-jks-berlin-2019.html">Sticker | jks | Berlin 2019</a> <a href="/ru/topic/skin/sticker-lekr0-berlin-2019.html">Sticker | Lekr0 | Berlin 2019</a> <a href="/ru/topic/skin/sticker-liazz-berlin-2019.html">Sticker | Liazz | Berlin 2019</a> <a href="/ru/topic/skin/sticker-lucas1-berlin-2019.html">Sticker | LUCAS1 | Berlin 2019</a> <a href="/ru/topic/skin/sticker-magisk-berlin-2019.html">Sticker | Magisk | Berlin 2019</a> <a href="/ru/topic/skin/sticker-naf-berlin-2019.html">Sticker | NAF | Berlin 2019</a> <a href="/ru/topic/skin/sticker-neo-berlin-2019.html">Sticker | NEO | Berlin 2019</a> <a href="/ru/topic/skin/sticker-niko-berlin-2019.html">Sticker | NiKo | Berlin 2019</a> <a href="/ru/topic/skin/sticker-nitr0-berlin-2019.html">Sticker | nitr0 | Berlin 2019</a> <a href="/ru/topic/skin/sticker-olofmeister-berlin-2019.html">Sticker | olofmeister | Berlin 2019</a> <a href="/ru/topic/skin/sticker-rain-berlin-2019.html">Sticker | rain | Berlin 2019</a> <a href="/ru/topic/skin/sticker-rez-berlin-2019.html">Sticker | REZ | Berlin 2019</a> <a href="/ru/topic/skin/sticker-s1mple-berlin-2019.html">Sticker | s1mple | Berlin 2019</a> <a href="/ru/topic/skin/sticker-sergej-berlin-2019.html">Sticker | sergej | Berlin 2019</a> <a href="/ru/topic/skin/sticker-stewie2k-berlin-2019.html">Sticker | Stewie2K | Berlin 2019</a> <a href="/ru/topic/skin/sticker-taco-berlin-2019.html">Sticker | TACO | Berlin 2019</a> <a href="/ru/topic/skin/sticker-twistzz-berlin-2019.html">Sticker | Twistzz | Berlin 2019</a> <a href="/ru/topic/skin/sticker-xseven-berlin-2019.html">Sticker | xseveN | Berlin 2019</a> <a href="/ru/topic/skin/sticker-xyp9x-berlin-2019.html">Sticker | Xyp9x | Berlin 2019</a> <a href="/ru/topic/skin/sticker-zeus-berlin-2019.html">Sticker | Zeus | Berlin 2019</a></div></noscript>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

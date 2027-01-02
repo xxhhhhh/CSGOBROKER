@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/bayonet">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/bayonet">
     <meta name="description" content="Исследуйте полную коллекцию Скинов для CS2, доступных на Bayonet. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="4b8503a2fc2a7ffc3838361e63e66dcab74f0f85">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="e8ec337e61c649314defc4fc59738fd20be0692e">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/knives/bayonet-vanilla.webp" draggable="false" alt="Bayonet | Vanilla">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue notexist">Армейское</div>
-              <div class="navigation-weapon-type purple notexist">Запрещенное</div>
-              <div class="navigation-weapon-type pink notexist">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled solo-category">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/knives/bayonet-vanilla.webp" alt="Bayonet" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Knives">
+                <strong data-en="Bayonet"><span>Штык-нож</span></strong>
+                <span class="wc-type">Нож</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">35</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,179 +525,317 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Vanilla" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-vanilla.webp" draggable="false" alt="Bayonet">
-              <div class="skin-desc-name">Bayonet</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Knives" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Bayonet</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Stained" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-stained.webp" draggable="false" alt="Bayonet | Stained">
-              <div class="skin-desc-name">Bayonet | Stained</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="50">До $50</option><option value="100">До $100</option><option value="150">До $150</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option><option value="2500">До $2500</option><option value="5000">До $5000</option></select>
             </div>
-            <div class="skin red" skin-id="Rust Coat" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-rust-coat.webp" draggable="false" alt="Bayonet | Rust Coat">
-              <div class="skin-desc-name">Bayonet | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin red" skin-id="Damascus Steel" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-damascus.webp" draggable="false" alt="Bayonet | Damascus Steel">
-              <div class="skin-desc-name">Bayonet | Damascus Steel</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin red" skin-id="Urban Masked" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-urban-masked.webp" draggable="false" alt="Bayonet | Urban Masked">
-              <div class="skin-desc-name">Bayonet | Urban Masked</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin red" skin-id="Scorched" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-scorched.webp" draggable="false" alt="Bayonet | Scorched">
-              <div class="skin-desc-name">Bayonet | Scorched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Black Laminate" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-black-laminate.webp" draggable="false" alt="Bayonet | Black Laminate">
-              <div class="skin-desc-name">Bayonet | Black Laminate</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Night" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-night.webp" draggable="false" alt="Bayonet | Night">
-              <div class="skin-desc-name">Bayonet | Night</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blue Steel" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-blue-steel.webp" draggable="false" alt="Bayonet | Blue Steel">
-              <div class="skin-desc-name">Bayonet | Blue Steel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Safari Mesh" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-safari-mesh.webp" draggable="false" alt="Bayonet | Safari Mesh">
-              <div class="skin-desc-name">Bayonet | Safari Mesh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Boreal Forest" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-boreal.webp" draggable="false" alt="Bayonet | Boreal Forest">
-              <div class="skin-desc-name">Bayonet | Boreal Forest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Forest DDPAT" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-ddpat.webp" draggable="false" alt="Bayonet | Forest DDPAT">
-              <div class="skin-desc-name">Bayonet | Forest DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Ruby" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-ruby.webp" draggable="false" alt="Bayonet | Doppler Ruby">
-              <div class="skin-desc-name">Bayonet | Doppler Ruby</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Crimson Web" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-crimson-web.webp" draggable="false" alt="Bayonet | Crimson Web">
-              <div class="skin-desc-name">Bayonet | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Slaughter" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-slaughter.webp" draggable="false" alt="Bayonet | Slaughter">
-              <div class="skin-desc-name">Bayonet | Slaughter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Autotronic" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-autotronic.webp" draggable="false" alt="Bayonet | Autotronic">
-              <div class="skin-desc-name">Bayonet | Autotronic</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-fade.webp" draggable="false" alt="Bayonet | Fade">
-              <div class="skin-desc-name">Bayonet | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Marble Fade" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-marble-fade.webp" draggable="false" alt="Bayonet | Marble Fade">
-              <div class="skin-desc-name">Bayonet | Marble Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Tiger Tooth" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-tiger-tooth.webp" draggable="false" alt="Bayonet | Tiger Tooth">
-              <div class="skin-desc-name">Bayonet | Tiger Tooth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Lore" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-lore.webp" draggable="false" alt="Bayonet | Lore">
-              <div class="skin-desc-name">Bayonet | Lore</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Case Hardened" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-case-hardened.webp" draggable="false" alt="Bayonet | Case Hardened">
-              <div class="skin-desc-name">Bayonet | Case Hardened</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 3" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-gamma-doppler-phase-3.webp" draggable="false" alt="Bayonet | Gamma Doppler Phase 3">
-              <div class="skin-desc-name">Bayonet | Gamma Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 4" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-gamma-doppler-phase-4.webp" draggable="false" alt="Bayonet | Gamma Doppler Phase 4">
-              <div class="skin-desc-name">Bayonet | Gamma Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 2" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-gamma-doppler-phase-2.webp" draggable="false" alt="Bayonet | Gamma Doppler Phase 2">
-              <div class="skin-desc-name">Bayonet | Gamma Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-emerald.webp" draggable="false" alt="Bayonet | Gamma Doppler Emerald">
-              <div class="skin-desc-name">Bayonet | Gamma Doppler Emerald</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-gamma-doppler-phase-1.webp" draggable="false" alt="Bayonet | Gamma Doppler Phase 1">
-              <div class="skin-desc-name">Bayonet | Gamma Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 3" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-doppler-phase-3.webp" draggable="false" alt="Bayonet | Doppler Phase 3">
-              <div class="skin-desc-name">Bayonet | Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 4" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-doppler-phase-4.webp" draggable="false" alt="Bayonet | Doppler Phase 4">
-              <div class="skin-desc-name">Bayonet | Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Sapphire" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-doppler-sapphire.webp" draggable="false" alt="Bayonet | Doppler Sapphire">
-              <div class="skin-desc-name">Bayonet | Doppler Sapphire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Bright Water" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-bright-water.webp" draggable="false" alt="Bayonet | Bright Water">
-              <div class="skin-desc-name">Bayonet | Bright Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 1" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-doppler-phase-1.webp" draggable="false" alt="Bayonet | Doppler Phase 1">
-              <div class="skin-desc-name">Bayonet | Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 2" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-doppler-phase-2.webp" draggable="false" alt="Bayonet | Doppler Phase 2">
-              <div class="skin-desc-name">Bayonet | Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Freehand" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-freehand.webp" draggable="false" alt="Bayonet | Freehand">
-              <div class="skin-desc-name">Bayonet | Freehand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Ultraviolet" weapon="bayonet">
-              <img src="/img/skins/knives/bayonet-ultraviolet.webp" draggable="false" alt="Bayonet | Ultraviolet">
-              <div class="skin-desc-name">Bayonet | Ultraviolet</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="bayonet-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="Bayonet | Doppler Ruby" src="/img/skins/knives/bayonet-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="Bayonet | Doppler Ruby" href="/ru/topic/skin/bayonet-doppler-ruby"><strong>Рубин</strong></a>
+                <span class="kc-price"><small>от</small> $1 480,92</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-autotronic" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Autotronic">
+                <div class="kc-art"><img alt="Bayonet | Autotronic" src="/img/skins/knives/bayonet-autotronic.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Autotronic" title="Bayonet | Autotronic" href="/ru/topic/skin/bayonet-autotronic"><strong>Автотроника</strong></a>
+                <span class="kc-price"><small>от</small> $210,61</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Автотроника"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-slaughter" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Slaughter">
+                <div class="kc-art"><img alt="Bayonet | Slaughter" src="/img/skins/knives/bayonet-slaughter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slaughter" title="Bayonet | Slaughter" href="/ru/topic/skin/bayonet-slaughter"><strong>Убийство</strong></a>
+                <span class="kc-price"><small>от</small> $225,68</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Убийство"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-crimson-web" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="Bayonet | Crimson Web" src="/img/skins/knives/bayonet-crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="Bayonet | Crimson Web" href="/ru/topic/skin/bayonet-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $146,25</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Fade">
+                <div class="kc-art"><img alt="Bayonet | Fade" src="/img/skins/knives/bayonet-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="Bayonet | Fade" href="/ru/topic/skin/bayonet-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $290,91</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-tiger-tooth" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Tiger Tooth">
+                <div class="kc-art"><img alt="Bayonet | Tiger Tooth" src="/img/skins/knives/bayonet-tiger-tooth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tiger Tooth" title="Bayonet | Tiger Tooth" href="/ru/topic/skin/bayonet-tiger-tooth"><strong>Зуб тигра</strong></a>
+                <span class="kc-price"><small>от</small> $237,77</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зуб тигра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-lore" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Lore">
+                <div class="kc-art"><img alt="Bayonet | Lore" src="/img/skins/knives/bayonet-lore.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lore" title="Bayonet | Lore" href="/ru/topic/skin/bayonet-lore"><strong>Легенды</strong></a>
+                <span class="kc-price"><small>от</small> $176,60</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Легенды"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="Bayonet | Marble Fade" src="/img/skins/knives/bayonet-marble-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marble Fade" title="Bayonet | Marble Fade" href="/ru/topic/skin/bayonet-marble-fade"><strong>Мраморный градиент</strong></a>
+                <span class="kc-price"><small>от</small> $274,66</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-case-hardened" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="Bayonet | Case Hardened" src="/img/skins/knives/bayonet-case-hardened.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Case Hardened" title="Bayonet | Case Hardened" href="/ru/topic/skin/bayonet-case-hardened"><strong>Поверхностная закалка</strong></a>
+                <span class="kc-price"><small>от</small> $194,22</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поверхностная закалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="Bayonet | Safari Mesh" src="/img/skins/knives/bayonet-safari-mesh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="Bayonet | Safari Mesh" href="/ru/topic/skin/bayonet-safari-mesh"><strong>Африканская сетка</strong></a>
+                <span class="kc-price"><small>от</small> $97,50</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Африканская сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Vanilla">
+                <div class="kc-art"><img alt="Bayonet" src="/img/skins/knives/bayonet-vanilla.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vanilla" title="Bayonet" href="/ru/topic/skin/bayonet-vanilla"><strong>Ванилла</strong></a>
+                <span class="kc-price"><small>от</small> $186,68</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ванилла"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-rust-coat" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="Bayonet | Rust Coat" src="/img/skins/knives/bayonet-rust-coat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rust Coat" title="Bayonet | Rust Coat" href="/ru/topic/skin/bayonet-rust-coat"><strong>Пыльник</strong></a>
+                <span class="kc-price"><small>от</small> $101,13</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Blue Steel">
+                <div class="kc-art"><img alt="Bayonet | Blue Steel" src="/img/skins/knives/bayonet-blue-steel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blue Steel" title="Bayonet | Blue Steel" href="/ru/topic/skin/bayonet-blue-steel"><strong>Вороненая сталь</strong></a>
+                <span class="kc-price"><small>от</small> $152,61</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вороненая сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-forest-ddpat" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="Bayonet | Forest DDPAT" src="/img/skins/knives/bayonet-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="Bayonet | Forest DDPAT" href="/ru/topic/skin/bayonet-forest-ddpat"><strong>Пиксельный камуфляж «Лес»</strong></a>
+                <span class="kc-price"><small>от</small> $97,56</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Лес»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-boreal-forest" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="Bayonet | Boreal Forest" src="/img/skins/knives/bayonet-boreal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="Bayonet | Boreal Forest" href="/ru/topic/skin/bayonet-boreal-forest"><strong>Северный лес</strong></a>
+                <span class="kc-price"><small>от</small> $99,97</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Северный лес"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-gamma-doppler-emerald" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Gamma Doppler Emerald">
+                <div class="kc-art"><img alt="Bayonet | Gamma Doppler Emerald" src="/img/skins/knives/bayonet-emerald.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Emerald" title="Bayonet | Gamma Doppler Emerald" href="/ru/topic/skin/bayonet-gamma-doppler-emerald"><strong>Изумруд</strong></a>
+                <span class="kc-price"><small>от</small> $1 451,15</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Изумруд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-gamma-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Gamma Doppler Phase 2">
+                <div class="kc-art"><img alt="Bayonet | Gamma Doppler Phase 2" src="/img/skins/knives/bayonet-gamma-doppler-phase-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 2" title="Bayonet | Gamma Doppler Phase 2" href="/ru/topic/skin/bayonet-gamma-doppler-phase-2"><strong>Гамма-волны · фаза 2</strong></a>
+                <span class="kc-price"><small>от</small> $501,14</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-gamma-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Gamma Doppler Phase 4">
+                <div class="kc-art"><img alt="Bayonet | Gamma Doppler Phase 4" src="/img/skins/knives/bayonet-gamma-doppler-phase-4.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 4" title="Bayonet | Gamma Doppler Phase 4" href="/ru/topic/skin/bayonet-gamma-doppler-phase-4"><strong>Гамма-волны · фаза 4</strong></a>
+                <span class="kc-price"><small>от</small> $402,14</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-gamma-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Gamma Doppler Phase 3">
+                <div class="kc-art"><img alt="Bayonet | Gamma Doppler Phase 3" src="/img/skins/knives/bayonet-gamma-doppler-phase-3.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 3" title="Bayonet | Gamma Doppler Phase 3" href="/ru/topic/skin/bayonet-gamma-doppler-phase-3"><strong>Гамма-волны · фаза 3</strong></a>
+                <span class="kc-price"><small>от</small> $407,77</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-night" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Night">
+                <div class="kc-art"><img alt="Bayonet | Night" src="/img/skins/knives/bayonet-night.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Night" title="Bayonet | Night" href="/ru/topic/skin/bayonet-night"><strong>Ночь</strong></a>
+                <span class="kc-price"><small>от</small> $106,73</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-bright-water" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Bright Water">
+                <div class="kc-art"><img alt="Bayonet | Bright Water" src="/img/skins/knives/bayonet-bright-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bright Water" title="Bayonet | Bright Water" href="/ru/topic/skin/bayonet-bright-water"><strong>Чистая вода</strong></a>
+                <span class="kc-price"><small>от</small> $119,66</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чистая вода"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-gamma-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Gamma Doppler Phase 1">
+                <div class="kc-art"><img alt="Bayonet | Gamma Doppler Phase 1" src="/img/skins/knives/bayonet-gamma-doppler-phase-1.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 1" title="Bayonet | Gamma Doppler Phase 1" href="/ru/topic/skin/bayonet-gamma-doppler-phase-1"><strong>Гамма-волны · фаза 1</strong></a>
+                <span class="kc-price"><small>от</small> $399,89</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="Bayonet | Doppler Phase 4" src="/img/skins/knives/bayonet-doppler-phase-4.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="Bayonet | Doppler Phase 4" href="/ru/topic/skin/bayonet-doppler-phase-4"><strong>Волны · фаза 4</strong></a>
+                <span class="kc-price"><small>от</small> $327,92</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="Bayonet | Doppler Phase 3" src="/img/skins/knives/bayonet-doppler-phase-3.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="Bayonet | Doppler Phase 3" href="/ru/topic/skin/bayonet-doppler-phase-3"><strong>Волны · фаза 3</strong></a>
+                <span class="kc-price"><small>от</small> $326,35</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="Bayonet | Doppler Sapphire" src="/img/skins/knives/bayonet-doppler-sapphire.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="Bayonet | Doppler Sapphire" href="/ru/topic/skin/bayonet-doppler-sapphire"><strong>Сапфир</strong></a>
+                <span class="kc-price"><small>от</small> $1 016,53</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="Bayonet | Doppler Phase 1" src="/img/skins/knives/bayonet-doppler-phase-1.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="Bayonet | Doppler Phase 1" href="/ru/topic/skin/bayonet-doppler-phase-1"><strong>Волны · фаза 1</strong></a>
+                <span class="kc-price"><small>от</small> $324,20</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="Bayonet | Doppler Black Pearl" src="/img/skins/knives/bayonet-doppler-black-pearl.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="Bayonet | Doppler Black Pearl" href="/ru/topic/skin/bayonet-doppler-black-pearl"><strong>Чёрная жемчужина</strong></a>
+                <span class="kc-price"><small>от</small> $1 791,77</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-freehand" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Freehand">
+                <div class="kc-art"><img alt="Bayonet | Freehand" src="/img/skins/knives/bayonet-freehand.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Freehand" title="Bayonet | Freehand" href="/ru/topic/skin/bayonet-freehand"><strong>Ручная роспись</strong></a>
+                <span class="kc-price"><small>от</small> $137,53</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ручная роспись"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Ultraviolet">
+                <div class="kc-art"><img alt="Bayonet | Ultraviolet" src="/img/skins/knives/bayonet-ultraviolet.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ultraviolet" title="Bayonet | Ultraviolet" href="/ru/topic/skin/bayonet-ultraviolet"><strong>Ультрафиолет</strong></a>
+                <span class="kc-price"><small>от</small> $109,20</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ультрафиолет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="Bayonet | Doppler Phase 2" src="/img/skins/knives/bayonet-doppler-phase-2.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="Bayonet | Doppler Phase 2" href="/ru/topic/skin/bayonet-doppler-phase-2"><strong>Волны · фаза 2</strong></a>
+                <span class="kc-price"><small>от</small> $394,02</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-urban-masked" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Urban Masked">
+                <div class="kc-art"><img alt="Bayonet | Urban Masked" src="/img/skins/knives/bayonet-urban-masked.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Masked" title="Bayonet | Urban Masked" href="/ru/topic/skin/bayonet-urban-masked"><strong>Городская маскировка</strong></a>
+                <span class="kc-price"><small>от</small> $104,12</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городская маскировка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-damascus-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Damascus Steel">
+                <div class="kc-art"><img alt="Bayonet | Damascus Steel" src="/img/skins/knives/bayonet-damascus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Damascus Steel" title="Bayonet | Damascus Steel" href="/ru/topic/skin/bayonet-damascus-steel"><strong>Дамасская сталь</strong></a>
+                <span class="kc-price"><small>от</small> $134,02</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дамасская сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-black-laminate" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Black Laminate">
+                <div class="kc-art"><img alt="Bayonet | Black Laminate" src="/img/skins/knives/bayonet-black-laminate.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Laminate" title="Bayonet | Black Laminate" href="/ru/topic/skin/bayonet-black-laminate"><strong>Черный глянец</strong></a>
+                <span class="kc-price"><small>от</small> $129,08</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Черный глянец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-stained" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Stained">
+                <div class="kc-art"><img alt="Bayonet | Stained" src="/img/skins/knives/bayonet-stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stained" title="Bayonet | Stained" href="/ru/topic/skin/bayonet-stained"><strong>Патина</strong></a>
+                <span class="kc-price"><small>от</small> $116,85</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Патина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bayonet-scorched" data-rarity="red" style="--grade:#eb4b4b" weapon="bayonet" skin-id="Scorched">
+                <div class="kc-art"><img alt="Bayonet | Scorched" src="/img/skins/knives/bayonet-scorched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scorched" title="Bayonet | Scorched" href="/ru/topic/skin/bayonet-scorched"><strong>Сажа</strong></a>
+                <span class="kc-price"><small>от</small> $100,25</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сажа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"bayonet-doppler-ruby":{"id":"Doppler Ruby","name":"Рубин","source":"","grade":"red","image":"/img/skins/knives/bayonet-ruby.webp","market":"Bayonet | Doppler Ruby","group":"","colors":["red"],"tone":{"signature":"54070390a0278668","h":350,"c":94,"l":82},"images":{"fn":"/img/skins/knives/bayonet-ruby.webp","mw":"/img/skins/knives/bayonet-ruby.webp"},"offers":{"normal":{"fn":148092,"mw":162616},"stattrak":{"fn":180764,"mw":null}}},"bayonet-autotronic":{"id":"Autotronic","name":"Автотроника","source":"","grade":"red","image":"/img/skins/knives/bayonet-autotronic.webp","market":"Bayonet | Autotronic","group":"","colors":["red"],"tone":{"signature":"aaad3300ac37ac1d","h":355,"c":65,"l":106},"images":{"fn":"/img/skins/knives/bayonet-autotronic-factory-new.webp","mw":"/img/skins/knives/bayonet-autotronic-factory-new.webp","ft":"/img/skins/knives/bayonet-autotronic-field-tested.webp","ww":"/img/skins/knives/bayonet-autotronic-field-tested.webp","bs":"/img/skins/knives/bayonet-autotronic-battle-scarred.webp"},"offers":{"normal":{"fn":48986,"mw":26911,"ft":21568,"ww":21098,"bs":21061},"stattrak":{"fn":72021,"mw":30330,"ft":22800,"ww":28000,"bs":21926}}},"bayonet-slaughter":{"id":"Slaughter","name":"Убийство","source":"","grade":"red","image":"/img/skins/knives/bayonet-slaughter.webp","market":"Bayonet | Slaughter","group":"","colors":["red"],"tone":{"signature":"efc51cadb61930ad","h":0,"c":73,"l":103},"images":{"fn":"/img/skins/knives/bayonet-slaughter-factory-new.webp","mw":"/img/skins/knives/bayonet-slaughter-factory-new.webp","ft":"/img/skins/knives/bayonet-slaughter-field-tested.webp"},"offers":{"normal":{"fn":32010,"mw":25388,"ft":22568},"stattrak":{"fn":42614,"mw":30664,"ft":29828}}},"bayonet-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"","grade":"red","image":"/img/skins/knives/bayonet-crimson-web.webp","market":"Bayonet | Crimson Web","group":"","colors":["red"],"tone":{"signature":"9cc40083efc63274","h":5,"c":76,"l":82},"images":{"fn":"/img/skins/knives/bayonet-crimson-web.webp","mw":"/img/skins/knives/bayonet-crimson-web-minimal-wear.webp","ft":"/img/skins/knives/bayonet-crimson-web-field-tested.webp","ww":"/img/skins/knives/bayonet-crimson-web-field-tested.webp","bs":"/img/skins/knives/bayonet-crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":null,"mw":25725,"ft":15189,"ww":16864,"bs":14625},"stattrak":{"fn":null,"mw":38047,"ft":18676,"ww":23052,"bs":21572}}},"bayonet-fade":{"id":"Fade","name":"Градиент","source":"","grade":"red","image":"/img/skins/knives/bayonet-fade.webp","market":"Bayonet | Fade","group":"","colors":["orange"],"tone":{"signature":"6a63d682517ce3ef","h":30,"c":52,"l":107},"images":{"fn":"/img/skins/knives/bayonet-fade-factory-new.webp","mw":"/img/skins/knives/bayonet-fade-factory-new.webp"},"offers":{"normal":{"fn":29091,"mw":40254},"stattrak":{"fn":34335,"mw":73500}}},"bayonet-tiger-tooth":{"id":"Tiger Tooth","name":"Зуб тигра","source":"","grade":"red","image":"/img/skins/knives/bayonet-tiger-tooth.webp","market":"Bayonet | Tiger Tooth","group":"","colors":["orange","yellow"],"tone":{"signature":"1705f141dd07e59d","h":35,"c":122,"l":134},"images":{"fn":"/img/skins/knives/bayonet-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/bayonet-tiger-tooth-factory-new.webp"},"offers":{"normal":{"fn":23777,"mw":29983},"stattrak":{"fn":25846,"mw":35868}}},"bayonet-lore":{"id":"Lore","name":"Легенды","source":"","grade":"red","image":"/img/skins/knives/bayonet-lore.webp","market":"Bayonet | Lore","group":"","colors":["golden","yellow"],"tone":{"signature":"7ef823f66b4a9140","h":35,"c":99,"l":147},"images":{"fn":"/img/skins/knives/bayonet-lore-factory-new.webp","mw":"/img/skins/knives/bayonet-lore-factory-new.webp","ft":"/img/skins/knives/bayonet-lore-field-tested.webp","ww":"/img/skins/knives/bayonet-lore-field-tested.webp","bs":"/img/skins/knives/bayonet-lore-battle-scarred.webp"},"offers":{"normal":{"fn":35500,"mw":25972,"ft":20048,"ww":19722,"bs":17660},"stattrak":{"fn":46854,"mw":27033,"ft":20990,"ww":20769,"bs":22500}}},"bayonet-marble-fade":{"id":"Marble Fade","name":"Мраморный градиент","source":"","grade":"red","image":"/img/skins/knives/bayonet-marble-fade.webp","market":"Bayonet | Marble Fade","group":"","colors":["golden"],"tone":{"signature":"53ce77256430fb0c","h":45,"c":60,"l":94},"images":{"fn":"/img/skins/knives/bayonet-marble-fade-factory-new.webp","mw":"/img/skins/knives/bayonet-marble-fade-factory-new.webp"},"offers":{"normal":{"fn":27466,"mw":37990},"stattrak":{"fn":32430,"mw":48299}}},"bayonet-case-hardened":{"id":"Case Hardened","name":"Поверхностная закалка","source":"","grade":"red","image":"/img/skins/knives/bayonet-case-hardened.webp","market":"Bayonet | Case Hardened","group":"","colors":["yellow"],"tone":{"signature":"0a8985aa79f63ae2","h":55,"c":49,"l":139},"images":{"fn":"/img/skins/knives/bayonet-case-hardened-factory-new.webp","mw":"/img/skins/knives/bayonet-case-hardened-factory-new.webp","ft":"/img/skins/knives/bayonet-case-hardened-field-tested.webp","ww":"/img/skins/knives/bayonet-case-hardened-field-tested.webp","bs":"/img/skins/knives/bayonet-case-hardened-battle-scarred.webp"},"offers":{"normal":{"fn":45250,"mw":22749,"ft":19474,"ww":19422,"bs":19535},"stattrak":{"fn":68393,"mw":30723,"ft":25086,"ww":25482,"bs":26514}}},"bayonet-safari-mesh":{"id":"Safari Mesh","name":"Африканская сетка","source":"","grade":"red","image":"/img/skins/knives/bayonet-safari-mesh.webp","market":"Bayonet | Safari Mesh","group":"","colors":["yellow"],"tone":{"signature":"9d797a033f6b66b5","h":60,"c":25,"l":122},"images":{"fn":"/img/skins/knives/bayonet-safari-mesh-factory-new.webp","mw":"/img/skins/knives/bayonet-safari-mesh-factory-new.webp","ft":"/img/skins/knives/bayonet-safari-mesh-field-tested.webp","ww":"/img/skins/knives/bayonet-safari-mesh-field-tested.webp","bs":"/img/skins/knives/bayonet-safari-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":26592,"mw":10310,"ft":9750,"ww":9753,"bs":9893},"stattrak":{"fn":44998,"mw":12265,"ft":10299,"ww":13200,"bs":13515}}},"bayonet-vanilla":{"id":"Vanilla","name":"Ванилла","source":"","grade":"red","image":"/img/skins/knives/bayonet-vanilla.webp","market":"Bayonet","group":"","colors":["yellow"],"tone":{"signature":"aa33adaa4b8ca041","h":65,"c":15,"l":143},"images":{},"offers":{"normal":{"":18668},"stattrak":{"":19960}}},"bayonet-rust-coat":{"id":"Rust Coat","name":"Пыльник","source":"","grade":"red","image":"/img/skins/knives/bayonet-rust-coat.webp","market":"Bayonet | Rust Coat","group":"","colors":["yellow"],"tone":{"signature":"716b828bc52674d0","h":65,"c":18,"l":125},"images":{"ww":"/img/skins/knives/bayonet-rust-coat-well-worn.webp","bs":"/img/skins/knives/bayonet-rust-coat-bs.webp"},"offers":{"normal":{"ww":12319,"bs":10113},"stattrak":{"ww":22565,"bs":11227}},"wearColors":{"bs":["brown"]}},"bayonet-blue-steel":{"id":"Blue Steel","name":"Вороненая сталь","source":"","grade":"red","image":"/img/skins/knives/bayonet-blue-steel.webp","market":"Bayonet | Blue Steel","group":"","colors":["yellow"],"tone":{"signature":"1c8761c225566e9f","h":65,"c":20,"l":80},"images":{"fn":"/img/skins/knives/bayonet-blue-steel-factory-new.webp","mw":"/img/skins/knives/bayonet-blue-steel-factory-new.webp","ft":"/img/skins/knives/bayonet-blue-steel-field-tested.webp","ww":"/img/skins/knives/bayonet-blue-steel-field-tested.webp","bs":"/img/skins/knives/bayonet-blue-steel-battle-scarred.webp"},"offers":{"normal":{"fn":35281,"mw":21308,"ft":17596,"ww":16549,"bs":15261},"stattrak":{"fn":null,"mw":25304,"ft":21894,"ww":18799,"bs":26080}}},"bayonet-forest-ddpat":{"id":"Forest DDPAT","name":"Пиксельный камуфляж «Лес»","source":"","grade":"red","image":"/img/skins/knives/bayonet-ddpat.webp","market":"Bayonet | Forest DDPAT","group":"","colors":["green"],"tone":{"signature":"659cb3aa1b784095","h":45,"c":33,"l":121},"images":{"fn":"/img/skins/knives/bayonet-ddpat-factory-new.webp","mw":"/img/skins/knives/bayonet-ddpat-factory-new.webp","ft":"/img/skins/knives/bayonet-ddpat-field-tested.webp","ww":"/img/skins/knives/bayonet-ddpat-field-tested.webp","bs":"/img/skins/knives/bayonet-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":24243,"mw":10969,"ft":9905,"ww":10089,"bs":9756},"stattrak":{"fn":null,"mw":15028,"ft":10713,"ww":13539,"bs":12976}}},"bayonet-boreal-forest":{"id":"Boreal Forest","name":"Северный лес","source":"","grade":"red","image":"/img/skins/knives/bayonet-boreal.webp","market":"Bayonet | Boreal Forest","group":"","colors":["green"],"tone":{"signature":"0b4d6041d929b4ee","h":65,"c":30,"l":117},"images":{"fn":"/img/skins/knives/bayonet-boreal-factory-new.webp","mw":"/img/skins/knives/bayonet-boreal-factory-new.webp","ft":"/img/skins/knives/bayonet-boreal-field-tested.webp","ww":"/img/skins/knives/bayonet-boreal-field-tested.webp","bs":"/img/skins/knives/bayonet-boreal-battle-scarred.webp"},"offers":{"normal":{"fn":28308,"mw":11360,"ft":9997,"ww":10324,"bs":10088},"stattrak":{"fn":null,"mw":12672,"ft":11804,"ww":14775,"bs":13918}}},"bayonet-gamma-doppler-emerald":{"id":"Gamma Doppler Emerald","name":"Изумруд","source":"","grade":"red","image":"/img/skins/knives/bayonet-emerald.webp","market":"Bayonet | Gamma Doppler Emerald","group":"","colors":["green"],"tone":{"signature":"fd46bf4061a95f0d","h":145,"c":91,"l":128},"images":{"fn":"/img/skins/knives/bayonet-emerald.webp","mw":"/img/skins/knives/bayonet-emerald.webp"},"offers":{"normal":{"fn":145115,"mw":221736},"stattrak":{"fn":180415,"mw":null}}},"bayonet-gamma-doppler-phase-2":{"id":"Gamma Doppler Phase 2","name":"Гамма-волны · фаза 2","source":"","grade":"red","image":"/img/skins/knives/bayonet-gamma-doppler-phase-2.webp","market":"Bayonet | Gamma Doppler Phase 2","group":"","colors":["green"],"tone":{"signature":"a9d7566c4e9ec98b","h":165,"c":79,"l":132},"images":{"fn":"/img/skins/knives/bayonet-gamma-doppler-phase-2.webp","mw":"/img/skins/knives/bayonet-gamma-doppler-phase-2.webp"},"offers":{"normal":{"fn":50114,"mw":55901},"stattrak":{"fn":56743,"mw":113749}}},"bayonet-gamma-doppler-phase-4":{"id":"Gamma Doppler Phase 4","name":"Гамма-волны · фаза 4","source":"","grade":"red","image":"/img/skins/knives/bayonet-gamma-doppler-phase-4.webp","market":"Bayonet | Gamma Doppler Phase 4","group":"","colors":["cyan","green"],"tone":{"signature":"f53e5944c5aa614a","h":180,"c":69,"l":135},"images":{"fn":"/img/skins/knives/bayonet-gamma-doppler-phase-4.webp","mw":"/img/skins/knives/bayonet-gamma-doppler-phase-4.webp"},"offers":{"normal":{"fn":40214,"mw":96358},"stattrak":{"fn":46573,"mw":69501}}},"bayonet-gamma-doppler-phase-3":{"id":"Gamma Doppler Phase 3","name":"Гамма-волны · фаза 3","source":"","grade":"red","image":"/img/skins/knives/bayonet-gamma-doppler-phase-3.webp","market":"Bayonet | Gamma Doppler Phase 3","group":"","colors":["cyan","green"],"tone":{"signature":"c5563834dcac8fae","h":190,"c":75,"l":129},"images":{"fn":"/img/skins/knives/bayonet-gamma-doppler-phase-3.webp","mw":"/img/skins/knives/bayonet-gamma-doppler-phase-3.webp"},"offers":{"normal":{"fn":40777,"mw":61479},"stattrak":{"fn":47501,"mw":106495}}},"bayonet-night":{"id":"Night","name":"Ночь","source":"","grade":"red","image":"/img/skins/knives/bayonet-night.webp","market":"Bayonet | Night","group":"","colors":["blue"],"tone":{"signature":"33579f95301de51d","h":200,"c":16,"l":85},"images":{"fn":"/img/skins/knives/bayonet-night-factory-new.webp","mw":"/img/skins/knives/bayonet-night-factory-new.webp","ft":"/img/skins/knives/bayonet-night-field-tested.webp","ww":"/img/skins/knives/bayonet-night-field-tested.webp","bs":"/img/skins/knives/bayonet-night-battle-scarred.webp"},"offers":{"normal":{"fn":68643,"mw":15478,"ft":11004,"ww":10989,"bs":10673},"stattrak":{"fn":null,"mw":17991,"ft":14682,"ww":15458,"bs":13195}}},"bayonet-bright-water":{"id":"Bright Water","name":"Чистая вода","source":"","grade":"red","image":"/img/skins/knives/bayonet-bright-water.webp","market":"Bayonet | Bright Water","group":"","colors":["blue"],"tone":{"signature":"5757d2d2247ce535","h":215,"c":65,"l":110},"images":{"fn":"/img/skins/knives/bayonet-bright-water-factory-new.webp","mw":"/img/skins/knives/bayonet-bright-water-factory-new.webp","ft":"/img/skins/knives/bayonet-bright-water-field-tested.webp","ww":"/img/skins/knives/bayonet-bright-water-field-tested.webp","bs":"/img/skins/knives/bayonet-bright-water-battle-scarred.webp"},"offers":{"normal":{"fn":16147,"mw":12819,"ft":12272,"ww":11966,"bs":12381},"stattrak":{"fn":19292,"mw":16765,"ft":12778,"ww":38325,"bs":15767}}},"bayonet-gamma-doppler-phase-1":{"id":"Gamma Doppler Phase 1","name":"Гамма-волны · фаза 1","source":"","grade":"red","image":"/img/skins/knives/bayonet-gamma-doppler-phase-1.webp","market":"Bayonet | Gamma Doppler Phase 1","group":"","colors":["blue"],"tone":{"signature":"f0c7f4dc9ab0abdc","h":225,"c":53,"l":127},"images":{"fn":"/img/skins/knives/bayonet-gamma-doppler-phase-1.webp","mw":"/img/skins/knives/bayonet-gamma-doppler-phase-1.webp"},"offers":{"normal":{"fn":39989,"mw":57638},"stattrak":{"fn":49110,"mw":null}}},"bayonet-doppler-phase-4":{"id":"Doppler Phase 4","name":"Волны · фаза 4","source":"","grade":"red","image":"/img/skins/knives/bayonet-doppler-phase-4.webp","market":"Bayonet | Doppler Phase 4","group":"","colors":["blue"],"tone":{"signature":"90c0c42790e15c83","h":235,"c":60,"l":86},"images":{"fn":"/img/skins/knives/bayonet-doppler-phase-4.webp","mw":"/img/skins/knives/bayonet-doppler-phase-4.webp"},"offers":{"normal":{"fn":32792,"mw":39098},"stattrak":{"fn":34902,"mw":65036}}},"bayonet-doppler-phase-3":{"id":"Doppler Phase 3","name":"Волны · фаза 3","source":"","grade":"red","image":"/img/skins/knives/bayonet-doppler-phase-3.webp","market":"Bayonet | Doppler Phase 3","group":"","colors":["blue"],"tone":{"signature":"95b3e6a7927aafa5","h":240,"c":61,"l":81},"images":{"fn":"/img/skins/knives/bayonet-doppler-phase-3.webp","mw":"/img/skins/knives/bayonet-doppler-phase-3.webp"},"offers":{"normal":{"fn":32635,"mw":40328},"stattrak":{"fn":36334,"mw":67680}}},"bayonet-doppler-sapphire":{"id":"Doppler Sapphire","name":"Сапфир","source":"","grade":"red","image":"/img/skins/knives/bayonet-doppler-sapphire.webp","market":"Bayonet | Doppler Sapphire","group":"","colors":["blue"],"tone":{"signature":"f8c627b20d4ca93b","h":245,"c":81,"l":80},"images":{"fn":"/img/skins/knives/bayonet-doppler-sapphire.webp","mw":"/img/skins/knives/bayonet-doppler-sapphire.webp"},"offers":{"normal":{"fn":101653,"mw":124690},"stattrak":{"fn":112923,"mw":null}}},"bayonet-doppler-phase-1":{"id":"Doppler Phase 1","name":"Волны · фаза 1","source":"","grade":"red","image":"/img/skins/knives/bayonet-doppler-phase-1.webp","market":"Bayonet | Doppler Phase 1","group":"","colors":["purple"],"tone":{"signature":"4b32e3d13d0bbc1c","h":230,"c":38,"l":100},"images":{"fn":"/img/skins/knives/bayonet-doppler-phase-1.webp","mw":"/img/skins/knives/bayonet-doppler-phase-1.webp"},"offers":{"normal":{"fn":32420,"mw":41423},"stattrak":{"fn":34611,"mw":69912}}},"bayonet-doppler-black-pearl":{"id":"Doppler Black Pearl","name":"Чёрная жемчужина","source":"","grade":"red","image":"/img/skins/knives/bayonet-doppler-black-pearl.webp","market":"Bayonet | Doppler Black Pearl","group":"","colors":["purple"],"tone":{"signature":"b5430768282d7e36","h":235,"c":22,"l":73},"images":{"fn":"/img/skins/knives/bayonet-doppler-black-pearl.webp","mw":"/img/skins/knives/bayonet-doppler-black-pearl.webp"},"offers":{"normal":{"fn":179177,"mw":288458},"stattrak":{"fn":196204,"mw":null}}},"bayonet-freehand":{"id":"Freehand","name":"Ручная роспись","source":"","grade":"red","image":"/img/skins/knives/bayonet-freehand.webp","market":"Bayonet | Freehand","group":"","colors":["purple","white"],"tone":{"signature":"e27ff858ba5f1626","h":260,"c":25,"l":147},"images":{"fn":"/img/skins/knives/bayonet-freehand-factory-new.webp","mw":"/img/skins/knives/bayonet-freehand-factory-new.webp","ft":"/img/skins/knives/bayonet-freehand-field-tested.webp","ww":"/img/skins/knives/bayonet-freehand-field-tested.webp","bs":"/img/skins/knives/bayonet-freehand-battle-scarred.webp"},"offers":{"normal":{"fn":15463,"mw":14561,"ft":13753,"ww":15373,"bs":15970},"stattrak":{"fn":20062,"mw":16939,"ft":14121,"ww":19230,"bs":null}}},"bayonet-ultraviolet":{"id":"Ultraviolet","name":"Ультрафиолет","source":"","grade":"red","image":"/img/skins/knives/bayonet-ultraviolet.webp","market":"Bayonet | Ultraviolet","group":"","colors":["black","purple"],"tone":{"signature":"0378812b513e8b2e","h":270,"c":37,"l":73},"images":{"fn":"/img/skins/knives/bayonet-ultraviolet-factory-new.webp","mw":"/img/skins/knives/bayonet-ultraviolet-factory-new.webp","ft":"/img/skins/knives/bayonet-ultraviolet-field-tested.webp","ww":"/img/skins/knives/bayonet-ultraviolet-field-tested.webp","bs":"/img/skins/knives/bayonet-ultraviolet-battle-scarred.webp"},"offers":{"normal":{"fn":36984,"mw":16847,"ft":11384,"ww":11803,"bs":10920},"stattrak":{"fn":null,"mw":23118,"ft":12728,"ww":13999,"bs":13275}}},"bayonet-doppler-phase-2":{"id":"Doppler Phase 2","name":"Волны · фаза 2","source":"","grade":"red","image":"/img/skins/knives/bayonet-doppler-phase-2.webp","market":"Bayonet | Doppler Phase 2","group":"","colors":["pink","purple"],"tone":{"signature":"d3aaf2b3abf1262b","h":330,"c":50,"l":101},"images":{"fn":"/img/skins/knives/bayonet-doppler-phase-2.webp","mw":"/img/skins/knives/bayonet-doppler-phase-2.webp"},"offers":{"normal":{"fn":39402,"mw":51524},"stattrak":{"fn":42765,"mw":65249}}},"bayonet-urban-masked":{"id":"Urban Masked","name":"Городская маскировка","source":"","grade":"red","image":"/img/skins/knives/bayonet-urban-masked.webp","market":"Bayonet | Urban Masked","group":"","colors":["gray"],"tone":{"signature":"160527960be063ca","h":195,"c":3,"l":169},"images":{"fn":"/img/skins/knives/bayonet-urban-masked-factory-new.webp","mw":"/img/skins/knives/bayonet-urban-masked-factory-new.webp","ft":"/img/skins/knives/bayonet-urban-masked-field-tested.webp","ww":"/img/skins/knives/bayonet-urban-masked-field-tested.webp","bs":"/img/skins/knives/bayonet-urban-masked-battle-scarred.webp"},"offers":{"normal":{"fn":36997,"mw":12634,"ft":10504,"ww":10868,"bs":10412},"stattrak":{"fn":null,"mw":23780,"ft":12281,"ww":15232,"bs":12876}}},"bayonet-damascus-steel":{"id":"Damascus Steel","name":"Дамасская сталь","source":"","grade":"red","image":"/img/skins/knives/bayonet-damascus.webp","market":"Bayonet | Damascus Steel","group":"","colors":["white"],"tone":{"signature":"b320946ffacd5e78","h":65,"c":17,"l":133},"images":{"fn":"/img/skins/knives/bayonet-damascus-factory-new.webp","mw":"/img/skins/knives/bayonet-damascus-factory-new.webp","ft":"/img/skins/knives/bayonet-damascus-field-tested.webp","ww":"/img/skins/knives/bayonet-damascus-field-tested.webp","bs":"/img/skins/knives/bayonet-damascus-battle-scarred.webp"},"offers":{"normal":{"fn":16498,"mw":14528,"ft":13402,"ww":14241,"bs":13547},"stattrak":{"fn":21092,"mw":16731,"ft":14529,"ww":17380,"bs":25499}}},"bayonet-black-laminate":{"id":"Black Laminate","name":"Черный глянец","source":"","grade":"red","image":"/img/skins/knives/bayonet-black-laminate.webp","market":"Bayonet | Black Laminate","group":"","colors":["black","gray"],"tone":{"signature":"a63e555bd7ef706b","h":45,"c":9,"l":116},"images":{"fn":"/img/skins/knives/bayonet-black-laminate-factory-new.webp","mw":"/img/skins/knives/bayonet-black-laminate-factory-new.webp","ft":"/img/skins/knives/bayonet-black-laminate-field-tested.webp","ww":"/img/skins/knives/bayonet-black-laminate-field-tested.webp","bs":"/img/skins/knives/bayonet-black-laminate-battle-scarred.webp"},"offers":{"normal":{"fn":25862,"mw":14934,"ft":13121,"ww":13164,"bs":12908},"stattrak":{"fn":31149,"mw":18483,"ft":14609,"ww":13953,"bs":15266}}},"bayonet-stained":{"id":"Stained","name":"Патина","source":"","grade":"red","image":"/img/skins/knives/bayonet-stained.webp","market":"Bayonet | Stained","group":"","colors":["gray","white"],"tone":{"signature":"f2186891c32665a4","h":65,"c":16,"l":113},"images":{"fn":"/img/skins/knives/bayonet-stained-factory-new.webp","mw":"/img/skins/knives/bayonet-stained-factory-new.webp","ft":"/img/skins/knives/bayonet-stained-field-tested.webp","ww":"/img/skins/knives/bayonet-stained-field-tested.webp","bs":"/img/skins/knives/bayonet-stained-battle-scarred.webp"},"offers":{"normal":{"fn":25840,"mw":12732,"ft":12413,"ww":11685,"bs":11889},"stattrak":{"fn":55102,"mw":16368,"ft":13176,"ww":16183,"bs":15318}}},"bayonet-scorched":{"id":"Scorched","name":"Сажа","source":"","grade":"red","image":"/img/skins/knives/bayonet-scorched.webp","market":"Bayonet | Scorched","group":"","colors":["black","gray"],"tone":{"signature":"000f5128b4d4e555","h":40,"c":7,"l":90},"images":{"fn":"/img/skins/knives/bayonet-scorched-factory-new.webp","mw":"/img/skins/knives/bayonet-scorched-factory-new.webp","ft":"/img/skins/knives/bayonet-scorched-field-tested.webp","ww":"/img/skins/knives/bayonet-scorched-field-tested.webp","bs":"/img/skins/knives/bayonet-scorched-battle-scarred.webp"},"offers":{"normal":{"fn":44764,"mw":11271,"ft":10692,"ww":10273,"bs":10025},"stattrak":{"fn":null,"mw":19100,"ft":11128,"ww":11840,"bs":12612}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

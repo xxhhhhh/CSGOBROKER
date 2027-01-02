@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/katowice-2019-legends-holo-foil-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/katowice-2019-legends-holo-foil-sticker-capsule">
     <meta content="Капсула включает голографические и металлические стикеры команд со статусом Legends, получивших это звание на предыдущем мейджоре. Эти команды автоматически прошли в основную стадию турнира. Выпущена 6 Февраля 2019 года вместе с обновлением «Katowice 2019 - Tournament Items»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="618a0018b8092a46c1d910a389b74356596241f7">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="9958c39f2a33b9de9e12cc27cef6573caee2fab0">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Katowice 2019 Legends (Holo-Foil) Capsule" draggable="false" src="/img/skins/sticker-capsules/katowice-2019-legends-holo-foil.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue notexist">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/katowice-2019-legends-holo-foil.webp" alt="Katowice 2019 Legends (Holo-Foil)" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Katowice 2019 Legends (Holo-Foil)"><span>Katowice 2019 Legends (Holo-Foil)</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/katowice-2019-legends-holo-foil-sticker-capsule.html" title="Цена капсулы · Katowice 2019 Legends (Holo-Foil)" aria-label="Цена капсулы от $7,44">
+                <small>от</small> $7,44<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">18</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,100 +525,191 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="Astralis (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/astralis-foil-katowice-2019.webp" draggable="false" alt="Astralis (Foil) | Katowice 2019">
-              <div class="skin-desc-name">Astralis (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Katowice 2019 Legends (Holo-Foil)</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="BIG (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/big-foil-katowice-2019.webp" draggable="false" alt="BIG (Foil) | Katowice 2019">
-              <div class="skin-desc-name">BIG (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin pink" skin-id="compLexity Gaming (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/complexity-gaming-foil-katowice-2019.webp" draggable="false" alt="compLexity Gaming (Foil) | Katowice 2019">
-              <div class="skin-desc-name">compLexity Gaming (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option></select>
             </div>
-            <div class="skin pink" skin-id="FaZe Clan (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/faze-clan-foil-katowice-2019.webp" draggable="false" alt="FaZe Clan (Foil) | Katowice 2019">
-              <div class="skin-desc-name">FaZe Clan (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option></select>
             </div>
-            <div class="skin pink" skin-id="HellRaisers (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/hellraisers-foil-katowice-2019.webp" draggable="false" alt="HellRaisers (Foil) | Katowice 2019">
-              <div class="skin-desc-name">HellRaisers (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="IEM (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/iem-foil-katowice-2019.webp" draggable="false" alt="IEM (Foil) | Katowice 2019">
-              <div class="skin-desc-name">IEM (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="MIBR (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/mibr-foil-katowice-2019.webp" draggable="false" alt="MIBR (Foil) | Katowice 2019">
-              <div class="skin-desc-name">MIBR (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Natus Vincere (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/natus-vincere-foil-katowice-2019.webp" draggable="false" alt="Natus Vincere (Foil) | Katowice 2019">
-              <div class="skin-desc-name">Natus Vincere (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Team Liquid (Foil)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/team-liquid-foil-katowice-2019.webp" draggable="false" alt="Team Liquid (Foil) | Katowice 2019">
-              <div class="skin-desc-name">Team Liquid (Foil) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Astralis (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/astralis-holo-katowice-2019.webp" draggable="false" alt="Astralis (Holo) | Katowice 2019">
-              <div class="skin-desc-name">Astralis (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="BIG (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/big-holo-katowice-2019.webp" draggable="false" alt="BIG (Holo) | Katowice 2019">
-              <div class="skin-desc-name">BIG (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="compLexity Gaming (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/complexity-gaming-holo-katowice-2019.webp" draggable="false" alt="compLexity Gaming (Holo) | Katowice 2019">
-              <div class="skin-desc-name">compLexity Gaming (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="FaZe Clan (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/faze-clan-holo-katowice-2019.webp" draggable="false" alt="FaZe Clan (Holo) | Katowice 2019">
-              <div class="skin-desc-name">FaZe Clan (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="HellRaisers (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/hellraisers-holo-katowice-2019.webp" draggable="false" alt="HellRaisers (Holo) | Katowice 2019">
-              <div class="skin-desc-name">HellRaisers (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="IEM (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/iem-holo-katowice-2019.webp" draggable="false" alt="IEM (Holo) | Katowice 2019">
-              <div class="skin-desc-name">IEM (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="MIBR (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/mibr-holo-katowice-2019.webp" draggable="false" alt="MIBR (Holo) | Katowice 2019">
-              <div class="skin-desc-name">MIBR (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Natus Vincere (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/natus-vincere-holo-katowice-2019.webp" draggable="false" alt="Natus Vincere (Holo) | Katowice 2019">
-              <div class="skin-desc-name">Natus Vincere (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Team Liquid (Holo)" weapon="katowice-2019-legends-holo-foil-sticker-capsule">
-              <img src="/img/skins/stickers/katowice-2019/team-liquid-holo-katowice-2019.webp" draggable="false" alt="Team Liquid (Holo) | Katowice 2019">
-              <div class="skin-desc-name">Team Liquid (Holo) | Katowice 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-astralis-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="Astralis (Foil)">
+                <div class="kc-art"><img alt="Sticker | Astralis (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/astralis-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Astralis" title="Sticker | Astralis (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-astralis-foil-katowice-2019.html"><strong>Astralis</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $13,23</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Astralis"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-big-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="BIG (Foil)">
+                <div class="kc-art"><img alt="Sticker | BIG (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/big-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BIG" title="Sticker | BIG (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-big-foil-katowice-2019.html"><strong>BIG</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $9,91</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BIG"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-complexity-gaming-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="compLexity Gaming (Foil)">
+                <div class="kc-art"><img alt="Sticker | compLexity Gaming (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/complexity-gaming-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="compLexity Gaming" title="Sticker | compLexity Gaming (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-complexity-gaming-foil-katowice-2019.html"><strong>compLexity Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $17,01</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть compLexity Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="FaZe Clan (Foil)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/faze-clan-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-faze-clan-foil-katowice-2019.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $14,78</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hellraisers-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="HellRaisers (Foil)">
+                <div class="kc-art"><img alt="Sticker | HellRaisers (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/hellraisers-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="HellRaisers" title="Sticker | HellRaisers (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-hellraisers-foil-katowice-2019.html"><strong>HellRaisers</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $17,66</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HellRaisers"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-iem-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="IEM (Foil)">
+                <div class="kc-art"><img alt="Sticker | IEM (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/iem-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="IEM" title="Sticker | IEM (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-iem-foil-katowice-2019.html"><strong>IEM</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $6,13</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть IEM"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mibr-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="MIBR (Foil)">
+                <div class="kc-art"><img alt="Sticker | MIBR (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/mibr-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MIBR" title="Sticker | MIBR (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-mibr-foil-katowice-2019.html"><strong>MIBR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $6,38</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MIBR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="Natus Vincere (Foil)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/natus-vincere-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-natus-vincere-foil-katowice-2019.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $9,60</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-liquid-foil-katowice-2019" data-rarity="pink" style="--grade:#d32ce6" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="Team Liquid (Foil)">
+                <div class="kc-art"><img alt="Sticker | Team Liquid (Foil) | Katowice 2019" src="/img/skins/stickers/katowice-2019/team-liquid-foil-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Team Liquid" title="Sticker | Team Liquid (Foil) | Katowice 2019" href="/ru/topic/skin/sticker-team-liquid-foil-katowice-2019.html"><strong>Team Liquid</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $11,11</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Liquid"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-astralis-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="Astralis (Holo)">
+                <div class="kc-art"><img alt="Sticker | Astralis (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/astralis-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Astralis" title="Sticker | Astralis (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-astralis-holo-katowice-2019.html"><strong>Astralis</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,55</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Astralis"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-big-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="BIG (Holo)">
+                <div class="kc-art"><img alt="Sticker | BIG (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/big-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BIG" title="Sticker | BIG (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-big-holo-katowice-2019.html"><strong>BIG</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $3,08</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BIG"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-complexity-gaming-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="compLexity Gaming (Holo)">
+                <div class="kc-art"><img alt="Sticker | compLexity Gaming (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/complexity-gaming-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="compLexity Gaming" title="Sticker | compLexity Gaming (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-complexity-gaming-holo-katowice-2019.html"><strong>compLexity Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $3,58</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть compLexity Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="FaZe Clan (Holo)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/faze-clan-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-faze-clan-holo-katowice-2019.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $3,12</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hellraisers-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="HellRaisers (Holo)">
+                <div class="kc-art"><img alt="Sticker | HellRaisers (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/hellraisers-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="HellRaisers" title="Sticker | HellRaisers (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-hellraisers-holo-katowice-2019.html"><strong>HellRaisers</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $6,36</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HellRaisers"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-iem-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="IEM (Holo)">
+                <div class="kc-art"><img alt="Sticker | IEM (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/iem-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="IEM" title="Sticker | IEM (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-iem-holo-katowice-2019.html"><strong>IEM</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,24</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть IEM"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mibr-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="MIBR (Holo)">
+                <div class="kc-art"><img alt="Sticker | MIBR (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/mibr-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MIBR" title="Sticker | MIBR (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-mibr-holo-katowice-2019.html"><strong>MIBR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MIBR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="Natus Vincere (Holo)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/natus-vincere-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-natus-vincere-holo-katowice-2019.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $5,07</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-liquid-holo-katowice-2019" data-rarity="purple" style="--grade:#8847ff" weapon="katowice-2019-legends-holo-foil-sticker-capsule" skin-id="Team Liquid (Holo)">
+                <div class="kc-art"><img alt="Sticker | Team Liquid (Holo) | Katowice 2019" src="/img/skins/stickers/katowice-2019/team-liquid-holo-katowice-2019.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Team Liquid" title="Sticker | Team Liquid (Holo) | Katowice 2019" href="/ru/topic/skin/sticker-team-liquid-holo-katowice-2019.html"><strong>Team Liquid</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $4,86</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Liquid"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-astralis-foil-katowice-2019":{"id":"Astralis (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | Astralis (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/astralis-foil-katowice-2019.webp","name":"Astralis","en":"Astralis","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1323},"sticker-big-foil-katowice-2019":{"id":"BIG (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | BIG (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/big-foil-katowice-2019.webp","name":"BIG","en":"BIG","sub":"Металлическая","subEn":"Foil","effect":"foil","min":991},"sticker-complexity-gaming-foil-katowice-2019":{"id":"compLexity Gaming (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | compLexity Gaming (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/complexity-gaming-foil-katowice-2019.webp","name":"compLexity Gaming","en":"compLexity Gaming","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1701},"sticker-faze-clan-foil-katowice-2019":{"id":"FaZe Clan (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | FaZe Clan (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/faze-clan-foil-katowice-2019.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1478},"sticker-hellraisers-foil-katowice-2019":{"id":"HellRaisers (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | HellRaisers (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/hellraisers-foil-katowice-2019.webp","name":"HellRaisers","en":"HellRaisers","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1766},"sticker-iem-foil-katowice-2019":{"id":"IEM (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | IEM (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/iem-foil-katowice-2019.webp","name":"IEM","en":"IEM","sub":"Металлическая","subEn":"Foil","effect":"foil","min":613},"sticker-mibr-foil-katowice-2019":{"id":"MIBR (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | MIBR (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/mibr-foil-katowice-2019.webp","name":"MIBR","en":"MIBR","sub":"Металлическая","subEn":"Foil","effect":"foil","min":638},"sticker-natus-vincere-foil-katowice-2019":{"id":"Natus Vincere (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | Natus Vincere (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/natus-vincere-foil-katowice-2019.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Металлическая","subEn":"Foil","effect":"foil","min":960},"sticker-team-liquid-foil-katowice-2019":{"id":"Team Liquid (Foil)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"pink","market":"Sticker | Team Liquid (Foil) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/team-liquid-foil-katowice-2019.webp","name":"Team Liquid","en":"Team Liquid","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1111},"sticker-astralis-holo-katowice-2019":{"id":"Astralis (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | Astralis (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/astralis-holo-katowice-2019.webp","name":"Astralis","en":"Astralis","sub":"Голографическая","subEn":"Holo","effect":"holo","min":255},"sticker-big-holo-katowice-2019":{"id":"BIG (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | BIG (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/big-holo-katowice-2019.webp","name":"BIG","en":"BIG","sub":"Голографическая","subEn":"Holo","effect":"holo","min":308},"sticker-complexity-gaming-holo-katowice-2019":{"id":"compLexity Gaming (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | compLexity Gaming (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/complexity-gaming-holo-katowice-2019.webp","name":"compLexity Gaming","en":"compLexity Gaming","sub":"Голографическая","subEn":"Holo","effect":"holo","min":358},"sticker-faze-clan-holo-katowice-2019":{"id":"FaZe Clan (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | FaZe Clan (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/faze-clan-holo-katowice-2019.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Голографическая","subEn":"Holo","effect":"holo","min":312},"sticker-hellraisers-holo-katowice-2019":{"id":"HellRaisers (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | HellRaisers (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/hellraisers-holo-katowice-2019.webp","name":"HellRaisers","en":"HellRaisers","sub":"Голографическая","subEn":"Holo","effect":"holo","min":636},"sticker-iem-holo-katowice-2019":{"id":"IEM (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | IEM (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/iem-holo-katowice-2019.webp","name":"IEM","en":"IEM","sub":"Голографическая","subEn":"Holo","effect":"holo","min":224},"sticker-mibr-holo-katowice-2019":{"id":"MIBR (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | MIBR (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/mibr-holo-katowice-2019.webp","name":"MIBR","en":"MIBR","sub":"Голографическая","subEn":"Holo","effect":"holo","min":205},"sticker-natus-vincere-holo-katowice-2019":{"id":"Natus Vincere (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | Natus Vincere (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/natus-vincere-holo-katowice-2019.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Голографическая","subEn":"Holo","effect":"holo","min":507},"sticker-team-liquid-holo-katowice-2019":{"id":"Team Liquid (Holo)","weapon":"katowice-2019-legends-holo-foil-sticker-capsule","grade":"purple","market":"Sticker | Team Liquid (Holo) | Katowice 2019","image":"/img/skins/stickers/katowice-2019/team-liquid-holo-katowice-2019.webp","name":"Team Liquid","en":"Team Liquid","sub":"Голографическая","subEn":"Holo","effect":"holo","min":486}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

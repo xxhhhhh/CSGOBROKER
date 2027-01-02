@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/sawed-off">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/sawed-off">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на Sawed-Off. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="17f4532ea7a8e229812383f9c95e46647e301363">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="7cf0d8e814a85689e388da6367b021c5408d9e01">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Sawed-Off" draggable="false" src="/img/skins/sawed-off/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sawed-off/vanilla.webp" alt="Sawed-Off" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Shotguns">
+                <strong data-en="Sawed-Off"><span>Обрез</span></strong>
+                <span class="wc-type">Дробовик</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">36</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,189 +525,331 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin white" skin-id="Sage Spray" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/sage-spray.webp" draggable="false" alt="Sawed-Off | Sage Spray">
-              <div class="skin-desc-name">Sawed-Off | Sage Spray</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Shotguns" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Sawed-Off</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin blue" skin-id="Lunar Wyrm" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/lunar-wyrm.webp" draggable="false" alt="Sawed-Off | Lunar Wyrm">
-              <div class="skin-desc-name">Sawed-Off | Lunar Wyrm</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin white" skin-id="Bamboo Shadow" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/bamboo-shadow.webp" draggable="false" alt="Sawed-Off | Bamboo Shadow">
-              <div class="skin-desc-name">Sawed-Off | Bamboo Shadow</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin lblue" skin-id="Rust Coat" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/rust-coat.webp" draggable="false" alt="Sawed-Off | Rust Coat">
-              <div class="skin-desc-name">Sawed-Off | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin blue" skin-id="Copper" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/copper.webp" draggable="false" alt="Sawed-Off | Copper">
-              <div class="skin-desc-name">Sawed-Off | Copper</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin white" skin-id="Clay Ambush" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/clay-ambush.webp" draggable="false" alt="Sawed-Off | Clay Ambush">
-              <div class="skin-desc-name">Sawed-Off | Clay Ambush</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin white" skin-id="Runoff" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/runoff.webp" draggable="false" alt="Sawed-Off | Runoff">
-              <div class="skin-desc-name">Sawed-Off | Runoff</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Mosaico" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/mosaico.webp" draggable="false" alt="Sawed-Off | Mosaico">
-              <div class="skin-desc-name">Sawed-Off | Mosaico</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Snake Camo" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/snake-camo.webp" draggable="false" alt="Sawed-Off | Snake Camo">
-              <div class="skin-desc-name">Sawed-Off | Snake Camo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fusion" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/fusion.webp" draggable="false" alt="Sawed-Off | Fusion">
-              <div class="skin-desc-name">Sawed-Off | Fusion</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Brake Light" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/brake-light.webp" draggable="false" alt="Sawed-Off | Brake Light">
-              <div class="skin-desc-name">Sawed-Off | Brake Light</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Full Stop" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/full-stop.webp" draggable="false" alt="Sawed-Off | Full Stop">
-              <div class="skin-desc-name">Sawed-Off | Full Stop</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Crimson Batik" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/crimson-batik.webp" draggable="false" alt="Sawed-Off | Crimson Batik">
-              <div class="skin-desc-name">Sawed-Off | Crimson Batik</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="The Kraken" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/the-kraken.webp" draggable="false" alt="Sawed-Off | The Kraken">
-              <div class="skin-desc-name">Sawed-Off | The Kraken</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Devourer" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/devourer.webp" draggable="false" alt="Sawed-Off | Devourer">
-              <div class="skin-desc-name">Sawed-Off | Devourer</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Analog Input" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/analog-input.webp" draggable="false" alt="Sawed-Off | Analog Input">
-              <div class="skin-desc-name">Sawed-Off | Analog Input</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Origami" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/origami.webp" draggable="false" alt="Sawed-Off | Origami">
-              <div class="skin-desc-name">Sawed-Off | Origami</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Orange DDPAT" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/orange-ddpat.webp" draggable="false" alt="Sawed-Off | Orange DDPAT">
-              <div class="skin-desc-name">Sawed-Off | Orange DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Irradiated Alert" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/irradiated-alert.webp" draggable="false" alt="Sawed-Off | Irradiated Alert">
-              <div class="skin-desc-name">Sawed-Off | Irradiated Alert</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Highwayman" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/highwayman.webp" draggable="false" alt="Sawed-Off | Highwayman">
-              <div class="skin-desc-name">Sawed-Off | Highwayman</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Yorick" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/yorick.webp" draggable="false" alt="Sawed-Off | Yorick">
-              <div class="skin-desc-name">Sawed-Off | Yorick</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Amber Fade" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/amber-fade.webp" draggable="false" alt="Sawed-Off | Amber Fade">
-              <div class="skin-desc-name">Sawed-Off | Amber Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Jungle Thicket" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/jungle-thicket.webp" draggable="false" alt="Sawed-Off | Jungle Thicket">
-              <div class="skin-desc-name">Sawed-Off | Jungle Thicket</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Limelight" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/limelight.webp" draggable="false" alt="Sawed-Off | Limelight">
-              <div class="skin-desc-name">Sawed-Off | Limelight</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Forest DDPAT" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/ddpat.webp" draggable="false" alt="Sawed-Off | Forest DDPAT">
-              <div class="skin-desc-name">Sawed-Off | Forest DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Black Sand" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/black-sand.webp" draggable="false" alt="Sawed-Off | Black Sand">
-              <div class="skin-desc-name">Sawed-Off | Black Sand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Morris" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/morris.webp" draggable="false" alt="Sawed-Off | Morris">
-              <div class="skin-desc-name">Sawed-Off | Morris</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="First Class" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/first-class.webp" draggable="false" alt="Sawed-Off | First Class">
-              <div class="skin-desc-name">Sawed-Off | First Class</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fubar" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/fubar.webp" draggable="false" alt="Sawed-Off | Fubar">
-              <div class="skin-desc-name">Sawed-Off | Fubar</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Zander" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/zander.webp" draggable="false" alt="Sawed-Off | Zander">
-              <div class="skin-desc-name">Sawed-Off | Zander</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Serenity" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/serenity.webp" draggable="false" alt="Sawed-Off | Serenity">
-              <div class="skin-desc-name">Sawed-Off | Serenity</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Parched" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/parched.webp" draggable="false" alt="Sawed-Off | Parched">
-              <div class="skin-desc-name">Sawed-Off | Parched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Apocalypto" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/apocalypto.webp" draggable="false" alt="Sawed-Off | Apocalypto">
-              <div class="skin-desc-name">Sawed-Off | Apocalypto</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Kiss♥Love" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/kiss.webp" draggable="false" alt="Sawed-Off | Kiss♥Love">
-              <div class="skin-desc-name">Sawed-Off | Kiss♥Love</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Wasteland Princess" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/wasteland-princess.webp" draggable="false" alt="Sawed-Off | Wasteland Princess">
-              <div class="skin-desc-name">Sawed-Off | Wasteland Princess</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sawed-off-crimson-batik" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Crimson Batik">
+                <div class="kc-art"><img alt="Sawed-Off | Crimson Batik" src="/img/skins/sawed-off/crimson-batik.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Batik" title="Sawed-Off | Crimson Batik" href="/ru/topic/skin/sawed-off-crimson-batik"><strong>Багровый батик</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Багровый батик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-brake-light" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Brake Light">
+                <div class="kc-art"><img alt="Sawed-Off | Brake Light" src="/img/skins/sawed-off/brake-light.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Brake Light" title="Sawed-Off | Brake Light" href="/ru/topic/skin/sawed-off-brake-light"><strong>Стоп-сигнал</strong></a>
+                <span class="kc-price"><small>от</small> $0,40</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стоп-сигнал"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-full-stop" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Full Stop">
+                <div class="kc-art"><img alt="Sawed-Off | Full Stop" src="/img/skins/sawed-off/full-stop.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Full Stop" title="Sawed-Off | Full Stop" href="/ru/topic/skin/sawed-off-full-stop"><strong>Полная остановка</strong></a>
+                <span class="kc-price"><small>от</small> $0,08</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полная остановка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-devourer" data-rarity="pink" style="--grade:#d32ce6" weapon="sawed-off" skin-id="Devourer">
+                <div class="kc-art"><img alt="Sawed-Off | Devourer" src="/img/skins/sawed-off/devourer.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Devourer" title="Sawed-Off | Devourer" href="/ru/topic/skin/sawed-off-devourer"><strong>Пожиратель</strong></a>
+                <span class="kc-price"><small>от</small> $3,36</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пожиратель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-the-kraken" data-rarity="red" style="--grade:#eb4b4b" weapon="sawed-off" skin-id="The Kraken">
+                <div class="kc-art"><img alt="Sawed-Off | The Kraken" src="/img/skins/sawed-off/the-kraken.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="The Kraken" title="Sawed-Off | The Kraken" href="/ru/topic/skin/sawed-off-the-kraken"><strong>Кракен</strong></a>
+                <span class="kc-price"><small>от</small> $64,54</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кракен"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-highwayman" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Highwayman">
+                <div class="kc-art"><img alt="Sawed-Off | Highwayman" src="/img/skins/sawed-off/highwayman.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Highwayman" title="Sawed-Off | Highwayman" href="/ru/topic/skin/sawed-off-highwayman"><strong>Разбойник</strong></a>
+                <span class="kc-price"><small>от</small> $0,70</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Разбойник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-origami" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Origami">
+                <div class="kc-art"><img alt="Sawed-Off | Origami" src="/img/skins/sawed-off/origami.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Origami" title="Sawed-Off | Origami" href="/ru/topic/skin/sawed-off-origami"><strong>Оригами</strong></a>
+                <span class="kc-price"><small>от</small> $0,28</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оригами"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-orange-ddpat" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Orange DDPAT">
+                <div class="kc-art"><img alt="Sawed-Off | Orange DDPAT" src="/img/skins/sawed-off/orange-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orange DDPAT" title="Sawed-Off | Orange DDPAT" href="/ru/topic/skin/sawed-off-orange-ddpat"><strong>Пиксельный камуфляж «Ржавчина»</strong></a>
+                <span class="kc-price"><small>от</small> $10,26</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Ржавчина»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-snake-camo" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Snake Camo">
+                <div class="kc-art"><img alt="Sawed-Off | Snake Camo" src="/img/skins/sawed-off/snake-camo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Snake Camo" title="Sawed-Off | Snake Camo" href="/ru/topic/skin/sawed-off-snake-camo"><strong>Змеиная кожа</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Змеиная кожа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-analog-input" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Analog Input">
+                <div class="kc-art"><img alt="Sawed-Off | Analog Input" src="/img/skins/sawed-off/analog-input.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Analog Input" title="Sawed-Off | Analog Input" href="/ru/topic/skin/sawed-off-analog-input"><strong>Аналоговый ввод</strong></a>
+                <span class="kc-price"><small>от</small> $0,28</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Аналоговый ввод"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-yorick" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Yorick">
+                <div class="kc-art"><img alt="Sawed-Off | Yorick" src="/img/skins/sawed-off/yorick.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Yorick" title="Sawed-Off | Yorick" href="/ru/topic/skin/sawed-off-yorick"><strong>Йорик</strong></a>
+                <span class="kc-price"><small>от</small> $0,31</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Йорик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-limelight" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Limelight">
+                <div class="kc-art"><img alt="Sawed-Off | Limelight" src="/img/skins/sawed-off/limelight.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Limelight" title="Sawed-Off | Limelight" href="/ru/topic/skin/sawed-off-limelight"><strong>В центре внимания</strong></a>
+                <span class="kc-price"><small>от</small> $0,92</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть В центре внимания"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-forest-ddpat" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="Sawed-Off | Forest DDPAT" src="/img/skins/sawed-off/ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="Sawed-Off | Forest DDPAT" href="/ru/topic/skin/sawed-off-forest-ddpat"><strong>Пиксельный камуфляж «Лес»</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Лес»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-black-sand" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Black Sand">
+                <div class="kc-art"><img alt="Sawed-Off | Black Sand" src="/img/skins/sawed-off/black-sand.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Black Sand" title="Sawed-Off | Black Sand" href="/ru/topic/skin/sawed-off-black-sand"><strong>Чёрный песок</strong></a>
+                <span class="kc-price"><small>от</small> $0,20</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрный песок"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-morris" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Morris">
+                <div class="kc-art"><img alt="Sawed-Off | Morris" src="/img/skins/sawed-off/morris.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Morris" title="Sawed-Off | Morris" href="/ru/topic/skin/sawed-off-morris"><strong>Моррис</strong></a>
+                <span class="kc-price"><small>от</small> $0,19</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Моррис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-jungle-thicket" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Jungle Thicket">
+                <div class="kc-art"><img alt="Sawed-Off | Jungle Thicket" src="/img/skins/sawed-off/jungle-thicket.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jungle Thicket" title="Sawed-Off | Jungle Thicket" href="/ru/topic/skin/sawed-off-jungle-thicket"><strong>Тропическая чаща</strong></a>
+                <span class="kc-price"><small>от</small> $1,99</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тропическая чаща"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-fubar" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Fubar">
+                <div class="kc-art"><img alt="Sawed-Off | Fubar" src="/img/skins/sawed-off/fubar.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fubar" title="Sawed-Off | Fubar" href="/ru/topic/skin/sawed-off-fubar"><strong>Ветеран</strong></a>
+                <span class="kc-price"><small>от</small> $0,23</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ветеран"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-first-class" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="First Class">
+                <div class="kc-art"><img alt="Sawed-Off | First Class" src="/img/skins/sawed-off/first-class.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="First Class" title="Sawed-Off | First Class" href="/ru/topic/skin/sawed-off-first-class"><strong>Первый класс</strong></a>
+                <span class="kc-price"><small>от</small> $32,52</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Первый класс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-serenity" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Serenity">
+                <div class="kc-art"><img alt="Sawed-Off | Serenity" src="/img/skins/sawed-off/serenity.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Serenity" title="Sawed-Off | Serenity" href="/ru/topic/skin/sawed-off-serenity"><strong>Безмятежность</strong></a>
+                <span class="kc-price"><small>от</small> $1,21</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Безмятежность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-apocalypto" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Apocalypto">
+                <div class="kc-art"><img alt="Sawed-Off | Apocalypto" src="/img/skins/sawed-off/apocalypto.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Apocalypto" title="Sawed-Off | Apocalypto" href="/ru/topic/skin/sawed-off-apocalypto"><strong>Апокалипто</strong></a>
+                <span class="kc-price"><small>от</small> $0,43</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Апокалипто"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-rust-coat" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="Sawed-Off | Rust Coat" src="/img/skins/sawed-off/rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="Sawed-Off | Rust Coat" href="/ru/topic/skin/sawed-off-rust-coat"><strong>Пыльник</strong></a>
+                <span class="kc-price"><small>от</small> $6,00</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-kiss-love" data-rarity="purple" style="--grade:#8847ff" weapon="sawed-off" skin-id="Kiss♥Love">
+                <div class="kc-art"><img alt="Sawed-Off | Kiss♥Love" src="/img/skins/sawed-off/kiss.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Kiss♥Love" title="Sawed-Off | Kiss♥Love" href="/ru/topic/skin/sawed-off-kiss-love"><strong>Лафки♥Чмафки</strong></a>
+                <span class="kc-price"><small>от</small> $2,70</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лафки♥Чмафки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-parched" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Parched">
+                <div class="kc-art"><img alt="Sawed-Off | Parched" src="/img/skins/sawed-off/parched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Parched" title="Sawed-Off | Parched" href="/ru/topic/skin/sawed-off-parched"><strong>Сушь</strong></a>
+                <span class="kc-price"><small>от</small> $0,07</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сушь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-wasteland-princess" data-rarity="pink" style="--grade:#d32ce6" weapon="sawed-off" skin-id="Wasteland Princess">
+                <div class="kc-art"><img alt="Sawed-Off | Wasteland Princess" src="/img/skins/sawed-off/wasteland-princess.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Wasteland Princess" title="Sawed-Off | Wasteland Princess" href="/ru/topic/skin/sawed-off-wasteland-princess"><strong>Принцесса пустошей</strong></a>
+                <span class="kc-price"><small>от</small> $23,99</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Принцесса пустошей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-spirit-board" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Spirit Board">
+                <div class="kc-art"><img alt="Sawed-Off | Spirit Board" src="/img/skins/sawed-off/spirit-board.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Spirit Board" title="Sawed-Off | Spirit Board" href="/ru/topic/skin/sawed-off-spirit-board"><strong>Спиритическая доска</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Спиритическая доска"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-mosaico" data-rarity="lblue" style="--grade:#5e98d9" weapon="sawed-off" skin-id="Mosaico">
+                <div class="kc-art"><img alt="Sawed-Off | Mosaico" src="/img/skins/sawed-off/mosaico.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mosaico" title="Sawed-Off | Mosaico" href="/ru/topic/skin/sawed-off-mosaico"><strong>Мозаика</strong></a>
+                <span class="kc-price"><small>от</small> $3,37</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мозаика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-amber-fade" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Amber Fade">
+                <div class="kc-art"><img alt="Sawed-Off | Amber Fade" src="/img/skins/sawed-off/amber-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Amber Fade" title="Sawed-Off | Amber Fade" href="/ru/topic/skin/sawed-off-amber-fade"><strong>Янтарный градиент</strong></a>
+                <span class="kc-price"><small>от</small> $0,10</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Янтарный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-copper" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Copper">
+                <div class="kc-art"><img alt="Sawed-Off | Copper" src="/img/skins/sawed-off/copper.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Copper" title="Sawed-Off | Copper" href="/ru/topic/skin/sawed-off-copper"><strong>Медь</strong></a>
+                <span class="kc-price"><small>от</small> $77,28</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Медь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-fusion" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Fusion">
+                <div class="kc-art"><img alt="Sawed-Off | Fusion" src="/img/skins/sawed-off/fusion.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fusion" title="Sawed-Off | Fusion" href="/ru/topic/skin/sawed-off-fusion"><strong>Слияние</strong></a>
+                <span class="kc-price"><small>от</small> $0,05</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Слияние"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-runoff" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Runoff">
+                <div class="kc-art"><img alt="Sawed-Off | Runoff" src="/img/skins/sawed-off/runoff.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Runoff" title="Sawed-Off | Runoff" href="/ru/topic/skin/sawed-off-runoff"><strong>Сток</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сток"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-irradiated-alert" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Irradiated Alert">
+                <div class="kc-art"><img alt="Sawed-Off | Irradiated Alert" src="/img/skins/sawed-off/irradiated-alert.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Irradiated Alert" title="Sawed-Off | Irradiated Alert" href="/ru/topic/skin/sawed-off-irradiated-alert"><strong>Радиоактивная опасность</strong></a>
+                <span class="kc-price"><small>от</small> $1,40</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Радиоактивная опасность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-clay-ambush" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Clay Ambush">
+                <div class="kc-art"><img alt="Sawed-Off | Clay Ambush" src="/img/skins/sawed-off/clay-ambush.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Clay Ambush" title="Sawed-Off | Clay Ambush" href="/ru/topic/skin/sawed-off-clay-ambush"><strong>Глиняная засада</strong></a>
+                <span class="kc-price"><small>от</small> $0,41</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Глиняная засада"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-zander" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Zander">
+                <div class="kc-art"><img alt="Sawed-Off | Zander" src="/img/skins/sawed-off/zander.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Zander" title="Sawed-Off | Zander" href="/ru/topic/skin/sawed-off-zander"><strong>Судак</strong></a>
+                <span class="kc-price"><small>от</small> $0,28</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Судак"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-sage-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Sage Spray">
+                <div class="kc-art"><img alt="Sawed-Off | Sage Spray" src="/img/skins/sawed-off/sage-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sage Spray" title="Sawed-Off | Sage Spray" href="/ru/topic/skin/sawed-off-sage-spray"><strong>Белое напыление</strong></a>
+                <span class="kc-price"><small>от</small> $0,26</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Белое напыление"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-lunar-wyrm" data-rarity="blue" style="--grade:#4b69ff" weapon="sawed-off" skin-id="Lunar Wyrm">
+                <div class="kc-art"><img alt="Sawed-Off | Lunar Wyrm" src="/img/skins/sawed-off/lunar-wyrm.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Lunar Wyrm" title="Sawed-Off | Lunar Wyrm" href="/ru/topic/skin/sawed-off-lunar-wyrm"><strong>Лунный змей</strong></a>
+                <span class="kc-price"><small>от</small> $0,27</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лунный змей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sawed-off-bamboo-shadow" data-rarity="white" style="--grade:#b0c3d9" weapon="sawed-off" skin-id="Bamboo Shadow">
+                <div class="kc-art"><img alt="Sawed-Off | Bamboo Shadow" src="/img/skins/sawed-off/bamboo-shadow.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bamboo Shadow" title="Sawed-Off | Bamboo Shadow" href="/ru/topic/skin/sawed-off-bamboo-shadow"><strong>Тень бамбука</strong></a>
+                <span class="kc-price"><small>от</small> $2,78</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тень бамбука"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sawed-off-crimson-batik":{"id":"Crimson Batik","name":"Багровый батик","source":"The Harlequin Collection","grade":"white","image":"/img/skins/sawed-off/crimson-batik.webp","market":"Sawed-Off | Crimson Batik","group":"The Harlequin Collection","colors":["red"],"tone":{"signature":"abc0a12140f0819f","h":5,"c":59,"l":74},"images":{"fn":"/img/skins/sawed-off/crimson-batik-factory-new.webp","mw":"/img/skins/sawed-off/crimson-batik-factory-new.webp","ft":"/img/skins/sawed-off/crimson-batik-field-tested.webp","ww":"/img/skins/sawed-off/crimson-batik-field-tested.webp","bs":"/img/skins/sawed-off/crimson-batik-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"sawed-off-brake-light":{"id":"Brake Light","name":"Стоп-сигнал","source":"The 2018 Inferno Collection","grade":"blue","image":"/img/skins/sawed-off/brake-light.webp","market":"Sawed-Off | Brake Light","group":"The 2018 Inferno Collection","colors":["red","white"],"tone":{"signature":"6f6cd28cbac3bbb6","h":20,"c":37,"l":67},"images":{"fn":"/img/skins/sawed-off/brake-light-factory-new.webp","mw":"/img/skins/sawed-off/brake-light-factory-new.webp"},"offers":{"normal":{"fn":40,"mw":47},"souvenir":{"fn":54,"mw":356}}},"sawed-off-full-stop":{"id":"Full Stop","name":"Полная остановка","source":"The Italy Collection","grade":"blue","image":"/img/skins/sawed-off/full-stop.webp","market":"Sawed-Off | Full Stop","group":"The Italy Collection","colors":["orange"],"tone":{"signature":"cc75af0e9bd7c3cb","h":10,"c":40,"l":50},"images":{"fn":"/img/skins/sawed-off/full-stop-factory-new.webp","mw":"/img/skins/sawed-off/full-stop-factory-new.webp","ft":"/img/skins/sawed-off/full-stop-field-tested.webp","ww":"/img/skins/sawed-off/full-stop-field-tested.webp","bs":"/img/skins/sawed-off/full-stop-battle-scarred.webp"},"offers":{"normal":{"fn":52,"mw":16,"ft":8,"ww":10,"bs":10},"souvenir":{"fn":3453,"mw":1561,"ft":990,"ww":null,"bs":92374}}},"sawed-off-devourer":{"id":"Devourer","name":"Пожиратель","source":"Horizon Case","grade":"pink","image":"/img/skins/sawed-off/devourer.webp","market":"Sawed-Off | Devourer","group":"Horizon Case","colors":["orange"],"tone":{"signature":"a136cac25b665594","h":15,"c":62,"l":109},"images":{"fn":"/img/skins/sawed-off/devourer-factory-new.webp","mw":"/img/skins/sawed-off/devourer-factory-new.webp","ft":"/img/skins/sawed-off/devourer-field-tested.webp","ww":"/img/skins/sawed-off/devourer-field-tested.webp","bs":"/img/skins/sawed-off/devourer-battle-scarred.webp"},"offers":{"normal":{"fn":1539,"mw":642,"ft":382,"ww":403,"bs":336},"stattrak":{"fn":2648,"mw":1500,"ft":568,"ww":875,"bs":552}}},"sawed-off-the-kraken":{"id":"The Kraken","name":"Кракен","source":"Winter Offensive Weapon Case","grade":"red","image":"/img/skins/sawed-off/the-kraken.webp","market":"Sawed-Off | The Kraken","group":"Winter Offensive Weapon Case","colors":["orange"],"tone":{"signature":"7fc3506cae1e8727","h":20,"c":78,"l":90},"images":{"fn":"/img/skins/sawed-off/the-kraken-factory-new.webp","mw":"/img/skins/sawed-off/the-kraken-factory-new.webp","ft":"/img/skins/sawed-off/the-kraken-field-tested.webp","ww":"/img/skins/sawed-off/the-kraken-field-tested.webp"},"offers":{"normal":{"fn":7618,"mw":6716,"ft":6454,"ww":7419},"stattrak":{"fn":9388,"mw":6593,"ft":5801,"ww":59654}}},"sawed-off-highwayman":{"id":"Highwayman","name":"Разбойник","source":"Operation Vanguard Weapon Case","grade":"purple","image":"/img/skins/sawed-off/highwayman.webp","market":"Sawed-Off | Highwayman","group":"Operation Vanguard Weapon Case","colors":["orange"],"tone":{"signature":"ada57283f96577b7","h":20,"c":34,"l":61},"images":{"fn":"/img/skins/sawed-off/highwayman-factory-new.webp","mw":"/img/skins/sawed-off/highwayman-factory-new.webp","ft":"/img/skins/sawed-off/highwayman-field-tested.webp","ww":"/img/skins/sawed-off/highwayman-field-tested.webp","bs":"/img/skins/sawed-off/highwayman-battle-scarred.webp"},"offers":{"normal":{"fn":393,"mw":134,"ft":76,"ww":70,"bs":76},"stattrak":{"fn":923,"mw":379,"ft":193,"ww":147,"bs":138}}},"sawed-off-origami":{"id":"Origami","name":"Оригами","source":"Chroma 2 Case","grade":"blue","image":"/img/skins/sawed-off/origami.webp","market":"Sawed-Off | Origami","group":"Chroma 2 Case","colors":["orange","yellow"],"tone":{"signature":"bcb167258dd4a074","h":25,"c":111,"l":92},"images":{"fn":"/img/skins/sawed-off/origami-factory-new.webp","mw":"/img/skins/sawed-off/origami-factory-new.webp","ft":"/img/skins/sawed-off/origami-field-tested.webp","ww":"/img/skins/sawed-off/origami-field-tested.webp","bs":"/img/skins/sawed-off/origami-battle-scarred.webp"},"offers":{"normal":{"fn":35,"mw":28,"ft":28,"ww":32,"bs":33},"stattrak":{"fn":59,"mw":27,"ft":20,"ww":24,"bs":26}}},"sawed-off-orange-ddpat":{"id":"Orange DDPAT","name":"Пиксельный камуфляж «Ржавчина»","source":"eSports 2013 Case","grade":"purple","image":"/img/skins/sawed-off/orange-ddpat.webp","market":"Sawed-Off | Orange DDPAT","group":"eSports 2013 Case","colors":["black","orange"],"tone":{"signature":"37bbe6fd41d72e90","h":25,"c":40,"l":67},"images":{"fn":"/img/skins/sawed-off/orange-ddpat-factory-new.webp","mw":"/img/skins/sawed-off/orange-ddpat-factory-new.webp","ft":"/img/skins/sawed-off/orange-ddpat-field-tested.webp","ww":"/img/skins/sawed-off/orange-ddpat-field-tested.webp","bs":"/img/skins/sawed-off/orange-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":5574,"mw":1716,"ft":1027,"ww":1612,"bs":1026},"stattrak":{"fn":11984,"mw":3663,"ft":1944,"ww":2217,"bs":2118}}},"sawed-off-snake-camo":{"id":"Snake Camo","name":"Змеиная кожа","source":"The Dust 2 Collection","grade":"lblue","image":"/img/skins/sawed-off/snake-camo.webp","market":"Sawed-Off | Snake Camo","group":"The Dust 2 Collection","colors":["golden"],"tone":{"signature":"b44c54a31b5c3f62","h":40,"c":44,"l":99},"images":{"fn":"/img/skins/sawed-off/snake-camo-factory-new.webp","mw":"/img/skins/sawed-off/snake-camo-factory-new.webp","ft":"/img/skins/sawed-off/snake-camo-field-tested.webp","ww":"/img/skins/sawed-off/snake-camo-field-tested.webp","bs":"/img/skins/sawed-off/snake-camo-battle-scarred.webp"},"offers":{"normal":{"fn":120,"mw":8,"ft":1,"ww":2,"bs":1},"souvenir":{"fn":797,"mw":149,"ft":56,"ww":168,"bs":112}}},"sawed-off-analog-input":{"id":"Analog Input","name":"Аналоговый ввод","source":"Kilowatt Case","grade":"purple","image":"/img/skins/sawed-off/analog-input.webp","market":"Sawed-Off | Analog Input","group":"Kilowatt Case","colors":["golden"],"tone":{"signature":"590bc958a038aa19","h":45,"c":66,"l":76},"images":{"fn":"/img/skins/sawed-off/analog-input-factory-new.webp","mw":"/img/skins/sawed-off/analog-input-factory-new.webp","ft":"/img/skins/sawed-off/analog-input-field-tested.webp","ww":"/img/skins/sawed-off/analog-input-field-tested.webp","bs":"/img/skins/sawed-off/analog-input-battle-scarred.webp"},"offers":{"normal":{"fn":140,"mw":45,"ft":29,"ww":28,"bs":28},"stattrak":{"fn":170,"mw":83,"ft":59,"ww":59,"bs":60}}},"sawed-off-yorick":{"id":"Yorick","name":"Йорик","source":"Revolver Case","grade":"blue","image":"/img/skins/sawed-off/yorick.webp","market":"Sawed-Off | Yorick","group":"Revolver Case","colors":["brown","yellow"],"tone":{"signature":"83ff98f83b21601e","h":25,"c":38,"l":59},"images":{"fn":"/img/skins/sawed-off/yorick-factory-new.webp","mw":"/img/skins/sawed-off/yorick-factory-new.webp","ft":"/img/skins/sawed-off/yorick-field-tested.webp","ww":"/img/skins/sawed-off/yorick-field-tested.webp","bs":"/img/skins/sawed-off/yorick-battle-scarred.webp"},"offers":{"normal":{"fn":148,"mw":49,"ft":47,"ww":35,"bs":31},"stattrak":{"fn":214,"mw":61,"ft":34,"ww":24,"bs":21}}},"sawed-off-limelight":{"id":"Limelight","name":"В центре внимания","source":"Gamma Case","grade":"purple","image":"/img/skins/sawed-off/limelight.webp","market":"Sawed-Off | Limelight","group":"Gamma Case","colors":["green"],"tone":{"signature":"7716ffffcdb244fa","h":65,"c":56,"l":101},"images":{"fn":"/img/skins/sawed-off/limelight-factory-new.webp","mw":"/img/skins/sawed-off/limelight-factory-new.webp","ft":"/img/skins/sawed-off/limelight-field-tested.webp","ww":"/img/skins/sawed-off/limelight-field-tested.webp","bs":"/img/skins/sawed-off/limelight-battle-scarred.webp"},"offers":{"normal":{"fn":514,"mw":141,"ft":104,"ww":96,"bs":92},"stattrak":{"fn":597,"mw":225,"ft":117,"ww":103,"bs":94}}},"sawed-off-forest-ddpat":{"id":"Forest DDPAT","name":"Пиксельный камуфляж «Лес»","source":"The Bank Collection","grade":"lblue","image":"/img/skins/sawed-off/ddpat.webp","market":"Sawed-Off | Forest DDPAT","group":"The Bank Collection","colors":["green"],"tone":{"signature":"593bf112183766b0","h":40,"c":31,"l":86},"images":{"fn":"/img/skins/sawed-off/ddpat-factory-new.webp","mw":"/img/skins/sawed-off/ddpat-factory-new.webp","ft":"/img/skins/sawed-off/ddpat-field-tested.webp","ww":"/img/skins/sawed-off/ddpat-field-tested.webp","bs":"/img/skins/sawed-off/ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":49,"mw":3,"ft":1,"ww":3,"bs":2}}},"sawed-off-black-sand":{"id":"Black Sand","name":"Чёрный песок","source":"Danger Zone Case","grade":"blue","image":"/img/skins/sawed-off/black-sand.webp","market":"Sawed-Off | Black Sand","group":"Danger Zone Case","colors":["black","green"],"tone":{"signature":"5af69f6a1d140cf5","h":35,"c":36,"l":76},"images":{"fn":"/img/skins/sawed-off/black-sand-factory-new.webp","mw":"/img/skins/sawed-off/black-sand-factory-new.webp","ft":"/img/skins/sawed-off/black-sand-field-tested.webp","ww":"/img/skins/sawed-off/black-sand-field-tested.webp","bs":"/img/skins/sawed-off/black-sand-battle-scarred.webp"},"offers":{"normal":{"fn":74,"mw":25,"ft":25,"ww":21,"bs":20},"stattrak":{"fn":75,"mw":22,"ft":11,"ww":12,"bs":8}}},"sawed-off-morris":{"id":"Morris","name":"Моррис","source":"Spectrum 2 Case","grade":"blue","image":"/img/skins/sawed-off/morris.webp","market":"Sawed-Off | Morris","group":"Spectrum 2 Case","colors":["green"],"tone":{"signature":"8f7f8c55505a1b1f","h":20,"c":35,"l":72},"images":{"fn":"/img/skins/sawed-off/morris-factory-new.webp","mw":"/img/skins/sawed-off/morris-factory-new.webp","ft":"/img/skins/sawed-off/morris-field-tested.webp","ww":"/img/skins/sawed-off/morris-field-tested.webp","bs":"/img/skins/sawed-off/morris-battle-scarred.webp"},"offers":{"normal":{"fn":82,"mw":27,"ft":28,"ww":20,"bs":19},"stattrak":{"fn":88,"mw":23,"ft":13,"ww":13,"bs":13}}},"sawed-off-jungle-thicket":{"id":"Jungle Thicket","name":"Тропическая чаща","source":"The St. Marc Collection","grade":"lblue","image":"/img/skins/sawed-off/jungle-thicket.webp","market":"Sawed-Off | Jungle Thicket","group":"The St. Marc Collection","colors":["green"],"tone":{"signature":"42f8237f48c18ac9","h":80,"c":33,"l":63},"images":{"fn":"/img/skins/sawed-off/jungle-thicket-factory-new.webp","mw":"/img/skins/sawed-off/jungle-thicket-factory-new.webp","ft":"/img/skins/sawed-off/jungle-thicket-field-tested.webp","ww":"/img/skins/sawed-off/jungle-thicket-field-tested.webp","bs":"/img/skins/sawed-off/jungle-thicket-battle-scarred.webp"},"offers":{"normal":{"fn":390,"mw":270,"ft":212,"ww":199,"bs":234}}},"sawed-off-fubar":{"id":"Fubar","name":"Ветеран","source":"Chroma 3 Case","grade":"blue","image":"/img/skins/sawed-off/fubar.webp","market":"Sawed-Off | Fubar","group":"Chroma 3 Case","colors":["green"],"tone":{"signature":"a1aef1433bd36cc7","h":30,"c":32,"l":58},"images":{"ww":"/img/skins/sawed-off/fubar-well-worn.webp","bs":"/img/skins/sawed-off/fubar-battle-scarred.webp"},"offers":{"normal":{"ww":90,"bs":23},"stattrak":{"ww":70,"bs":12}}},"sawed-off-first-class":{"id":"First Class","name":"Первый класс","source":"The Baggage Collection","grade":"blue","image":"/img/skins/sawed-off/first-class.webp","market":"Sawed-Off | First Class","group":"The Baggage Collection","colors":["green"],"tone":{"signature":"61c3a09d9be384bf","h":95,"c":10,"l":58},"images":{"fn":"/img/skins/sawed-off/first-class-factory-new.webp","mw":"/img/skins/sawed-off/first-class-factory-new.webp","ft":"/img/skins/sawed-off/first-class-field-tested.webp","ww":"/img/skins/sawed-off/first-class-field-tested.webp","bs":"/img/skins/sawed-off/first-class-battle-scarred.webp"},"offers":{"normal":{"fn":5624,"mw":3252,"ft":3285,"ww":4908,"bs":7200}}},"sawed-off-serenity":{"id":"Serenity","name":"Безмятежность","source":"Chroma Case","grade":"purple","image":"/img/skins/sawed-off/serenity.webp","market":"Sawed-Off | Serenity","group":"Chroma Case","colors":["green"],"tone":{"signature":"8be80b1e6d65f566","h":185,"c":55,"l":105},"images":{"fn":"/img/skins/sawed-off/serenity-factory-new.webp","mw":"/img/skins/sawed-off/serenity-factory-new.webp","ft":"/img/skins/sawed-off/serenity-field-tested.webp","ww":"/img/skins/sawed-off/serenity-field-tested.webp","bs":"/img/skins/sawed-off/serenity-battle-scarred.webp"},"offers":{"normal":{"fn":355,"mw":158,"ft":121,"ww":150,"bs":147},"stattrak":{"fn":634,"mw":379,"ft":249,"ww":399,"bs":417}}},"sawed-off-apocalypto":{"id":"Apocalypto","name":"Апокалипто","source":"Prisma 2 Case","grade":"purple","image":"/img/skins/sawed-off/apocalypto.webp","market":"Sawed-Off | Apocalypto","group":"Prisma 2 Case","colors":["cyan","purple"],"tone":{"signature":"711b6b0e0aa44c48","h":170,"c":58,"l":83},"images":{"fn":"/img/skins/sawed-off/apocalypto-factory-new.webp","mw":"/img/skins/sawed-off/apocalypto-factory-new.webp","ft":"/img/skins/sawed-off/apocalypto-field-tested.webp","ww":"/img/skins/sawed-off/apocalypto-field-tested.webp","bs":"/img/skins/sawed-off/apocalypto-battle-scarred.webp"},"offers":{"normal":{"fn":336,"mw":113,"ft":49,"ww":43,"bs":45},"stattrak":{"fn":480,"mw":146,"ft":67,"ww":65,"bs":60}}},"sawed-off-rust-coat":{"id":"Rust Coat","name":"Пыльник","source":"The Cobblestone Collection","grade":"lblue","image":"/img/skins/sawed-off/rust-coat.webp","market":"Sawed-Off | Rust Coat","group":"The Cobblestone Collection","colors":["blue"],"tone":{"signature":"760b7bf17eb5f590","h":20,"c":32,"l":67},"images":{"fn":"/img/skins/sawed-off/rust-coat-factory-new.webp","mw":"/img/skins/sawed-off/rust-coat-factory-new.webp","ft":"/img/skins/sawed-off/rust-coat-field-tested.webp","ww":"/img/skins/sawed-off/rust-coat-field-tested.webp","bs":"/img/skins/sawed-off/rust-coat-bs.webp"},"offers":{"normal":{"fn":869,"mw":687,"ft":600,"ww":845,"bs":628},"souvenir":{"fn":1222,"mw":686,"ft":586,"ww":733,"bs":589}},"wearColors":{"bs":["brown"]}},"sawed-off-kiss-love":{"id":"Kiss♥Love","name":"Лафки♥Чмафки","source":"Recoil Case","grade":"purple","image":"/img/skins/sawed-off/kiss.webp","market":"Sawed-Off | Kiss♥Love","group":"Recoil Case","colors":["purple"],"tone":{"signature":"5e306b954a7d8e09","h":315,"c":36,"l":81},"images":{"fn":"/img/skins/sawed-off/kiss-factory-new.webp","mw":"/img/skins/sawed-off/kiss-factory-new.webp","ft":"/img/skins/sawed-off/kiss-field-tested.webp","ww":"/img/skins/sawed-off/kiss-field-tested.webp","bs":"/img/skins/sawed-off/kiss-battle-scarred.webp"},"offers":{"normal":{"fn":1341,"mw":492,"ft":300,"ww":294,"bs":270},"stattrak":{"fn":2036,"mw":704,"ft":385,"ww":349,"bs":306}}},"sawed-off-parched":{"id":"Parched","name":"Сушь","source":"The 2021 Dust 2 Collection","grade":"white","image":"/img/skins/sawed-off/parched.webp","market":"Sawed-Off | Parched","group":"The 2021 Dust 2 Collection","colors":["purple"],"tone":{"signature":"4918815e7a8325cf","h":35,"c":12,"l":68},"images":{"fn":"/img/skins/sawed-off/parched-factory-new.webp","mw":"/img/skins/sawed-off/parched-factory-new.webp","ft":"/img/skins/sawed-off/parched-field-tested.webp","ww":"/img/skins/sawed-off/parched-field-tested.webp","bs":"/img/skins/sawed-off/parched-battle-scarred.webp"},"offers":{"normal":{"fn":22,"mw":17,"ft":8,"ww":7,"bs":14},"souvenir":{"fn":11,"mw":8,"ft":5,"ww":6,"bs":7}}},"sawed-off-wasteland-princess":{"id":"Wasteland Princess","name":"Принцесса пустошей","source":"Glove Case","grade":"pink","image":"/img/skins/sawed-off/wasteland-princess.webp","market":"Sawed-Off | Wasteland Princess","group":"Glove Case","colors":["pink","white"],"tone":{"signature":"ebccfed60330fe52","h":335,"c":58,"l":113},"images":{"fn":"/img/skins/sawed-off/wasteland-princess-factory-new.webp","mw":"/img/skins/sawed-off/wasteland-princess-factory-new.webp","ft":"/img/skins/sawed-off/wasteland-princess-field-tested.webp","ww":"/img/skins/sawed-off/wasteland-princess-field-tested.webp","bs":"/img/skins/sawed-off/wasteland-princess-battle-scarred.webp"},"offers":{"normal":{"fn":4767,"mw":2998,"ft":2792,"ww":3098,"bs":2399},"stattrak":{"fn":2364,"mw":1178,"ft":784,"ww":1029,"bs":771}}},"sawed-off-spirit-board":{"id":"Spirit Board","name":"Спиритическая доска","source":"Dreams & Nightmares Case","grade":"blue","image":"/img/skins/sawed-off/spirit-board.webp","market":"Sawed-Off | Spirit Board","group":"Dreams & Nightmares Case","colors":["brown"],"tone":{"signature":"0a3a2d12835c7fa1","h":35,"c":45,"l":93},"images":{"fn":"/img/skins/sawed-off/spirit-board-factory-new.webp","mw":"/img/skins/sawed-off/spirit-board-factory-new.webp","ft":"/img/skins/sawed-off/spirit-board-field-tested.webp","ww":"/img/skins/sawed-off/spirit-board-field-tested.webp","bs":"/img/skins/sawed-off/spirit-board-battle-scarred.webp"},"offers":{"normal":{"fn":74,"mw":12,"ft":5,"ww":4,"bs":5},"stattrak":{"fn":47,"mw":11,"ft":6,"ww":4,"bs":4}}},"sawed-off-mosaico":{"id":"Mosaico","name":"Мозаика","source":"The Alpha Collection","grade":"lblue","image":"/img/skins/sawed-off/mosaico.webp","market":"Sawed-Off | Mosaico","group":"The Alpha Collection","colors":["brown"],"tone":{"signature":"bfecc705728910c2","h":40,"c":39,"l":88},"images":{"fn":"/img/skins/sawed-off/mosaico-factory-new.webp","mw":"/img/skins/sawed-off/mosaico-factory-new.webp","ft":"/img/skins/sawed-off/mosaico-field-tested.webp","ww":"/img/skins/sawed-off/mosaico-field-tested.webp","bs":"/img/skins/sawed-off/mosaico-battle-scarred.webp"},"offers":{"normal":{"fn":6740,"mw":574,"ft":348,"ww":368,"bs":337}}},"sawed-off-amber-fade":{"id":"Amber Fade","name":"Янтарный градиент","source":"The Train Collection","grade":"blue","image":"/img/skins/sawed-off/amber-fade.webp","market":"Sawed-Off | Amber Fade","group":"The Train Collection","colors":["brown"],"tone":{"signature":"dab5abd2d1289bb8","h":20,"c":44,"l":72},"images":{"fn":"/img/skins/sawed-off/amber-fade-factory-new.webp","mw":"/img/skins/sawed-off/amber-fade-factory-new.webp","ft":"/img/skins/sawed-off/amber-fade-field-tested.webp","ww":"/img/skins/sawed-off/amber-fade-field-tested.webp"},"offers":{"normal":{"fn":39,"mw":13,"ft":10,"ww":17},"souvenir":{"fn":245,"mw":90,"ft":52,"ww":924}}},"sawed-off-copper":{"id":"Copper","name":"Медь","source":"The Dust Collection","grade":"blue","image":"/img/skins/sawed-off/copper.webp","market":"Sawed-Off | Copper","group":"The Dust Collection","colors":["brown"],"tone":{"signature":"8b107509cbde440f","h":20,"c":49,"l":71},"images":{"fn":"/img/skins/sawed-off/copper-factory-new.webp","mw":"/img/skins/sawed-off/copper-factory-new.webp","ft":"/img/skins/sawed-off/copper-field-tested.webp","ww":"/img/skins/sawed-off/copper-field-tested.webp","bs":"/img/skins/sawed-off/copper-battle-scarred.webp"},"offers":{"normal":{"fn":11883,"mw":8979,"ft":7728,"ww":7742,"bs":8820}}},"sawed-off-fusion":{"id":"Fusion","name":"Слияние","source":"Sealed Dead Hand Terminal","grade":"blue","image":"/img/skins/sawed-off/fusion.webp","market":"Sawed-Off | Fusion","group":"Sealed Dead Hand Terminal","colors":["brown","gray"],"tone":{"signature":"0e1cd48adfd54c47","h":30,"c":19,"l":71},"images":{"fn":"/img/skins/sawed-off/fusion-factory-new.webp","mw":"/img/skins/sawed-off/fusion-factory-new.webp","ft":"/img/skins/sawed-off/fusion-field-tested.webp","ww":"/img/skins/sawed-off/fusion-field-tested.webp","bs":"/img/skins/sawed-off/fusion-battle-scarred.webp"},"offers":{"normal":{"fn":91,"mw":16,"ft":8,"ww":7,"bs":5},"stattrak":{"fn":108,"mw":43,"ft":20,"ww":17,"bs":13}}},"sawed-off-runoff":{"id":"Runoff","name":"Сток","source":"The Ascent Collection","grade":"white","image":"/img/skins/sawed-off/runoff.webp","market":"Sawed-Off | Runoff","group":"The Ascent Collection","colors":["brown"],"tone":{"signature":"9edf0d28ab302482","h":20,"c":43,"l":70},"images":{"fn":"/img/skins/sawed-off/runoff-factory-new.webp","mw":"/img/skins/sawed-off/runoff-factory-new.webp","ft":"/img/skins/sawed-off/runoff-field-tested.webp","ww":"/img/skins/sawed-off/runoff-field-tested.webp","bs":"/img/skins/sawed-off/runoff-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1}}},"sawed-off-irradiated-alert":{"id":"Irradiated Alert","name":"Радиоактивная опасность","source":"The Nuke Collection","grade":"white","image":"/img/skins/sawed-off/irradiated-alert.webp","market":"Sawed-Off | Irradiated Alert","group":"The Nuke Collection","colors":["brown"],"tone":{"signature":"1e924caebbad4282","h":30,"c":41,"l":66},"images":{"fn":"/img/skins/sawed-off/irradiated-alert-factory-new.webp","mw":"/img/skins/sawed-off/irradiated-alert-factory-new.webp","ft":"/img/skins/sawed-off/irradiated-alert-field-tested.webp","ww":"/img/skins/sawed-off/irradiated-alert-field-tested.webp","bs":"/img/skins/sawed-off/irradiated-alert-battle-scarred.webp"},"offers":{"normal":{"fn":2636,"mw":354,"ft":163,"ww":163,"bs":140},"souvenir":{"fn":3429,"mw":333,"ft":165,"ww":214,"bs":158}}},"sawed-off-clay-ambush":{"id":"Clay Ambush","name":"Глиняная засада","source":"The Havoc Collection","grade":"white","image":"/img/skins/sawed-off/clay-ambush.webp","market":"Sawed-Off | Clay Ambush","group":"The Havoc Collection","colors":["brown"],"tone":{"signature":"665ee851fbdc0f8a","h":20,"c":34,"l":61},"images":{"fn":"/img/skins/sawed-off/clay-ambush-factory-new.webp","mw":"/img/skins/sawed-off/clay-ambush-factory-new.webp","ft":"/img/skins/sawed-off/clay-ambush-field-tested.webp","ww":"/img/skins/sawed-off/clay-ambush-field-tested.webp","bs":"/img/skins/sawed-off/clay-ambush-battle-scarred.webp"},"offers":{"normal":{"fn":108,"mw":78,"ft":50,"ww":84,"bs":41}}},"sawed-off-zander":{"id":"Zander","name":"Судак","source":"Spectrum Case","grade":"blue","image":"/img/skins/sawed-off/zander.webp","market":"Sawed-Off | Zander","group":"Spectrum Case","colors":["brown"],"tone":{"signature":"fbcc63f8854d5dbd","h":20,"c":32,"l":61},"images":{"fn":"/img/skins/sawed-off/zander-factory-new.webp","mw":"/img/skins/sawed-off/zander-factory-new.webp","ft":"/img/skins/sawed-off/zander-field-tested.webp","ww":"/img/skins/sawed-off/zander-field-tested.webp","bs":"/img/skins/sawed-off/zander-battle-scarred.webp"},"offers":{"normal":{"fn":183,"mw":50,"ft":36,"ww":34,"bs":28},"stattrak":{"fn":290,"mw":65,"ft":25,"ww":23,"bs":20}}},"sawed-off-sage-spray":{"id":"Sage Spray","name":"Белое напыление","source":"The Overpass Collection","grade":"white","image":"/img/skins/sawed-off/sage-spray.webp","market":"Sawed-Off | Sage Spray","group":"The Overpass Collection","colors":["gray"],"tone":{"signature":"38c43dfc2b99ad64","h":45,"c":30,"l":136},"images":{"fn":"/img/skins/sawed-off/sage-spray-factory-new.webp","mw":"/img/skins/sawed-off/sage-spray-factory-new.webp","ft":"/img/skins/sawed-off/sage-spray-field-tested.webp","ww":"/img/skins/sawed-off/sage-spray-field-tested.webp","bs":"/img/skins/sawed-off/sage-spray-battle-scarred.webp"},"offers":{"normal":{"fn":1011,"mw":46,"ft":26,"ww":40,"bs":35},"souvenir":{"fn":283,"mw":30,"ft":15,"ww":15,"bs":11}}},"sawed-off-lunar-wyrm":{"id":"Lunar Wyrm","name":"Лунный змей","source":"The Arabesque Collection","grade":"blue","image":"/img/skins/sawed-off/lunar-wyrm.webp","market":"Sawed-Off | Lunar Wyrm","group":"The Arabesque Collection","colors":["white"],"tone":{"signature":"bbc33fdc92c221bb","h":15,"c":31,"l":101},"images":{"fn":"/img/skins/sawed-off/lunar-wyrm.webp","mw":"/img/skins/sawed-off/lunar-wyrm.webp","ft":"/img/skins/sawed-off/lunar-wyrm.webp","ww":"/img/skins/sawed-off/lunar-wyrm.webp","bs":"/img/skins/sawed-off/lunar-wyrm.webp"},"offers":{"normal":{"fn":576,"mw":253,"ft":94,"ww":65,"bs":27}}},"sawed-off-bamboo-shadow":{"id":"Bamboo Shadow","name":"Тень бамбука","source":"The Rising Sun Collection","grade":"white","image":"/img/skins/sawed-off/bamboo-shadow.webp","market":"Sawed-Off | Bamboo Shadow","group":"The Rising Sun Collection","colors":["black","gray"],"tone":{"signature":"91357435176127f1","h":40,"c":11,"l":51},"images":{"fn":"/img/skins/sawed-off/bamboo-shadow-factory-new.webp","mw":"/img/skins/sawed-off/bamboo-shadow-factory-new.webp","ft":"/img/skins/sawed-off/bamboo-shadow-field-tested.webp","ww":"/img/skins/sawed-off/bamboo-shadow-field-tested.webp","bs":"/img/skins/sawed-off/bamboo-shadow-battle-scarred.webp"},"offers":{"normal":{"fn":616,"mw":497,"ft":451,"ww":493,"bs":278}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

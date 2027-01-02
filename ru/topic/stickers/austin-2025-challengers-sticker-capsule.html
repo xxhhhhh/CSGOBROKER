@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/austin-2025-challengers-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/austin-2025-challengers-sticker-capsule">
     <meta content="Капсула содержит логотипы команд, участвовавших в стадии Challengers мейджора BLAST CS2 Austin 2025. Выпущена 22 Мая 2025 года вместе с другими официальными капсулами турнира." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f0817b47da107f4b67af707a3ee4442ecca1abe2">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="39f536bc96b11e407709c8e1112ee2cbe2388aef">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Austin 2025 Challengers Capsule" draggable="false" src="/img/skins/sticker-capsules/austin-2025-challengers-sticker-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/austin-2025-challengers-sticker-capsule.webp" alt="Austin 2025 Challengers" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Austin 2025 Challengers"><span>Austin 2025 Challengers</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/austin-2025-challengers-sticker-capsule.html" title="Цена капсулы · Austin 2025 Challengers Sticker Capsule" aria-label="Цена капсулы от $0,13">
+                <small>от</small> $0,13<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">36</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,190 +525,317 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="3DMAX (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/3dmax-gold-austin-2025.webp" draggable="false" alt="3DMAX (Gold) | Austin 2025">
-              <div class="skin-desc-name">3DMAX (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Austin 2025 Challengers</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="BLAST.tv (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/blast-tv-gold-austin-2025.webp" draggable="false" alt="BLAST.tv (Gold) | Austin 2025">
-              <div class="skin-desc-name">BLAST.tv (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin red" skin-id="Falcons (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/falcons-gold-austin-2025.webp" draggable="false" alt="Falcons (Gold) | Austin 2025">
-              <div class="skin-desc-name">Falcons (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
             </div>
-            <div class="skin red" skin-id="FaZe Clan (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/faze-clan-gold-austin-2025.webp" draggable="false" alt="FaZe Clan (Gold) | Austin 2025">
-              <div class="skin-desc-name">FaZe Clan (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin red" skin-id="FURIA (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/furia-gold-austin-2025.webp" draggable="false" alt="FURIA (Gold) | Austin 2025">
-              <div class="skin-desc-name">FURIA (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="M80 (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/m80-gold-austin-2025.webp" draggable="false" alt="M80 (Gold) | Austin 2025">
-              <div class="skin-desc-name">M80 (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="MIBR (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/mibr-gold-austin-2025.webp" draggable="false" alt="MIBR (Gold) | Austin 2025">
-              <div class="skin-desc-name">MIBR (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="paiN Gaming (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/pain-gaming-gold-austin-2025.webp" draggable="false" alt="paiN Gaming (Gold) | Austin 2025">
-              <div class="skin-desc-name">paiN Gaming (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Virtus.Pro (Gold)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/virtus-pro-gold-austin-2025.webp" draggable="false" alt="Virtus.Pro (Gold) | Austin 2025">
-              <div class="skin-desc-name">Virtus.Pro (Gold) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="3DMAX (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/3dmax-holo-austin-2025.webp" draggable="false" alt="3DMAX (Holo) | Austin 2025">
-              <div class="skin-desc-name">3DMAX (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="BLAST.tv (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/blast-tv-holo-austin-2025.webp" draggable="false" alt="BLAST.tv (Holo) | Austin 2025">
-              <div class="skin-desc-name">BLAST.tv (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Falcons (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/falcons-holo-austin-2025.webp" draggable="false" alt="Falcons (Holo) | Austin 2025">
-              <div class="skin-desc-name">Falcons (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="FaZe Clan (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/faze-clan-holo-austin-2025.webp" draggable="false" alt="FaZe Clan (Holo) | Austin 2025">
-              <div class="skin-desc-name">FaZe Clan (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="FURIA (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/furia-holo-austin-2025.webp" draggable="false" alt="FURIA (Holo) | Austin 2025">
-              <div class="skin-desc-name">FURIA (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="M80 (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/m80-holo-austin-2025.webp" draggable="false" alt="M80 (Holo) | Austin 2025">
-              <div class="skin-desc-name">M80 (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="MIBR (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/mibr-holo-austin-2025.webp" draggable="false" alt="MIBR (Holo) | Austin 2025">
-              <div class="skin-desc-name">MIBR (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="paiN Gaming (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/pain-gaming-holo-austin-2025.webp" draggable="false" alt="paiN Gaming (Holo) | Austin 2025">
-              <div class="skin-desc-name">paiN Gaming (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Virtus.Pro (Holo)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/virtus-pro-holo-austin-2025.webp" draggable="false" alt="Virtus.Pro (Holo) | Austin 2025">
-              <div class="skin-desc-name">Virtus.Pro (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="3DMAX (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/3dmax-foil-austin-2025.webp" draggable="false" alt="3DMAX (Foil) | Austin 2025">
-              <div class="skin-desc-name">3DMAX (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="BLAST.tv (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/blast-tv-foil-austin-2025.webp" draggable="false" alt="BLAST.tv (Foil) | Austin 2025">
-              <div class="skin-desc-name">BLAST.tv (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Falcons (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/falcons-foil-austin-2025.webp" draggable="false" alt="Falcons (Foil) | Austin 2025">
-              <div class="skin-desc-name">Falcons (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="FaZe Clan (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/faze-clan-foil-austin-2025.webp" draggable="false" alt="FaZe Clan (Foil) | Austin 2025">
-              <div class="skin-desc-name">FaZe Clan (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="FURIA (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/furia-foil-austin-2025.webp" draggable="false" alt="FURIA (Foil) | Austin 2025">
-              <div class="skin-desc-name">FURIA (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="M80 (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/m80-foil-austin-2025.webp" draggable="false" alt="M80 (Foil) | Austin 2025">
-              <div class="skin-desc-name">M80 (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="MIBR (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/mibr-foil-austin-2025.webp" draggable="false" alt="MIBR (Foil) | Austin 2025">
-              <div class="skin-desc-name">MIBR (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="paiN Gaming (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/pain-gaming-foil-austin-2025.webp" draggable="false" alt="paiN Gaming (Foil) | Austin 2025">
-              <div class="skin-desc-name">paiN Gaming (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Virtus.Pro (Foil)" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/virtus-pro-foil-austin-2025.webp" draggable="false" alt="Virtus.Pro (Foil) | Austin 2025">
-              <div class="skin-desc-name">Virtus.Pro (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="3DMAX" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/3dmax-austin-2025.webp" draggable="false" alt="3DMAX | Austin 2025">
-              <div class="skin-desc-name">3DMAX | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="BLAST.tv" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/blast-tv-austin-2025.webp" draggable="false" alt="BLAST.tv | Austin 2025">
-              <div class="skin-desc-name">BLAST.tv | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Falcons" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/falcons-austin-2025.webp" draggable="false" alt="Falcons | Austin 2025">
-              <div class="skin-desc-name">Falcons | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="FaZe Clan" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/faze-clan-austin-2025.webp" draggable="false" alt="FaZe Clan | Austin 2025">
-              <div class="skin-desc-name">FaZe Clan | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="FURIA" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/furia-austin-2025.webp" draggable="false" alt="FURIA | Austin 2025">
-              <div class="skin-desc-name">FURIA | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="M80" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/m80-austin-2025.webp" draggable="false" alt="M80 | Austin 2025">
-              <div class="skin-desc-name">M80 | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="MIBR" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/mibr-austin-2025.webp" draggable="false" alt="MIBR | Austin 2025">
-              <div class="skin-desc-name">MIBR | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="paiN Gaming" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/pain-gaming-austin-2025.webp" draggable="false" alt="paiN Gaming | Austin 2025">
-              <div class="skin-desc-name">paiN Gaming | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Virtus.Pro" weapon="austin-2025-challengers-sticker-capsule">
-              <img src="/img/skins/stickers/austin-2025/virtus-pro-austin-2025.webp" draggable="false" alt="Virtus.Pro | Austin 2025">
-              <div class="skin-desc-name">Virtus.Pro | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-3dmax-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="3DMAX (Gold)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/3dmax-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Gold) | Austin 2025" href="/ru/topic/skin/sticker-3dmax-gold-austin-2025.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,61</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-blast-tv-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="BLAST.tv (Gold)">
+                <div class="kc-art"><img alt="Sticker | BLAST.tv (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/blast-tv-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BLAST.tv" title="Sticker | BLAST.tv (Gold) | Austin 2025" href="/ru/topic/skin/sticker-blast-tv-gold-austin-2025.html"><strong>BLAST.tv</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,46</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BLAST.tv"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-falcons-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="Falcons (Gold)">
+                <div class="kc-art"><img alt="Sticker | Falcons (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/falcons-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Falcons" title="Sticker | Falcons (Gold) | Austin 2025" href="/ru/topic/skin/sticker-falcons-gold-austin-2025.html"><strong>Falcons</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,65</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Falcons"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="FaZe Clan (Gold)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/faze-clan-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Gold) | Austin 2025" href="/ru/topic/skin/sticker-faze-clan-gold-austin-2025.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,13</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-furia-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="FURIA (Gold)">
+                <div class="kc-art"><img alt="Sticker | FURIA (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/furia-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FURIA" title="Sticker | FURIA (Gold) | Austin 2025" href="/ru/topic/skin/sticker-furia-gold-austin-2025.html"><strong>FURIA</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,25</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FURIA"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-m80-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="M80 (Gold)">
+                <div class="kc-art"><img alt="Sticker | M80 (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/m80-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="M80" title="Sticker | M80 (Gold) | Austin 2025" href="/ru/topic/skin/sticker-m80-gold-austin-2025.html"><strong>M80</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,66</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть M80"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mibr-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="MIBR (Gold)">
+                <div class="kc-art"><img alt="Sticker | MIBR (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/mibr-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MIBR" title="Sticker | MIBR (Gold) | Austin 2025" href="/ru/topic/skin/sticker-mibr-gold-austin-2025.html"><strong>MIBR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,59</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MIBR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pain-gaming-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="paiN Gaming (Gold)">
+                <div class="kc-art"><img alt="Sticker | paiN Gaming (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/pain-gaming-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="paiN Gaming" title="Sticker | paiN Gaming (Gold) | Austin 2025" href="/ru/topic/skin/sticker-pain-gaming-gold-austin-2025.html"><strong>paiN Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,70</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть paiN Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-gold-austin-2025" data-rarity="red" style="--grade:#eb4b4b" weapon="austin-2025-challengers-sticker-capsule" skin-id="Virtus.Pro (Gold)">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro (Gold) | Austin 2025" src="/img/skins/stickers/austin-2025/virtus-pro-gold-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro (Gold) | Austin 2025" href="/ru/topic/skin/sticker-virtus-pro-gold-austin-2025.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,90</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="3DMAX (Holo)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/3dmax-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Holo) | Austin 2025" href="/ru/topic/skin/sticker-3dmax-holo-austin-2025.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,63</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-blast-tv-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="BLAST.tv (Holo)">
+                <div class="kc-art"><img alt="Sticker | BLAST.tv (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/blast-tv-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BLAST.tv" title="Sticker | BLAST.tv (Holo) | Austin 2025" href="/ru/topic/skin/sticker-blast-tv-holo-austin-2025.html"><strong>BLAST.tv</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,28</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BLAST.tv"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-falcons-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="Falcons (Holo)">
+                <div class="kc-art"><img alt="Sticker | Falcons (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/falcons-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Falcons" title="Sticker | Falcons (Holo) | Austin 2025" href="/ru/topic/skin/sticker-falcons-holo-austin-2025.html"><strong>Falcons</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $3,00</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Falcons"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="FaZe Clan (Holo)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/faze-clan-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Holo) | Austin 2025" href="/ru/topic/skin/sticker-faze-clan-holo-austin-2025.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,58</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-furia-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="FURIA (Holo)">
+                <div class="kc-art"><img alt="Sticker | FURIA (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/furia-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FURIA" title="Sticker | FURIA (Holo) | Austin 2025" href="/ru/topic/skin/sticker-furia-holo-austin-2025.html"><strong>FURIA</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,81</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FURIA"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-m80-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="M80 (Holo)">
+                <div class="kc-art"><img alt="Sticker | M80 (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/m80-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="M80" title="Sticker | M80 (Holo) | Austin 2025" href="/ru/topic/skin/sticker-m80-holo-austin-2025.html"><strong>M80</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,59</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть M80"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mibr-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="MIBR (Holo)">
+                <div class="kc-art"><img alt="Sticker | MIBR (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/mibr-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MIBR" title="Sticker | MIBR (Holo) | Austin 2025" href="/ru/topic/skin/sticker-mibr-holo-austin-2025.html"><strong>MIBR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,08</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MIBR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pain-gaming-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="paiN Gaming (Holo)">
+                <div class="kc-art"><img alt="Sticker | paiN Gaming (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/pain-gaming-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="paiN Gaming" title="Sticker | paiN Gaming (Holo) | Austin 2025" href="/ru/topic/skin/sticker-pain-gaming-holo-austin-2025.html"><strong>paiN Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,05</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть paiN Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-holo-austin-2025" data-rarity="pink" style="--grade:#d32ce6" weapon="austin-2025-challengers-sticker-capsule" skin-id="Virtus.Pro (Holo)">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro (Holo) | Austin 2025" src="/img/skins/stickers/austin-2025/virtus-pro-holo-austin-2025.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro (Holo) | Austin 2025" href="/ru/topic/skin/sticker-virtus-pro-holo-austin-2025.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,47</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="3DMAX (Foil)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/3dmax-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Foil) | Austin 2025" href="/ru/topic/skin/sticker-3dmax-foil-austin-2025.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,53</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-blast-tv-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="BLAST.tv (Foil)">
+                <div class="kc-art"><img alt="Sticker | BLAST.tv (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/blast-tv-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="BLAST.tv" title="Sticker | BLAST.tv (Foil) | Austin 2025" href="/ru/topic/skin/sticker-blast-tv-foil-austin-2025.html"><strong>BLAST.tv</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BLAST.tv"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-falcons-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="Falcons (Foil)">
+                <div class="kc-art"><img alt="Sticker | Falcons (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/falcons-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Falcons" title="Sticker | Falcons (Foil) | Austin 2025" href="/ru/topic/skin/sticker-falcons-foil-austin-2025.html"><strong>Falcons</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,16</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Falcons"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="FaZe Clan (Foil)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/faze-clan-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Foil) | Austin 2025" href="/ru/topic/skin/sticker-faze-clan-foil-austin-2025.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,10</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-furia-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="FURIA (Foil)">
+                <div class="kc-art"><img alt="Sticker | FURIA (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/furia-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="FURIA" title="Sticker | FURIA (Foil) | Austin 2025" href="/ru/topic/skin/sticker-furia-foil-austin-2025.html"><strong>FURIA</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,06</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FURIA"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-m80-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="M80 (Foil)">
+                <div class="kc-art"><img alt="Sticker | M80 (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/m80-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="M80" title="Sticker | M80 (Foil) | Austin 2025" href="/ru/topic/skin/sticker-m80-foil-austin-2025.html"><strong>M80</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть M80"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mibr-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="MIBR (Foil)">
+                <div class="kc-art"><img alt="Sticker | MIBR (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/mibr-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="MIBR" title="Sticker | MIBR (Foil) | Austin 2025" href="/ru/topic/skin/sticker-mibr-foil-austin-2025.html"><strong>MIBR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MIBR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pain-gaming-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="paiN Gaming (Foil)">
+                <div class="kc-art"><img alt="Sticker | paiN Gaming (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/pain-gaming-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="paiN Gaming" title="Sticker | paiN Gaming (Foil) | Austin 2025" href="/ru/topic/skin/sticker-pain-gaming-foil-austin-2025.html"><strong>paiN Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть paiN Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-foil-austin-2025" data-rarity="purple" style="--grade:#8847ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="Virtus.Pro (Foil)">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro (Foil) | Austin 2025" src="/img/skins/stickers/austin-2025/virtus-pro-foil-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro (Foil) | Austin 2025" href="/ru/topic/skin/sticker-virtus-pro-foil-austin-2025.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="3DMAX">
+                <div class="kc-art"><img alt="Sticker | 3DMAX | Austin 2025" src="/img/skins/stickers/austin-2025/3dmax-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX | Austin 2025" href="/ru/topic/skin/sticker-3dmax-austin-2025.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-blast-tv-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="BLAST.tv">
+                <div class="kc-art"><img alt="Sticker | BLAST.tv | Austin 2025" src="/img/skins/stickers/austin-2025/blast-tv-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="BLAST.tv" title="Sticker | BLAST.tv | Austin 2025" href="/ru/topic/skin/sticker-blast-tv-austin-2025.html"><strong>BLAST.tv</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BLAST.tv"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-falcons-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="Falcons">
+                <div class="kc-art"><img alt="Sticker | Falcons | Austin 2025" src="/img/skins/stickers/austin-2025/falcons-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Falcons" title="Sticker | Falcons | Austin 2025" href="/ru/topic/skin/sticker-falcons-austin-2025.html"><strong>Falcons</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Falcons"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="FaZe Clan">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan | Austin 2025" src="/img/skins/stickers/austin-2025/faze-clan-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan | Austin 2025" href="/ru/topic/skin/sticker-faze-clan-austin-2025.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-furia-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="FURIA">
+                <div class="kc-art"><img alt="Sticker | FURIA | Austin 2025" src="/img/skins/stickers/austin-2025/furia-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="FURIA" title="Sticker | FURIA | Austin 2025" href="/ru/topic/skin/sticker-furia-austin-2025.html"><strong>FURIA</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FURIA"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-m80-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="M80">
+                <div class="kc-art"><img alt="Sticker | M80 | Austin 2025" src="/img/skins/stickers/austin-2025/m80-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="M80" title="Sticker | M80 | Austin 2025" href="/ru/topic/skin/sticker-m80-austin-2025.html"><strong>M80</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть M80"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mibr-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="MIBR">
+                <div class="kc-art"><img alt="Sticker | MIBR | Austin 2025" src="/img/skins/stickers/austin-2025/mibr-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="MIBR" title="Sticker | MIBR | Austin 2025" href="/ru/topic/skin/sticker-mibr-austin-2025.html"><strong>MIBR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MIBR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pain-gaming-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="paiN Gaming">
+                <div class="kc-art"><img alt="Sticker | paiN Gaming | Austin 2025" src="/img/skins/stickers/austin-2025/pain-gaming-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="paiN Gaming" title="Sticker | paiN Gaming | Austin 2025" href="/ru/topic/skin/sticker-pain-gaming-austin-2025.html"><strong>paiN Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть paiN Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-austin-2025" data-rarity="blue" style="--grade:#4b69ff" weapon="austin-2025-challengers-sticker-capsule" skin-id="Virtus.Pro">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro | Austin 2025" src="/img/skins/stickers/austin-2025/virtus-pro-austin-2025.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro | Austin 2025" href="/ru/topic/skin/sticker-virtus-pro-austin-2025.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-3dmax-gold-austin-2025":{"id":"3DMAX (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | 3DMAX (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/3dmax-gold-austin-2025.webp","name":"3DMAX","en":"3DMAX","sub":"Золотая","subEn":"Gold","effect":"gold","min":61},"sticker-blast-tv-gold-austin-2025":{"id":"BLAST.tv (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | BLAST.tv (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/blast-tv-gold-austin-2025.webp","name":"BLAST.tv","en":"BLAST.tv","sub":"Золотая","subEn":"Gold","effect":"gold","min":46},"sticker-falcons-gold-austin-2025":{"id":"Falcons (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | Falcons (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/falcons-gold-austin-2025.webp","name":"Falcons","en":"Falcons","sub":"Золотая","subEn":"Gold","effect":"gold","min":165},"sticker-faze-clan-gold-austin-2025":{"id":"FaZe Clan (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | FaZe Clan (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/faze-clan-gold-austin-2025.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Золотая","subEn":"Gold","effect":"gold","min":113},"sticker-furia-gold-austin-2025":{"id":"FURIA (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | FURIA (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/furia-gold-austin-2025.webp","name":"FURIA","en":"FURIA","sub":"Золотая","subEn":"Gold","effect":"gold","min":125},"sticker-m80-gold-austin-2025":{"id":"M80 (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | M80 (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/m80-gold-austin-2025.webp","name":"M80","en":"M80","sub":"Золотая","subEn":"Gold","effect":"gold","min":66},"sticker-mibr-gold-austin-2025":{"id":"MIBR (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | MIBR (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/mibr-gold-austin-2025.webp","name":"MIBR","en":"MIBR","sub":"Золотая","subEn":"Gold","effect":"gold","min":59},"sticker-pain-gaming-gold-austin-2025":{"id":"paiN Gaming (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | paiN Gaming (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/pain-gaming-gold-austin-2025.webp","name":"paiN Gaming","en":"paiN Gaming","sub":"Золотая","subEn":"Gold","effect":"gold","min":70},"sticker-virtus-pro-gold-austin-2025":{"id":"Virtus.Pro (Gold)","weapon":"austin-2025-challengers-sticker-capsule","grade":"red","market":"Sticker | Virtus.Pro (Gold) | Austin 2025","image":"/img/skins/stickers/austin-2025/virtus-pro-gold-austin-2025.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Золотая","subEn":"Gold","effect":"gold","min":90},"sticker-3dmax-holo-austin-2025":{"id":"3DMAX (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | 3DMAX (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/3dmax-holo-austin-2025.webp","name":"3DMAX","en":"3DMAX","sub":"Голографическая","subEn":"Holo","effect":"holo","min":163},"sticker-blast-tv-holo-austin-2025":{"id":"BLAST.tv (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | BLAST.tv (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/blast-tv-holo-austin-2025.webp","name":"BLAST.tv","en":"BLAST.tv","sub":"Голографическая","subEn":"Holo","effect":"holo","min":28},"sticker-falcons-holo-austin-2025":{"id":"Falcons (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | Falcons (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/falcons-holo-austin-2025.webp","name":"Falcons","en":"Falcons","sub":"Голографическая","subEn":"Holo","effect":"holo","min":300},"sticker-faze-clan-holo-austin-2025":{"id":"FaZe Clan (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | FaZe Clan (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/faze-clan-holo-austin-2025.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Голографическая","subEn":"Holo","effect":"holo","min":158},"sticker-furia-holo-austin-2025":{"id":"FURIA (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | FURIA (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/furia-holo-austin-2025.webp","name":"FURIA","en":"FURIA","sub":"Голографическая","subEn":"Holo","effect":"holo","min":181},"sticker-m80-holo-austin-2025":{"id":"M80 (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | M80 (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/m80-holo-austin-2025.webp","name":"M80","en":"M80","sub":"Голографическая","subEn":"Holo","effect":"holo","min":259},"sticker-mibr-holo-austin-2025":{"id":"MIBR (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | MIBR (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/mibr-holo-austin-2025.webp","name":"MIBR","en":"MIBR","sub":"Голографическая","subEn":"Holo","effect":"holo","min":108},"sticker-pain-gaming-holo-austin-2025":{"id":"paiN Gaming (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | paiN Gaming (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/pain-gaming-holo-austin-2025.webp","name":"paiN Gaming","en":"paiN Gaming","sub":"Голографическая","subEn":"Holo","effect":"holo","min":105},"sticker-virtus-pro-holo-austin-2025":{"id":"Virtus.Pro (Holo)","weapon":"austin-2025-challengers-sticker-capsule","grade":"pink","market":"Sticker | Virtus.Pro (Holo) | Austin 2025","image":"/img/skins/stickers/austin-2025/virtus-pro-holo-austin-2025.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Голографическая","subEn":"Holo","effect":"holo","min":147},"sticker-3dmax-foil-austin-2025":{"id":"3DMAX (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | 3DMAX (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/3dmax-foil-austin-2025.webp","name":"3DMAX","en":"3DMAX","sub":"Металлическая","subEn":"Foil","effect":"foil","min":53},"sticker-blast-tv-foil-austin-2025":{"id":"BLAST.tv (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | BLAST.tv (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/blast-tv-foil-austin-2025.webp","name":"BLAST.tv","en":"BLAST.tv","sub":"Металлическая","subEn":"Foil","effect":"foil","min":2},"sticker-falcons-foil-austin-2025":{"id":"Falcons (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | Falcons (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/falcons-foil-austin-2025.webp","name":"Falcons","en":"Falcons","sub":"Металлическая","subEn":"Foil","effect":"foil","min":16},"sticker-faze-clan-foil-austin-2025":{"id":"FaZe Clan (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | FaZe Clan (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/faze-clan-foil-austin-2025.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Металлическая","subEn":"Foil","effect":"foil","min":10},"sticker-furia-foil-austin-2025":{"id":"FURIA (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | FURIA (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/furia-foil-austin-2025.webp","name":"FURIA","en":"FURIA","sub":"Металлическая","subEn":"Foil","effect":"foil","min":6},"sticker-m80-foil-austin-2025":{"id":"M80 (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | M80 (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/m80-foil-austin-2025.webp","name":"M80","en":"M80","sub":"Металлическая","subEn":"Foil","effect":"foil","min":3},"sticker-mibr-foil-austin-2025":{"id":"MIBR (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | MIBR (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/mibr-foil-austin-2025.webp","name":"MIBR","en":"MIBR","sub":"Металлическая","subEn":"Foil","effect":"foil","min":3},"sticker-pain-gaming-foil-austin-2025":{"id":"paiN Gaming (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | paiN Gaming (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/pain-gaming-foil-austin-2025.webp","name":"paiN Gaming","en":"paiN Gaming","sub":"Металлическая","subEn":"Foil","effect":"foil","min":3},"sticker-virtus-pro-foil-austin-2025":{"id":"Virtus.Pro (Foil)","weapon":"austin-2025-challengers-sticker-capsule","grade":"purple","market":"Sticker | Virtus.Pro (Foil) | Austin 2025","image":"/img/skins/stickers/austin-2025/virtus-pro-foil-austin-2025.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Металлическая","subEn":"Foil","effect":"foil","min":5},"sticker-3dmax-austin-2025":{"id":"3DMAX","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | 3DMAX | Austin 2025","image":"/img/skins/stickers/austin-2025/3dmax-austin-2025.webp","name":"3DMAX","en":"3DMAX","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-blast-tv-austin-2025":{"id":"BLAST.tv","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | BLAST.tv | Austin 2025","image":"/img/skins/stickers/austin-2025/blast-tv-austin-2025.webp","name":"BLAST.tv","en":"BLAST.tv","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-falcons-austin-2025":{"id":"Falcons","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | Falcons | Austin 2025","image":"/img/skins/stickers/austin-2025/falcons-austin-2025.webp","name":"Falcons","en":"Falcons","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-faze-clan-austin-2025":{"id":"FaZe Clan","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | FaZe Clan | Austin 2025","image":"/img/skins/stickers/austin-2025/faze-clan-austin-2025.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-furia-austin-2025":{"id":"FURIA","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | FURIA | Austin 2025","image":"/img/skins/stickers/austin-2025/furia-austin-2025.webp","name":"FURIA","en":"FURIA","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-m80-austin-2025":{"id":"M80","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | M80 | Austin 2025","image":"/img/skins/stickers/austin-2025/m80-austin-2025.webp","name":"M80","en":"M80","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-mibr-austin-2025":{"id":"MIBR","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | MIBR | Austin 2025","image":"/img/skins/stickers/austin-2025/mibr-austin-2025.webp","name":"MIBR","en":"MIBR","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-pain-gaming-austin-2025":{"id":"paiN Gaming","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | paiN Gaming | Austin 2025","image":"/img/skins/stickers/austin-2025/pain-gaming-austin-2025.webp","name":"paiN Gaming","en":"paiN Gaming","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-virtus-pro-austin-2025":{"id":"Virtus.Pro","weapon":"austin-2025-challengers-sticker-capsule","grade":"blue","market":"Sticker | Virtus.Pro | Austin 2025","image":"/img/skins/stickers/austin-2025/virtus-pro-austin-2025.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

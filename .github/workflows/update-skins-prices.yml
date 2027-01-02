@@ -44,6 +44,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Include English and Russian item catalogs in both price passes
+        run: |
+          weapon_pages=$(node -p "require('./code-parts/topics/weapon-catalog.cjs').weaponModels().map(m => m.url.slice(1) + '.html').join(' ')")
+          groups=(ru/topic/{tournament-stickers,stickers,collections,cases,charms}/*.html ru/topic/items/{agents,pets}.html)
+          read -ra weapons <<< "$weapon_pages"
+          catalogs=("${weapons[@]}" "${groups[@]}")
+          echo "WIKI_PAGES=$WIKI_PAGES ${catalogs[*]} ${catalogs[*]#ru/}" >> "$GITHUB_ENV"
+
       - name: Test price calculation
         run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/topics/skins-data/pages/skin-wear.test.cjs code-parts/topics/skins-data/pages/case-pages.test.mjs code-parts/topics/skins-data/pages/capsule-pages.test.mjs
 
@@ -64,7 +72,11 @@ jobs:
         run: node code-parts/topics/skins-data/pages/build-craft-totals.mjs
 
       - name: Refresh wiki rankings and item catalogs
-        run: node code-parts/offline-scripts/static-topics-fill.js --root . --paths "${WIKI_PAGES// /,}"
+        env:
+          NODE_PATH: ${{ runner.temp }}/wear/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wear" --no-audit --no-fund sharp@0.34.5
+          node code-parts/offline-scripts/static-topics-fill.js --root . --paths "${WIKI_PAGES// /,}"
 
       - name: Commit and push changes if any
         run: |
@@ -89,7 +101,6 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/wear/node_modules
         run: |
-          npm install --prefix "$RUNNER_TEMP/wear" --no-audit --no-fund sharp@0.34.5
           report=code-parts/topics/skins-data/wear-images.meta.json
           status=0
           node code-parts/topics/skins-data/pages/import-wear-images.cjs "$SKINS_WEAR_CATALOG" "$report" || status=$?

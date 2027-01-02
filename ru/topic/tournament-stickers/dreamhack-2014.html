@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/tournament-stickers/dreamhack-2014">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/tournament-stickers/dreamhack-2014">
     <meta content="Полный список стикеров турнира DreamHack 2014 для CS2. Изучите все командные, автографные и турнирные стикеры, выпущенные в честь чемпионата DreamHack 2014." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="465f063a044f52ee494b0eecfba57af5fc495e00">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="728172d65e9ce350f0fc369ae015ad6be90a0daa">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -470,36 +471,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Budapest 2025 Challengers Autograph Capsule" draggable="false" src="/img/skins/tournament-stickers/dreamhack-2014.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/tournament-stickers/dreamhack-2014.webp" alt="DreamHack Jönköping 2014" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="tournament-stickers">
+                <strong data-en="DreamHack Jönköping 2014"><span>DreamHack Jönköping 2014</span></strong>
+                <span class="wc-type">Турнирные наклейки</span>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">53</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -514,275 +518,318 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="3DMAX (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/3dmax-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | 3DMAX (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">3DMAX (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="tournament-stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">DreamHack Jönköping 2014</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="Bravado Gaming (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/bravado-gaming-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Bravado Gaming (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Bravado Gaming (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin pink" skin-id="Cloud9 (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/cloud9-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | Cloud9 (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">Cloud9 (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option></select>
             </div>
-            <div class="skin pink" skin-id="Cloud9 (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/cloud9-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Cloud9 (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Cloud9 (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin pink" skin-id="Copenhagen Wolves (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/copenhagen-wolves-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Copenhagen Wolves (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Copenhagen Wolves (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="dAT team (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/dat-team-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | dAT team (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">dAT team (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="DreamHack Winter 2014 (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/dreamhack-winter-2014-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | DreamHack Winter 2014 (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">DreamHack Winter 2014 (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="ESC Gaming (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/esc-gaming-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | ESC Gaming (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">ESC Gaming (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Flipsid3 Tactics (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/flipsid3-tactics-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Flipsid3 Tactics (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Flipsid3 Tactics (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fnatic (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/fnatic-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | Fnatic (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">Fnatic (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fnatic (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/fnatic-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Fnatic (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Fnatic (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="HellRaisers (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/hellraisers-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | HellRaisers (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">HellRaisers (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="iBUYPOWER (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/ibuypower-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | iBUYPOWER (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">iBUYPOWER (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="London Conspiracy (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/london-conspiracy-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | London Conspiracy (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">London Conspiracy (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="mousesports (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/mousesports-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | mousesports (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">mousesports (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="myXMG (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/myxmg-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | myXMG (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">myXMG (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Natus Vincere (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/natus-vincere-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | Natus Vincere (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">Natus Vincere (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Natus Vincere (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/natus-vincere-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Natus Vincere (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Natus Vincere (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Ninjas in Pyjamas (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | Ninjas in Pyjamas (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">Ninjas in Pyjamas (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Ninjas in Pyjamas (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Ninjas in Pyjamas (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Ninjas in Pyjamas (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="PENTA Sports (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/penta-sports-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | PENTA Sports (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">PENTA Sports (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Planetkey Dynamics (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/planetkey-dynamics-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Planetkey Dynamics (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Planetkey Dynamics (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Team Dignitas (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/team-dignitas-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | Team Dignitas (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">Team Dignitas (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Team LDLC.com (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/team-ldlc-com-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Team LDLC.com (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Team LDLC.com (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Virtus.Pro (Foil)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/virtus-pro-foil-dreamhack-2014.webp" draggable="false" alt="Sticker | Virtus.Pro (Foil) | DreamHack 2014">
-              <div class="skin-desc-name">Virtus.Pro (Foil) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Virtus.Pro (Gold)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/virtus-pro-gold-dreamhack-2014.webp" draggable="false" alt="Sticker | Virtus.Pro (Gold) | DreamHack 2014">
-              <div class="skin-desc-name">Virtus.Pro (Gold) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Cloud9 (Holo)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/cloud9-holo-dreamhack-2014.webp" draggable="false" alt="Sticker | Cloud9 (Holo) | DreamHack 2014">
-              <div class="skin-desc-name">Cloud9 (Holo) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Fnatic (Holo)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/fnatic-holo-dreamhack-2014.webp" draggable="false" alt="Sticker | Fnatic (Holo) | DreamHack 2014">
-              <div class="skin-desc-name">Fnatic (Holo) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Natus Vincere (Holo)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/natus-vincere-holo-dreamhack-2014.webp" draggable="false" alt="Sticker | Natus Vincere (Holo) | DreamHack 2014">
-              <div class="skin-desc-name">Natus Vincere (Holo) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ninjas in Pyjamas (Holo)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-holo-dreamhack-2014.webp" draggable="false" alt="Sticker | Ninjas in Pyjamas (Holo) | DreamHack 2014">
-              <div class="skin-desc-name">Ninjas in Pyjamas (Holo) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Team Dignitas (Holo)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/team-dignitas-holo-dreamhack-2014.webp" draggable="false" alt="Sticker | Team Dignitas (Holo) | DreamHack 2014">
-              <div class="skin-desc-name">Team Dignitas (Holo) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Virtus.Pro (Holo)" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/virtus-pro-holo-dreamhack-2014.webp" draggable="false" alt="Sticker | Virtus.Pro (Holo) | DreamHack 2014">
-              <div class="skin-desc-name">Virtus.Pro (Holo) | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="3DMAX" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/3dmax-dreamhack-2014.webp" draggable="false" alt="Sticker | 3DMAX | DreamHack 2014">
-              <div class="skin-desc-name">3DMAX | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bravado Gaming" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/bravado-gaming-dreamhack-2014.webp" draggable="false" alt="Sticker | Bravado Gaming | DreamHack 2014">
-              <div class="skin-desc-name">Bravado Gaming | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cloud9" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/cloud9-dreamhack-2014.webp" draggable="false" alt="Sticker | Cloud9 | DreamHack 2014">
-              <div class="skin-desc-name">Cloud9 | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Copenhagen Wolves" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/copenhagen-wolves-dreamhack-2014.webp" draggable="false" alt="Sticker | Copenhagen Wolves | DreamHack 2014">
-              <div class="skin-desc-name">Copenhagen Wolves | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="dAT team" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/dat-team-dreamhack-2014.webp" draggable="false" alt="Sticker | dAT team | DreamHack 2014">
-              <div class="skin-desc-name">dAT team | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="DreamHack Winter 2014" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/dreamhack-winter-2014-dreamhack-2014.webp" draggable="false" alt="Sticker | DreamHack Winter 2014 | DreamHack 2014">
-              <div class="skin-desc-name">DreamHack Winter 2014 | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="ESC Gaming" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/esc-gaming-dreamhack-2014.webp" draggable="false" alt="Sticker | ESC Gaming | DreamHack 2014">
-              <div class="skin-desc-name">ESC Gaming | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Flipsid3 Tactics" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/flipsid3-tactics-dreamhack-2014.webp" draggable="false" alt="Sticker | Flipsid3 Tactics | DreamHack 2014">
-              <div class="skin-desc-name">Flipsid3 Tactics | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fnatic" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/fnatic-dreamhack-2014.webp" draggable="false" alt="Sticker | Fnatic | DreamHack 2014">
-              <div class="skin-desc-name">Fnatic | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="HellRaisers" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/hellraisers-dreamhack-2014.webp" draggable="false" alt="Sticker | HellRaisers | DreamHack 2014">
-              <div class="skin-desc-name">HellRaisers | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="iBUYPOWER" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/ibuypower-dreamhack-2014.webp" draggable="false" alt="Sticker | iBUYPOWER | DreamHack 2014">
-              <div class="skin-desc-name">iBUYPOWER | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="London Conspiracy" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/london-conspiracy-dreamhack-2014.webp" draggable="false" alt="Sticker | London Conspiracy | DreamHack 2014">
-              <div class="skin-desc-name">London Conspiracy | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="mousesports" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/mousesports-dreamhack-2014.webp" draggable="false" alt="Sticker | mousesports | DreamHack 2014">
-              <div class="skin-desc-name">mousesports | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="myXMG" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/myxmg-dreamhack-2014.webp" draggable="false" alt="Sticker | myXMG | DreamHack 2014">
-              <div class="skin-desc-name">myXMG | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Natus Vincere" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/natus-vincere-dreamhack-2014.webp" draggable="false" alt="Sticker | Natus Vincere | DreamHack 2014">
-              <div class="skin-desc-name">Natus Vincere | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ninjas in Pyjamas" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-dreamhack-2014.webp" draggable="false" alt="Sticker | Ninjas in Pyjamas | DreamHack 2014">
-              <div class="skin-desc-name">Ninjas in Pyjamas | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="PENTA Sports" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/penta-sports-dreamhack-2014.webp" draggable="false" alt="Sticker | PENTA Sports | DreamHack 2014">
-              <div class="skin-desc-name">PENTA Sports | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Planetkey Dynamics" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/planetkey-dynamics-dreamhack-2014.webp" draggable="false" alt="Sticker | Planetkey Dynamics | DreamHack 2014">
-              <div class="skin-desc-name">Planetkey Dynamics | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Team Dignitas" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/team-dignitas-dreamhack-2014.webp" draggable="false" alt="Sticker | Team Dignitas | DreamHack 2014">
-              <div class="skin-desc-name">Team Dignitas | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Team LDLC.com" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/team-ldlc-com-dreamhack-2014.webp" draggable="false" alt="Sticker | Team LDLC.com | DreamHack 2014">
-              <div class="skin-desc-name">Team LDLC.com | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Virtus.Pro" weapon="dreamhack-2014">
-              <img src="/img/skins/stickers/dreamhack-2014/virtus-pro-dreamhack-2014.webp" draggable="false" alt="Sticker | Virtus.Pro | DreamHack 2014">
-              <div class="skin-desc-name">Virtus.Pro | DreamHack 2014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-3dmax-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="3DMAX (Gold)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/3dmax-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-3dmax-gold-dreamhack-2014.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bravado-gaming-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Bravado Gaming (Gold)">
+                <div class="kc-art"><img alt="Sticker | Bravado Gaming (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/bravado-gaming-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bravado Gaming" title="Sticker | Bravado Gaming (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-bravado-gaming-gold-dreamhack-2014.html"><strong>Bravado Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Bravado Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cloud9-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Cloud9 (Foil)">
+                <div class="kc-art"><img alt="Sticker | Cloud9 (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/cloud9-foil-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cloud9" title="Sticker | Cloud9 (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-cloud9-foil-dreamhack-2014.html"><strong>Cloud9</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $190,93</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Cloud9"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cloud9-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Cloud9 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Cloud9 (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/cloud9-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cloud9" title="Sticker | Cloud9 (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-cloud9-gold-dreamhack-2014.html"><strong>Cloud9</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Cloud9"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-copenhagen-wolves-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Copenhagen Wolves (Gold)">
+                <div class="kc-art"><img alt="Sticker | Copenhagen Wolves (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/copenhagen-wolves-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Copenhagen Wolves" title="Sticker | Copenhagen Wolves (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-copenhagen-wolves-gold-dreamhack-2014.html"><strong>Copenhagen Wolves</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Copenhagen Wolves"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dat-team-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="dAT team (Gold)">
+                <div class="kc-art"><img alt="Sticker | dAT team (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/dat-team-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="dAT team" title="Sticker | dAT team (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-dat-team-gold-dreamhack-2014.html"><strong>dAT team</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть dAT team"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dreamhack-winter-2014-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="DreamHack Winter 2014 (Foil)">
+                <div class="kc-art"><img alt="Sticker | DreamHack Winter 2014 (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/dreamhack-winter-2014-foil-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="DreamHack Winter 2014" title="Sticker | DreamHack Winter 2014 (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-dreamhack-winter-2014-foil-dreamhack-2014.html"><strong>DreamHack Winter 2014</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Foil</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть DreamHack Winter 2014"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-esc-gaming-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="ESC Gaming (Gold)">
+                <div class="kc-art"><img alt="Sticker | ESC Gaming (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/esc-gaming-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="ESC Gaming" title="Sticker | ESC Gaming (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-esc-gaming-gold-dreamhack-2014.html"><strong>ESC Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ESC Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-flipsid3-tactics-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Flipsid3 Tactics (Gold)">
+                <div class="kc-art"><img alt="Sticker | Flipsid3 Tactics (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/flipsid3-tactics-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Flipsid3 Tactics" title="Sticker | Flipsid3 Tactics (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-flipsid3-tactics-gold-dreamhack-2014.html"><strong>Flipsid3 Tactics</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Flipsid3 Tactics"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fnatic-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Fnatic (Foil)">
+                <div class="kc-art"><img alt="Sticker | Fnatic (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/fnatic-foil-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fnatic" title="Sticker | Fnatic (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-fnatic-foil-dreamhack-2014.html"><strong>Fnatic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $81,05</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Fnatic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fnatic-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Fnatic (Gold)">
+                <div class="kc-art"><img alt="Sticker | Fnatic (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/fnatic-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fnatic" title="Sticker | Fnatic (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-fnatic-gold-dreamhack-2014.html"><strong>Fnatic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Fnatic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hellraisers-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="HellRaisers (Gold)">
+                <div class="kc-art"><img alt="Sticker | HellRaisers (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/hellraisers-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="HellRaisers" title="Sticker | HellRaisers (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-hellraisers-gold-dreamhack-2014.html"><strong>HellRaisers</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HellRaisers"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ibuypower-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="iBUYPOWER (Gold)">
+                <div class="kc-art"><img alt="Sticker | iBUYPOWER (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/ibuypower-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="iBUYPOWER" title="Sticker | iBUYPOWER (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-ibuypower-gold-dreamhack-2014.html"><strong>iBUYPOWER</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть iBUYPOWER"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-london-conspiracy-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="London Conspiracy (Gold)">
+                <div class="kc-art"><img alt="Sticker | London Conspiracy (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/london-conspiracy-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="London Conspiracy" title="Sticker | London Conspiracy (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-london-conspiracy-gold-dreamhack-2014.html"><strong>London Conspiracy</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть London Conspiracy"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mousesports-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="mousesports (Gold)">
+                <div class="kc-art"><img alt="Sticker | mousesports (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/mousesports-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="mousesports" title="Sticker | mousesports (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-mousesports-gold-dreamhack-2014.html"><strong>mousesports</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть mousesports"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-myxmg-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="myXMG (Gold)">
+                <div class="kc-art"><img alt="Sticker | myXMG (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/myxmg-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="myXMG" title="Sticker | myXMG (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-myxmg-gold-dreamhack-2014.html"><strong>myXMG</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть myXMG"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Natus Vincere (Foil)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/natus-vincere-foil-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-natus-vincere-foil-dreamhack-2014.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $85,00</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Natus Vincere (Gold)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/natus-vincere-gold-dreamhack-2014.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-natus-vincere-gold-dreamhack-2014.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ninjas-in-pyjamas-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Ninjas in Pyjamas (Foil)">
+                <div class="kc-art"><img alt="Sticker | Ninjas in Pyjamas (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-foil-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ninjas in Pyjamas" title="Sticker | Ninjas in Pyjamas (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-ninjas-in-pyjamas-foil-dreamhack-2014.html"><strong>Ninjas in Pyjamas</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $100,00</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ninjas in Pyjamas"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ninjas-in-pyjamas-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Ninjas in Pyjamas (Gold)">
+                <div class="kc-art"><img alt="Sticker | Ninjas in Pyjamas (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-gold-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ninjas in Pyjamas" title="Sticker | Ninjas in Pyjamas (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-ninjas-in-pyjamas-gold-dreamhack-2014.html"><strong>Ninjas in Pyjamas</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ninjas in Pyjamas"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-penta-sports-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="PENTA Sports (Gold)">
+                <div class="kc-art"><img alt="Sticker | PENTA Sports (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/penta-sports-gold-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="PENTA Sports" title="Sticker | PENTA Sports (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-penta-sports-gold-dreamhack-2014.html"><strong>PENTA Sports</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть PENTA Sports"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-planetkey-dynamics-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Planetkey Dynamics (Gold)">
+                <div class="kc-art"><img alt="Sticker | Planetkey Dynamics (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/planetkey-dynamics-gold-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Planetkey Dynamics" title="Sticker | Planetkey Dynamics (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-planetkey-dynamics-gold-dreamhack-2014.html"><strong>Planetkey Dynamics</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Planetkey Dynamics"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-dignitas-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Team Dignitas (Foil)">
+                <div class="kc-art"><img alt="Sticker | Team Dignitas (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/team-dignitas-foil-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Team Dignitas" title="Sticker | Team Dignitas (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-team-dignitas-foil-dreamhack-2014.html"><strong>Team Dignitas</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $250,88</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Dignitas"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-ldlc-com-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Team LDLC.com (Gold)">
+                <div class="kc-art"><img alt="Sticker | Team LDLC.com (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/team-ldlc-com-gold-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Team LDLC.com" title="Sticker | Team LDLC.com (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-team-ldlc-com-gold-dreamhack-2014.html"><strong>Team LDLC.com</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team LDLC.com"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-foil-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Virtus.Pro (Foil)">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro (Foil) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/virtus-pro-foil-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro (Foil) | DreamHack 2014" href="/ru/topic/skin/sticker-virtus-pro-foil-dreamhack-2014.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $85,40</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-gold-dreamhack-2014" data-rarity="pink" style="--grade:#d32ce6" weapon="dreamhack-2014" skin-id="Virtus.Pro (Gold)">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro (Gold) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/virtus-pro-gold-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro (Gold) | DreamHack 2014" href="/ru/topic/skin/sticker-virtus-pro-gold-dreamhack-2014.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cloud9-holo-dreamhack-2014" data-rarity="purple" style="--grade:#8847ff" weapon="dreamhack-2014" skin-id="Cloud9 (Holo)">
+                <div class="kc-art"><img alt="Sticker | Cloud9 (Holo) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/cloud9-holo-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cloud9" title="Sticker | Cloud9 (Holo) | DreamHack 2014" href="/ru/topic/skin/sticker-cloud9-holo-dreamhack-2014.html"><strong>Cloud9</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $263,99</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Cloud9"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fnatic-holo-dreamhack-2014" data-rarity="purple" style="--grade:#8847ff" weapon="dreamhack-2014" skin-id="Fnatic (Holo)">
+                <div class="kc-art"><img alt="Sticker | Fnatic (Holo) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/fnatic-holo-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fnatic" title="Sticker | Fnatic (Holo) | DreamHack 2014" href="/ru/topic/skin/sticker-fnatic-holo-dreamhack-2014.html"><strong>Fnatic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $243,62</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Fnatic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-holo-dreamhack-2014" data-rarity="purple" style="--grade:#8847ff" weapon="dreamhack-2014" skin-id="Natus Vincere (Holo)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Holo) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/natus-vincere-holo-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Holo) | DreamHack 2014" href="/ru/topic/skin/sticker-natus-vincere-holo-dreamhack-2014.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $194,46</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ninjas-in-pyjamas-holo-dreamhack-2014" data-rarity="purple" style="--grade:#8847ff" weapon="dreamhack-2014" skin-id="Ninjas in Pyjamas (Holo)">
+                <div class="kc-art"><img alt="Sticker | Ninjas in Pyjamas (Holo) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-holo-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ninjas in Pyjamas" title="Sticker | Ninjas in Pyjamas (Holo) | DreamHack 2014" href="/ru/topic/skin/sticker-ninjas-in-pyjamas-holo-dreamhack-2014.html"><strong>Ninjas in Pyjamas</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $94,94</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ninjas in Pyjamas"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-dignitas-holo-dreamhack-2014" data-rarity="purple" style="--grade:#8847ff" weapon="dreamhack-2014" skin-id="Team Dignitas (Holo)">
+                <div class="kc-art"><img alt="Sticker | Team Dignitas (Holo) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/team-dignitas-holo-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Team Dignitas" title="Sticker | Team Dignitas (Holo) | DreamHack 2014" href="/ru/topic/skin/sticker-team-dignitas-holo-dreamhack-2014.html"><strong>Team Dignitas</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $317,07</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Dignitas"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-virtus-pro-holo-dreamhack-2014" data-rarity="purple" style="--grade:#8847ff" weapon="dreamhack-2014" skin-id="Virtus.Pro (Holo)">
+                <div class="kc-art"><img alt="Sticker | Virtus.Pro (Holo) | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/virtus-pro-holo-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Virtus.Pro" title="Sticker | Virtus.Pro (Holo) | DreamHack 2014" href="/ru/topic/skin/sticker-virtus-pro-holo-dreamhack-2014.html"><strong>Virtus.Pro</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $180,00</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Virtus.Pro"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-dreamhack-2014" data-rarity="blue" style="--grade:#4b69ff" weapon="dreamhack-2014" skin-id="3DMAX">
+                <div class="kc-art"><img alt="Sticker | 3DMAX | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/3dmax-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX | DreamHack 2014" href="/ru/topic/skin/sticker-3dmax-dreamhack-2014.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bravado-gaming-dreamhack-2014" data-rarity="blue" style="--grade:#4b69ff" weapon="dreamhack-2014" skin-id="Bravado Gaming">
+                <div class="kc-art"><img alt="Sticker | Bravado Gaming | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/bravado-gaming-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bravado Gaming" title="Sticker | Bravado Gaming | DreamHack 2014" href="/ru/topic/skin/sticker-bravado-gaming-dreamhack-2014.html"><strong>Bravado Gaming</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $40,18</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Bravado Gaming"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cloud9-dreamhack-2014" data-rarity="blue" style="--grade:#4b69ff" weapon="dreamhack-2014" skin-id="Cloud9">
+                <div class="kc-art"><img alt="Sticker | Cloud9 | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/cloud9-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cloud9" title="Sticker | Cloud9 | DreamHack 2014" href="/ru/topic/skin/sticker-cloud9-dreamhack-2014.html"><strong>Cloud9</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $37,48</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Cloud9"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-copenhagen-wolves-dreamhack-2014" data-rarity="blue" style="--grade:#4b69ff" weapon="dreamhack-2014" skin-id="Copenhagen Wolves">
+                <div class="kc-art"><img alt="Sticker | Copenhagen Wolves | DreamHack 2014" src="/img/skins/stickers/dreamhack-2014/copenhagen-wolves-dreamhack-2014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Copenhagen Wolves" title="Sticker | Copenhagen Wolves | DreamHack 2014" href="/ru/topic/skin/sticker-copenhagen-wolves-dreamhack-2014.html"><strong>Copenhagen Wolves</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $25,62</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Copenhagen Wolves"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-3dmax-gold-dreamhack-2014":{"id":"3DMAX (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | 3DMAX (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/3dmax-gold-dreamhack-2014.webp","name":"3DMAX","en":"3DMAX","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-bravado-gaming-gold-dreamhack-2014":{"id":"Bravado Gaming (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Bravado Gaming (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/bravado-gaming-gold-dreamhack-2014.webp","name":"Bravado Gaming","en":"Bravado Gaming","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-cloud9-foil-dreamhack-2014":{"id":"Cloud9 (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Cloud9 (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/cloud9-foil-dreamhack-2014.webp","name":"Cloud9","en":"Cloud9","sub":"Металлическая","subEn":"Foil","effect":"foil","min":19093},"sticker-cloud9-gold-dreamhack-2014":{"id":"Cloud9 (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Cloud9 (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/cloud9-gold-dreamhack-2014.webp","name":"Cloud9","en":"Cloud9","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-copenhagen-wolves-gold-dreamhack-2014":{"id":"Copenhagen Wolves (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Copenhagen Wolves (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/copenhagen-wolves-gold-dreamhack-2014.webp","name":"Copenhagen Wolves","en":"Copenhagen Wolves","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-dat-team-gold-dreamhack-2014":{"id":"dAT team (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | dAT team (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/dat-team-gold-dreamhack-2014.webp","name":"dAT team","en":"dAT team","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-dreamhack-winter-2014-foil-dreamhack-2014":{"id":"DreamHack Winter 2014 (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | DreamHack Winter 2014 (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/dreamhack-winter-2014-foil-dreamhack-2014.webp","name":"DreamHack Winter 2014","en":"DreamHack Winter 2014","sub":"Foil","subEn":"Foil","effect":"foil","min":null},"sticker-esc-gaming-gold-dreamhack-2014":{"id":"ESC Gaming (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | ESC Gaming (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/esc-gaming-gold-dreamhack-2014.webp","name":"ESC Gaming","en":"ESC Gaming","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-flipsid3-tactics-gold-dreamhack-2014":{"id":"Flipsid3 Tactics (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Flipsid3 Tactics (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/flipsid3-tactics-gold-dreamhack-2014.webp","name":"Flipsid3 Tactics","en":"Flipsid3 Tactics","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-fnatic-foil-dreamhack-2014":{"id":"Fnatic (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Fnatic (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/fnatic-foil-dreamhack-2014.webp","name":"Fnatic","en":"Fnatic","sub":"Металлическая","subEn":"Foil","effect":"foil","min":8105},"sticker-fnatic-gold-dreamhack-2014":{"id":"Fnatic (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Fnatic (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/fnatic-gold-dreamhack-2014.webp","name":"Fnatic","en":"Fnatic","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-hellraisers-gold-dreamhack-2014":{"id":"HellRaisers (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | HellRaisers (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/hellraisers-gold-dreamhack-2014.webp","name":"HellRaisers","en":"HellRaisers","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-ibuypower-gold-dreamhack-2014":{"id":"iBUYPOWER (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | iBUYPOWER (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/ibuypower-gold-dreamhack-2014.webp","name":"iBUYPOWER","en":"iBUYPOWER","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-london-conspiracy-gold-dreamhack-2014":{"id":"London Conspiracy (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | London Conspiracy (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/london-conspiracy-gold-dreamhack-2014.webp","name":"London Conspiracy","en":"London Conspiracy","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-mousesports-gold-dreamhack-2014":{"id":"mousesports (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | mousesports (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/mousesports-gold-dreamhack-2014.webp","name":"mousesports","en":"mousesports","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-myxmg-gold-dreamhack-2014":{"id":"myXMG (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | myXMG (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/myxmg-gold-dreamhack-2014.webp","name":"myXMG","en":"myXMG","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-natus-vincere-foil-dreamhack-2014":{"id":"Natus Vincere (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Natus Vincere (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/natus-vincere-foil-dreamhack-2014.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Металлическая","subEn":"Foil","effect":"foil","min":8500},"sticker-natus-vincere-gold-dreamhack-2014":{"id":"Natus Vincere (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Natus Vincere (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/natus-vincere-gold-dreamhack-2014.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-ninjas-in-pyjamas-foil-dreamhack-2014":{"id":"Ninjas in Pyjamas (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Ninjas in Pyjamas (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-foil-dreamhack-2014.webp","name":"Ninjas in Pyjamas","en":"Ninjas in Pyjamas","sub":"Металлическая","subEn":"Foil","effect":"foil","min":10000},"sticker-ninjas-in-pyjamas-gold-dreamhack-2014":{"id":"Ninjas in Pyjamas (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Ninjas in Pyjamas (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-gold-dreamhack-2014.webp","name":"Ninjas in Pyjamas","en":"Ninjas in Pyjamas","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-penta-sports-gold-dreamhack-2014":{"id":"PENTA Sports (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | PENTA Sports (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/penta-sports-gold-dreamhack-2014.webp","name":"PENTA Sports","en":"PENTA Sports","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-planetkey-dynamics-gold-dreamhack-2014":{"id":"Planetkey Dynamics (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Planetkey Dynamics (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/planetkey-dynamics-gold-dreamhack-2014.webp","name":"Planetkey Dynamics","en":"Planetkey Dynamics","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-team-dignitas-foil-dreamhack-2014":{"id":"Team Dignitas (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Team Dignitas (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/team-dignitas-foil-dreamhack-2014.webp","name":"Team Dignitas","en":"Team Dignitas","sub":"Металлическая","subEn":"Foil","effect":"foil","min":25088},"sticker-team-ldlc-com-gold-dreamhack-2014":{"id":"Team LDLC.com (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Team LDLC.com (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/team-ldlc-com-gold-dreamhack-2014.webp","name":"Team LDLC.com","en":"Team LDLC.com","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-virtus-pro-foil-dreamhack-2014":{"id":"Virtus.Pro (Foil)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Virtus.Pro (Foil) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/virtus-pro-foil-dreamhack-2014.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Металлическая","subEn":"Foil","effect":"foil","min":8540},"sticker-virtus-pro-gold-dreamhack-2014":{"id":"Virtus.Pro (Gold)","weapon":"dreamhack-2014","grade":"pink","market":"Sticker | Virtus.Pro (Gold) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/virtus-pro-gold-dreamhack-2014.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-cloud9-holo-dreamhack-2014":{"id":"Cloud9 (Holo)","weapon":"dreamhack-2014","grade":"purple","market":"Sticker | Cloud9 (Holo) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/cloud9-holo-dreamhack-2014.webp","name":"Cloud9","en":"Cloud9","sub":"Голографическая","subEn":"Holo","effect":"holo","min":26399},"sticker-fnatic-holo-dreamhack-2014":{"id":"Fnatic (Holo)","weapon":"dreamhack-2014","grade":"purple","market":"Sticker | Fnatic (Holo) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/fnatic-holo-dreamhack-2014.webp","name":"Fnatic","en":"Fnatic","sub":"Голографическая","subEn":"Holo","effect":"holo","min":24362},"sticker-natus-vincere-holo-dreamhack-2014":{"id":"Natus Vincere (Holo)","weapon":"dreamhack-2014","grade":"purple","market":"Sticker | Natus Vincere (Holo) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/natus-vincere-holo-dreamhack-2014.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Голографическая","subEn":"Holo","effect":"holo","min":19446},"sticker-ninjas-in-pyjamas-holo-dreamhack-2014":{"id":"Ninjas in Pyjamas (Holo)","weapon":"dreamhack-2014","grade":"purple","market":"Sticker | Ninjas in Pyjamas (Holo) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-holo-dreamhack-2014.webp","name":"Ninjas in Pyjamas","en":"Ninjas in Pyjamas","sub":"Голографическая","subEn":"Holo","effect":"holo","min":9494},"sticker-team-dignitas-holo-dreamhack-2014":{"id":"Team Dignitas (Holo)","weapon":"dreamhack-2014","grade":"purple","market":"Sticker | Team Dignitas (Holo) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/team-dignitas-holo-dreamhack-2014.webp","name":"Team Dignitas","en":"Team Dignitas","sub":"Голографическая","subEn":"Holo","effect":"holo","min":31707},"sticker-virtus-pro-holo-dreamhack-2014":{"id":"Virtus.Pro (Holo)","weapon":"dreamhack-2014","grade":"purple","market":"Sticker | Virtus.Pro (Holo) | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/virtus-pro-holo-dreamhack-2014.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Голографическая","subEn":"Holo","effect":"holo","min":18000},"sticker-3dmax-dreamhack-2014":{"id":"3DMAX","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | 3DMAX | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/3dmax-dreamhack-2014.webp","name":"3DMAX","en":"3DMAX","sub":"Бумажная","subEn":"Paper","effect":"paper","min":null},"sticker-bravado-gaming-dreamhack-2014":{"id":"Bravado Gaming","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Bravado Gaming | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/bravado-gaming-dreamhack-2014.webp","name":"Bravado Gaming","en":"Bravado Gaming","sub":"Бумажная","subEn":"Paper","effect":"paper","min":4018},"sticker-cloud9-dreamhack-2014":{"id":"Cloud9","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Cloud9 | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/cloud9-dreamhack-2014.webp","name":"Cloud9","en":"Cloud9","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3748},"sticker-copenhagen-wolves-dreamhack-2014":{"id":"Copenhagen Wolves","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Copenhagen Wolves | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/copenhagen-wolves-dreamhack-2014.webp","name":"Copenhagen Wolves","en":"Copenhagen Wolves","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2562},"sticker-dat-team-dreamhack-2014":{"id":"dAT team","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | dAT team | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/dat-team-dreamhack-2014.webp","name":"dAT team","en":"dAT team","sub":"Бумажная","subEn":"Paper","effect":"paper","min":null},"sticker-dreamhack-winter-2014-dreamhack-2014":{"id":"DreamHack Winter 2014","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | DreamHack Winter 2014 | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/dreamhack-winter-2014-dreamhack-2014.webp","name":"DreamHack Winter 2014","en":"DreamHack Winter 2014","sub":"Бумажная","subEn":"Paper","effect":"paper","min":null},"sticker-esc-gaming-dreamhack-2014":{"id":"ESC Gaming","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | ESC Gaming | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/esc-gaming-dreamhack-2014.webp","name":"ESC Gaming","en":"ESC Gaming","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2759},"sticker-flipsid3-tactics-dreamhack-2014":{"id":"Flipsid3 Tactics","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Flipsid3 Tactics | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/flipsid3-tactics-dreamhack-2014.webp","name":"Flipsid3 Tactics","en":"Flipsid3 Tactics","sub":"Бумажная","subEn":"Paper","effect":"paper","min":5964},"sticker-fnatic-dreamhack-2014":{"id":"Fnatic","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Fnatic | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/fnatic-dreamhack-2014.webp","name":"Fnatic","en":"Fnatic","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2078},"sticker-hellraisers-dreamhack-2014":{"id":"HellRaisers","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | HellRaisers | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/hellraisers-dreamhack-2014.webp","name":"HellRaisers","en":"HellRaisers","sub":"Бумажная","subEn":"Paper","effect":"paper","min":5148},"sticker-ibuypower-dreamhack-2014":{"id":"iBUYPOWER","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | iBUYPOWER | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/ibuypower-dreamhack-2014.webp","name":"iBUYPOWER","en":"iBUYPOWER","sub":"Бумажная","subEn":"Paper","effect":"paper","min":18676},"sticker-london-conspiracy-dreamhack-2014":{"id":"London Conspiracy","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | London Conspiracy | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/london-conspiracy-dreamhack-2014.webp","name":"London Conspiracy","en":"London Conspiracy","sub":"Бумажная","subEn":"Paper","effect":"paper","min":null},"sticker-mousesports-dreamhack-2014":{"id":"mousesports","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | mousesports | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/mousesports-dreamhack-2014.webp","name":"mousesports","en":"mousesports","sub":"Бумажная","subEn":"Paper","effect":"paper","min":null},"sticker-myxmg-dreamhack-2014":{"id":"myXMG","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | myXMG | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/myxmg-dreamhack-2014.webp","name":"myXMG","en":"myXMG","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2583},"sticker-natus-vincere-dreamhack-2014":{"id":"Natus Vincere","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Natus Vincere | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/natus-vincere-dreamhack-2014.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3069},"sticker-ninjas-in-pyjamas-dreamhack-2014":{"id":"Ninjas in Pyjamas","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Ninjas in Pyjamas | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/ninjas-in-pyjamas-dreamhack-2014.webp","name":"Ninjas in Pyjamas","en":"Ninjas in Pyjamas","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1824},"sticker-penta-sports-dreamhack-2014":{"id":"PENTA Sports","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | PENTA Sports | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/penta-sports-dreamhack-2014.webp","name":"PENTA Sports","en":"PENTA Sports","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2186},"sticker-planetkey-dynamics-dreamhack-2014":{"id":"Planetkey Dynamics","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Planetkey Dynamics | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/planetkey-dynamics-dreamhack-2014.webp","name":"Planetkey Dynamics","en":"Planetkey Dynamics","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8164},"sticker-team-dignitas-dreamhack-2014":{"id":"Team Dignitas","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Team Dignitas | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/team-dignitas-dreamhack-2014.webp","name":"Team Dignitas","en":"Team Dignitas","sub":"Бумажная","subEn":"Paper","effect":"paper","min":5646},"sticker-team-ldlc-com-dreamhack-2014":{"id":"Team LDLC.com","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Team LDLC.com | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/team-ldlc-com-dreamhack-2014.webp","name":"Team LDLC.com","en":"Team LDLC.com","sub":"Бумажная","subEn":"Paper","effect":"paper","min":4124},"sticker-virtus-pro-dreamhack-2014":{"id":"Virtus.Pro","weapon":"dreamhack-2014","grade":"blue","market":"Sticker | Virtus.Pro | DreamHack 2014","image":"/img/skins/stickers/dreamhack-2014/virtus-pro-dreamhack-2014.webp","name":"Virtus.Pro","en":"Virtus.Pro","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1795}}</script>
+              <button class="wc-more" type="button" hidden data-step-size="36">Показать ещё <span></span><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><noscript><div class="wc-index"><a href="/ru/topic/skin/sticker-dat-team-dreamhack-2014.html">Sticker | dAT team | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-dreamhack-winter-2014-dreamhack-2014.html">Sticker | DreamHack Winter 2014 | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-esc-gaming-dreamhack-2014.html">Sticker | ESC Gaming | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-flipsid3-tactics-dreamhack-2014.html">Sticker | Flipsid3 Tactics | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-fnatic-dreamhack-2014.html">Sticker | Fnatic | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-hellraisers-dreamhack-2014.html">Sticker | HellRaisers | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-ibuypower-dreamhack-2014.html">Sticker | iBUYPOWER | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-london-conspiracy-dreamhack-2014.html">Sticker | London Conspiracy | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-mousesports-dreamhack-2014.html">Sticker | mousesports | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-myxmg-dreamhack-2014.html">Sticker | myXMG | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-natus-vincere-dreamhack-2014.html">Sticker | Natus Vincere | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-ninjas-in-pyjamas-dreamhack-2014.html">Sticker | Ninjas in Pyjamas | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-penta-sports-dreamhack-2014.html">Sticker | PENTA Sports | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-planetkey-dynamics-dreamhack-2014.html">Sticker | Planetkey Dynamics | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-team-dignitas-dreamhack-2014.html">Sticker | Team Dignitas | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-team-ldlc-com-dreamhack-2014.html">Sticker | Team LDLC.com | DreamHack 2014</a> <a href="/ru/topic/skin/sticker-virtus-pro-dreamhack-2014.html">Sticker | Virtus.Pro | DreamHack 2014</a></div></noscript>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

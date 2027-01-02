@@ -577,7 +577,8 @@ function build(page, lang, catalog, shell) {
   const start = shell.indexOf('<body>'),
     left = shell.indexOf('<div class="item-topic-grandbox">', start);
   const nav = shell.indexOf('<div class="topic-nav-box">', left),
-    grid = shell.indexOf('<div class="box-skins solo">', nav),
+    catalogStart = shell.indexOf('<div class="wc-catalog">', nav),
+    grid = catalogStart < 0 ? shell.indexOf('<div class="box-skins solo">', nav) : catalogStart,
     end = shell.indexOf('<div class="slider-container">', grid);
   if (!(start > 0 && left > start && nav > left && grid > nav && end > grid))
     throw Error('Unexpected item layout');

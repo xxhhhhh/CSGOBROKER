@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/desert-eagle">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/desert-eagle">
     <meta name="description" content="Исследуйте полную коллекцию Скинов для CS2, доступных на Desert Eagle. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="1d38ebf04ef41d0b18166821009b0235dc260bbe">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="10bbfc4543b4096e58f1341f0647ead474fb7fa5">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/desert-eagle/vanilla.webp" draggable="false" alt="Desert Eagle">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/desert-eagle/vanilla.webp" alt="Desert Eagle" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Pistols">
+                <strong data-en="Desert Eagle"><span>Desert Eagle</span></strong>
+                <span class="wc-type">Пистолет</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">45</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,229 +525,394 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Printstream" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/printstream.webp" draggable="false" alt="Desert Eagle | Printstream">
-              <div class="skin-desc-name">Desert Eagle | Printstream</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Pistols" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Desert Eagle</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="Mecha Industries" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/mecha-industries.webp" draggable="false" alt="Desert Eagle | Mecha Industries">
-              <div class="skin-desc-name">Desert Eagle | Mecha Industries</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin red" skin-id="Golden Koi" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/golden-koi.webp" draggable="false" alt="Desert Eagle | Golden Koi">
-              <div class="skin-desc-name">Desert Eagle | Golden Koi</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin pink" skin-id="Hypnotic" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/hypnotic.webp" draggable="false" alt="Desert Eagle | Hypnotic">
-              <div class="skin-desc-name">Desert Eagle | Hypnotic</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin blue" skin-id="Urban Rubble" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/urban-rubble.webp" draggable="false" alt="Desert Eagle | Urban Rubble">
-              <div class="skin-desc-name">Desert Eagle | Urban Rubble</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="The Daily Deagle" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/the-daily-deagle.webp" draggable="false" alt="Desert Eagle | The Daily Deagle">
-              <div class="skin-desc-name">Desert Eagle | The Daily Deagle</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="silver" data-tint="#bdcbd7">Серебряные</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin lblue" skin-id="Urban DDPAT" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/urban-ddpat.webp" draggable="false" alt="Desert Eagle | Urban DDPAT">
-              <div class="skin-desc-name">Desert Eagle | Urban DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Heirloom" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/heirloom.webp" draggable="false" alt="Desert Eagle | Heirloom">
-              <div class="skin-desc-name">Desert Eagle | Heirloom</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Naga" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/naga.webp" draggable="false" alt="Desert Eagle | Naga">
-              <div class="skin-desc-name">Desert Eagle | Naga</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Pilot" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/pilot.webp" draggable="false" alt="Desert Eagle | Pilot">
-              <div class="skin-desc-name">Desert Eagle | Pilot</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bronze Deco" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/bronze-deco.webp" draggable="false" alt="Desert Eagle | Bronze Deco">
-              <div class="skin-desc-name">Desert Eagle | Bronze Deco</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Conspiracy" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/conspiracy.webp" draggable="false" alt="Desert Eagle | Conspiracy">
-              <div class="skin-desc-name">Desert Eagle | Conspiracy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Meteorite" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/meteorite.webp" draggable="false" alt="Desert Eagle | Meteorite">
-              <div class="skin-desc-name">Desert Eagle | Meteorite</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Calligraffiti" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/calligraffiti.webp" draggable="false" alt="Desert Eagle | Calligraffiti">
-              <div class="skin-desc-name">Desert Eagle | Calligraffiti</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Directive" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/directive.webp" draggable="false" alt="Desert Eagle | Directive">
-              <div class="skin-desc-name">Desert Eagle | Directive</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Night" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/night.webp" draggable="false" alt="Desert Eagle | Night">
-              <div class="skin-desc-name">Desert Eagle | Night</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="The Bronze" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/the-bronze.webp" draggable="false" alt="Desert Eagle | The Bronze">
-              <div class="skin-desc-name">Desert Eagle | The Bronze</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Oxide Blaze" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/oxide-blaze.webp" draggable="false" alt="Desert Eagle | Oxide Blaze">
-              <div class="skin-desc-name">Desert Eagle | Oxide Blaze</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Corinthian" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/corinthian.webp" draggable="false" alt="Desert Eagle | Corinthian">
-              <div class="skin-desc-name">Desert Eagle | Corinthian</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Serpent Strike" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/serpent-strike.webp" draggable="false" alt="Desert Eagle | Serpent Strike">
-              <div class="skin-desc-name">Desert Eagle | Serpent Strike</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Code Red" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/code-red.webp" draggable="false" alt="Desert Eagle | Code Red">
-              <div class="skin-desc-name">Desert Eagle | Code Red</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Sunset Storm 弐" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/sunset-storm.webp" draggable="false" alt="Desert Eagle | Sunset Storm 弐">
-              <div class="skin-desc-name">Desert Eagle | Sunset Storm 弐</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Crimson Web" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/crimson-web.webp" draggable="false" alt="Desert Eagle | Crimson Web">
-              <div class="skin-desc-name">Desert Eagle | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fennec Fox" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/fennec-fox.webp" draggable="false" alt="Desert Eagle | Fennec Fox">
-              <div class="skin-desc-name">Desert Eagle | Fennec Fox</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blaze" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/blaze.webp" draggable="false" alt="Desert Eagle | Blaze">
-              <div class="skin-desc-name">Desert Eagle | Blaze</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Light Rail" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/light-rail.webp" draggable="false" alt="Desert Eagle | Light Rail">
-              <div class="skin-desc-name">Desert Eagle | Light Rail</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Mudder" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/mudder.webp" draggable="false" alt="Desert Eagle | Mudder">
-              <div class="skin-desc-name">Desert Eagle | Mudder</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Emerald Jörmungandr" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/emerald.webp" draggable="false" alt="Desert Eagle | Emerald Jörmungandr">
-              <div class="skin-desc-name">Desert Eagle | Emerald Jörmungandr</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Mint Fan" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/mint-fan.webp" draggable="false" alt="Desert Eagle | Mint Fan">
-              <div class="skin-desc-name">Desert Eagle | Mint Fan</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hand Cannon" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/hand-cannon.webp" draggable="false" alt="Desert Eagle | Hand Cannon">
-              <div class="skin-desc-name">Desert Eagle | Hand Cannon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Midnight Storm" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/midnight-storm.webp" draggable="false" alt="Desert Eagle | Midnight Storm">
-              <div class="skin-desc-name">Desert Eagle | Midnight Storm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Tilted" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/tilted.webp" draggable="false" alt="Desert Eagle | Tilted">
-              <div class="skin-desc-name">Desert Eagle | Tilted</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Blue Ply" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/blue-ply.webp" draggable="false" alt="Desert Eagle | Blue Ply">
-              <div class="skin-desc-name">Desert Eagle | Blue Ply</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Eastern Enigma" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/eastern-enigma.webp" draggable="false" alt="Desert Eagle | Eastern Enigma">
-              <div class="skin-desc-name">Desert Eagle | Eastern Enigma</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Heat Treated" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/heat-treated.webp" draggable="false" alt="Desert Eagle | Heat Treated">
-              <div class="skin-desc-name">Desert Eagle | Heat Treated</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Sputnik" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/sputnik.webp" draggable="false" alt="Desert Eagle | Sputnik">
-              <div class="skin-desc-name">Desert Eagle | Sputnik</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Cobalt Disruption" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/cobalt-disruption.webp" draggable="false" alt="Desert Eagle | Cobalt Disruption">
-              <div class="skin-desc-name">Desert Eagle | Cobalt Disruption</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Night Heist" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/night-heist.webp" draggable="false" alt="Desert Eagle | Night Heist">
-              <div class="skin-desc-name">Desert Eagle | Night Heist</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Kumicho Dragon" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/kumicho-dragon.webp" draggable="false" alt="Desert Eagle | Kumicho Dragon">
-              <div class="skin-desc-name">Desert Eagle | Kumicho Dragon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Trigger Discipline" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/trigger-discipline.webp" draggable="false" alt="Desert Eagle | Trigger Discipline">
-              <div class="skin-desc-name">Desert Eagle | Trigger Discipline</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Firebreathing" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/firebreathing.webp" draggable="false" alt="Desert Eagle | Firebreathing">
-              <div class="skin-desc-name">Desert Eagle | Firebreathing</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Mulberry" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/mulberry.webp" draggable="false" alt="Desert Eagle | Mulberry">
-              <div class="skin-desc-name">Desert Eagle | Mulberry</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Starcade" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/starcade.webp" draggable="false" alt="Desert Eagle | Starcade">
-              <div class="skin-desc-name">Desert Eagle | Starcade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Ocean Drive" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/ocean-drive.webp" draggable="false" alt="Desert Eagle | Ocean Drive">
-              <div class="skin-desc-name">Desert Eagle | Ocean Drive</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="desert-eagle-code-red" data-rarity="red" style="--grade:#eb4b4b" weapon="desert-eagle" skin-id="Code Red">
+                <div class="kc-art"><img alt="Desert Eagle | Code Red" src="/img/skins/desert-eagle/code-red.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Code Red" title="Desert Eagle | Code Red" href="/ru/topic/skin/desert-eagle-code-red"><strong>Код красный</strong></a>
+                <span class="kc-price"><small>от</small> $34,33</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Код красный"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-crimson-web" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="Desert Eagle | Crimson Web" src="/img/skins/desert-eagle/crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="Desert Eagle | Crimson Web" href="/ru/topic/skin/desert-eagle-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $8,60</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-serpent-strike" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Serpent Strike">
+                <div class="kc-art"><img alt="Desert Eagle | Serpent Strike" src="/img/skins/desert-eagle/serpent-strike.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Serpent Strike" title="Desert Eagle | Serpent Strike" href="/ru/topic/skin/desert-eagle-serpent-strike"><strong>Змеиный выпад</strong></a>
+                <span class="kc-price"><small>от</small> $0,34</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Змеиный выпад"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-sunset-storm-6acd8338" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Sunset Storm 壱">
+                <div class="kc-art"><img alt="Desert Eagle | Sunset Storm 壱" src="/img/skins/desert-eagle/sunset-storm-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sunset Storm 壱" title="Desert Eagle | Sunset Storm 壱" href="/ru/topic/skin/desert-eagle-sunset-storm-6acd8338"><strong>Буря на закате 壱</strong></a>
+                <span class="kc-price"><small>от</small> $461,29</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Буря на закате 壱"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-sunset-storm" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Sunset Storm 弐">
+                <div class="kc-art"><img alt="Desert Eagle | Sunset Storm 弐" src="/img/skins/desert-eagle/sunset-storm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sunset Storm 弐" title="Desert Eagle | Sunset Storm 弐" href="/ru/topic/skin/desert-eagle-sunset-storm"><strong>Буря на закате 弐</strong></a>
+                <span class="kc-price"><small>от</small> $426,07</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Буря на закате 弐"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-ocean-drive" data-rarity="red" style="--grade:#eb4b4b" weapon="desert-eagle" skin-id="Ocean Drive">
+                <div class="kc-art"><img alt="Desert Eagle | Ocean Drive" src="/img/skins/desert-eagle/ocean-drive.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ocean Drive" title="Desert Eagle | Ocean Drive" href="/ru/topic/skin/desert-eagle-ocean-drive"><strong>Океанское побережье</strong></a>
+                <span class="kc-price"><small>от</small> $53,76</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Океанское побережье"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-fennec-fox" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Fennec Fox">
+                <div class="kc-art"><img alt="Desert Eagle | Fennec Fox" src="/img/skins/desert-eagle/fennec-fox.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fennec Fox" title="Desert Eagle | Fennec Fox" href="/ru/topic/skin/desert-eagle-fennec-fox"><strong>Фенек</strong></a>
+                <span class="kc-price"><small>от</small> $148,33</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Фенек"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-blaze" data-rarity="red" style="--grade:#eb4b4b" weapon="desert-eagle" skin-id="Blaze">
+                <div class="kc-art"><img alt="Desert Eagle | Blaze" src="/img/skins/desert-eagle/blaze.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blaze" title="Desert Eagle | Blaze" href="/ru/topic/skin/desert-eagle-blaze"><strong>Пламя</strong></a>
+                <span class="kc-price"><small>от</small> $521,17</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пламя"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-pilot" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Pilot">
+                <div class="kc-art"><img alt="Desert Eagle | Pilot" src="/img/skins/desert-eagle/pilot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pilot" title="Desert Eagle | Pilot" href="/ru/topic/skin/desert-eagle-pilot"><strong>Пилот</strong></a>
+                <span class="kc-price"><small>от</small> $51,05</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пилот"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-conspiracy" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Conspiracy">
+                <div class="kc-art"><img alt="Desert Eagle | Conspiracy" src="/img/skins/desert-eagle/conspiracy.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Conspiracy" title="Desert Eagle | Conspiracy" href="/ru/topic/skin/desert-eagle-conspiracy"><strong>Заговор</strong></a>
+                <span class="kc-price"><small>от</small> $16,97</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Заговор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-light-rail" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Light Rail">
+                <div class="kc-art"><img alt="Desert Eagle | Light Rail" src="/img/skins/desert-eagle/light-rail.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Light Rail" title="Desert Eagle | Light Rail" href="/ru/topic/skin/desert-eagle-light-rail"><strong>Рельсотрон</strong></a>
+                <span class="kc-price"><small>от</small> $0,87</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рельсотрон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-golden-koi" data-rarity="red" style="--grade:#eb4b4b" weapon="desert-eagle" skin-id="Golden Koi">
+                <div class="kc-art"><img alt="Desert Eagle | Golden Koi" src="/img/skins/desert-eagle/golden-koi.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Golden Koi" title="Desert Eagle | Golden Koi" href="/ru/topic/skin/desert-eagle-golden-koi"><strong>Золотой карп</strong></a>
+                <span class="kc-price"><small>от</small> $177,00</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Золотой карп"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-emerald-jormungandr" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Emerald Jörmungandr">
+                <div class="kc-art"><img alt="Desert Eagle | Emerald Jörmungandr" src="/img/skins/desert-eagle/emerald.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Emerald Jörmungandr" title="Desert Eagle | Emerald Jörmungandr" href="/ru/topic/skin/desert-eagle-emerald-jormungandr"><strong>Изумрудный Ёрмунганд</strong></a>
+                <span class="kc-price"><small>от</small> $312,91</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Изумрудный Ёрмунганд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-mint-fan" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Mint Fan">
+                <div class="kc-art"><img alt="Desert Eagle | Mint Fan" src="/img/skins/desert-eagle/mint-fan.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mint Fan" title="Desert Eagle | Mint Fan" href="/ru/topic/skin/desert-eagle-mint-fan"><strong>Мятный веер</strong></a>
+                <span class="kc-price"><small>от</small> $0,13</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мятный веер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-tilted" data-rarity="lblue" style="--grade:#5e98d9" weapon="desert-eagle" skin-id="Tilted">
+                <div class="kc-art"><img alt="Desert Eagle | Tilted" src="/img/skins/desert-eagle/tilted.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tilted" title="Desert Eagle | Tilted" href="/ru/topic/skin/desert-eagle-tilted"><strong>Недовольство</strong></a>
+                <span class="kc-price"><small>от</small> $0,13</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Недовольство"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-hand-cannon" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Hand Cannon">
+                <div class="kc-art"><img alt="Desert Eagle | Hand Cannon" src="/img/skins/desert-eagle/hand-cannon.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hand Cannon" title="Desert Eagle | Hand Cannon" href="/ru/topic/skin/desert-eagle-hand-cannon"><strong>Пищаль</strong></a>
+                <span class="kc-price"><small>от</small> $276,24</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пищаль"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-midnight-storm" data-rarity="lblue" style="--grade:#5e98d9" weapon="desert-eagle" skin-id="Midnight Storm">
+                <div class="kc-art"><img alt="Desert Eagle | Midnight Storm" src="/img/skins/desert-eagle/midnight-storm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Midnight Storm" title="Desert Eagle | Midnight Storm" href="/ru/topic/skin/desert-eagle-midnight-storm"><strong>Ночная буря</strong></a>
+                <span class="kc-price"><small>от</small> $11,57</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночная буря"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-night" data-rarity="lblue" style="--grade:#5e98d9" weapon="desert-eagle" skin-id="Night">
+                <div class="kc-art"><img alt="Desert Eagle | Night" src="/img/skins/desert-eagle/night.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night" title="Desert Eagle | Night" href="/ru/topic/skin/desert-eagle-night"><strong>Ночь</strong></a>
+                <span class="kc-price"><small>от</small> $13,06</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-sputnik" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Sputnik">
+                <div class="kc-art"><img alt="Desert Eagle | Sputnik" src="/img/skins/desert-eagle/sputnik.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sputnik" title="Desert Eagle | Sputnik" href="/ru/topic/skin/desert-eagle-sputnik"><strong>Спутник</strong></a>
+                <span class="kc-price"><small>от</small> $1,17</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Спутник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-cobalt-disruption" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Cobalt Disruption">
+                <div class="kc-art"><img alt="Desert Eagle | Cobalt Disruption" src="/img/skins/desert-eagle/cobalt-disruption.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cobalt Disruption" title="Desert Eagle | Cobalt Disruption" href="/ru/topic/skin/desert-eagle-cobalt-disruption"><strong>Ржавый кобальт</strong></a>
+                <span class="kc-price"><small>от</small> $65,17</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ржавый кобальт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-blue-ply" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Blue Ply">
+                <div class="kc-art"><img alt="Desert Eagle | Blue Ply" src="/img/skins/desert-eagle/blue-ply.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blue Ply" title="Desert Eagle | Blue Ply" href="/ru/topic/skin/desert-eagle-blue-ply"><strong>Синяя фанера</strong></a>
+                <span class="kc-price"><small>от</small> $0,27</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Синяя фанера"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-heat-treated" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Heat Treated">
+                <div class="kc-art"><img alt="Desert Eagle | Heat Treated" src="/img/skins/desert-eagle/heat-treated.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Heat Treated" title="Desert Eagle | Heat Treated" href="/ru/topic/skin/desert-eagle-heat-treated"><strong>Термическая обработка</strong></a>
+                <span class="kc-price"><small>от</small> $0,79</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Термическая обработка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-eastern-enigma" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Eastern Enigma">
+                <div class="kc-art"><img alt="Desert Eagle | Eastern Enigma" src="/img/skins/desert-eagle/eastern-enigma.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Eastern Enigma" title="Desert Eagle | Eastern Enigma" href="/ru/topic/skin/desert-eagle-eastern-enigma"><strong>Восточная загадка</strong></a>
+                <span class="kc-price"><small>от</small> $16,59</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Восточная загадка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-night-heist" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Night Heist">
+                <div class="kc-art"><img alt="Desert Eagle | Night Heist" src="/img/skins/desert-eagle/night-heist.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Night Heist" title="Desert Eagle | Night Heist" href="/ru/topic/skin/desert-eagle-night-heist"><strong>Ночное ограбление</strong></a>
+                <span class="kc-price"><small>от</small> $11,49</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночное ограбление"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-starcade" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Starcade">
+                <div class="kc-art"><img alt="Desert Eagle | Starcade" src="/img/skins/desert-eagle/starcade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Starcade" title="Desert Eagle | Starcade" href="/ru/topic/skin/desert-eagle-starcade"><strong>Звёздная аркада</strong></a>
+                <span class="kc-price"><small>от</small> $21,14</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Звёздная аркада"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-firebreathing" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Firebreathing">
+                <div class="kc-art"><img alt="Desert Eagle | Firebreathing" src="/img/skins/desert-eagle/firebreathing.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Firebreathing" title="Desert Eagle | Firebreathing" href="/ru/topic/skin/desert-eagle-firebreathing"><strong>Огненное дыхание</strong></a>
+                <span class="kc-price"><small>от</small> $0,67</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Огненное дыхание"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-mulberry" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Mulberry">
+                <div class="kc-art"><img alt="Desert Eagle | Mulberry" src="/img/skins/desert-eagle/mulberry.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mulberry" title="Desert Eagle | Mulberry" href="/ru/topic/skin/desert-eagle-mulberry"><strong>Шелковица</strong></a>
+                <span class="kc-price"><small>от</small> $0,67</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Шелковица"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-trigger-discipline" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Trigger Discipline">
+                <div class="kc-art"><img alt="Desert Eagle | Trigger Discipline" src="/img/skins/desert-eagle/trigger-discipline.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Trigger Discipline" title="Desert Eagle | Trigger Discipline" href="/ru/topic/skin/desert-eagle-trigger-discipline"><strong>Стрелковая дисциплина</strong></a>
+                <span class="kc-price"><small>от</small> $0,51</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стрелковая дисциплина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-mudder" data-rarity="lblue" style="--grade:#5e98d9" weapon="desert-eagle" skin-id="Mudder">
+                <div class="kc-art"><img alt="Desert Eagle | Mudder" src="/img/skins/desert-eagle/mudder.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mudder" title="Desert Eagle | Mudder" href="/ru/topic/skin/desert-eagle-mudder"><strong>Внедорожник</strong></a>
+                <span class="kc-price"><small>от</small> $0,06</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Внедорожник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-oxide-blaze" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Oxide Blaze">
+                <div class="kc-art"><img alt="Desert Eagle | Oxide Blaze" src="/img/skins/desert-eagle/oxide-blaze.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Oxide Blaze" title="Desert Eagle | Oxide Blaze" href="/ru/topic/skin/desert-eagle-oxide-blaze"><strong>Оксидное пламя</strong></a>
+                <span class="kc-price"><small>от</small> $0,34</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оксидное пламя"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-bronze-deco" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Bronze Deco">
+                <div class="kc-art"><img alt="Desert Eagle | Bronze Deco" src="/img/skins/desert-eagle/bronze-deco.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bronze Deco" title="Desert Eagle | Bronze Deco" href="/ru/topic/skin/desert-eagle-bronze-deco"><strong>Бронзовая декорация</strong></a>
+                <span class="kc-price"><small>от</small> $0,22</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бронзовая декорация"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-corinthian" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Corinthian">
+                <div class="kc-art"><img alt="Desert Eagle | Corinthian" src="/img/skins/desert-eagle/corinthian.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Corinthian" title="Desert Eagle | Corinthian" href="/ru/topic/skin/desert-eagle-corinthian"><strong>Послание коринфянам</strong></a>
+                <span class="kc-price"><small>от</small> $0,43</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Послание коринфянам"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-printstream" data-rarity="red" style="--grade:#eb4b4b" weapon="desert-eagle" skin-id="Printstream">
+                <div class="kc-art"><img alt="Desert Eagle | Printstream" src="/img/skins/desert-eagle/printstream.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Printstream" title="Desert Eagle | Printstream" href="/ru/topic/skin/desert-eagle-printstream"><strong>Поток информации</strong></a>
+                <span class="kc-price"><small>от</small> $28,48</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поток информации"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-the-daily-deagle" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="The Daily Deagle">
+                <div class="kc-art"><img alt="Desert Eagle | The Daily Deagle" src="/img/skins/desert-eagle/the-daily-deagle.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="The Daily Deagle" title="Desert Eagle | The Daily Deagle" href="/ru/topic/skin/desert-eagle-the-daily-deagle"><strong>«Дейли Дигл»</strong></a>
+                <span class="kc-price"><small>от</small> $0,12</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть «Дейли Дигл»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-mecha-industries" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Mecha Industries">
+                <div class="kc-art"><img alt="Desert Eagle | Mecha Industries" src="/img/skins/desert-eagle/mecha-industries.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mecha Industries" title="Desert Eagle | Mecha Industries" href="/ru/topic/skin/desert-eagle-mecha-industries"><strong>Механо-пушка</strong></a>
+                <span class="kc-price"><small>от</small> $4,74</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Механо-пушка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-urban-ddpat" data-rarity="lblue" style="--grade:#5e98d9" weapon="desert-eagle" skin-id="Urban DDPAT">
+                <div class="kc-art"><img alt="Desert Eagle | Urban DDPAT" src="/img/skins/desert-eagle/urban-ddpat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban DDPAT" title="Desert Eagle | Urban DDPAT" href="/ru/topic/skin/desert-eagle-urban-ddpat"><strong>Пиксельный камуфляж «Город»</strong></a>
+                <span class="kc-price"><small>от</small> $1,51</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Город»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-urban-rubble" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Urban Rubble">
+                <div class="kc-art"><img alt="Desert Eagle | Urban Rubble" src="/img/skins/desert-eagle/urban-rubble.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Rubble" title="Desert Eagle | Urban Rubble" href="/ru/topic/skin/desert-eagle-urban-rubble"><strong>Городской щебень</strong></a>
+                <span class="kc-price"><small>от</small> $0,18</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городской щебень"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-kumicho-dragon" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Kumicho Dragon">
+                <div class="kc-art"><img alt="Desert Eagle | Kumicho Dragon" src="/img/skins/desert-eagle/kumicho-dragon.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Kumicho Dragon" title="Desert Eagle | Kumicho Dragon" href="/ru/topic/skin/desert-eagle-kumicho-dragon"><strong>Дракон-предводитель</strong></a>
+                <span class="kc-price"><small>от</small> $15,29</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дракон-предводитель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-hypnotic" data-rarity="pink" style="--grade:#d32ce6" weapon="desert-eagle" skin-id="Hypnotic">
+                <div class="kc-art"><img alt="Desert Eagle | Hypnotic" src="/img/skins/desert-eagle/hypnotic.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hypnotic" title="Desert Eagle | Hypnotic" href="/ru/topic/skin/desert-eagle-hypnotic"><strong>Гипноз</strong></a>
+                <span class="kc-price"><small>от</small> $155,96</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гипноз"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-naga" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Naga">
+                <div class="kc-art"><img alt="Desert Eagle | Naga" src="/img/skins/desert-eagle/naga.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Naga" title="Desert Eagle | Naga" href="/ru/topic/skin/desert-eagle-naga"><strong>Нага</strong></a>
+                <span class="kc-price"><small>от</small> $1,37</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нага"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-heirloom" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Heirloom">
+                <div class="kc-art"><img alt="Desert Eagle | Heirloom" src="/img/skins/desert-eagle/heirloom.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Heirloom" title="Desert Eagle | Heirloom" href="/ru/topic/skin/desert-eagle-heirloom"><strong>Наследие</strong></a>
+                <span class="kc-price"><small>от</small> $5,82</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Наследие"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-the-bronze" data-rarity="lblue" style="--grade:#5e98d9" weapon="desert-eagle" skin-id="The Bronze">
+                <div class="kc-art"><img alt="Desert Eagle | The Bronze" src="/img/skins/desert-eagle/the-bronze.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="The Bronze" title="Desert Eagle | The Bronze" href="/ru/topic/skin/desert-eagle-the-bronze"><strong>Бронзовый</strong></a>
+                <span class="kc-price"><small>от</small> $1,40</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бронзовый"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-calligraffiti" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Calligraffiti">
+                <div class="kc-art"><img alt="Desert Eagle | Calligraffiti" src="/img/skins/desert-eagle/calligraffiti.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Calligraffiti" title="Desert Eagle | Calligraffiti" href="/ru/topic/skin/desert-eagle-calligraffiti"><strong>Каллиграффити</strong></a>
+                <span class="kc-price"><small>от</small> $0,18</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Каллиграффити"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-directive" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Directive">
+                <div class="kc-art"><img alt="Desert Eagle | Directive" src="/img/skins/desert-eagle/directive.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Directive" title="Desert Eagle | Directive" href="/ru/topic/skin/desert-eagle-directive"><strong>Директива</strong></a>
+                <span class="kc-price"><small>от</small> $0,93</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Директива"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-meteorite" data-rarity="blue" style="--grade:#4b69ff" weapon="desert-eagle" skin-id="Meteorite">
+                <div class="kc-art"><img alt="Desert Eagle | Meteorite" src="/img/skins/desert-eagle/meteorite.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Meteorite" title="Desert Eagle | Meteorite" href="/ru/topic/skin/desert-eagle-meteorite"><strong>Метеорит</strong></a>
+                <span class="kc-price"><small>от</small> $0,81</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Метеорит"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"desert-eagle-code-red":{"id":"Code Red","name":"Код красный","source":"Horizon Case","grade":"red","image":"/img/skins/desert-eagle/code-red.webp","market":"Desert Eagle | Code Red","group":"Horizon Case","colors":["red"],"tone":{"signature":"1a4707e22fb37000","h":0,"c":67,"l":64},"images":{"fn":"/img/skins/desert-eagle/code-red-factory-new.webp","mw":"/img/skins/desert-eagle/code-red-factory-new.webp","ft":"/img/skins/desert-eagle/code-red-field-tested.webp","ww":"/img/skins/desert-eagle/code-red-field-tested.webp","bs":"/img/skins/desert-eagle/code-red-battle-scarred.webp"},"offers":{"normal":{"fn":18067,"mw":4868,"ft":3752,"ww":3433,"bs":3557},"stattrak":{"fn":18814,"mw":8185,"ft":5957,"ww":4810,"bs":4678}}},"desert-eagle-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"eSports 2014 Summer Case","grade":"purple","image":"/img/skins/desert-eagle/crimson-web.webp","market":"Desert Eagle | Crimson Web","group":"eSports 2014 Summer Case","colors":["red"],"tone":{"signature":"df1203d1051deafe","h":0,"c":88,"l":45},"images":{"fn":"/img/skins/desert-eagle/crimson-web-factory-new.webp","mw":"/img/skins/desert-eagle/crimson-web-factory-new.webp","ft":"/img/skins/desert-eagle/crimson-web-field-tested.webp","ww":"/img/skins/desert-eagle/crimson-web-field-tested.webp","bs":"/img/skins/desert-eagle/crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":15600,"mw":3151,"ft":884,"ww":860,"bs":901},"stattrak":{"fn":28745,"mw":6177,"ft":1705,"ww":1760,"bs":1623}}},"desert-eagle-serpent-strike":{"id":"Serpent Strike","name":"Змеиный выпад","source":"Fever Case","grade":"purple","image":"/img/skins/desert-eagle/serpent-strike.webp","market":"Desert Eagle | Serpent Strike","group":"Fever Case","colors":["red"],"tone":{"signature":"29b649f347f3b623","h":10,"c":45,"l":66},"images":{"fn":"/img/skins/desert-eagle/serpent-strike-factory-new.webp","mw":"/img/skins/desert-eagle/serpent-strike-factory-new.webp","ft":"/img/skins/desert-eagle/serpent-strike-field-tested.webp","ww":"/img/skins/desert-eagle/serpent-strike-field-tested.webp","bs":"/img/skins/desert-eagle/serpent-strike-battle-scarred.webp"},"offers":{"normal":{"fn":164,"mw":70,"ft":35,"ww":36,"bs":34},"stattrak":{"fn":354,"mw":165,"ft":60,"ww":65,"bs":62}}},"desert-eagle-sunset-storm-6acd8338":{"id":"Sunset Storm 壱","name":"Буря на закате 壱","source":"The Rising Sun Collection","grade":"purple","image":"/img/skins/desert-eagle/sunset-storm-2.webp","market":"Desert Eagle | Sunset Storm 壱","group":"The Rising Sun Collection","colors":["red"],"tone":{"signature":"a37425f6f8f5f844","h":10,"c":60,"l":44},"images":{"fn":"/img/skins/desert-eagle/sunset-storm-2-factory-new.webp","mw":"/img/skins/desert-eagle/sunset-storm-2-factory-new.webp","ft":"/img/skins/desert-eagle/sunset-storm-2-field-tested.webp","ww":"/img/skins/desert-eagle/sunset-storm-2.webp","bs":"/img/skins/desert-eagle/sunset-storm-2-battle-scarred.webp"},"offers":{"normal":{"fn":51399,"mw":53915,"ft":60636,"ww":null,"bs":46129}}},"desert-eagle-sunset-storm":{"id":"Sunset Storm 弐","name":"Буря на закате 弐","source":"The Rising Sun Collection","grade":"purple","image":"/img/skins/desert-eagle/sunset-storm.webp","market":"Desert Eagle | Sunset Storm 弐","group":"The Rising Sun Collection","colors":["red"],"tone":{"signature":"ed31d56c87a246c1","h":10,"c":59,"l":43},"images":{"fn":"/img/skins/desert-eagle/sunset-storm-factory-new.webp","mw":"/img/skins/desert-eagle/sunset-storm-factory-new.webp","ft":"/img/skins/desert-eagle/sunset-storm-field-tested.webp","ww":"/img/skins/desert-eagle/sunset-storm-field-tested.webp","bs":"/img/skins/desert-eagle/sunset-storm-battle-scarred.webp"},"offers":{"normal":{"fn":51378,"mw":46079,"ft":42607,"ww":null,"bs":44650}}},"desert-eagle-ocean-drive":{"id":"Ocean Drive","name":"Океанское побережье","source":"Operation Riptide Case","grade":"red","image":"/img/skins/desert-eagle/ocean-drive.webp","market":"Desert Eagle | Ocean Drive","group":"Operation Riptide Case","colors":["orange","pink","purple"],"tone":{"signature":"9aaa125a8bae219f","h":15,"c":106,"l":82},"images":{"fn":"/img/skins/desert-eagle/ocean-drive-factory-new.webp","mw":"/img/skins/desert-eagle/ocean-drive-factory-new.webp","ft":"/img/skins/desert-eagle/ocean-drive-field-tested.webp","ww":"/img/skins/desert-eagle/ocean-drive-field-tested.webp","bs":"/img/skins/desert-eagle/ocean-drive-battle-scarred.webp"},"offers":{"normal":{"fn":19919,"mw":6448,"ft":5610,"ww":5529,"bs":5376},"stattrak":{"fn":38645,"mw":13224,"ft":6750,"ww":5370,"bs":5602}}},"desert-eagle-fennec-fox":{"id":"Fennec Fox","name":"Фенек","source":"The 2021 Mirage Collection","grade":"pink","image":"/img/skins/desert-eagle/fennec-fox.webp","market":"Desert Eagle | Fennec Fox","group":"The 2021 Mirage Collection","colors":["orange","red"],"tone":{"signature":"30fb803ab20dff8d","h":15,"c":55,"l":68},"images":{"fn":"/img/skins/desert-eagle/fennec-fox-factory-new.webp","mw":"/img/skins/desert-eagle/fennec-fox-factory-new.webp","ft":"/img/skins/desert-eagle/fennec-fox-field-tested.webp","ww":"/img/skins/desert-eagle/fennec-fox-field-tested.webp","bs":"/img/skins/desert-eagle/fennec-fox-battle-scarred.webp"},"offers":{"normal":{"fn":40156,"mw":20107,"ft":14956,"ww":17358,"bs":14833},"souvenir":{"fn":36003,"mw":18805,"ft":12808,"ww":12442,"bs":11301}}},"desert-eagle-blaze":{"id":"Blaze","name":"Пламя","source":"The Dust Collection","grade":"red","image":"/img/skins/desert-eagle/blaze.webp","market":"Desert Eagle | Blaze","group":"The Dust Collection","colors":["orange","yellow"],"tone":{"signature":"13460e66c97005c5","h":30,"c":68,"l":53},"images":{"fn":"/img/skins/desert-eagle/blaze-factory-new.webp","mw":"/img/skins/desert-eagle/blaze-factory-new.webp"},"offers":{"normal":{"fn":52117,"mw":67811}}},"desert-eagle-pilot":{"id":"Pilot","name":"Пилот","source":"The Baggage Collection","grade":"purple","image":"/img/skins/desert-eagle/pilot.webp","market":"Desert Eagle | Pilot","group":"The Baggage Collection","colors":["gray","yellow"],"tone":{"signature":"08b2b31cebf85ee1","h":40,"c":22,"l":75},"images":{"fn":"/img/skins/desert-eagle/pilot-factory-new.webp","mw":"/img/skins/desert-eagle/pilot-factory-new.webp","ft":"/img/skins/desert-eagle/pilot-field-tested.webp","ww":"/img/skins/desert-eagle/pilot-field-tested.webp","bs":"/img/skins/desert-eagle/pilot-battle-scarred.webp"},"offers":{"normal":{"fn":14046,"mw":10777,"ft":6904,"ww":5500,"bs":5105}}},"desert-eagle-conspiracy":{"id":"Conspiracy","name":"Заговор","source":"Operation Breakout Weapon Case","grade":"pink","image":"/img/skins/desert-eagle/conspiracy.webp","market":"Desert Eagle | Conspiracy","group":"Operation Breakout Weapon Case","colors":["brown","gray","yellow"],"tone":{"signature":"6dd2dbfe49edb913","h":45,"c":14,"l":60},"images":{"fn":"/img/skins/desert-eagle/conspiracy-factory-new.webp","mw":"/img/skins/desert-eagle/conspiracy-factory-new.webp","ft":"/img/skins/desert-eagle/conspiracy-field-tested.webp"},"offers":{"normal":{"fn":2594,"mw":1697,"ft":1735},"stattrak":{"fn":2678,"mw":1945,"ft":1703}}},"desert-eagle-light-rail":{"id":"Light Rail","name":"Рельсотрон","source":"Prisma Case","grade":"purple","image":"/img/skins/desert-eagle/light-rail.webp","market":"Desert Eagle | Light Rail","group":"Prisma Case","colors":["yellow"],"tone":{"signature":"2ffe63be9f0b95d7","h":45,"c":16,"l":35},"images":{"fn":"/img/skins/desert-eagle/light-rail-factory-new.webp","mw":"/img/skins/desert-eagle/light-rail-factory-new.webp","ft":"/img/skins/desert-eagle/light-rail-field-tested.webp","ww":"/img/skins/desert-eagle/light-rail-field-tested.webp","bs":"/img/skins/desert-eagle/light-rail-battle-scarred.webp"},"offers":{"normal":{"fn":1396,"mw":211,"ft":92,"ww":89,"bs":87},"stattrak":{"fn":1533,"mw":588,"ft":266,"ww":290,"bs":284}}},"desert-eagle-golden-koi":{"id":"Golden Koi","name":"Золотой карп","source":"Operation Bravo Case","grade":"red","image":"/img/skins/desert-eagle/golden-koi.webp","market":"Desert Eagle | Golden Koi","group":"Operation Bravo Case","colors":["silver","yellow"],"tone":{"signature":"1d92159150af1900","h":55,"c":17,"l":121},"images":{"fn":"/img/skins/desert-eagle/golden-koi-factory-new.webp","mw":"/img/skins/desert-eagle/golden-koi-factory-new.webp"},"offers":{"normal":{"fn":22479,"mw":17700},"stattrak":{"fn":27573,"mw":24686}}},"desert-eagle-emerald-jormungandr":{"id":"Emerald Jörmungandr","name":"Изумрудный Ёрмунганд","source":"The Norse Collection","grade":"purple","image":"/img/skins/desert-eagle/emerald.webp","market":"Desert Eagle | Emerald Jörmungandr","group":"The Norse Collection","colors":["green"],"tone":{"signature":"c1e1172e1c3ebd15","h":100,"c":33,"l":60},"images":{"fn":"/img/skins/desert-eagle/emerald-factory-new.webp","mw":"/img/skins/desert-eagle/emerald-factory-new.webp","ft":"/img/skins/desert-eagle/emerald-field-tested.webp","ww":"/img/skins/desert-eagle/emerald-field-tested.webp","bs":"/img/skins/desert-eagle/emerald.webp"},"offers":{"normal":{"fn":57806,"mw":39874,"ft":31291,"ww":46504,"bs":null}}},"desert-eagle-mint-fan":{"id":"Mint Fan","name":"Мятный веер","source":"The Ascent Collection","grade":"blue","image":"/img/skins/desert-eagle/mint-fan.webp","market":"Desert Eagle | Mint Fan","group":"The Ascent Collection","colors":["cyan","brown"],"tone":{"signature":"ef27685acb87dd54","h":20,"c":24,"l":80},"images":{"fn":"/img/skins/desert-eagle/mint-fan-factory-new.webp","mw":"/img/skins/desert-eagle/mint-fan-factory-new.webp","ft":"/img/skins/desert-eagle/mint-fan-field-tested.webp","ww":"/img/skins/desert-eagle/mint-fan-field-tested.webp","bs":"/img/skins/desert-eagle/mint-fan-battle-scarred.webp"},"offers":{"normal":{"fn":71,"mw":37,"ft":13,"ww":16,"bs":13}}},"desert-eagle-tilted":{"id":"Tilted","name":"Недовольство","source":"The Overpass 2024 Collection","grade":"lblue","image":"/img/skins/desert-eagle/tilted.webp","market":"Desert Eagle | Tilted","group":"The Overpass 2024 Collection","colors":["cyan"],"tone":{"signature":"891bbb4fa6cc8e38","h":160,"c":43,"l":164},"images":{"fn":"/img/skins/desert-eagle/tilted-factory-new.webp","mw":"/img/skins/desert-eagle/tilted-factory-new.webp","ft":"/img/skins/desert-eagle/tilted-field-tested.webp","ww":"/img/skins/desert-eagle/tilted-field-tested.webp","bs":"/img/skins/desert-eagle/tilted-battle-scarred.webp"},"offers":{"normal":{"fn":112,"mw":38,"ft":16,"ww":16,"bs":13}}},"desert-eagle-hand-cannon":{"id":"Hand Cannon","name":"Пищаль","source":"The Cobblestone Collection","grade":"purple","image":"/img/skins/desert-eagle/hand-cannon.webp","market":"Desert Eagle | Hand Cannon","group":"The Cobblestone Collection","colors":["cyan"],"tone":{"signature":"69e6e334620479dd","h":175,"c":21,"l":59},"images":{"fn":"/img/skins/desert-eagle/hand-cannon-factory-new.webp","mw":"/img/skins/desert-eagle/hand-cannon-factory-new.webp","ft":"/img/skins/desert-eagle/hand-cannon-field-tested.webp","ww":"/img/skins/desert-eagle/hand-cannon-field-tested.webp","bs":"/img/skins/desert-eagle/hand-cannon-battle-scarred.webp"},"offers":{"normal":{"fn":37881,"mw":30931,"ft":27624,"ww":52632,"bs":27702},"souvenir":{"fn":47295,"mw":28255,"ft":27072,"ww":35746,"bs":32125}}},"desert-eagle-midnight-storm":{"id":"Midnight Storm","name":"Ночная буря","source":"The Rising Sun Collection","grade":"lblue","image":"/img/skins/desert-eagle/midnight-storm.webp","market":"Desert Eagle | Midnight Storm","group":"The Rising Sun Collection","colors":["cyan"],"tone":{"signature":"ee1e384e8da7abae","h":180,"c":27,"l":63},"images":{"fn":"/img/skins/desert-eagle/midnight-storm-factory-new.webp","mw":"/img/skins/desert-eagle/midnight-storm-factory-new.webp","ft":"/img/skins/desert-eagle/midnight-storm-field-tested.webp","ww":"/img/skins/desert-eagle/midnight-storm-field-tested.webp","bs":"/img/skins/desert-eagle/midnight-storm-battle-scarred.webp"},"offers":{"normal":{"fn":6890,"mw":1961,"ft":1157,"ww":1350,"bs":1183}}},"desert-eagle-night":{"id":"Night","name":"Ночь","source":"The Chop Shop Collection","grade":"lblue","image":"/img/skins/desert-eagle/night.webp","market":"Desert Eagle | Night","group":"The Chop Shop Collection","colors":["blue","purple"],"tone":{"signature":"237dadcbf726f483","h":200,"c":1,"l":57},"images":{"fn":"/img/skins/desert-eagle/night-factory-new.webp","mw":"/img/skins/desert-eagle/night-factory-new.webp","ft":"/img/skins/desert-eagle/night-field-tested.webp","ww":"/img/skins/desert-eagle/night-field-tested.webp","bs":"/img/skins/desert-eagle/night-battle-scarred.webp"},"offers":{"normal":{"fn":7657,"mw":2447,"ft":1306,"ww":1335,"bs":1378}}},"desert-eagle-sputnik":{"id":"Sputnik","name":"Спутник","source":"The 2021 Train Collection","grade":"blue","image":"/img/skins/desert-eagle/sputnik.webp","market":"Desert Eagle | Sputnik","group":"The 2021 Train Collection","colors":["blue"],"tone":{"signature":"64ed284506be12bd","h":210,"c":27,"l":74},"images":{"fn":"/img/skins/desert-eagle/sputnik-factory-new.webp","mw":"/img/skins/desert-eagle/sputnik-factory-new.webp","ft":"/img/skins/desert-eagle/sputnik-field-tested.webp","ww":"/img/skins/desert-eagle/sputnik-field-tested.webp","bs":"/img/skins/desert-eagle/sputnik-battle-scarred.webp"},"offers":{"normal":{"fn":809,"mw":233,"ft":125,"ww":117,"bs":126}}},"desert-eagle-cobalt-disruption":{"id":"Cobalt Disruption","name":"Ржавый кобальт","source":"eSports 2013 Winter Case","grade":"pink","image":"/img/skins/desert-eagle/cobalt-disruption.webp","market":"Desert Eagle | Cobalt Disruption","group":"eSports 2013 Winter Case","colors":["blue"],"tone":{"signature":"58ba6cdb1fdcf77a","h":210,"c":43,"l":38},"images":{"fn":"/img/skins/desert-eagle/cobalt-disruption-factory-new.webp","mw":"/img/skins/desert-eagle/cobalt-disruption-factory-new.webp","ft":"/img/skins/desert-eagle/cobalt-disruption-field-tested.webp"},"offers":{"normal":{"fn":8318,"mw":6517,"ft":6666},"stattrak":{"fn":14705,"mw":12607,"ft":12180}}},"desert-eagle-blue-ply":{"id":"Blue Ply","name":"Синяя фанера","source":"Prisma 2 Case","grade":"blue","image":"/img/skins/desert-eagle/blue-ply.webp","market":"Desert Eagle | Blue Ply","group":"Prisma 2 Case","colors":["blue"],"tone":{"signature":"936a80e1b63f2d0c","h":215,"c":39,"l":83},"images":{"fn":"/img/skins/desert-eagle/blue-ply-factory-new.webp","mw":"/img/skins/desert-eagle/blue-ply-factory-new.webp","ft":"/img/skins/desert-eagle/blue-ply-field-tested.webp","ww":"/img/skins/desert-eagle/blue-ply-field-tested.webp","bs":"/img/skins/desert-eagle/blue-ply-battle-scarred.webp"},"offers":{"normal":{"fn":343,"mw":62,"ft":37,"ww":27,"bs":29},"stattrak":{"fn":610,"mw":165,"ft":83,"ww":58,"bs":50}}},"desert-eagle-heat-treated":{"id":"Heat Treated","name":"Термическая обработка","source":"Limited Edition Item","grade":"pink","image":"/img/skins/desert-eagle/heat-treated.webp","market":"Desert Eagle | Heat Treated","group":"Limited Edition Item","colors":["blue"],"tone":{"signature":"d83958b843348bbe","h":215,"c":19,"l":79},"images":{"fn":"/img/skins/desert-eagle/heat-treated-factory-new.webp","mw":"/img/skins/desert-eagle/heat-treated-factory-new.webp","ft":"/img/skins/desert-eagle/heat-treated-field-tested.webp","ww":"/img/skins/desert-eagle/heat-treated-field-tested.webp","bs":"/img/skins/desert-eagle/heat-treated-battle-scarred.webp"},"offers":{"normal":{"fn":3894,"mw":207,"ft":94,"ww":79,"bs":80}}},"desert-eagle-eastern-enigma":{"id":"Eastern Enigma","name":"Восточная загадка","source":"The Arabesque Collection","grade":"pink","image":"/img/skins/desert-eagle/eastern-enigma.webp","market":"Desert Eagle | Eastern Enigma","group":"The Arabesque Collection","colors":["blue"],"tone":{"signature":"d9c3585f5a18b906","h":220,"c":40,"l":101},"images":{"fn":"/img/skins/desert-eagle/eastern-enigma.webp","mw":"/img/skins/desert-eagle/eastern-enigma.webp","ft":"/img/skins/desert-eagle/eastern-enigma.webp","ww":"/img/skins/desert-eagle/eastern-enigma.webp","bs":"/img/skins/desert-eagle/eastern-enigma.webp"},"offers":{"normal":{"fn":20611,"mw":4554,"ft":2114,"ww":1659,"bs":1687}}},"desert-eagle-night-heist":{"id":"Night Heist","name":"Ночное ограбление","source":"The Havoc Collection","grade":"blue","image":"/img/skins/desert-eagle/night-heist.webp","market":"Desert Eagle | Night Heist","group":"The Havoc Collection","colors":["blue","purple"],"tone":{"signature":"33f0a83b72791f9c","h":220,"c":17,"l":32},"images":{"fn":"/img/skins/desert-eagle/night-heist-factory-new.webp","mw":"/img/skins/desert-eagle/night-heist-factory-new.webp","ft":"/img/skins/desert-eagle/night-heist-field-tested.webp","ww":"/img/skins/desert-eagle/night-heist-field-tested.webp","bs":"/img/skins/desert-eagle/night-heist-battle-scarred.webp"},"offers":{"normal":{"fn":6943,"mw":1510,"ft":1149,"ww":1916,"bs":1497}}},"desert-eagle-starcade":{"id":"Starcade","name":"Звёздная аркада","source":"The Graphic Design Collection","grade":"pink","image":"/img/skins/desert-eagle/starcade.webp","market":"Desert Eagle | Starcade","group":"The Graphic Design Collection","colors":["blue","purple"],"tone":{"signature":"d9604dcc52967cee","h":240,"c":82,"l":98},"images":{"fn":"/img/skins/desert-eagle/starcade-factory-new.webp","mw":"/img/skins/desert-eagle/starcade-factory-new.webp","ft":"/img/skins/desert-eagle/starcade-field-tested.webp","ww":"/img/skins/desert-eagle/starcade-field-tested.webp","bs":"/img/skins/desert-eagle/starcade-battle-scarred.webp"},"offers":{"normal":{"fn":16976,"mw":5972,"ft":3237,"ww":2811,"bs":2114}}},"desert-eagle-firebreathing":{"id":"Firebreathing","name":"Огненное дыхание","source":"Sealed Dead Hand Terminal","grade":"purple","image":"/img/skins/desert-eagle/firebreathing.webp","market":"Desert Eagle | Firebreathing","group":"Sealed Dead Hand Terminal","colors":["purple","pink"],"tone":{"signature":"2000a3c9bdf72842","h":275,"c":40,"l":111},"images":{"fn":"/img/skins/desert-eagle/firebreathing-factory-new.webp","mw":"/img/skins/desert-eagle/firebreathing-factory-new.webp","ft":"/img/skins/desert-eagle/firebreathing-field-tested.webp","ww":"/img/skins/desert-eagle/firebreathing-field-tested.webp","bs":"/img/skins/desert-eagle/firebreathing-battle-scarred.webp"},"offers":{"normal":{"fn":582,"mw":193,"ft":93,"ww":73,"bs":67},"stattrak":{"fn":1277,"mw":522,"ft":230,"ww":194,"bs":185}}},"desert-eagle-mulberry":{"id":"Mulberry","name":"Шелковица","source":"The Radiant Collection","grade":"purple","image":"/img/skins/desert-eagle/mulberry.webp","market":"Desert Eagle | Mulberry","group":"The Radiant Collection","colors":["pink"],"tone":{"signature":"5bab2c384b50bbc9","h":340,"c":33,"l":52},"images":{"fn":"/img/skins/desert-eagle/mulberry-factory-new.webp","mw":"/img/skins/desert-eagle/mulberry-factory-new.webp","ft":"/img/skins/desert-eagle/mulberry-field-tested.webp","ww":"/img/skins/desert-eagle/mulberry-field-tested.webp","bs":"/img/skins/desert-eagle/mulberry-battle-scarred.webp"},"offers":{"normal":{"fn":1206,"mw":595,"ft":160,"ww":181,"bs":67}}},"desert-eagle-trigger-discipline":{"id":"Trigger Discipline","name":"Стрелковая дисциплина","source":"Snakebite Case","grade":"purple","image":"/img/skins/desert-eagle/trigger-discipline.webp","market":"Desert Eagle | Trigger Discipline","group":"Snakebite Case","colors":["gray","pink"],"tone":{"signature":"aa39f384e1716c71","h":345,"c":44,"l":91},"images":{"fn":"/img/skins/desert-eagle/trigger-discipline-factory-new.webp","mw":"/img/skins/desert-eagle/trigger-discipline-factory-new.webp","ft":"/img/skins/desert-eagle/trigger-discipline-field-tested.webp","ww":"/img/skins/desert-eagle/trigger-discipline-field-tested.webp","bs":"/img/skins/desert-eagle/trigger-discipline-battle-scarred.webp"},"offers":{"normal":{"fn":507,"mw":162,"ft":63,"ww":51,"bs":52},"stattrak":{"fn":919,"mw":390,"ft":170,"ww":114,"bs":104}}},"desert-eagle-mudder":{"id":"Mudder","name":"Внедорожник","source":"The Lake Collection","grade":"lblue","image":"/img/skins/desert-eagle/mudder.webp","market":"Desert Eagle | Mudder","group":"The Lake Collection","colors":["brown"],"tone":{"signature":"2bf005824b85c2b2","h":40,"c":43,"l":91},"images":{"fn":"/img/skins/desert-eagle/mudder-factory-new.webp","mw":"/img/skins/desert-eagle/mudder-factory-new.webp","ft":"/img/skins/desert-eagle/mudder-field-tested.webp","ww":"/img/skins/desert-eagle/mudder-field-tested.webp","bs":"/img/skins/desert-eagle/mudder-battle-scarred.webp"},"offers":{"normal":{"fn":686,"mw":16,"ft":6,"ww":7,"bs":8},"souvenir":{"fn":3493,"mw":433,"ft":380,"ww":475,"bs":268}}},"desert-eagle-oxide-blaze":{"id":"Oxide Blaze","name":"Оксидное пламя","source":"Spectrum Case","grade":"blue","image":"/img/skins/desert-eagle/oxide-blaze.webp","market":"Desert Eagle | Oxide Blaze","group":"Spectrum Case","colors":["brown"],"tone":{"signature":"66c480569b02ddd9","h":25,"c":19,"l":86},"images":{"fn":"/img/skins/desert-eagle/oxide-blaze-factory-new.webp","mw":"/img/skins/desert-eagle/oxide-blaze-factory-new.webp","ft":"/img/skins/desert-eagle/oxide-blaze-field-tested.webp","ww":"/img/skins/desert-eagle/oxide-blaze-field-tested.webp","bs":"/img/skins/desert-eagle/oxide-blaze-battle-scarred.webp"},"offers":{"normal":{"fn":93,"mw":55,"ft":34,"ww":37,"bs":44},"stattrak":{"fn":210,"mw":132,"ft":59,"ww":71,"bs":92}}},"desert-eagle-bronze-deco":{"id":"Bronze Deco","name":"Бронзовая декорация","source":"Chroma 2 Case","grade":"blue","image":"/img/skins/desert-eagle/bronze-deco.webp","market":"Desert Eagle | Bronze Deco","group":"Chroma 2 Case","colors":["brown"],"tone":{"signature":"1b3a7e39734df09f","h":35,"c":25,"l":57},"images":{"fn":"/img/skins/desert-eagle/bronze-deco-factory-new.webp","mw":"/img/skins/desert-eagle/bronze-deco-factory-new.webp","ft":"/img/skins/desert-eagle/bronze-deco-field-tested.webp","ww":"/img/skins/desert-eagle/bronze-deco-field-tested.webp","bs":"/img/skins/desert-eagle/bronze-deco-battle-scarred.webp"},"offers":{"normal":{"fn":62,"mw":31,"ft":22,"ww":22,"bs":30},"stattrak":{"fn":152,"mw":77,"ft":38,"ww":55,"bs":179}}},"desert-eagle-corinthian":{"id":"Corinthian","name":"Послание коринфянам","source":"Revolver Case","grade":"blue","image":"/img/skins/desert-eagle/corinthian.webp","market":"Desert Eagle | Corinthian","group":"Revolver Case","colors":["brown"],"tone":{"signature":"00b72752eea3e3b8","h":25,"c":25,"l":41},"images":{"fn":"/img/skins/desert-eagle/corinthian-factory-new.webp","mw":"/img/skins/desert-eagle/corinthian-factory-new.webp","ft":"/img/skins/desert-eagle/corinthian-field-tested.webp","ww":"/img/skins/desert-eagle/corinthian-field-tested.webp"},"offers":{"normal":{"fn":100,"mw":54,"ft":43,"ww":51},"stattrak":{"fn":289,"mw":189,"ft":123,"ww":174}}},"desert-eagle-printstream":{"id":"Printstream","name":"Поток информации","source":"Fracture Case","grade":"red","image":"/img/skins/desert-eagle/printstream.webp","market":"Desert Eagle | Printstream","group":"Fracture Case","colors":["white"],"tone":{"signature":"68710812591d8c0d","h":45,"c":13,"l":147},"images":{"fn":"/img/skins/desert-eagle/printstream-factory-new.webp","mw":"/img/skins/desert-eagle/printstream-factory-new.webp","ft":"/img/skins/desert-eagle/printstream-field-tested.webp","ww":"/img/skins/desert-eagle/printstream-field-tested.webp","bs":"/img/skins/desert-eagle/printstream-battle-scarred.webp"},"offers":{"normal":{"fn":5981,"mw":3947,"ft":3008,"ww":3223,"bs":2848},"stattrak":{"fn":13679,"mw":7745,"ft":5426,"ww":5994,"bs":4791}}},"desert-eagle-the-daily-deagle":{"id":"The Daily Deagle","name":"«Дейли Дигл»","source":"The Achroma Collection","grade":"blue","image":"/img/skins/desert-eagle/the-daily-deagle.webp","market":"Desert Eagle | The Daily Deagle","group":"The Achroma Collection","colors":["white","gray"],"tone":{"signature":"e5716fcb9bfac91a","h":45,"c":5,"l":137},"images":{"fn":"/img/skins/desert-eagle/the-daily-deagle-factory-new.webp","mw":"/img/skins/desert-eagle/the-daily-deagle-factory-new.webp","ft":"/img/skins/desert-eagle/the-daily-deagle-field-tested.webp","ww":"/img/skins/desert-eagle/the-daily-deagle-field-tested.webp","bs":"/img/skins/desert-eagle/the-daily-deagle-battle-scarred.webp"},"offers":{"normal":{"fn":56,"mw":28,"ft":13,"ww":15,"bs":12}}},"desert-eagle-mecha-industries":{"id":"Mecha Industries","name":"Механо-пушка","source":"Danger Zone Case","grade":"pink","image":"/img/skins/desert-eagle/mecha-industries.webp","market":"Desert Eagle | Mecha Industries","group":"Danger Zone Case","colors":["white"],"tone":{"signature":"049f51386b1085fe","h":10,"c":24,"l":108},"images":{"fn":"/img/skins/desert-eagle/mecha-industries-factory-new.webp","mw":"/img/skins/desert-eagle/mecha-industries-factory-new.webp","ft":"/img/skins/desert-eagle/mecha-industries-field-tested.webp","ww":"/img/skins/desert-eagle/mecha-industries-field-tested.webp","bs":"/img/skins/desert-eagle/mecha-industries-battle-scarred.webp"},"offers":{"normal":{"fn":3588,"mw":728,"ft":474,"ww":486,"bs":496},"stattrak":{"fn":2450,"mw":1536,"ft":1166,"ww":1329,"bs":1150}}},"desert-eagle-urban-ddpat":{"id":"Urban DDPAT","name":"Пиксельный камуфляж «Город»","source":"The Overpass Collection","grade":"lblue","image":"/img/skins/desert-eagle/urban-ddpat.webp","market":"Desert Eagle | Urban DDPAT","group":"The Overpass Collection","colors":["gray"],"tone":{"signature":"77d8fe235cc5f798","h":50,"c":5,"l":104},"images":{"fn":"/img/skins/desert-eagle/urban-ddpat-factory-new.webp","mw":"/img/skins/desert-eagle/urban-ddpat-factory-new.webp","ft":"/img/skins/desert-eagle/urban-ddpat-field-tested.webp","ww":"/img/skins/desert-eagle/urban-ddpat-field-tested.webp","bs":"/img/skins/desert-eagle/urban-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":1870,"mw":416,"ft":159,"ww":151,"bs":164},"souvenir":{"fn":1572,"mw":265,"ft":144,"ww":147,"bs":133}}},"desert-eagle-urban-rubble":{"id":"Urban Rubble","name":"Городской щебень","source":"The Train Collection","grade":"blue","image":"/img/skins/desert-eagle/urban-rubble.webp","market":"Desert Eagle | Urban Rubble","group":"The Train Collection","colors":["gray"],"tone":{"signature":"7a0c9f898bec1da8","h":35,"c":3,"l":89},"images":{"fn":"/img/skins/desert-eagle/urban-rubble-factory-new.webp","mw":"/img/skins/desert-eagle/urban-rubble-factory-new.webp","ft":"/img/skins/desert-eagle/urban-rubble-field-tested.webp","ww":"/img/skins/desert-eagle/urban-rubble-field-tested.webp","bs":"/img/skins/desert-eagle/urban-rubble-battle-scarred.webp"},"offers":{"normal":{"fn":57,"mw":24,"ft":18,"ww":23,"bs":23},"souvenir":{"fn":728,"mw":626,"ft":323,"ww":1896,"bs":956}}},"desert-eagle-kumicho-dragon":{"id":"Kumicho Dragon","name":"Дракон-предводитель","source":"Operation Wildfire Case","grade":"pink","image":"/img/skins/desert-eagle/kumicho-dragon.webp","market":"Desert Eagle | Kumicho Dragon","group":"Operation Wildfire Case","colors":["gray"],"tone":{"signature":"acb481f0774a7614","h":315,"c":11,"l":80},"images":{"fn":"/img/skins/desert-eagle/kumicho-dragon-factory-new.webp","mw":"/img/skins/desert-eagle/kumicho-dragon-factory-new.webp","ft":"/img/skins/desert-eagle/kumicho-dragon-field-tested.webp","ww":"/img/skins/desert-eagle/kumicho-dragon-field-tested.webp","bs":"/img/skins/desert-eagle/kumicho-dragon-battle-scarred.webp"},"offers":{"normal":{"fn":8283,"mw":2331,"ft":1566,"ww":1790,"bs":1529},"stattrak":{"fn":8087,"mw":5134,"ft":3234,"ww":4147,"bs":3196}}},"desert-eagle-hypnotic":{"id":"Hypnotic","name":"Гипноз","source":"CS:GO Weapon Case","grade":"pink","image":"/img/skins/desert-eagle/hypnotic.webp","market":"Desert Eagle | Hypnotic","group":"CS:GO Weapon Case","colors":["gray"],"tone":{"signature":"ba473212ec6f77c2","h":35,"c":5,"l":78},"images":{"fn":"/img/skins/desert-eagle/hypnotic-factory-new.webp","mw":"/img/skins/desert-eagle/hypnotic-factory-new.webp"},"offers":{"normal":{"fn":15742,"mw":15596},"stattrak":{"fn":14600,"mw":22225}}},"desert-eagle-naga":{"id":"Naga","name":"Нага","source":"Chroma Case","grade":"purple","image":"/img/skins/desert-eagle/naga.webp","market":"Desert Eagle | Naga","group":"Chroma Case","colors":["gray"],"tone":{"signature":"65203a4b71a09d9f","h":30,"c":13,"l":66},"images":{"fn":"/img/skins/desert-eagle/naga-factory-new.webp","mw":"/img/skins/desert-eagle/naga-factory-new.webp","ft":"/img/skins/desert-eagle/naga-field-tested.webp","ww":"/img/skins/desert-eagle/naga-field-tested.webp","bs":"/img/skins/desert-eagle/naga-battle-scarred.webp"},"offers":{"normal":{"fn":2667,"mw":341,"ft":160,"ww":137,"bs":138},"stattrak":{"fn":1779,"mw":721,"ft":335,"ww":294,"bs":299}}},"desert-eagle-heirloom":{"id":"Heirloom","name":"Наследие","source":"CS:GO Weapon Case 3","grade":"purple","image":"/img/skins/desert-eagle/heirloom.webp","market":"Desert Eagle | Heirloom","group":"CS:GO Weapon Case 3","colors":["gray"],"tone":{"signature":"1b5bcb49bb512fb6","h":35,"c":7,"l":61},"images":{"fn":"/img/skins/desert-eagle/heirloom-factory-new.webp","mw":"/img/skins/desert-eagle/heirloom-factory-new.webp","ft":"/img/skins/desert-eagle/heirloom-field-tested.webp","ww":"/img/skins/desert-eagle/heirloom-field-tested.webp","bs":"/img/skins/desert-eagle/heirloom-battle-scarred.webp"},"offers":{"normal":{"fn":10106,"mw":984,"ft":582,"ww":770,"bs":633},"stattrak":{"fn":4700,"mw":2163,"ft":1184,"ww":1644,"bs":1178}}},"desert-eagle-the-bronze":{"id":"The Bronze","name":"Бронзовый","source":"The Control Collection","grade":"lblue","image":"/img/skins/desert-eagle/the-bronze.webp","market":"Desert Eagle | The Bronze","group":"The Control Collection","colors":["black"],"tone":{"signature":"75314a75535c0b53","h":35,"c":5,"l":54},"images":{"fn":"/img/skins/desert-eagle/the-bronze-factory-new.webp","mw":"/img/skins/desert-eagle/the-bronze-factory-new.webp","ft":"/img/skins/desert-eagle/the-bronze-field-tested.webp"},"offers":{"normal":{"fn":2078,"mw":155,"ft":140}}},"desert-eagle-calligraffiti":{"id":"Calligraffiti","name":"Каллиграффити","source":"Gallery Case","grade":"blue","image":"/img/skins/desert-eagle/calligraffiti.webp","market":"Desert Eagle | Calligraffiti","group":"Gallery Case","colors":["black","silver","white"],"tone":{"signature":"94c455a7d524c7d2","h":25,"c":8,"l":53},"images":{"fn":"/img/skins/desert-eagle/calligraffiti-factory-new.webp","mw":"/img/skins/desert-eagle/calligraffiti-factory-new.webp","ft":"/img/skins/desert-eagle/calligraffiti-field-tested.webp","ww":"/img/skins/desert-eagle/calligraffiti-field-tested.webp","bs":"/img/skins/desert-eagle/calligraffiti-battle-scarred.webp"},"offers":{"normal":{"fn":476,"mw":41,"ft":24,"ww":18,"bs":19},"stattrak":{"fn":517,"mw":93,"ft":45,"ww":39,"bs":45}}},"desert-eagle-directive":{"id":"Directive","name":"Директива","source":"Gamma 2 Case","grade":"purple","image":"/img/skins/desert-eagle/directive.webp","market":"Desert Eagle | Directive","group":"Gamma 2 Case","colors":["black"],"tone":{"signature":"31da09d0df99f38b","h":195,"c":8,"l":37},"images":{"fn":"/img/skins/desert-eagle/directive-factory-new.webp","mw":"/img/skins/desert-eagle/directive-factory-new.webp","ft":"/img/skins/desert-eagle/directive-field-tested.webp","ww":"/img/skins/desert-eagle/directive-field-tested.webp","bs":"/img/skins/desert-eagle/directive-battle-scarred.webp"},"offers":{"normal":{"fn":10176,"mw":586,"ft":104,"ww":99,"bs":93},"stattrak":{"fn":4515,"mw":657,"ft":203,"ww":166,"bs":127}}},"desert-eagle-meteorite":{"id":"Meteorite","name":"Метеорит","source":"The Bank Collection","grade":"blue","image":"/img/skins/desert-eagle/meteorite.webp","market":"Desert Eagle | Meteorite","group":"The Bank Collection","colors":["black"],"tone":{"signature":"0772c129c9d335a0","h":50,"c":7,"l":32},"images":{"fn":"/img/skins/desert-eagle/meteorite-factory-new.webp","mw":"/img/skins/desert-eagle/meteorite-factory-new.webp","ft":"/img/skins/desert-eagle/meteorite-field-tested.webp"},"offers":{"normal":{"fn":98,"mw":81,"ft":82}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

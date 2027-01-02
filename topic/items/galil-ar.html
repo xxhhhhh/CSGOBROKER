@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/galil-ar">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/galil-ar">
     <meta content="Explore the complete collection of Galil AR skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="d86fae9d62c84d58c3cf0f99db517774acaf7043">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="583407bf29020bdee1b6879155f8c8d94bb06bee">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Galil AR" draggable="false" src="/img/skins/galil-ar/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue enabled">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red enabled">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/galil-ar/vanilla.webp" alt="Galil AR" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Rifles">
+                <strong data-en="Galil AR"><span>Galil AR</span></strong>
+                <span class="wc-type">Assault Rifle</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">44</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,220 +520,387 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Tuxedo" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/tuxedo.webp" draggable="false" alt="Galil AR | Tuxedo">
-              <div class="skin-desc-name">Galil AR | Tuxedo</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Rifles" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Galil AR Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin blue" skin-id="Destroyer" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/destroyer.webp" draggable="false" alt="Galil AR | Destroyer">
-              <div class="skin-desc-name">Galil AR | Destroyer</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Metallic Squeezer" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/metallic-squeezer.webp" draggable="false" alt="Galil AR | Metallic Squeezer">
-              <div class="skin-desc-name">Galil AR | Metallic Squeezer</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="white" data-tint="#b0c3d9">Consumer Grade</option><option value="lblue" data-tint="#5e98d9">Industrial Grade</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option><option value="red" data-tint="#eb4b4b">Covert</option></select>
             </div>
-            <div class="skin blue" skin-id="Kami" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/kami.webp" draggable="false" alt="Galil AR | Kami">
-              <div class="skin-desc-name">Galil AR | Kami</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option><option value="souvenir">Souvenir</option></select>
             </div>
-            <div class="skin blue" skin-id="Shattered" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/shattered.webp" draggable="false" alt="Galil AR | Shattered">
-              <div class="skin-desc-name">Galil AR | Shattered</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin lblue" skin-id="Winter Forest" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/winter-forest.webp" draggable="false" alt="Galil AR | Winter Forest">
-              <div class="skin-desc-name">Galil AR | Winter Forest</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="golden" data-tint="#e7b357">Gold</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="silver" data-tint="#bdcbd7">Silver</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin white" skin-id="Sage Spray" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/sage-spray.webp" draggable="false" alt="Galil AR | Sage Spray">
-              <div class="skin-desc-name">Galil AR | Sage Spray</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Akoben" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/akoben.webp" draggable="false" alt="Galil AR | Akoben">
-              <div class="skin-desc-name">Galil AR | Akoben</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Urban Rubble" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/urban-rubble.webp" draggable="false" alt="Galil AR | Urban Rubble">
-              <div class="skin-desc-name">Galil AR | Urban Rubble</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Grey Smoke" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/grey-smoke.webp" draggable="false" alt="Galil AR | Grey Smoke">
-              <div class="skin-desc-name">Galil AR | Grey Smoke</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Black Sand" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/black-sand.webp" draggable="false" alt="Galil AR | Black Sand">
-              <div class="skin-desc-name">Galil AR | Black Sand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Hunting Blind" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/hunting-blind.webp" draggable="false" alt="Galil AR | Hunting Blind">
-              <div class="skin-desc-name">Galil AR | Hunting Blind</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="VariCamo" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/varicamo.webp" draggable="false" alt="Galil AR | VariCamo">
-              <div class="skin-desc-name">Galil AR | VariCamo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Sandstorm" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/sandstorm.webp" draggable="false" alt="Galil AR | Sandstorm">
-              <div class="skin-desc-name">Galil AR | Sandstorm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Tornado" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/tornado.webp" draggable="false" alt="Galil AR | Tornado">
-              <div class="skin-desc-name">Galil AR | Tornado</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Amber Fade" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/amber-fade.webp" draggable="false" alt="Galil AR | Amber Fade">
-              <div class="skin-desc-name">Galil AR | Amber Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="O-Ranger" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/o-ranger.webp" draggable="false" alt="Galil AR | O-Ranger">
-              <div class="skin-desc-name">Galil AR | O-Ranger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Connexion" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/connexion.webp" draggable="false" alt="Galil AR | Connexion">
-              <div class="skin-desc-name">Galil AR | Connexion</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Signal" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/signal.webp" draggable="false" alt="Galil AR | Signal">
-              <div class="skin-desc-name">Galil AR | Signal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Firefight" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/firefight.webp" draggable="false" alt="Galil AR | Firefight">
-              <div class="skin-desc-name">Galil AR | Firefight</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Crimson Tsunami" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/crimson-tsunami.webp" draggable="false" alt="Galil AR | Crimson Tsunami">
-              <div class="skin-desc-name">Galil AR | Crimson Tsunami</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dusk Ruins" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/dusk-ruins.webp" draggable="false" alt="Galil AR | Dusk Ruins">
-              <div class="skin-desc-name">Galil AR | Dusk Ruins</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Orange DDPAT" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/orange-ddpat.webp" draggable="false" alt="Galil AR | Orange DDPAT">
-              <div class="skin-desc-name">Galil AR | Orange DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Chatterbox" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/chatterbox.webp" draggable="false" alt="Galil AR | Chatterbox">
-              <div class="skin-desc-name">Galil AR | Chatterbox</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="CAUTION!" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/caution.webp" draggable="false" alt="Galil AR | CAUTION!">
-              <div class="skin-desc-name">Galil AR | CAUTION!</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Acid Dart" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/acid-dart.webp" draggable="false" alt="Galil AR | Acid Dart">
-              <div class="skin-desc-name">Galil AR | Acid Dart</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Cerberus" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/cerberus.webp" draggable="false" alt="Galil AR | Cerberus">
-              <div class="skin-desc-name">Galil AR | Cerberus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="NV" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/nv.webp" draggable="false" alt="Galil AR | NV">
-              <div class="skin-desc-name">Galil AR | NV</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Vandal" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/vandal.webp" draggable="false" alt="Galil AR | Vandal">
-              <div class="skin-desc-name">Galil AR | Vandal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Galigator" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/galigator.webp" draggable="false" alt="Galil AR | Galigator">
-              <div class="skin-desc-name">Galil AR | Galigator</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Eco" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/eco.webp" draggable="false" alt="Galil AR | Eco">
-              <div class="skin-desc-name">Galil AR | Eco</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Green Apple" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/green-apple.webp" draggable="false" alt="Galil AR | Green Apple">
-              <div class="skin-desc-name">Galil AR | Green Apple</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Cold Fusion" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/cold-fusion.webp" draggable="false" alt="Galil AR | Cold Fusion">
-              <div class="skin-desc-name">Galil AR | Cold Fusion</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Aqua Terrace" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/aqua-terrace.webp" draggable="false" alt="Galil AR | Aqua Terrace">
-              <div class="skin-desc-name">Galil AR | Aqua Terrace</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Robin's Egg" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/robin-s-egg.webp" draggable="false" alt="Galil AR | Robin's Egg">
-              <div class="skin-desc-name">Galil AR | Robin's Egg</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Stone Cold" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/stone-cold.webp" draggable="false" alt="Galil AR | Stone Cold">
-              <div class="skin-desc-name">Galil AR | Stone Cold</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Blue Titanium" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/blue-titanium.webp" draggable="false" alt="Galil AR | Blue Titanium">
-              <div class="skin-desc-name">Galil AR | Blue Titanium</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Rocket Pop" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/rocket-pop.webp" draggable="false" alt="Galil AR | Rocket Pop">
-              <div class="skin-desc-name">Galil AR | Rocket Pop</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Phoenix Blacklight" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/phoenix-blacklight.webp" draggable="false" alt="Galil AR | Phoenix Blacklight">
-              <div class="skin-desc-name">Galil AR | Phoenix Blacklight</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Sugar Rush" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/sugar-rush.webp" draggable="false" alt="Galil AR | Sugar Rush">
-              <div class="skin-desc-name">Galil AR | Sugar Rush</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Chromatic Aberration" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/chromatic-aberration.webp" draggable="false" alt="Galil AR | Chromatic Aberration">
-              <div class="skin-desc-name">Galil AR | Chromatic Aberration</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Rainbow Spoon" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/rainbow-spoon.webp" draggable="false" alt="Galil AR | Rainbow Spoon">
-              <div class="skin-desc-name">Galil AR | Rainbow Spoon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="galil-ar-signal" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Signal">
+                <div class="kc-art"><img alt="Galil AR | Signal" src="/img/skins/galil-ar/signal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Signal" title="Galil AR | Signal" href="/topic/skin/galil-ar-signal.html"><strong>Signal</strong></a>
+                <span class="kc-price"><small>from</small> $0.56</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Signal"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-dusk-ruins" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Dusk Ruins">
+                <div class="kc-art"><img alt="Galil AR | Dusk Ruins" src="/img/skins/galil-ar/dusk-ruins.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dusk Ruins" title="Galil AR | Dusk Ruins" href="/topic/skin/galil-ar-dusk-ruins.html"><strong>Dusk Ruins</strong></a>
+                <span class="kc-price"><small>from</small> $3.79</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dusk Ruins"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-firefight" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Firefight">
+                <div class="kc-art"><img alt="Galil AR | Firefight" src="/img/skins/galil-ar/firefight.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Firefight" title="Galil AR | Firefight" href="/topic/skin/galil-ar-firefight.html"><strong>Firefight</strong></a>
+                <span class="kc-price"><small>from</small> $0.91</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Firefight"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-crimson-tsunami" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Crimson Tsunami">
+                <div class="kc-art"><img alt="Galil AR | Crimson Tsunami" src="/img/skins/galil-ar/crimson-tsunami.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Tsunami" title="Galil AR | Crimson Tsunami" href="/topic/skin/galil-ar-crimson-tsunami.html"><strong>Crimson Tsunami</strong></a>
+                <span class="kc-price"><small>from</small> $1.57</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Crimson Tsunami"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-control" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Control">
+                <div class="kc-art"><img alt="Galil AR | Control" src="/img/skins/galil-ar/control.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Control" title="Galil AR | Control" href="/topic/skin/galil-ar-control.html"><strong>Control</strong></a>
+                <span class="kc-price"><small>from</small> $0.36</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Control"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-sandstorm" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Sandstorm">
+                <div class="kc-art"><img alt="Galil AR | Sandstorm" src="/img/skins/galil-ar/sandstorm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sandstorm" title="Galil AR | Sandstorm" href="/topic/skin/galil-ar-sandstorm.html"><strong>Sandstorm</strong></a>
+                <span class="kc-price"><small>from</small> $1.30</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sandstorm"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-orange-ddpat" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Orange DDPAT">
+                <div class="kc-art"><img alt="Galil AR | Orange DDPAT" src="/img/skins/galil-ar/orange-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orange DDPAT" title="Galil AR | Orange DDPAT" href="/topic/skin/galil-ar-orange-ddpat.html"><strong>Orange DDPAT</strong></a>
+                <span class="kc-price"><small>from</small> $12.25</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Orange DDPAT"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-chatterbox" data-rarity="red" style="--grade:#eb4b4b" weapon="galil-ar" skin-id="Chatterbox">
+                <div class="kc-art"><img alt="Galil AR | Chatterbox" src="/img/skins/galil-ar/chatterbox.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chatterbox" title="Galil AR | Chatterbox" href="/topic/skin/galil-ar-chatterbox.html"><strong>Chatterbox</strong></a>
+                <span class="kc-price"><small>from</small> $95.77</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Chatterbox"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-tornado" data-rarity="white" style="--grade:#b0c3d9" weapon="galil-ar" skin-id="Tornado">
+                <div class="kc-art"><img alt="Galil AR | Tornado" src="/img/skins/galil-ar/tornado.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tornado" title="Galil AR | Tornado" href="/topic/skin/galil-ar-tornado.html"><strong>Tornado</strong></a>
+                <span class="kc-price"><small>from</small> $3.90</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tornado"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-caution" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="CAUTION!">
+                <div class="kc-art"><img alt="Galil AR | CAUTION!" src="/img/skins/galil-ar/caution.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="CAUTION!" title="Galil AR | CAUTION!" href="/topic/skin/galil-ar-caution.html"><strong>CAUTION!</strong></a>
+                <span class="kc-price"><small>from</small> $32.05</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect CAUTION!"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-cerberus" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Cerberus">
+                <div class="kc-art"><img alt="Galil AR | Cerberus" src="/img/skins/galil-ar/cerberus.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cerberus" title="Galil AR | Cerberus" href="/topic/skin/galil-ar-cerberus.html"><strong>Cerberus</strong></a>
+                <span class="kc-price"><small>from</small> $15.87</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cerberus"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-acid-dart" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="Acid Dart">
+                <div class="kc-art"><img alt="Galil AR | Acid Dart" src="/img/skins/galil-ar/acid-dart.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Acid Dart" title="Galil AR | Acid Dart" href="/topic/skin/galil-ar-acid-dart.html"><strong>Acid Dart</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Acid Dart"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-galigator" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Galigator">
+                <div class="kc-art"><img alt="Galil AR | Galigator" src="/img/skins/galil-ar/galigator.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Galigator" title="Galil AR | Galigator" href="/topic/skin/galil-ar-galigator.html"><strong>Galigator</strong></a>
+                <span class="kc-price"><small>from</small> $0.56</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Galigator"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-vandal" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Vandal">
+                <div class="kc-art"><img alt="Galil AR | Vandal" src="/img/skins/galil-ar/vandal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vandal" title="Galil AR | Vandal" href="/topic/skin/galil-ar-vandal.html"><strong>Vandal</strong></a>
+                <span class="kc-price"><small>from</small> $0.49</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vandal"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-nv" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="NV">
+                <div class="kc-art"><img alt="Galil AR | NV" src="/img/skins/galil-ar/nv.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="NV" title="Galil AR | NV" href="/topic/skin/galil-ar-nv.html"><strong>NV</strong></a>
+                <span class="kc-price"><small>from</small> $0.08</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect NV"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-eco" data-rarity="pink" style="--grade:#d32ce6" weapon="galil-ar" skin-id="Eco">
+                <div class="kc-art"><img alt="Galil AR | Eco" src="/img/skins/galil-ar/eco.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Eco" title="Galil AR | Eco" href="/topic/skin/galil-ar-eco.html"><strong>Eco</strong></a>
+                <span class="kc-price"><small>from</small> $9.45</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Eco"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-green-apple" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="Green Apple">
+                <div class="kc-art"><img alt="Galil AR | Green Apple" src="/img/skins/galil-ar/green-apple.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Green Apple" title="Galil AR | Green Apple" href="/topic/skin/galil-ar-green-apple.html"><strong>Green Apple</strong></a>
+                <span class="kc-price"><small>from</small> $0.05</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Green Apple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-robin-s-egg" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="Robin's Egg">
+                <div class="kc-art"><img alt="Galil AR | Robin's Egg" src="/img/skins/galil-ar/robin-s-egg.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Robin's Egg" title="Galil AR | Robin's Egg" href="/topic/skin/galil-ar-robin-s-egg.html"><strong>Robin's Egg</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Robin's Egg"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-aqua-terrace" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Aqua Terrace">
+                <div class="kc-art"><img alt="Galil AR | Aqua Terrace" src="/img/skins/galil-ar/aqua-terrace.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Aqua Terrace" title="Galil AR | Aqua Terrace" href="/topic/skin/galil-ar-aqua-terrace.html"><strong>Aqua Terrace</strong></a>
+                <span class="kc-price"><small>from</small> $80.67</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Aqua Terrace"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-cold-fusion" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="Cold Fusion">
+                <div class="kc-art"><img alt="Galil AR | Cold Fusion" src="/img/skins/galil-ar/cold-fusion.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cold Fusion" title="Galil AR | Cold Fusion" href="/topic/skin/galil-ar-cold-fusion.html"><strong>Cold Fusion</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cold Fusion"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-rocket-pop" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Rocket Pop">
+                <div class="kc-art"><img alt="Galil AR | Rocket Pop" src="/img/skins/galil-ar/rocket-pop.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rocket Pop" title="Galil AR | Rocket Pop" href="/topic/skin/galil-ar-rocket-pop.html"><strong>Rocket Pop</strong></a>
+                <span class="kc-price"><small>from</small> $0.70</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rocket Pop"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-blue-titanium" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Blue Titanium">
+                <div class="kc-art"><img alt="Galil AR | Blue Titanium" src="/img/skins/galil-ar/blue-titanium.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blue Titanium" title="Galil AR | Blue Titanium" href="/topic/skin/galil-ar-blue-titanium.html"><strong>Blue Titanium</strong></a>
+                <span class="kc-price"><small>from</small> $10.06</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Titanium"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-stone-cold" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Stone Cold">
+                <div class="kc-art"><img alt="Galil AR | Stone Cold" src="/img/skins/galil-ar/stone-cold.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stone Cold" title="Galil AR | Stone Cold" href="/topic/skin/galil-ar-stone-cold.html"><strong>Stone Cold</strong></a>
+                <span class="kc-price"><small>from</small> $1.80</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Stone Cold"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-rainbow-spoon" data-rarity="pink" style="--grade:#d32ce6" weapon="galil-ar" skin-id="Rainbow Spoon">
+                <div class="kc-art"><img alt="Galil AR | Rainbow Spoon" src="/img/skins/galil-ar/rainbow-spoon.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rainbow Spoon" title="Galil AR | Rainbow Spoon" href="/topic/skin/galil-ar-rainbow-spoon.html"><strong>Rainbow Spoon</strong></a>
+                <span class="kc-price"><small>from</small> $18.01</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rainbow Spoon"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-phoenix-blacklight" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Phoenix Blacklight">
+                <div class="kc-art"><img alt="Galil AR | Phoenix Blacklight" src="/img/skins/galil-ar/phoenix-blacklight.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Phoenix Blacklight" title="Galil AR | Phoenix Blacklight" href="/topic/skin/galil-ar-phoenix-blacklight.html"><strong>Phoenix Blacklight</strong></a>
+                <span class="kc-price"><small>from</small> $53.93</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Phoenix Blacklight"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-chromatic-aberration" data-rarity="pink" style="--grade:#d32ce6" weapon="galil-ar" skin-id="Chromatic Aberration">
+                <div class="kc-art"><img alt="Galil AR | Chromatic Aberration" src="/img/skins/galil-ar/chromatic-aberration.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Chromatic Aberration" title="Galil AR | Chromatic Aberration" href="/topic/skin/galil-ar-chromatic-aberration.html"><strong>Chromatic Aberration</strong></a>
+                <span class="kc-price"><small>from</small> $2.96</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Chromatic Aberration"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-sugar-rush" data-rarity="pink" style="--grade:#d32ce6" weapon="galil-ar" skin-id="Sugar Rush">
+                <div class="kc-art"><img alt="Galil AR | Sugar Rush" src="/img/skins/galil-ar/sugar-rush.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sugar Rush" title="Galil AR | Sugar Rush" href="/topic/skin/galil-ar-sugar-rush.html"><strong>Sugar Rush</strong></a>
+                <span class="kc-price"><small>from</small> $40.93</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sugar Rush"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-sky-mandala" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Sky Mandala">
+                <div class="kc-art"><img alt="Galil AR | Sky Mandala" src="/img/skins/galil-ar/sky-mandala.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sky Mandala" title="Galil AR | Sky Mandala" href="/topic/skin/galil-ar-sky-mandala.html"><strong>Sky Mandala</strong></a>
+                <span class="kc-price"><small>from</small> $0.15</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sky Mandala"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-varicamo" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="VariCamo">
+                <div class="kc-art"><img alt="Galil AR | VariCamo" src="/img/skins/galil-ar/varicamo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="VariCamo" title="Galil AR | VariCamo" href="/topic/skin/galil-ar-varicamo.html"><strong>VariCamo</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect VariCamo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-hunting-blind" data-rarity="white" style="--grade:#b0c3d9" weapon="galil-ar" skin-id="Hunting Blind">
+                <div class="kc-art"><img alt="Galil AR | Hunting Blind" src="/img/skins/galil-ar/hunting-blind.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hunting Blind" title="Galil AR | Hunting Blind" href="/topic/skin/galil-ar-hunting-blind.html"><strong>Hunting Blind</strong></a>
+                <span class="kc-price"><small>from</small> $1.65</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hunting Blind"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-o-ranger" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="O-Ranger">
+                <div class="kc-art"><img alt="Galil AR | O-Ranger" src="/img/skins/galil-ar/o-ranger.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="O-Ranger" title="Galil AR | O-Ranger" href="/topic/skin/galil-ar-o-ranger.html"><strong>O-Ranger</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect O-Ranger"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-amber-fade" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Amber Fade">
+                <div class="kc-art"><img alt="Galil AR | Amber Fade" src="/img/skins/galil-ar/amber-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Amber Fade" title="Galil AR | Amber Fade" href="/topic/skin/galil-ar-amber-fade.html"><strong>Amber Fade</strong></a>
+                <span class="kc-price"><small>from</small> $4.97</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Amber Fade"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-connexion" data-rarity="purple" style="--grade:#8847ff" weapon="galil-ar" skin-id="Connexion">
+                <div class="kc-art"><img alt="Galil AR | Connexion" src="/img/skins/galil-ar/connexion.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Connexion" title="Galil AR | Connexion" href="/topic/skin/galil-ar-connexion.html"><strong>Connexion</strong></a>
+                <span class="kc-price"><small>from</small> $0.31</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Connexion"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-winter-forest" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="Winter Forest">
+                <div class="kc-art"><img alt="Galil AR | Winter Forest" src="/img/skins/galil-ar/winter-forest.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Winter Forest" title="Galil AR | Winter Forest" href="/topic/skin/galil-ar-winter-forest.html"><strong>Winter Forest</strong></a>
+                <span class="kc-price"><small>from</small> $12.54</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Winter Forest"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-sage-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="galil-ar" skin-id="Sage Spray">
+                <div class="kc-art"><img alt="Galil AR | Sage Spray" src="/img/skins/galil-ar/sage-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sage Spray" title="Galil AR | Sage Spray" href="/topic/skin/galil-ar-sage-spray.html"><strong>Sage Spray</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sage Spray"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-kami" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Kami">
+                <div class="kc-art"><img alt="Galil AR | Kami" src="/img/skins/galil-ar/kami.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Kami" title="Galil AR | Kami" href="/topic/skin/galil-ar-kami.html"><strong>Kami</strong></a>
+                <span class="kc-price"><small>from</small> $1.15</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Kami"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-shattered" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Shattered">
+                <div class="kc-art"><img alt="Galil AR | Shattered" src="/img/skins/galil-ar/shattered.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Shattered" title="Galil AR | Shattered" href="/topic/skin/galil-ar-shattered.html"><strong>Shattered</strong></a>
+                <span class="kc-price"><small>from</small> $3.47</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Shattered"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-tuxedo" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Tuxedo">
+                <div class="kc-art"><img alt="Galil AR | Tuxedo" src="/img/skins/galil-ar/tuxedo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tuxedo" title="Galil AR | Tuxedo" href="/topic/skin/galil-ar-tuxedo.html"><strong>Tuxedo</strong></a>
+                <span class="kc-price"><small>from</small> $0.54</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tuxedo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-akoben" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Akoben">
+                <div class="kc-art"><img alt="Galil AR | Akoben" src="/img/skins/galil-ar/akoben.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Akoben" title="Galil AR | Akoben" href="/topic/skin/galil-ar-akoben.html"><strong>Akoben</strong></a>
+                <span class="kc-price"><small>from</small> $0.21</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Akoben"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-urban-rubble" data-rarity="lblue" style="--grade:#5e98d9" weapon="galil-ar" skin-id="Urban Rubble">
+                <div class="kc-art"><img alt="Galil AR | Urban Rubble" src="/img/skins/galil-ar/urban-rubble.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Rubble" title="Galil AR | Urban Rubble" href="/topic/skin/galil-ar-urban-rubble.html"><strong>Urban Rubble</strong></a>
+                <span class="kc-price"><small>from</small> $4.47</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Urban Rubble"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-destroyer" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Destroyer">
+                <div class="kc-art"><img alt="Galil AR | Destroyer" src="/img/skins/galil-ar/destroyer.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Destroyer" title="Galil AR | Destroyer" href="/topic/skin/galil-ar-destroyer.html"><strong>Destroyer</strong></a>
+                <span class="kc-price"><small>from</small> $0.04</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Destroyer"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-black-sand" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Black Sand">
+                <div class="kc-art"><img alt="Galil AR | Black Sand" src="/img/skins/galil-ar/black-sand.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Sand" title="Galil AR | Black Sand" href="/topic/skin/galil-ar-black-sand.html"><strong>Black Sand</strong></a>
+                <span class="kc-price"><small>from</small> $0.34</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Black Sand"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-grey-smoke" data-rarity="white" style="--grade:#b0c3d9" weapon="galil-ar" skin-id="Grey Smoke">
+                <div class="kc-art"><img alt="Galil AR | Grey Smoke" src="/img/skins/galil-ar/grey-smoke.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Grey Smoke" title="Galil AR | Grey Smoke" href="/topic/skin/galil-ar-grey-smoke.html"><strong>Grey Smoke</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Grey Smoke"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-metallic-squeezer" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Metallic Squeezer">
+                <div class="kc-art"><img alt="Galil AR | Metallic Squeezer" src="/img/skins/galil-ar/metallic-squeezer.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Metallic Squeezer" title="Galil AR | Metallic Squeezer" href="/topic/skin/galil-ar-metallic-squeezer.html"><strong>Metallic Squeezer</strong></a>
+                <span class="kc-price"><small>from</small> $0.12</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Metallic Squeezer"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"galil-ar-signal":{"id":"Signal","name":"Signal","source":"Danger Zone Case","grade":"purple","image":"/img/skins/galil-ar/signal.webp","market":"Galil AR | Signal","group":"Danger Zone Case","colors":["red"],"tone":{"signature":"2431934af2be1cf0","h":220,"c":47,"l":63},"images":{"fn":"/img/skins/galil-ar/signal-factory-new.webp","mw":"/img/skins/galil-ar/signal-factory-new.webp","ft":"/img/skins/galil-ar/signal-field-tested.webp","ww":"/img/skins/galil-ar/signal-field-tested.webp","bs":"/img/skins/galil-ar/signal-battle-scarred.webp"},"offers":{"normal":{"fn":202,"mw":87,"ft":56,"ww":56,"bs":57},"stattrak":{"fn":301,"mw":174,"ft":98,"ww":123,"bs":106}}},"galil-ar-dusk-ruins":{"id":"Dusk Ruins","name":"Dusk Ruins","source":"The Ancient Collection","grade":"blue","image":"/img/skins/galil-ar/dusk-ruins.webp","market":"Galil AR | Dusk Ruins","group":"The Ancient Collection","colors":["red"],"tone":{"signature":"5d08262ad1c72af0","h":5,"c":76,"l":93},"images":{"fn":"/img/skins/galil-ar/dusk-ruins-factory-new.webp","mw":"/img/skins/galil-ar/dusk-ruins-factory-new.webp","ft":"/img/skins/galil-ar/dusk-ruins-field-tested.webp","ww":"/img/skins/galil-ar/dusk-ruins-field-tested.webp","bs":"/img/skins/galil-ar/dusk-ruins-battle-scarred.webp"},"offers":{"normal":{"fn":5358,"mw":673,"ft":379,"ww":947,"bs":762},"souvenir":{"fn":957,"mw":558,"ft":314,"ww":526,"bs":302}}},"galil-ar-firefight":{"id":"Firefight","name":"Firefight","source":"Chroma 3 Case","grade":"purple","image":"/img/skins/galil-ar/firefight.webp","market":"Galil AR | Firefight","group":"Chroma 3 Case","colors":["red"],"tone":{"signature":"61326785dacaa1cb","h":10,"c":60,"l":75},"images":{"fn":"/img/skins/galil-ar/firefight-factory-new.webp","mw":"/img/skins/galil-ar/firefight-factory-new.webp","ft":"/img/skins/galil-ar/firefight-field-tested.webp","ww":"/img/skins/galil-ar/firefight-field-tested.webp","bs":"/img/skins/galil-ar/firefight-battle-scarred.webp"},"offers":{"normal":{"fn":1137,"mw":204,"ft":103,"ww":102,"bs":91},"stattrak":{"fn":1204,"mw":363,"ft":133,"ww":86,"bs":90}}},"galil-ar-crimson-tsunami":{"id":"Crimson Tsunami","name":"Crimson Tsunami","source":"Spectrum Case","grade":"purple","image":"/img/skins/galil-ar/crimson-tsunami.webp","market":"Galil AR | Crimson Tsunami","group":"Spectrum Case","colors":["red"],"tone":{"signature":"d2683a4129b1cae3","h":20,"c":48,"l":110},"images":{"fn":"/img/skins/galil-ar/crimson-tsunami-factory-new.webp","mw":"/img/skins/galil-ar/crimson-tsunami-factory-new.webp","ft":"/img/skins/galil-ar/crimson-tsunami-field-tested.webp","ww":"/img/skins/galil-ar/crimson-tsunami-field-tested.webp","bs":"/img/skins/galil-ar/crimson-tsunami-battle-scarred.webp"},"offers":{"normal":{"fn":573,"mw":271,"ft":160,"ww":167,"bs":157},"stattrak":{"fn":952,"mw":551,"ft":287,"ww":324,"bs":267}}},"galil-ar-control":{"id":"Control","name":"Control","source":"Fever Case","grade":"purple","image":"/img/skins/galil-ar/control.webp","market":"Galil AR | Control","group":"Fever Case","colors":["orange"],"tone":{"signature":"3881fddab56c58f0","h":25,"c":54,"l":112},"images":{"fn":"/img/skins/galil-ar/control-factory-new.webp","mw":"/img/skins/galil-ar/control-factory-new.webp","ft":"/img/skins/galil-ar/control-field-tested.webp","ww":"/img/skins/galil-ar/control-field-tested.webp","bs":"/img/skins/galil-ar/control-battle-scarred.webp"},"offers":{"normal":{"fn":291,"mw":88,"ft":36,"ww":36,"bs":36},"stattrak":{"fn":410,"mw":144,"ft":53,"ww":57,"bs":50}}},"galil-ar-sandstorm":{"id":"Sandstorm","name":"Sandstorm","source":"Winter Offensive Weapon Case","grade":"blue","image":"/img/skins/galil-ar/sandstorm.webp","market":"Galil AR | Sandstorm","group":"Winter Offensive Weapon Case","colors":["orange"],"tone":{"signature":"03ae2cfd3cbc64b9","h":30,"c":60,"l":146},"images":{"mw":"/img/skins/galil-ar/sandstorm-minimal-wear.webp","ft":"/img/skins/galil-ar/sandstorm-field-tested.webp","ww":"/img/skins/galil-ar/sandstorm-field-tested.webp","bs":"/img/skins/galil-ar/sandstorm-battle-scarred.webp"},"offers":{"normal":{"mw":941,"ft":148,"ww":143,"bs":130},"stattrak":{"mw":422,"ft":120,"ww":164,"bs":126}}},"galil-ar-orange-ddpat":{"id":"Orange DDPAT","name":"Orange DDPAT","source":"eSports 2013 Case","grade":"purple","image":"/img/skins/galil-ar/orange-ddpat.webp","market":"Galil AR | Orange DDPAT","group":"eSports 2013 Case","colors":["gray","orange"],"tone":{"signature":"1db7e009cea7e58e","h":30,"c":48,"l":82},"images":{"fn":"/img/skins/galil-ar/orange-ddpat-factory-new.webp","mw":"/img/skins/galil-ar/orange-ddpat-factory-new.webp","ft":"/img/skins/galil-ar/orange-ddpat-field-tested.webp","ww":"/img/skins/galil-ar/orange-ddpat-field-tested.webp","bs":"/img/skins/galil-ar/orange-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":6137,"mw":1938,"ft":1238,"ww":1404,"bs":1225},"stattrak":{"fn":49639,"mw":3899,"ft":1922,"ww":2343,"bs":1763}}},"galil-ar-chatterbox":{"id":"Chatterbox","name":"Chatterbox","source":"Chroma Case","grade":"red","image":"/img/skins/galil-ar/chatterbox.webp","market":"Galil AR | Chatterbox","group":"Chroma Case","colors":["orange"],"tone":{"signature":"7aa1045df6952280","h":40,"c":81,"l":114},"images":{"ft":"/img/skins/galil-ar/chatterbox-field-tested.webp","ww":"/img/skins/galil-ar/chatterbox-field-tested.webp","bs":"/img/skins/galil-ar/chatterbox-battle-scarred.webp"},"offers":{"normal":{"ft":15514,"ww":9777,"bs":9577},"stattrak":{"ft":35257,"ww":10329,"bs":9055}}},"galil-ar-tornado":{"id":"Tornado","name":"Tornado","source":"The Norse Collection","grade":"white","image":"/img/skins/galil-ar/tornado.webp","market":"Galil AR | Tornado","group":"The Norse Collection","colors":["golden"],"tone":{"signature":"968d985f8e61d36e","h":40,"c":36,"l":126},"images":{"fn":"/img/skins/galil-ar/tornado-factory-new.webp","mw":"/img/skins/galil-ar/tornado-factory-new.webp","ft":"/img/skins/galil-ar/tornado-field-tested.webp","ww":"/img/skins/galil-ar/tornado-field-tested.webp","bs":"/img/skins/galil-ar/tornado-battle-scarred.webp"},"offers":{"normal":{"fn":1679,"mw":594,"ft":479,"ww":449,"bs":390}}},"galil-ar-caution":{"id":"CAUTION!","name":"CAUTION!","source":"The 2021 Vertigo Collection","grade":"purple","image":"/img/skins/galil-ar/caution.webp","market":"Galil AR | CAUTION!","group":"The 2021 Vertigo Collection","colors":["yellow"],"tone":{"signature":"53cd5743e7770c30","h":55,"c":86,"l":129},"images":{"fn":"/img/skins/galil-ar/caution-factory-new.webp","mw":"/img/skins/galil-ar/caution-factory-new.webp","ft":"/img/skins/galil-ar/caution-field-tested.webp","ww":"/img/skins/galil-ar/caution-field-tested.webp","bs":"/img/skins/galil-ar/caution-battle-scarred.webp"},"offers":{"normal":{"fn":5773,"mw":4807,"ft":3246,"ww":3205,"bs":12049},"souvenir":{"fn":5178,"mw":3455,"ft":2245,"ww":3307,"bs":22991}}},"galil-ar-cerberus":{"id":"Cerberus","name":"Cerberus","source":"The Cache Collection","grade":"purple","image":"/img/skins/galil-ar/cerberus.webp","market":"Galil AR | Cerberus","group":"The Cache Collection","colors":["yellow"],"tone":{"signature":"cbbc7930ae101ad4","h":60,"c":82,"l":107},"images":{"fn":"/img/skins/galil-ar/cerberus-factory-new.webp","mw":"/img/skins/galil-ar/cerberus-factory-new.webp","ft":"/img/skins/galil-ar/cerberus-field-tested.webp","ww":"/img/skins/galil-ar/cerberus-field-tested.webp","bs":"/img/skins/galil-ar/cerberus-battle-scarred.webp"},"offers":{"normal":{"fn":32819,"mw":5635,"ft":2179,"ww":1587,"bs":1588},"souvenir":{"fn":24339,"mw":7395,"ft":2888,"ww":3048,"bs":2290}}},"galil-ar-acid-dart":{"id":"Acid Dart","name":"Acid Dart","source":"The Boreal Collection","grade":"lblue","image":"/img/skins/galil-ar/acid-dart.webp","market":"Galil AR | Acid Dart","group":"The Boreal Collection","colors":["green","yellow"],"tone":{"signature":"b28e8aab42d3e949","h":60,"c":49,"l":90},"images":{"fn":"/img/skins/galil-ar/acid-dart-factory-new.webp","mw":"/img/skins/galil-ar/acid-dart-factory-new.webp","ft":"/img/skins/galil-ar/acid-dart-field-tested.webp","ww":"/img/skins/galil-ar/acid-dart-field-tested.webp","bs":"/img/skins/galil-ar/acid-dart-battle-scarred.webp"},"offers":{"normal":{"fn":11,"mw":2,"ft":1,"ww":3,"bs":1}}},"galil-ar-galigator":{"id":"Galigator","name":"Galigator","source":"Sealed Dead Hand Terminal","grade":"purple","image":"/img/skins/galil-ar/galigator.webp","market":"Galil AR | Galigator","group":"Sealed Dead Hand Terminal","colors":["green"],"tone":{"signature":"c3d1d2596daf31eb","h":50,"c":62,"l":149},"images":{"fn":"/img/skins/galil-ar/galigator-factory-new.webp","mw":"/img/skins/galil-ar/galigator-factory-new.webp","ft":"/img/skins/galil-ar/galigator-field-tested.webp","ww":"/img/skins/galil-ar/galigator-field-tested.webp","bs":"/img/skins/galil-ar/galigator-battle-scarred.webp"},"offers":{"normal":{"fn":427,"mw":163,"ft":81,"ww":74,"bs":56},"stattrak":{"fn":745,"mw":307,"ft":153,"ww":137,"bs":104}}},"galil-ar-vandal":{"id":"Vandal","name":"Vandal","source":"Operation Broken Fang Case","grade":"blue","image":"/img/skins/galil-ar/vandal.webp","market":"Galil AR | Vandal","group":"Operation Broken Fang Case","colors":["green"],"tone":{"signature":"3e5060799fc40f0f","h":20,"c":18,"l":75},"images":{"fn":"/img/skins/galil-ar/vandal-factory-new.webp","mw":"/img/skins/galil-ar/vandal-factory-new.webp","ft":"/img/skins/galil-ar/vandal-field-tested.webp","ww":"/img/skins/galil-ar/vandal-field-tested.webp","bs":"/img/skins/galil-ar/vandal-battle-scarred.webp"},"offers":{"normal":{"fn":1883,"mw":117,"ft":70,"ww":50,"bs":49},"stattrak":{"fn":649,"mw":152,"ft":74,"ww":50,"bs":49}}},"galil-ar-nv":{"id":"NV","name":"NV","source":"The Graphic Design Collection","grade":"lblue","image":"/img/skins/galil-ar/nv.webp","market":"Galil AR | NV","group":"The Graphic Design Collection","colors":["gray","green"],"tone":{"signature":"82086b6511001d01","h":95,"c":14,"l":72},"images":{"fn":"/img/skins/galil-ar/nv-factory-new.webp","mw":"/img/skins/galil-ar/nv-factory-new.webp","ft":"/img/skins/galil-ar/nv-field-tested.webp","ww":"/img/skins/galil-ar/nv-field-tested.webp","bs":"/img/skins/galil-ar/nv-battle-scarred.webp"},"offers":{"normal":{"fn":36,"mw":17,"ft":8,"ww":9,"bs":30}}},"galil-ar-eco":{"id":"Eco","name":"Eco","source":"Chroma 2 Case","grade":"pink","image":"/img/skins/galil-ar/eco.webp","market":"Galil AR | Eco","group":"Chroma 2 Case","colors":["green"],"tone":{"signature":"d6be6ae23849119b","h":100,"c":90,"l":178},"images":{"mw":"/img/skins/galil-ar/eco-minimal-wear.webp","ft":"/img/skins/galil-ar/eco-field-tested.webp","ww":"/img/skins/galil-ar/eco-field-tested.webp","bs":"/img/skins/galil-ar/eco-battle-scarred.webp"},"offers":{"normal":{"mw":8684,"ft":1083,"ww":1006,"bs":945},"stattrak":{"mw":11393,"ft":1799,"ww":968,"bs":913}}},"galil-ar-green-apple":{"id":"Green Apple","name":"Green Apple","source":"The Train 2025 Collection","grade":"lblue","image":"/img/skins/galil-ar/green-apple.webp","market":"Galil AR | Green Apple","group":"The Train 2025 Collection","colors":["green"],"tone":{"signature":"cb0bf1d5b12e6bb7","h":100,"c":56,"l":100},"images":{"fn":"/img/skins/galil-ar/green-apple-factory-new.webp","mw":"/img/skins/galil-ar/green-apple-factory-new.webp","ft":"/img/skins/galil-ar/green-apple-field-tested.webp"},"offers":{"normal":{"fn":19,"mw":5,"ft":5}}},"galil-ar-robin-s-egg":{"id":"Robin's Egg","name":"Robin's Egg","source":"The Ascent Collection","grade":"lblue","image":"/img/skins/galil-ar/robin-s-egg.webp","market":"Galil AR | Robin's Egg","group":"The Ascent Collection","colors":["cyan"],"tone":{"signature":"17c264e14044da4b","h":165,"c":35,"l":132},"images":{"fn":"/img/skins/galil-ar/robin-s-egg-factory-new.webp","mw":"/img/skins/galil-ar/robin-s-egg-factory-new.webp","ft":"/img/skins/galil-ar/robin-s-egg-field-tested.webp","ww":"/img/skins/galil-ar/robin-s-egg-field-tested.webp","bs":"/img/skins/galil-ar/robin-s-egg-battle-scarred.webp"},"offers":{"normal":{"fn":13,"mw":4,"ft":2,"ww":3,"bs":2}}},"galil-ar-aqua-terrace":{"id":"Aqua Terrace","name":"Aqua Terrace","source":"The Rising Sun Collection","grade":"blue","image":"/img/skins/galil-ar/aqua-terrace.webp","market":"Galil AR | Aqua Terrace","group":"The Rising Sun Collection","colors":["cyan","white"],"tone":{"signature":"4fcd2a7d12851c05","h":175,"c":41,"l":79},"images":{"fn":"/img/skins/galil-ar/aqua-terrace-factory-new.webp","mw":"/img/skins/galil-ar/aqua-terrace-factory-new.webp","ft":"/img/skins/galil-ar/aqua-terrace-field-tested.webp","ww":"/img/skins/galil-ar/aqua-terrace-field-tested.webp","bs":"/img/skins/galil-ar/aqua-terrace-battle-scarred.webp"},"offers":{"normal":{"fn":13130,"mw":9400,"ft":8067,"ww":9069,"bs":9873}}},"galil-ar-cold-fusion":{"id":"Cold Fusion","name":"Cold Fusion","source":"The 2018 Nuke Collection","grade":"lblue","image":"/img/skins/galil-ar/cold-fusion.webp","market":"Galil AR | Cold Fusion","group":"The 2018 Nuke Collection","colors":["cyan"],"tone":{"signature":"528f62f7b916255f","h":175,"c":22,"l":78},"images":{"fn":"/img/skins/galil-ar/cold-fusion-factory-new.webp","mw":"/img/skins/galil-ar/cold-fusion-factory-new.webp","ft":"/img/skins/galil-ar/cold-fusion-field-tested.webp","ww":"/img/skins/galil-ar/cold-fusion-field-tested.webp","bs":"/img/skins/galil-ar/cold-fusion-battle-scarred.webp"},"offers":{"normal":{"fn":48,"mw":12,"ft":2,"ww":5,"bs":2},"souvenir":{"fn":296,"mw":102,"ft":30,"ww":110,"bs":32}}},"galil-ar-rocket-pop":{"id":"Rocket Pop","name":"Rocket Pop","source":"Falchion Case","grade":"blue","image":"/img/skins/galil-ar/rocket-pop.webp","market":"Galil AR | Rocket Pop","group":"Falchion Case","colors":["blue","white"],"tone":{"signature":"fe1140874b42e68e","h":200,"c":80,"l":124},"images":{"fn":"/img/skins/galil-ar/rocket-pop-factory-new.webp","mw":"/img/skins/galil-ar/rocket-pop-factory-new.webp","ft":"/img/skins/galil-ar/rocket-pop-field-tested.webp","ww":"/img/skins/galil-ar/rocket-pop-field-tested.webp","bs":"/img/skins/galil-ar/rocket-pop-battle-scarred.webp"},"offers":{"normal":{"fn":880,"mw":247,"ft":109,"ww":71,"bs":70},"stattrak":{"fn":1658,"mw":483,"ft":170,"ww":112,"bs":73}}},"galil-ar-blue-titanium":{"id":"Blue Titanium","name":"Blue Titanium","source":"eSports 2013 Winter Case","grade":"blue","image":"/img/skins/galil-ar/blue-titanium.webp","market":"Galil AR | Blue Titanium","group":"eSports 2013 Winter Case","colors":["blue"],"tone":{"signature":"b1749776cb732784","h":205,"c":19,"l":71},"images":{"fn":"/img/skins/galil-ar/blue-titanium-factory-new.webp"},"offers":{"normal":{"fn":1006},"stattrak":{"fn":799}}},"galil-ar-stone-cold":{"id":"Stone Cold","name":"Stone Cold","source":"Shadow Case","grade":"purple","image":"/img/skins/galil-ar/stone-cold.webp","market":"Galil AR | Stone Cold","group":"Shadow Case","colors":["blue"],"tone":{"signature":"23222c27029227b1","h":205,"c":40,"l":52},"images":{"fn":"/img/skins/galil-ar/stone-cold-factory-new.webp","mw":"/img/skins/galil-ar/stone-cold-factory-new.webp","ft":"/img/skins/galil-ar/stone-cold-field-tested.webp","ww":"/img/skins/galil-ar/stone-cold-field-tested.webp","bs":"/img/skins/galil-ar/stone-cold-battle-scarred.webp"},"offers":{"normal":{"fn":2481,"mw":476,"ft":254,"ww":221,"bs":180},"stattrak":{"fn":2392,"mw":1052,"ft":468,"ww":392,"bs":288}}},"galil-ar-rainbow-spoon":{"id":"Rainbow Spoon","name":"Rainbow Spoon","source":"The Sport & Field Collection","grade":"pink","image":"/img/skins/galil-ar/rainbow-spoon.webp","market":"Galil AR | Rainbow Spoon","group":"The Sport & Field Collection","colors":["purple"],"tone":{"signature":"5cee40ba4bc591ea","h":175,"c":27,"l":56},"images":{"fn":"/img/skins/galil-ar/rainbow-spoon-factory-new.webp","mw":"/img/skins/galil-ar/rainbow-spoon-factory-new.webp","ft":"/img/skins/galil-ar/rainbow-spoon-field-tested.webp","ww":"/img/skins/galil-ar/rainbow-spoon-field-tested.webp","bs":"/img/skins/galil-ar/rainbow-spoon-battle-scarred.webp"},"offers":{"normal":{"fn":2709,"mw":1972,"ft":1801,"ww":1928,"bs":1824}}},"galil-ar-phoenix-blacklight":{"id":"Phoenix Blacklight","name":"Phoenix Blacklight","source":"The Havoc Collection","grade":"purple","image":"/img/skins/galil-ar/phoenix-blacklight.webp","market":"Galil AR | Phoenix Blacklight","group":"The Havoc Collection","colors":["pink","purple"],"tone":{"signature":"5303c7921e09e978","h":280,"c":65,"l":105},"images":{"fn":"/img/skins/galil-ar/phoenix-blacklight-factory-new.webp","mw":"/img/skins/galil-ar/phoenix-blacklight-factory-new.webp","ft":"/img/skins/galil-ar/phoenix-blacklight-field-tested.webp","ww":"/img/skins/galil-ar/phoenix-blacklight-field-tested.webp","bs":"/img/skins/galil-ar/phoenix-blacklight-battle-scarred.webp"},"offers":{"normal":{"fn":16575,"mw":7659,"ft":5738,"ww":5999,"bs":5393}}},"galil-ar-chromatic-aberration":{"id":"Chromatic Aberration","name":"Chromatic Aberration","source":"Snakebite Case","grade":"pink","image":"/img/skins/galil-ar/chromatic-aberration.webp","market":"Galil AR | Chromatic Aberration","group":"Snakebite Case","colors":["black","pink","purple"],"tone":{"signature":"33d303500642637f","h":305,"c":32,"l":78},"images":{"fn":"/img/skins/galil-ar/chromatic-aberration-factory-new.webp","mw":"/img/skins/galil-ar/chromatic-aberration-factory-new.webp","ft":"/img/skins/galil-ar/chromatic-aberration-field-tested.webp","ww":"/img/skins/galil-ar/chromatic-aberration-field-tested.webp","bs":"/img/skins/galil-ar/chromatic-aberration-battle-scarred.webp"},"offers":{"normal":{"fn":1866,"mw":647,"ft":365,"ww":302,"bs":296},"stattrak":{"fn":3308,"mw":1210,"ft":665,"ww":449,"bs":442}}},"galil-ar-sugar-rush":{"id":"Sugar Rush","name":"Sugar Rush","source":"Operation Hydra Case","grade":"pink","image":"/img/skins/galil-ar/sugar-rush.webp","market":"Galil AR | Sugar Rush","group":"Operation Hydra Case","colors":["blue","pink","purple"],"tone":{"signature":"82aa0106412b7fb7","h":310,"c":65,"l":98},"images":{"fn":"/img/skins/galil-ar/sugar-rush-factory-new.webp","mw":"/img/skins/galil-ar/sugar-rush-factory-new.webp","ft":"/img/skins/galil-ar/sugar-rush-field-tested.webp","ww":"/img/skins/galil-ar/sugar-rush-field-tested.webp","bs":"/img/skins/galil-ar/sugar-rush-battle-scarred.webp"},"offers":{"normal":{"fn":14360,"mw":4636,"ft":4205,"ww":4093,"bs":4142},"stattrak":{"fn":16257,"mw":10469,"ft":7022,"ww":8999,"bs":8803}}},"galil-ar-sky-mandala":{"id":"Sky Mandala","name":"Sky Mandala","source":"The Harlequin Collection","grade":"blue","image":"/img/skins/galil-ar/sky-mandala.webp","market":"Galil AR | Sky Mandala","group":"The Harlequin Collection","colors":["pink","purple"],"tone":{"signature":"cac0a240dc6141c5","h":5,"c":38,"l":106},"images":{"fn":"/img/skins/galil-ar/sky-mandala-factory-new.webp","mw":"/img/skins/galil-ar/sky-mandala-factory-new.webp","ft":"/img/skins/galil-ar/sky-mandala-field-tested.webp","ww":"/img/skins/galil-ar/sky-mandala-field-tested.webp","bs":"/img/skins/galil-ar/sky-mandala-battle-scarred.webp"},"offers":{"normal":{"fn":134,"mw":55,"ft":17,"ww":21,"bs":15}}},"galil-ar-varicamo":{"id":"VariCamo","name":"VariCamo","source":"The Safehouse Collection","grade":"lblue","image":"/img/skins/galil-ar/varicamo.webp","market":"Galil AR | VariCamo","group":"The Safehouse Collection","colors":["brown"],"tone":{"signature":"8035728e506926a9","h":40,"c":33,"l":108},"images":{"fn":"/img/skins/galil-ar/varicamo-factory-new.webp","mw":"/img/skins/galil-ar/varicamo-factory-new.webp","ft":"/img/skins/galil-ar/varicamo-field-tested.webp","ww":"/img/skins/galil-ar/varicamo-field-tested.webp","bs":"/img/skins/galil-ar/varicamo-battle-scarred.webp"},"offers":{"normal":{"fn":14,"mw":4,"ft":2,"ww":4,"bs":4},"souvenir":{"fn":423,"mw":539,"ft":576,"ww":990,"bs":589}}},"galil-ar-hunting-blind":{"id":"Hunting Blind","name":"Hunting Blind","source":"The Mirage Collection","grade":"white","image":"/img/skins/galil-ar/hunting-blind.webp","market":"Galil AR | Hunting Blind","group":"The Mirage Collection","colors":["brown"],"tone":{"signature":"cae189c8dfd9eccf","h":40,"c":48,"l":80},"images":{"fn":"/img/skins/galil-ar/hunting-blind-factory-new.webp","mw":"/img/skins/galil-ar/hunting-blind-factory-new.webp","ft":"/img/skins/galil-ar/hunting-blind-field-tested.webp","ww":"/img/skins/galil-ar/hunting-blind-field-tested.webp","bs":"/img/skins/galil-ar/hunting-blind-battle-scarred.webp"},"offers":{"normal":{"fn":473,"mw":216,"ft":165,"ww":585,"bs":189},"souvenir":{"fn":304,"mw":144,"ft":138,"ww":181,"bs":159}}},"galil-ar-o-ranger":{"id":"O-Ranger","name":"O-Ranger","source":"The Radiant Collection","grade":"lblue","image":"/img/skins/galil-ar/o-ranger.webp","market":"Galil AR | O-Ranger","group":"The Radiant Collection","colors":["brown"],"tone":{"signature":"13c6284b5ca70066","h":20,"c":31,"l":75},"images":{"fn":"/img/skins/galil-ar/o-ranger-factory-new.webp","mw":"/img/skins/galil-ar/o-ranger-factory-new.webp","ft":"/img/skins/galil-ar/o-ranger-field-tested.webp","ww":"/img/skins/galil-ar/o-ranger-field-tested.webp","bs":"/img/skins/galil-ar/o-ranger-battle-scarred.webp"},"offers":{"normal":{"fn":16,"mw":4,"ft":1,"ww":1,"bs":1}}},"galil-ar-amber-fade":{"id":"Amber Fade","name":"Amber Fade","source":"The 2021 Dust 2 Collection","grade":"blue","image":"/img/skins/galil-ar/amber-fade.webp","market":"Galil AR | Amber Fade","group":"The 2021 Dust 2 Collection","colors":["brown"],"tone":{"signature":"3d0560127c555e08","h":25,"c":12,"l":70},"images":{"fn":"/img/skins/galil-ar/amber-fade-factory-new.webp","mw":"/img/skins/galil-ar/amber-fade-factory-new.webp","ft":"/img/skins/galil-ar/amber-fade-field-tested.webp","ww":"/img/skins/galil-ar/amber-fade-field-tested.webp"},"offers":{"normal":{"fn":1777,"mw":641,"ft":497,"ww":1369},"souvenir":{"fn":700,"mw":535,"ft":299,"ww":332}}},"galil-ar-connexion":{"id":"Connexion","name":"Connexion","source":"Fracture Case","grade":"purple","image":"/img/skins/galil-ar/connexion.webp","market":"Galil AR | Connexion","group":"Fracture Case","colors":["brown"],"tone":{"signature":"134dfdd82ae41a8b","h":15,"c":33,"l":59},"images":{"fn":"/img/skins/galil-ar/connexion-factory-new.webp","mw":"/img/skins/galil-ar/connexion-factory-new.webp","ft":"/img/skins/galil-ar/connexion-field-tested.webp","ww":"/img/skins/galil-ar/connexion-field-tested.webp","bs":"/img/skins/galil-ar/connexion-battle-scarred.webp"},"offers":{"normal":{"fn":219,"mw":76,"ft":32,"ww":40,"bs":31},"stattrak":{"fn":319,"mw":113,"ft":47,"ww":55,"bs":45}}},"galil-ar-winter-forest":{"id":"Winter Forest","name":"Winter Forest","source":"The Office Collection","grade":"lblue","image":"/img/skins/galil-ar/winter-forest.webp","market":"Galil AR | Winter Forest","group":"The Office Collection","colors":["gray","white"],"tone":{"signature":"80d5f7ba7dfabcfe","h":45,"c":5,"l":155},"images":{"fn":"/img/skins/galil-ar/winter-forest-factory-new.webp","mw":"/img/skins/galil-ar/winter-forest-factory-new.webp","ft":"/img/skins/galil-ar/winter-forest-field-tested.webp","ww":"/img/skins/galil-ar/winter-forest-field-tested.webp","bs":"/img/skins/galil-ar/winter-forest-battle-scarred.webp"},"offers":{"normal":{"fn":19004,"mw":4392,"ft":1254,"ww":2085,"bs":1667}}},"galil-ar-sage-spray":{"id":"Sage Spray","name":"Sage Spray","source":"The Lake Collection","grade":"white","image":"/img/skins/galil-ar/sage-spray.webp","market":"Galil AR | Sage Spray","group":"The Lake Collection","colors":["gray"],"tone":{"signature":"6d4d96eaff45bd11","h":45,"c":30,"l":151},"images":{"fn":"/img/skins/galil-ar/sage-spray-factory-new.webp","mw":"/img/skins/galil-ar/sage-spray-factory-new.webp","ft":"/img/skins/galil-ar/sage-spray-field-tested.webp","ww":"/img/skins/galil-ar/sage-spray-field-tested.webp","bs":"/img/skins/galil-ar/sage-spray-battle-scarred.webp"},"offers":{"normal":{"fn":147,"mw":3,"ft":1,"ww":2,"bs":1},"souvenir":{"fn":1303,"mw":354,"ft":238,"ww":451,"bs":273}}},"galil-ar-kami":{"id":"Kami","name":"Kami","source":"Huntsman Weapon Case","grade":"blue","image":"/img/skins/galil-ar/kami.webp","market":"Galil AR | Kami","group":"Huntsman Weapon Case","colors":["white"],"tone":{"signature":"dc17c14f2697b16b","h":45,"c":26,"l":139},"images":{"fn":"/img/skins/galil-ar/kami-factory-new.webp","mw":"/img/skins/galil-ar/kami-factory-new.webp","ft":"/img/skins/galil-ar/kami-field-tested.webp","ww":"/img/skins/galil-ar/kami-field-tested.webp","bs":"/img/skins/galil-ar/kami-battle-scarred.webp"},"offers":{"normal":{"fn":536,"mw":218,"ft":126,"ww":115,"bs":121},"stattrak":{"fn":554,"mw":349,"ft":130,"ww":170,"bs":125}}},"galil-ar-shattered":{"id":"Shattered","name":"Shattered","source":"Operation Bravo Case","grade":"blue","image":"/img/skins/galil-ar/shattered.webp","market":"Galil AR | Shattered","group":"Operation Bravo Case","colors":["gray","white"],"tone":{"signature":"d4b5ef3a9d92ca11","h":45,"c":5,"l":128},"images":{"fn":"/img/skins/galil-ar/shattered-factory-new.webp","mw":"/img/skins/galil-ar/shattered-factory-new.webp","ft":"/img/skins/galil-ar/shattered-field-tested.webp","ww":"/img/skins/galil-ar/shattered-field-tested.webp","bs":"/img/skins/galil-ar/shattered-battle-scarred.webp"},"offers":{"normal":{"fn":3827,"mw":753,"ft":383,"ww":407,"bs":347},"stattrak":{"fn":14602,"mw":1147,"ft":390,"ww":585,"bs":446}}},"galil-ar-tuxedo":{"id":"Tuxedo","name":"Tuxedo","source":"The Bank Collection","grade":"blue","image":"/img/skins/galil-ar/tuxedo.webp","market":"Galil AR | Tuxedo","group":"The Bank Collection","colors":["black","white"],"tone":{"signature":"757722a7d221191e","h":50,"c":11,"l":127},"images":{"fn":"/img/skins/galil-ar/tuxedo-factory-new.webp","mw":"/img/skins/galil-ar/tuxedo-factory-new.webp","ft":"/img/skins/galil-ar/tuxedo-field-tested.webp","ww":"/img/skins/galil-ar/tuxedo-field-tested.webp","bs":"/img/skins/galil-ar/tuxedo-battle-scarred.webp"},"offers":{"normal":{"fn":279,"mw":174,"ft":71,"ww":71,"bs":54}}},"galil-ar-akoben":{"id":"Akoben","name":"Akoben","source":"Prisma Case","grade":"blue","image":"/img/skins/galil-ar/akoben.webp","market":"Galil AR | Akoben","group":"Prisma Case","colors":["white"],"tone":{"signature":"89f465028573ae18","h":25,"c":22,"l":113},"images":{"fn":"/img/skins/galil-ar/akoben-factory-new.webp","mw":"/img/skins/galil-ar/akoben-factory-new.webp","ft":"/img/skins/galil-ar/akoben-field-tested.webp","ww":"/img/skins/galil-ar/akoben-field-tested.webp","bs":"/img/skins/galil-ar/akoben-battle-scarred.webp"},"offers":{"normal":{"fn":170,"mw":39,"ft":24,"ww":29,"bs":21},"stattrak":{"fn":210,"mw":84,"ft":28,"ww":36,"bs":26}}},"galil-ar-urban-rubble":{"id":"Urban Rubble","name":"Urban Rubble","source":"The Chop Shop Collection","grade":"lblue","image":"/img/skins/galil-ar/urban-rubble.webp","market":"Galil AR | Urban Rubble","group":"The Chop Shop Collection","colors":["gray"],"tone":{"signature":"bc57d5c0e7248daf","h":220,"c":1,"l":91},"images":{"fn":"/img/skins/galil-ar/urban-rubble-factory-new.webp","mw":"/img/skins/galil-ar/urban-rubble-factory-new.webp","ft":"/img/skins/galil-ar/urban-rubble-field-tested.webp","ww":"/img/skins/galil-ar/urban-rubble-field-tested.webp","bs":"/img/skins/galil-ar/urban-rubble-battle-scarred.webp"},"offers":{"normal":{"fn":1290,"mw":699,"ft":447,"ww":588,"bs":629}}},"galil-ar-destroyer":{"id":"Destroyer","name":"Destroyer","source":"Recoil Case","grade":"blue","image":"/img/skins/galil-ar/destroyer.webp","market":"Galil AR | Destroyer","group":"Recoil Case","colors":["black"],"tone":{"signature":"d6ccd37d00283224","h":50,"c":18,"l":87},"images":{"fn":"/img/skins/galil-ar/destroyer-factory-new.webp","mw":"/img/skins/galil-ar/destroyer-factory-new.webp","ft":"/img/skins/galil-ar/destroyer-field-tested.webp","ww":"/img/skins/galil-ar/destroyer-field-tested.webp","bs":"/img/skins/galil-ar/destroyer-battle-scarred.webp"},"offers":{"normal":{"fn":33,"mw":11,"ft":5,"ww":7,"bs":4},"stattrak":{"fn":46,"mw":16,"ft":8,"ww":11,"bs":9}}},"galil-ar-black-sand":{"id":"Black Sand","name":"Black Sand","source":"Glove Case","grade":"blue","image":"/img/skins/galil-ar/black-sand.webp","market":"Galil AR | Black Sand","group":"Glove Case","colors":["black"],"tone":{"signature":"d560bb1e98a09c89","h":35,"c":25,"l":78},"images":{"fn":"/img/skins/galil-ar/black-sand-factory-new.webp","mw":"/img/skins/galil-ar/black-sand-factory-new.webp","ft":"/img/skins/galil-ar/black-sand-field-tested.webp","ww":"/img/skins/galil-ar/black-sand-field-tested.webp","bs":"/img/skins/galil-ar/black-sand-battle-scarred.webp"},"offers":{"normal":{"fn":1219,"mw":172,"ft":51,"ww":44,"bs":34},"stattrak":{"fn":322,"mw":76,"ft":37,"ww":24,"bs":28}}},"galil-ar-grey-smoke":{"id":"Grey Smoke","name":"Grey Smoke","source":"The Ascent Collection","grade":"white","image":"/img/skins/galil-ar/grey-smoke.webp","market":"Galil AR | Grey Smoke","group":"The Ascent Collection","colors":["gray"],"tone":{"signature":"edaa0f239c4004cf","h":0,"c":0,"l":76},"images":{"fn":"/img/skins/galil-ar/grey-smoke-factory-new.webp","mw":"/img/skins/galil-ar/grey-smoke-factory-new.webp","ft":"/img/skins/galil-ar/grey-smoke-field-tested.webp","ww":"/img/skins/galil-ar/grey-smoke-field-tested.webp","bs":"/img/skins/galil-ar/grey-smoke-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"galil-ar-metallic-squeezer":{"id":"Metallic Squeezer","name":"Metallic Squeezer","source":"The Overpass 2024 Collection","grade":"blue","image":"/img/skins/galil-ar/metallic-squeezer.webp","market":"Galil AR | Metallic Squeezer","group":"The Overpass 2024 Collection","colors":["silver"],"tone":{"signature":"d66122b8f355776e","h":40,"c":25,"l":74},"images":{"fn":"/img/skins/galil-ar/metallic-squeezer-factory-new.webp","mw":"/img/skins/galil-ar/metallic-squeezer-factory-new.webp","ft":"/img/skins/galil-ar/metallic-squeezer-field-tested.webp","ww":"/img/skins/galil-ar/metallic-squeezer-field-tested.webp","bs":"/img/skins/galil-ar/metallic-squeezer-battle-scarred.webp"},"offers":{"normal":{"fn":61,"mw":23,"ft":16,"ww":13,"bs":12}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

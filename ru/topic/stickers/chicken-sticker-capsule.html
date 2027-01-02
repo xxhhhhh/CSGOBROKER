@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/chicken-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/chicken-sticker-capsule">
     <meta content="Капсула содержит стикеры, посвящённые курицам - неофициальным талисманам CS:GO, созданные художником Slid3. Выпущена 18 Июня 2019 года в рамках празднования 20-летия Counter-Strike." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="afb724ff35233fe1df787fb9696e3371cbcdcd3c">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3d740fcb3c1047559b63e4f8f4f8fc9282c64ee5">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Chicken Stickers" draggable="false" src="/img/skins/sticker-capsules/chicken-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/chicken-capsule.webp" alt="Chicken" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Chicken"><span>Chicken</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/chicken-sticker-capsule.html" title="Цена капсулы · Chicken Capsule" aria-label="Цена капсулы от $0,53">
+                <small>от</small> $0,53<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">17</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,95 +525,184 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="Big Clucks (Foil)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/big-clucks-foil.png" draggable="false" alt="Sticker | Big Clucks (Foil)">
-              <div class="skin-desc-name">Big Clucks (Foil)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Chicken</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="Roosty Boosty (Foil)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/roosty-boosty-foil.png" draggable="false" alt="Sticker | Roosty Boosty (Foil)">
-              <div class="skin-desc-name">Roosty Boosty (Foil)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin purple" skin-id="Bonehead (Holo)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/bonehead-holo.png" draggable="false" alt="Sticker | Bonehead (Holo)">
-              <div class="skin-desc-name">Bonehead (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option></select>
             </div>
-            <div class="skin purple" skin-id="Double Dip (Holo)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/double-dip-holo.png" draggable="false" alt="Sticker | Double Dip (Holo)">
-              <div class="skin-desc-name">Double Dip (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option></select>
             </div>
-            <div class="skin purple" skin-id="Fowl Play (Holo)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/fowl-play-holo.png" draggable="false" alt="Sticker | Fowl Play (Holo)">
-              <div class="skin-desc-name">Fowl Play (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hot Wings (Holo)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/hot-wings-holo.png" draggable="false" alt="Sticker | Hot Wings (Holo)">
-              <div class="skin-desc-name">Hot Wings (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Nest Egg (Holo)" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/nest-egg-holo.png" draggable="false" alt="Sticker | Nest Egg (Holo)">
-              <div class="skin-desc-name">Nest Egg (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Big Clucks" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/big-clucks.png" draggable="false" alt="Sticker | Big Clucks">
-              <div class="skin-desc-name">Big Clucks</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bonehead" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/bonehead.png" draggable="false" alt="Sticker | Bonehead">
-              <div class="skin-desc-name">Bonehead</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="BukAWP" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/bukawp.png" draggable="false" alt="Sticker | BukAWP">
-              <div class="skin-desc-name">BukAWP</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Double Dip" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/double-dip.png" draggable="false" alt="Sticker | Double Dip">
-              <div class="skin-desc-name">Double Dip</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fowl Play" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/fowl-play.png" draggable="false" alt="Sticker | Fowl Play">
-              <div class="skin-desc-name">Fowl Play</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Heads Up" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/heads-up.png" draggable="false" alt="Sticker | Heads Up">
-              <div class="skin-desc-name">Heads Up</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hot Wings" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/hot-wings.png" draggable="false" alt="Sticker | Hot Wings">
-              <div class="skin-desc-name">Hot Wings</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nest Egg" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/nest-egg.png" draggable="false" alt="Sticker | Nest Egg">
-              <div class="skin-desc-name">Nest Egg</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Roosty Boosty" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/roosty-boosty.png" draggable="false" alt="Sticker | Roosty Boosty">
-              <div class="skin-desc-name">Roosty Boosty</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="What What" weapon="chicken-sticker-capsule">
-              <img src="/img/skins/stickers/chicken/what-what.png" draggable="false" alt="Sticker | What What">
-              <div class="skin-desc-name">What What</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-big-clucks-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="chicken-sticker-capsule" skin-id="Big Clucks (Foil)">
+                <div class="kc-art"><img alt="Sticker | Big Clucks (Foil)" src="/img/skins/stickers/chicken/big-clucks-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Big Clucks" title="Sticker | Big Clucks (Foil)" href="/ru/topic/skin/sticker-big-clucks-foil.html"><strong>Цыпляч-богач</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Голографическая</span><span class="kc-price"><small>от</small> $1,66</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Цыпляч-богач"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-roosty-boosty-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="chicken-sticker-capsule" skin-id="Roosty Boosty (Foil)">
+                <div class="kc-art"><img alt="Sticker | Roosty Boosty (Foil)" src="/img/skins/stickers/chicken/roosty-boosty-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Roosty Boosty" title="Sticker | Roosty Boosty (Foil)" href="/ru/topic/skin/sticker-roosty-boosty-foil.html"><strong>А-куро-баты</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Голографическая</span><span class="kc-price"><small>от</small> $0,55</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть А-куро-баты"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bonehead-holo" data-rarity="purple" style="--grade:#8847ff" weapon="chicken-sticker-capsule" skin-id="Bonehead (Holo)">
+                <div class="kc-art"><img alt="Sticker | Bonehead (Holo)" src="/img/skins/stickers/chicken/bonehead-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bonehead" title="Sticker | Bonehead (Holo)" href="/ru/topic/skin/sticker-bonehead-holo.html"><strong>Куриная башка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,38</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Куриная башка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-double-dip-holo" data-rarity="purple" style="--grade:#8847ff" weapon="chicken-sticker-capsule" skin-id="Double Dip (Holo)">
+                <div class="kc-art"><img alt="Sticker | Double Dip (Holo)" src="/img/skins/stickers/chicken/double-dip-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Double Dip" title="Sticker | Double Dip (Holo)" href="/ru/topic/skin/sticker-double-dip-holo.html"><strong>Двойное погружение</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,35</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Двойное погружение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fowl-play-holo" data-rarity="purple" style="--grade:#8847ff" weapon="chicken-sticker-capsule" skin-id="Fowl Play (Holo)">
+                <div class="kc-art"><img alt="Sticker | Fowl Play (Holo)" src="/img/skins/stickers/chicken/fowl-play-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fowl Play" title="Sticker | Fowl Play (Holo)" href="/ru/topic/skin/sticker-fowl-play-holo.html"><strong>Птичьи игры</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,76</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Птичьи игры"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hot-wings-holo" data-rarity="purple" style="--grade:#8847ff" weapon="chicken-sticker-capsule" skin-id="Hot Wings (Holo)">
+                <div class="kc-art"><img alt="Sticker | Hot Wings (Holo)" src="/img/skins/stickers/chicken/hot-wings-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hot Wings" title="Sticker | Hot Wings (Holo)" href="/ru/topic/skin/sticker-hot-wings-holo.html"><strong>Острые крылышки</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,55</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Острые крылышки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-nest-egg-holo" data-rarity="purple" style="--grade:#8847ff" weapon="chicken-sticker-capsule" skin-id="Nest Egg (Holo)">
+                <div class="kc-art"><img alt="Sticker | Nest Egg (Holo)" src="/img/skins/stickers/chicken/nest-egg-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nest Egg" title="Sticker | Nest Egg (Holo)" href="/ru/topic/skin/sticker-nest-egg-holo.html"><strong>Наседка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,42</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Наседка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-big-clucks" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Big Clucks">
+                <div class="kc-art"><img alt="Sticker | Big Clucks" src="/img/skins/stickers/chicken/big-clucks.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Big Clucks" title="Sticker | Big Clucks" href="/ru/topic/skin/sticker-big-clucks.html"><strong>Цыпляч-богач</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Цыпляч-богач"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bonehead" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Bonehead">
+                <div class="kc-art"><img alt="Sticker | Bonehead" src="/img/skins/stickers/chicken/bonehead.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bonehead" title="Sticker | Bonehead" href="/ru/topic/skin/sticker-bonehead.html"><strong>Куриная башка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Куриная башка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bukawp" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="BukAWP">
+                <div class="kc-art"><img alt="Sticker | BukAWP" src="/img/skins/stickers/chicken/bukawp.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BukAWP" title="Sticker | BukAWP" href="/ru/topic/skin/sticker-bukawp.html"><strong>Снайпер на жёрдочке</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,39</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Снайпер на жёрдочке"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-double-dip" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Double Dip">
+                <div class="kc-art"><img alt="Sticker | Double Dip" src="/img/skins/stickers/chicken/double-dip.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Double Dip" title="Sticker | Double Dip" href="/ru/topic/skin/sticker-double-dip.html"><strong>Двойное погружение</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,09</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Двойное погружение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fowl-play" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Fowl Play">
+                <div class="kc-art"><img alt="Sticker | Fowl Play" src="/img/skins/stickers/chicken/fowl-play.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fowl Play" title="Sticker | Fowl Play" href="/ru/topic/skin/sticker-fowl-play.html"><strong>Птичьи игры</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Птичьи игры"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heads-up" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Heads Up">
+                <div class="kc-art"><img alt="Sticker | Heads Up" src="/img/skins/stickers/chicken/heads-up.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Heads Up" title="Sticker | Heads Up" href="/ru/topic/skin/sticker-heads-up.html"><strong>Цыплячий полёт</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,08</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Цыплячий полёт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hot-wings" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Hot Wings">
+                <div class="kc-art"><img alt="Sticker | Hot Wings" src="/img/skins/stickers/chicken/hot-wings.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hot Wings" title="Sticker | Hot Wings" href="/ru/topic/skin/sticker-hot-wings.html"><strong>Острые крылышки</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,23</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Острые крылышки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-nest-egg" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Nest Egg">
+                <div class="kc-art"><img alt="Sticker | Nest Egg" src="/img/skins/stickers/chicken/nest-egg.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nest Egg" title="Sticker | Nest Egg" href="/ru/topic/skin/sticker-nest-egg.html"><strong>Наседка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Наседка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-roosty-boosty" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="Roosty Boosty">
+                <div class="kc-art"><img alt="Sticker | Roosty Boosty" src="/img/skins/stickers/chicken/roosty-boosty.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Roosty Boosty" title="Sticker | Roosty Boosty" href="/ru/topic/skin/sticker-roosty-boosty.html"><strong>А-куро-баты</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,09</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть А-куро-баты"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-what-what" data-rarity="blue" style="--grade:#4b69ff" weapon="chicken-sticker-capsule" skin-id="What What">
+                <div class="kc-art"><img alt="Sticker | What What" src="/img/skins/stickers/chicken/what-what.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="What What" title="Sticker | What What" href="/ru/topic/skin/sticker-what-what.html"><strong>Ко-ко-ко</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,14</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ко-ко-ко"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-big-clucks-foil":{"id":"Big Clucks (Foil)","weapon":"chicken-sticker-capsule","grade":"pink","market":"Sticker | Big Clucks (Foil)","image":"/img/skins/stickers/chicken/big-clucks-foil.png","name":"Цыпляч-богач","en":"Big Clucks","sub":"Голографическая","subEn":"Foil","effect":"foil","min":166},"sticker-roosty-boosty-foil":{"id":"Roosty Boosty (Foil)","weapon":"chicken-sticker-capsule","grade":"pink","market":"Sticker | Roosty Boosty (Foil)","image":"/img/skins/stickers/chicken/roosty-boosty-foil.png","name":"А-куро-баты","en":"Roosty Boosty","sub":"Голографическая","subEn":"Foil","effect":"foil","min":55},"sticker-bonehead-holo":{"id":"Bonehead (Holo)","weapon":"chicken-sticker-capsule","grade":"purple","market":"Sticker | Bonehead (Holo)","image":"/img/skins/stickers/chicken/bonehead-holo.png","name":"Куриная башка","en":"Bonehead","sub":"Голографическая","subEn":"Holo","effect":"holo","min":38},"sticker-double-dip-holo":{"id":"Double Dip (Holo)","weapon":"chicken-sticker-capsule","grade":"purple","market":"Sticker | Double Dip (Holo)","image":"/img/skins/stickers/chicken/double-dip-holo.png","name":"Двойное погружение","en":"Double Dip","sub":"Голографическая","subEn":"Holo","effect":"holo","min":35},"sticker-fowl-play-holo":{"id":"Fowl Play (Holo)","weapon":"chicken-sticker-capsule","grade":"purple","market":"Sticker | Fowl Play (Holo)","image":"/img/skins/stickers/chicken/fowl-play-holo.png","name":"Птичьи игры","en":"Fowl Play","sub":"Голографическая","subEn":"Holo","effect":"holo","min":76},"sticker-hot-wings-holo":{"id":"Hot Wings (Holo)","weapon":"chicken-sticker-capsule","grade":"purple","market":"Sticker | Hot Wings (Holo)","image":"/img/skins/stickers/chicken/hot-wings-holo.png","name":"Острые крылышки","en":"Hot Wings","sub":"Голографическая","subEn":"Holo","effect":"holo","min":55},"sticker-nest-egg-holo":{"id":"Nest Egg (Holo)","weapon":"chicken-sticker-capsule","grade":"purple","market":"Sticker | Nest Egg (Holo)","image":"/img/skins/stickers/chicken/nest-egg-holo.png","name":"Наседка","en":"Nest Egg","sub":"Голографическая","subEn":"Holo","effect":"holo","min":42},"sticker-big-clucks":{"id":"Big Clucks","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Big Clucks","image":"/img/skins/stickers/chicken/big-clucks.png","name":"Цыпляч-богач","en":"Big Clucks","sub":"Бумажная","subEn":"Paper","effect":"paper","min":18},"sticker-bonehead":{"id":"Bonehead","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Bonehead","image":"/img/skins/stickers/chicken/bonehead.png","name":"Куриная башка","en":"Bonehead","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-bukawp":{"id":"BukAWP","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | BukAWP","image":"/img/skins/stickers/chicken/bukawp.png","name":"Снайпер на жёрдочке","en":"BukAWP","sub":"Бумажная","subEn":"Paper","effect":"paper","min":39},"sticker-double-dip":{"id":"Double Dip","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Double Dip","image":"/img/skins/stickers/chicken/double-dip.png","name":"Двойное погружение","en":"Double Dip","sub":"Бумажная","subEn":"Paper","effect":"paper","min":9},"sticker-fowl-play":{"id":"Fowl Play","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Fowl Play","image":"/img/skins/stickers/chicken/fowl-play.png","name":"Птичьи игры","en":"Fowl Play","sub":"Бумажная","subEn":"Paper","effect":"paper","min":21},"sticker-heads-up":{"id":"Heads Up","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Heads Up","image":"/img/skins/stickers/chicken/heads-up.png","name":"Цыплячий полёт","en":"Heads Up","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-hot-wings":{"id":"Hot Wings","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Hot Wings","image":"/img/skins/stickers/chicken/hot-wings.png","name":"Острые крылышки","en":"Hot Wings","sub":"Бумажная","subEn":"Paper","effect":"paper","min":23},"sticker-nest-egg":{"id":"Nest Egg","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Nest Egg","image":"/img/skins/stickers/chicken/nest-egg.png","name":"Наседка","en":"Nest Egg","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-roosty-boosty":{"id":"Roosty Boosty","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | Roosty Boosty","image":"/img/skins/stickers/chicken/roosty-boosty.png","name":"А-куро-баты","en":"Roosty Boosty","sub":"Бумажная","subEn":"Paper","effect":"paper","min":9},"sticker-what-what":{"id":"What What","weapon":"chicken-sticker-capsule","grade":"blue","market":"Sticker | What What","image":"/img/skins/stickers/chicken/what-what.png","name":"Ко-ко-ко","en":"What What","sub":"Бумажная","subEn":"Paper","effect":"paper","min":14}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

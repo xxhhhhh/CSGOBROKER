@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/warhammer-40000-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/warhammer-40000-sticker-capsule">
     <meta content="Капсула содержит 17 стикеров, вдохновлённых вселенной Warhammer 40,000, включая дизайны с Adepta Sororitas, Orks и другими фракциями. Выпущена 27 Мая 2020 года вместе с обновлением «Hammer Time»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b4b1e2dd9c7f5d59e2cfb841ca55980bc5cbbf4f">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="39add1452325590254f5574b271d39af4daaf705">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Warhammer 40000 Stickers" draggable="false" src="/img/skins/sticker-capsules/warhammer-40-000-sticker-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/warhammer-40-000-sticker-capsule.webp" alt="Warhammer 40000" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Warhammer 40000"><span>Warhammer 40000</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/warhammer-40000-sticker-capsule.html" title="Цена капсулы · Warhammer 40,000 Sticker Capsule" aria-label="Цена капсулы от $0,73">
+                <small>от</small> $0,73<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">17</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,95 +525,184 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="Bloodthirster (Foil)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/bloodthirster-foil.webp" draggable="false" alt="Sticker | Bloodthirster (Foil)">
-              <div class="skin-desc-name">Bloodthirster (Foil)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Warhammer 40000</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="Chaos Marine (Foil)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/chaos-marine-foil.webp" draggable="false" alt="Sticker | Chaos Marine (Foil)">
-              <div class="skin-desc-name">Chaos Marine (Foil)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin pink" skin-id="Emperor (Foil)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/emperor-foil.webp" draggable="false" alt="Sticker | Emperor (Foil)">
-              <div class="skin-desc-name">Emperor (Foil)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option></select>
             </div>
-            <div class="skin purple" skin-id="Heresy (Holo)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/heresy-holo.webp" draggable="false" alt="Sticker | Heresy (Holo)">
-              <div class="skin-desc-name">Heresy (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option></select>
             </div>
-            <div class="skin purple" skin-id="Lord of Skulls (Holo)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/lord-of-skulls-holo.webp" draggable="false" alt="Sticker | Lord of Skulls (Holo)">
-              <div class="skin-desc-name">Lord of Skulls (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Space Marine (Holo)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/space-marine-holo.webp" draggable="false" alt="Sticker | Space Marine (Holo)">
-              <div class="skin-desc-name">Space Marine (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Tyranids Hive Tyrant (Holo)" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/tyranids-hive-tyrant-holo.webp" draggable="false" alt="Sticker | Tyranids Hive Tyrant (Holo)">
-              <div class="skin-desc-name">Tyranids Hive Tyrant (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Adepta Sororitas" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/adepta-sororitas.webp" draggable="false" alt="Sticker | Adepta Sororitas">
-              <div class="skin-desc-name">Adepta Sororitas</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Aeldari Avatar" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/aeldari-avatar.webp" draggable="false" alt="Sticker | Aeldari Avatar">
-              <div class="skin-desc-name">Aeldari Avatar</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Full Buy" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/full-buy.webp" draggable="false" alt="Sticker | Full Buy">
-              <div class="skin-desc-name">Full Buy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Heresy" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/heresy.webp" draggable="false" alt="Sticker | Heresy">
-              <div class="skin-desc-name">Heresy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necron" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/necron.webp" draggable="false" alt="Sticker | Necron">
-              <div class="skin-desc-name">Necron</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ork Waaagh!" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/ork-waaagh.webp" draggable="false" alt="Sticker | Ork Waaagh!">
-              <div class="skin-desc-name">Ork Waaagh!</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Primaris Keychain" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/primaris-keychain.webp" draggable="false" alt="Sticker | Primaris Keychain">
-              <div class="skin-desc-name">Primaris Keychain</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Repulsor" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/repulsor.webp" draggable="false" alt="Sticker | Repulsor">
-              <div class="skin-desc-name">Repulsor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Space Marine" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/space-marine.webp" draggable="false" alt="Sticker | Space Marine">
-              <div class="skin-desc-name">Space Marine</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Tyranids Ravener" weapon="warhammer-40000-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/tyranids-ravener.webp" draggable="false" alt="Sticker | Tyranids Ravener">
-              <div class="skin-desc-name">Tyranids Ravener</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-bloodthirster-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="warhammer-40000-sticker-capsule" skin-id="Bloodthirster (Foil)">
+                <div class="kc-art"><img alt="Sticker | Bloodthirster (Foil)" src="/img/skins/stickers/warhammer-40000/bloodthirster-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bloodthirster" title="Sticker | Bloodthirster (Foil)" href="/ru/topic/skin/sticker-bloodthirster-foil.html"><strong>Жаждущий крови</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,88</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Жаждущий крови"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-chaos-marine-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="warhammer-40000-sticker-capsule" skin-id="Chaos Marine (Foil)">
+                <div class="kc-art"><img alt="Sticker | Chaos Marine (Foil)" src="/img/skins/stickers/warhammer-40000/chaos-marine-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chaos Marine" title="Sticker | Chaos Marine (Foil)" href="/ru/topic/skin/sticker-chaos-marine-foil.html"><strong>Космодесант Хаоса</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $2,25</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Космодесант Хаоса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-emperor-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="warhammer-40000-sticker-capsule" skin-id="Emperor (Foil)">
+                <div class="kc-art"><img alt="Sticker | Emperor (Foil)" src="/img/skins/stickers/warhammer-40000/emperor-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Emperor" title="Sticker | Emperor (Foil)" href="/ru/topic/skin/sticker-emperor-foil.html"><strong>Император</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $5,28</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Император"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heresy-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Heresy (Holo)">
+                <div class="kc-art"><img alt="Sticker | Heresy (Holo)" src="/img/skins/stickers/warhammer-40000/heresy-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Heresy" title="Sticker | Heresy (Holo)" href="/ru/topic/skin/sticker-heresy-holo.html"><strong>Ересь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,62</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ересь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-lord-of-skulls-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Lord of Skulls (Holo)">
+                <div class="kc-art"><img alt="Sticker | Lord of Skulls (Holo)" src="/img/skins/stickers/warhammer-40000/lord-of-skulls-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lord of Skulls" title="Sticker | Lord of Skulls (Holo)" href="/ru/topic/skin/sticker-lord-of-skulls-holo.html"><strong>Владыка черепов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,34</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Владыка черепов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-space-marine-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Space Marine (Holo)">
+                <div class="kc-art"><img alt="Sticker | Space Marine (Holo)" src="/img/skins/stickers/warhammer-40000/space-marine-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Space Marine" title="Sticker | Space Marine (Holo)" href="/ru/topic/skin/sticker-space-marine-holo.html"><strong>Космодесантник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,80</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Космодесантник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-tyranids-hive-tyrant-holo" data-rarity="purple" style="--grade:#8847ff" weapon="warhammer-40000-sticker-capsule" skin-id="Tyranids Hive Tyrant (Holo)">
+                <div class="kc-art"><img alt="Sticker | Tyranids Hive Tyrant (Holo)" src="/img/skins/stickers/warhammer-40000/tyranids-hive-tyrant-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tyranids Hive Tyrant" title="Sticker | Tyranids Hive Tyrant (Holo)" href="/ru/topic/skin/sticker-tyranids-hive-tyrant-holo.html"><strong>Тиран улья тиранидов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,45</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тиран улья тиранидов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-adepta-sororitas" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Adepta Sororitas">
+                <div class="kc-art"><img alt="Sticker | Adepta Sororitas" src="/img/skins/stickers/warhammer-40000/adepta-sororitas.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Adepta Sororitas" title="Sticker | Adepta Sororitas" href="/ru/topic/skin/sticker-adepta-sororitas.html"><strong>Адепта Сороритас</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,19</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Адепта Сороритас"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aeldari-avatar" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Aeldari Avatar">
+                <div class="kc-art"><img alt="Sticker | Aeldari Avatar" src="/img/skins/stickers/warhammer-40000/aeldari-avatar.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aeldari Avatar" title="Sticker | Aeldari Avatar" href="/ru/topic/skin/sticker-aeldari-avatar.html"><strong>Аватар эльдар</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,05</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Аватар эльдар"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-full-buy" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Full Buy">
+                <div class="kc-art"><img alt="Sticker | Full Buy" src="/img/skins/stickers/warhammer-40000/full-buy.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Full Buy" title="Sticker | Full Buy" href="/ru/topic/skin/sticker-full-buy.html"><strong>Полная закупка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,08</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полная закупка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heresy" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Heresy">
+                <div class="kc-art"><img alt="Sticker | Heresy" src="/img/skins/stickers/warhammer-40000/heresy.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Heresy" title="Sticker | Heresy" href="/ru/topic/skin/sticker-heresy.html"><strong>Ересь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,20</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ересь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-necron" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Necron">
+                <div class="kc-art"><img alt="Sticker | Necron" src="/img/skins/stickers/warhammer-40000/necron.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Necron" title="Sticker | Necron" href="/ru/topic/skin/sticker-necron.html"><strong>Некрон</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,10</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Некрон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ork-waaagh" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Ork Waaagh!">
+                <div class="kc-art"><img alt="Sticker | Ork Waaagh!" src="/img/skins/stickers/warhammer-40000/ork-waaagh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ork Waaagh!" title="Sticker | Ork Waaagh!" href="/ru/topic/skin/sticker-ork-waaagh.html"><strong>Оркский Вааагх!</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,13</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оркский Вааагх!"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-primaris-keychain" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Primaris Keychain">
+                <div class="kc-art"><img alt="Sticker | Primaris Keychain" src="/img/skins/stickers/warhammer-40000/primaris-keychain.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Primaris Keychain" title="Sticker | Primaris Keychain" href="/ru/topic/skin/sticker-primaris-keychain.html"><strong>Брелок-Примарис</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,15</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Брелок-Примарис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-repulsor" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Repulsor">
+                <div class="kc-art"><img alt="Sticker | Repulsor" src="/img/skins/stickers/warhammer-40000/repulsor.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Repulsor" title="Sticker | Repulsor" href="/ru/topic/skin/sticker-repulsor.html"><strong>Репульсор</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,08</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Репульсор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-space-marine" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Space Marine">
+                <div class="kc-art"><img alt="Sticker | Space Marine" src="/img/skins/stickers/warhammer-40000/space-marine.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Space Marine" title="Sticker | Space Marine" href="/ru/topic/skin/sticker-space-marine.html"><strong>Космодесантник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,28</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Космодесантник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-tyranids-ravener" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-sticker-capsule" skin-id="Tyranids Ravener">
+                <div class="kc-art"><img alt="Sticker | Tyranids Ravener" src="/img/skins/stickers/warhammer-40000/tyranids-ravener.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tyranids Ravener" title="Sticker | Tyranids Ravener" href="/ru/topic/skin/sticker-tyranids-ravener.html"><strong>Равенер тиранидов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Равенер тиранидов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-bloodthirster-foil":{"id":"Bloodthirster (Foil)","weapon":"warhammer-40000-sticker-capsule","grade":"pink","market":"Sticker | Bloodthirster (Foil)","image":"/img/skins/stickers/warhammer-40000/bloodthirster-foil.webp","name":"Жаждущий крови","en":"Bloodthirster","sub":"Металлическая","subEn":"Foil","effect":"foil","min":88},"sticker-chaos-marine-foil":{"id":"Chaos Marine (Foil)","weapon":"warhammer-40000-sticker-capsule","grade":"pink","market":"Sticker | Chaos Marine (Foil)","image":"/img/skins/stickers/warhammer-40000/chaos-marine-foil.webp","name":"Космодесант Хаоса","en":"Chaos Marine","sub":"Металлическая","subEn":"Foil","effect":"foil","min":225},"sticker-emperor-foil":{"id":"Emperor (Foil)","weapon":"warhammer-40000-sticker-capsule","grade":"pink","market":"Sticker | Emperor (Foil)","image":"/img/skins/stickers/warhammer-40000/emperor-foil.webp","name":"Император","en":"Emperor","sub":"Металлическая","subEn":"Foil","effect":"foil","min":528},"sticker-heresy-holo":{"id":"Heresy (Holo)","weapon":"warhammer-40000-sticker-capsule","grade":"purple","market":"Sticker | Heresy (Holo)","image":"/img/skins/stickers/warhammer-40000/heresy-holo.webp","name":"Ересь","en":"Heresy","sub":"Голографическая","subEn":"Holo","effect":"holo","min":62},"sticker-lord-of-skulls-holo":{"id":"Lord of Skulls (Holo)","weapon":"warhammer-40000-sticker-capsule","grade":"purple","market":"Sticker | Lord of Skulls (Holo)","image":"/img/skins/stickers/warhammer-40000/lord-of-skulls-holo.webp","name":"Владыка черепов","en":"Lord of Skulls","sub":"Голографическая","subEn":"Holo","effect":"holo","min":34},"sticker-space-marine-holo":{"id":"Space Marine (Holo)","weapon":"warhammer-40000-sticker-capsule","grade":"purple","market":"Sticker | Space Marine (Holo)","image":"/img/skins/stickers/warhammer-40000/space-marine-holo.webp","name":"Космодесантник","en":"Space Marine","sub":"Голографическая","subEn":"Holo","effect":"holo","min":80},"sticker-tyranids-hive-tyrant-holo":{"id":"Tyranids Hive Tyrant (Holo)","weapon":"warhammer-40000-sticker-capsule","grade":"purple","market":"Sticker | Tyranids Hive Tyrant (Holo)","image":"/img/skins/stickers/warhammer-40000/tyranids-hive-tyrant-holo.webp","name":"Тиран улья тиранидов","en":"Tyranids Hive Tyrant","sub":"Голографическая","subEn":"Holo","effect":"holo","min":45},"sticker-adepta-sororitas":{"id":"Adepta Sororitas","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Adepta Sororitas","image":"/img/skins/stickers/warhammer-40000/adepta-sororitas.webp","name":"Адепта Сороритас","en":"Adepta Sororitas","sub":"Бумажная","subEn":"Paper","effect":"paper","min":19},"sticker-aeldari-avatar":{"id":"Aeldari Avatar","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Aeldari Avatar","image":"/img/skins/stickers/warhammer-40000/aeldari-avatar.webp","name":"Аватар эльдар","en":"Aeldari Avatar","sub":"Бумажная","subEn":"Paper","effect":"paper","min":5},"sticker-full-buy":{"id":"Full Buy","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Full Buy","image":"/img/skins/stickers/warhammer-40000/full-buy.webp","name":"Полная закупка","en":"Full Buy","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-heresy":{"id":"Heresy","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Heresy","image":"/img/skins/stickers/warhammer-40000/heresy.webp","name":"Ересь","en":"Heresy","sub":"Бумажная","subEn":"Paper","effect":"paper","min":20},"sticker-necron":{"id":"Necron","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Necron","image":"/img/skins/stickers/warhammer-40000/necron.webp","name":"Некрон","en":"Necron","sub":"Бумажная","subEn":"Paper","effect":"paper","min":10},"sticker-ork-waaagh":{"id":"Ork Waaagh!","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Ork Waaagh!","image":"/img/skins/stickers/warhammer-40000/ork-waaagh.webp","name":"Оркский Вааагх!","en":"Ork Waaagh!","sub":"Бумажная","subEn":"Paper","effect":"paper","min":13},"sticker-primaris-keychain":{"id":"Primaris Keychain","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Primaris Keychain","image":"/img/skins/stickers/warhammer-40000/primaris-keychain.webp","name":"Брелок-Примарис","en":"Primaris Keychain","sub":"Бумажная","subEn":"Paper","effect":"paper","min":15},"sticker-repulsor":{"id":"Repulsor","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Repulsor","image":"/img/skins/stickers/warhammer-40000/repulsor.webp","name":"Репульсор","en":"Repulsor","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8},"sticker-space-marine":{"id":"Space Marine","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Space Marine","image":"/img/skins/stickers/warhammer-40000/space-marine.webp","name":"Космодесантник","en":"Space Marine","sub":"Бумажная","subEn":"Paper","effect":"paper","min":28},"sticker-tyranids-ravener":{"id":"Tyranids Ravener","weapon":"warhammer-40000-sticker-capsule","grade":"blue","market":"Sticker | Tyranids Ravener","image":"/img/skins/stickers/warhammer-40000/tyranids-ravener.webp","name":"Равенер тиранидов","en":"Tyranids Ravener","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

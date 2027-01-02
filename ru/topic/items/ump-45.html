@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/ump-45">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/ump-45">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на UMP-45. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b40a80ac05b2fa7d4fa2b9ae9166e017c8f69d5d">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f7a3adc1842389e55c1d92949db3aa28ef7b999b">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="UMP-45" draggable="false" src="/img/skins/ump-45/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red notexist">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/ump-45/vanilla.webp" alt="UMP-45" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="SMGs">
+                <strong data-en="UMP-45"><span>UMP-45</span></strong>
+                <span class="wc-type">Пистолет-пулемёт</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">45</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,229 +525,394 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Labyrinth" weapon="ump-45">
-              <img src="/img/skins/ump-45/labyrinth.webp" draggable="false" alt="UMP-45 | Labyrinth">
-              <div class="skin-desc-name">UMP-45 | Labyrinth</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="SMGs" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины UMP-45</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin lblue" skin-id="Gunsmoke" weapon="ump-45">
-              <img src="/img/skins/ump-45/gunsmoke.webp" draggable="false" alt="UMP-45 | Gunsmoke">
-              <div class="skin-desc-name">UMP-45 | Gunsmoke</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Arctic Wolf" weapon="ump-45">
-              <img src="/img/skins/ump-45/arctic-wolf.webp" draggable="false" alt="UMP-45 | Arctic Wolf">
-              <div class="skin-desc-name">UMP-45 | Arctic Wolf</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option></select>
             </div>
-            <div class="skin pink" skin-id="Neo-Noir" weapon="ump-45">
-              <img src="/img/skins/ump-45/neo-noir.webp" draggable="false" alt="UMP-45 | Neo-Noir">
-              <div class="skin-desc-name">UMP-45 | Neo-Noir</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin white" skin-id="Urban DDPAT" weapon="ump-45">
-              <img src="/img/skins/ump-45/urban-ddpat.webp" draggable="false" alt="UMP-45 | Urban DDPAT">
-              <div class="skin-desc-name">UMP-45 | Urban DDPAT</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin purple" skin-id="Gold Bismuth" weapon="ump-45">
-              <img src="/img/skins/ump-45/gold-bismuth.webp" draggable="false" alt="UMP-45 | Gold Bismuth">
-              <div class="skin-desc-name">UMP-45 | Gold Bismuth</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin blue" skin-id="Briefing" weapon="ump-45">
-              <img src="/img/skins/ump-45/briefing.webp" draggable="false" alt="UMP-45 | Briefing">
-              <div class="skin-desc-name">UMP-45 | Briefing</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Motorized" weapon="ump-45">
-              <img src="/img/skins/ump-45/motorized.webp" draggable="false" alt="UMP-45 | Motorized">
-              <div class="skin-desc-name">UMP-45 | Motorized</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Scorched" weapon="ump-45">
-              <img src="/img/skins/ump-45/scorched.webp" draggable="false" alt="UMP-45 | Scorched">
-              <div class="skin-desc-name">UMP-45 | Scorched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Metal Flowers" weapon="ump-45">
-              <img src="/img/skins/ump-45/metal-flowers.webp" draggable="false" alt="UMP-45 | Metal Flowers">
-              <div class="skin-desc-name">UMP-45 | Metal Flowers</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Roadblock" weapon="ump-45">
-              <img src="/img/skins/ump-45/roadblock.webp" draggable="false" alt="UMP-45 | Roadblock">
-              <div class="skin-desc-name">UMP-45 | Roadblock</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Carbon Fiber" weapon="ump-45">
-              <img src="/img/skins/ump-45/carbon-fiber.webp" draggable="false" alt="UMP-45 | Carbon Fiber">
-              <div class="skin-desc-name">UMP-45 | Carbon Fiber</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Late Night Transit" weapon="ump-45">
-              <img src="/img/skins/ump-45/late-night-transit.webp" draggable="false" alt="UMP-45 | Late Night Transit">
-              <div class="skin-desc-name">UMP-45 | Late Night Transit</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Mechanism" weapon="ump-45">
-              <img src="/img/skins/ump-45/mechanism.webp" draggable="false" alt="UMP-45 | Mechanism">
-              <div class="skin-desc-name">UMP-45 | Mechanism</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Houndstooth" weapon="ump-45">
-              <img src="/img/skins/ump-45/houndstooth.webp" draggable="false" alt="UMP-45 | Houndstooth">
-              <div class="skin-desc-name">UMP-45 | Houndstooth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Mudder" weapon="ump-45">
-              <img src="/img/skins/ump-45/mudder.webp" draggable="false" alt="UMP-45 | Mudder">
-              <div class="skin-desc-name">UMP-45 | Mudder</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Corporal" weapon="ump-45">
-              <img src="/img/skins/ump-45/corporal.webp" draggable="false" alt="UMP-45 | Corporal">
-              <div class="skin-desc-name">UMP-45 | Corporal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Grand Prix" weapon="ump-45">
-              <img src="/img/skins/ump-45/grand-prix.webp" draggable="false" alt="UMP-45 | Grand Prix">
-              <div class="skin-desc-name">UMP-45 | Grand Prix</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Momentum" weapon="ump-45">
-              <img src="/img/skins/ump-45/momentum.webp" draggable="false" alt="UMP-45 | Momentum">
-              <div class="skin-desc-name">UMP-45 | Momentum</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Fallout Warning" weapon="ump-45">
-              <img src="/img/skins/ump-45/fallout-warning.webp" draggable="false" alt="UMP-45 | Fallout Warning">
-              <div class="skin-desc-name">UMP-45 | Fallout Warning</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fade" weapon="ump-45">
-              <img src="/img/skins/ump-45/fade.webp" draggable="false" alt="UMP-45 | Fade">
-              <div class="skin-desc-name">UMP-45 | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Crimson Foil" weapon="ump-45">
-              <img src="/img/skins/ump-45/crimson-foil.webp" draggable="false" alt="UMP-45 | Crimson Foil">
-              <div class="skin-desc-name">UMP-45 | Crimson Foil</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Full Stop" weapon="ump-45">
-              <img src="/img/skins/ump-45/full-stop.webp" draggable="false" alt="UMP-45 | Full Stop">
-              <div class="skin-desc-name">UMP-45 | Full Stop</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fragment" weapon="ump-45">
-              <img src="/img/skins/ump-45/fragment.webp" draggable="false" alt="UMP-45 | Fragment">
-              <div class="skin-desc-name">UMP-45 | Fragment</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Oscillator" weapon="ump-45">
-              <img src="/img/skins/ump-45/oscillator.webp" draggable="false" alt="UMP-45 | Oscillator">
-              <div class="skin-desc-name">UMP-45 | Oscillator</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Blaze" weapon="ump-45">
-              <img src="/img/skins/ump-45/blaze.webp" draggable="false" alt="UMP-45 | Blaze">
-              <div class="skin-desc-name">UMP-45 | Blaze</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Caramel" weapon="ump-45">
-              <img src="/img/skins/ump-45/caramel.webp" draggable="false" alt="UMP-45 | Caramel">
-              <div class="skin-desc-name">UMP-45 | Caramel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Delusion" weapon="ump-45">
-              <img src="/img/skins/ump-45/delusion.webp" draggable="false" alt="UMP-45 | Delusion">
-              <div class="skin-desc-name">UMP-45 | Delusion</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Riot" weapon="ump-45">
-              <img src="/img/skins/ump-45/riot.webp" draggable="false" alt="UMP-45 | Riot">
-              <div class="skin-desc-name">UMP-45 | Riot</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Green Swirl" weapon="ump-45">
-              <img src="/img/skins/ump-45/green-swirl.webp" draggable="false" alt="UMP-45 | Green Swirl">
-              <div class="skin-desc-name">UMP-45 | Green Swirl</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Plastique" weapon="ump-45">
-              <img src="/img/skins/ump-45/plastique.webp" draggable="false" alt="UMP-45 | Plastique">
-              <div class="skin-desc-name">UMP-45 | Plastique</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bone Pile" weapon="ump-45">
-              <img src="/img/skins/ump-45/bone-pile.webp" draggable="false" alt="UMP-45 | Bone Pile">
-              <div class="skin-desc-name">UMP-45 | Bone Pile</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Day Lily" weapon="ump-45">
-              <img src="/img/skins/ump-45/day-lily.webp" draggable="false" alt="UMP-45 | Day Lily">
-              <div class="skin-desc-name">UMP-45 | Day Lily</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Primal Saber" weapon="ump-45">
-              <img src="/img/skins/ump-45/primal-saber.webp" draggable="false" alt="UMP-45 | Primal Saber">
-              <div class="skin-desc-name">UMP-45 | Primal Saber</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Scaffold" weapon="ump-45">
-              <img src="/img/skins/ump-45/scaffold.webp" draggable="false" alt="UMP-45 | Scaffold">
-              <div class="skin-desc-name">UMP-45 | Scaffold</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Continuum" weapon="ump-45">
-              <img src="/img/skins/ump-45/continuum.webp" draggable="false" alt="UMP-45 | Continuum">
-              <div class="skin-desc-name">UMP-45 | Continuum</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Facility Dark" weapon="ump-45">
-              <img src="/img/skins/ump-45/facility-dark.webp" draggable="false" alt="UMP-45 | Facility Dark">
-              <div class="skin-desc-name">UMP-45 | Facility Dark</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Exposure" weapon="ump-45">
-              <img src="/img/skins/ump-45/exposure.webp" draggable="false" alt="UMP-45 | Exposure">
-              <div class="skin-desc-name">UMP-45 | Exposure</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Indigo" weapon="ump-45">
-              <img src="/img/skins/ump-45/indigo.webp" draggable="false" alt="UMP-45 | Indigo">
-              <div class="skin-desc-name">UMP-45 | Indigo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Minotaur's Labyrinth" weapon="ump-45">
-              <img src="/img/skins/ump-45/minotaurs-labyrinth.webp" draggable="false" alt="UMP-45 | Minotaur's Labyrinth">
-              <div class="skin-desc-name">UMP-45 | Minotaur's Labyrinth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Moonrise" weapon="ump-45">
-              <img src="/img/skins/ump-45/moonrise.webp" draggable="false" alt="UMP-45 | Moonrise">
-              <div class="skin-desc-name">UMP-45 | Moonrise</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Crime Scene" weapon="ump-45">
-              <img src="/img/skins/ump-45/crime-scene.webp" draggable="false" alt="UMP-45 | Crime Scene">
-              <div class="skin-desc-name">UMP-45 | Crime Scene</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="K.O. Factory" weapon="ump-45">
-              <img src="/img/skins/ump-45/ko-factory.webp" draggable="false" alt="UMP-45 | K.O. Factory">
-              <div class="skin-desc-name">UMP-45 | K.O. Factory</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Wild Child" weapon="ump-45">
-              <img src="/img/skins/ump-45/wild-child.webp" draggable="false" alt="UMP-45 | Wild Child">
-              <div class="skin-desc-name">UMP-45 | Wild Child</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="ump-45-k-o-factory" data-rarity="pink" style="--grade:#d32ce6" weapon="ump-45" skin-id="K.O. Factory">
+                <div class="kc-art"><img alt="UMP-45 | K.O. Factory" src="/img/skins/ump-45/ko-factory.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="K.O. Factory" title="UMP-45 | K.O. Factory" href="/ru/topic/skin/ump-45-k-o-factory"><strong>Фабрика нокаутов</strong></a>
+                <span class="kc-price"><small>от</small> $3,34</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Фабрика нокаутов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-momentum" data-rarity="pink" style="--grade:#d32ce6" weapon="ump-45" skin-id="Momentum">
+                <div class="kc-art"><img alt="UMP-45 | Momentum" src="/img/skins/ump-45/momentum.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Momentum" title="UMP-45 | Momentum" href="/ru/topic/skin/ump-45-momentum"><strong>Динамика</strong></a>
+                <span class="kc-price"><small>от</small> $3,91</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Динамика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-fallout-warning" data-rarity="lblue" style="--grade:#5e98d9" weapon="ump-45" skin-id="Fallout Warning">
+                <div class="kc-art"><img alt="UMP-45 | Fallout Warning" src="/img/skins/ump-45/fallout-warning.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fallout Warning" title="UMP-45 | Fallout Warning" href="/ru/topic/skin/ump-45-fallout-warning"><strong>Радиоактивные осадки</strong></a>
+                <span class="kc-price"><small>от</small> $5,32</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Радиоактивные осадки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-fragment" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Fragment">
+                <div class="kc-art"><img alt="UMP-45 | Fragment" src="/img/skins/ump-45/fragment.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fragment" title="UMP-45 | Fragment" href="/ru/topic/skin/ump-45-fragment"><strong>Фрагмент</strong></a>
+                <span class="kc-price"><small>от</small> $0,05</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Фрагмент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-crimson-foil" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Crimson Foil">
+                <div class="kc-art"><img alt="UMP-45 | Crimson Foil" src="/img/skins/ump-45/crimson-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Foil" title="UMP-45 | Crimson Foil" href="/ru/topic/skin/ump-45-crimson-foil"><strong>Багровая фольга</strong></a>
+                <span class="kc-price"><small>от</small> $1,98</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Багровая фольга"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-full-stop" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Full Stop">
+                <div class="kc-art"><img alt="UMP-45 | Full Stop" src="/img/skins/ump-45/full-stop.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Full Stop" title="UMP-45 | Full Stop" href="/ru/topic/skin/ump-45-full-stop"><strong>Полная остановка</strong></a>
+                <span class="kc-price"><small>от</small> $1,09</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полная остановка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-warm-blooded" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Warm Blooded">
+                <div class="kc-art"><img alt="UMP-45 | Warm Blooded" src="/img/skins/ump-45/warm-blooded.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Warm Blooded" title="UMP-45 | Warm Blooded" href="/ru/topic/skin/ump-45-warm-blooded"><strong>Теплокровное</strong></a>
+                <span class="kc-price"><small>от</small> $0,11</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Теплокровное"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-oscillator" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Oscillator">
+                <div class="kc-art"><img alt="UMP-45 | Oscillator" src="/img/skins/ump-45/oscillator.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Oscillator" title="UMP-45 | Oscillator" href="/ru/topic/skin/ump-45-oscillator"><strong>Осциллятор</strong></a>
+                <span class="kc-price"><small>от</small> $0,21</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Осциллятор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-blaze" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Blaze">
+                <div class="kc-art"><img alt="UMP-45 | Blaze" src="/img/skins/ump-45/blaze.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blaze" title="UMP-45 | Blaze" href="/ru/topic/skin/ump-45-blaze"><strong>Пламя</strong></a>
+                <span class="kc-price"><small>от</small> $17,43</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пламя"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-caramel" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Caramel">
+                <div class="kc-art"><img alt="UMP-45 | Caramel" src="/img/skins/ump-45/caramel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Caramel" title="UMP-45 | Caramel" href="/ru/topic/skin/ump-45-caramel"><strong>Карамель</strong></a>
+                <span class="kc-price"><small>от</small> $7,21</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Карамель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-corporal" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Corporal">
+                <div class="kc-art"><img alt="UMP-45 | Corporal" src="/img/skins/ump-45/corporal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Corporal" title="UMP-45 | Corporal" href="/ru/topic/skin/ump-45-corporal"><strong>Капрал</strong></a>
+                <span class="kc-price"><small>от</small> $0,45</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Капрал"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-grand-prix" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Grand Prix">
+                <div class="kc-art"><img alt="UMP-45 | Grand Prix" src="/img/skins/ump-45/grand-prix.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Grand Prix" title="UMP-45 | Grand Prix" href="/ru/topic/skin/ump-45-grand-prix"><strong>Гран-при</strong></a>
+                <span class="kc-price"><small>от</small> $1,03</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гран-при"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-fade" data-rarity="pink" style="--grade:#d32ce6" weapon="ump-45" skin-id="Fade">
+                <div class="kc-art"><img alt="UMP-45 | Fade" src="/img/skins/ump-45/fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="UMP-45 | Fade" href="/ru/topic/skin/ump-45-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $178,08</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-delusion" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Delusion">
+                <div class="kc-art"><img alt="UMP-45 | Delusion" src="/img/skins/ump-45/delusion.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Delusion" title="UMP-45 | Delusion" href="/ru/topic/skin/ump-45-delusion"><strong>Заблуждение</strong></a>
+                <span class="kc-price"><small>от</small> $0,39</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Заблуждение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-green-swirl" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Green Swirl">
+                <div class="kc-art"><img alt="UMP-45 | Green Swirl" src="/img/skins/ump-45/green-swirl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Green Swirl" title="UMP-45 | Green Swirl" href="/ru/topic/skin/ump-45-green-swirl"><strong>Зелёные завитки</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зелёные завитки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-bone-pile" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Bone Pile">
+                <div class="kc-art"><img alt="UMP-45 | Bone Pile" src="/img/skins/ump-45/bone-pile.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bone Pile" title="UMP-45 | Bone Pile" href="/ru/topic/skin/ump-45-bone-pile"><strong>Груда костей</strong></a>
+                <span class="kc-price"><small>от</small> $2,74</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Груда костей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-riot" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Riot">
+                <div class="kc-art"><img alt="UMP-45 | Riot" src="/img/skins/ump-45/riot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Riot" title="UMP-45 | Riot" href="/ru/topic/skin/ump-45-riot"><strong>Бунт</strong></a>
+                <span class="kc-price"><small>от</small> $0,49</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бунт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-day-lily" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Day Lily">
+                <div class="kc-art"><img alt="UMP-45 | Day Lily" src="/img/skins/ump-45/day-lily.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Day Lily" title="UMP-45 | Day Lily" href="/ru/topic/skin/ump-45-day-lily"><strong>Дневная лилия</strong></a>
+                <span class="kc-price"><small>от</small> $45,51</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дневная лилия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-plastique" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Plastique">
+                <div class="kc-art"><img alt="UMP-45 | Plastique" src="/img/skins/ump-45/plastique.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Plastique" title="UMP-45 | Plastique" href="/ru/topic/skin/ump-45-plastique"><strong>Взрывчатка</strong></a>
+                <span class="kc-price"><small>от</small> $0,39</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Взрывчатка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-wild-child" data-rarity="pink" style="--grade:#d32ce6" weapon="ump-45" skin-id="Wild Child">
+                <div class="kc-art"><img alt="UMP-45 | Wild Child" src="/img/skins/ump-45/wild-child.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Wild Child" title="UMP-45 | Wild Child" href="/ru/topic/skin/ump-45-wild-child"><strong>Дикое дитя</strong></a>
+                <span class="kc-price"><small>от</small> $2,48</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дикое дитя"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-primal-saber" data-rarity="pink" style="--grade:#d32ce6" weapon="ump-45" skin-id="Primal Saber">
+                <div class="kc-art"><img alt="UMP-45 | Primal Saber" src="/img/skins/ump-45/primal-saber.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Primal Saber" title="UMP-45 | Primal Saber" href="/ru/topic/skin/ump-45-primal-saber"><strong>Первобытный саблезуб</strong></a>
+                <span class="kc-price"><small>от</small> $9,83</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Первобытный саблезуб"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-scaffold" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Scaffold">
+                <div class="kc-art"><img alt="UMP-45 | Scaffold" src="/img/skins/ump-45/scaffold.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scaffold" title="UMP-45 | Scaffold" href="/ru/topic/skin/ump-45-scaffold"><strong>Каркас</strong></a>
+                <span class="kc-price"><small>от</small> $0,97</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Каркас"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-continuum" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Continuum">
+                <div class="kc-art"><img alt="UMP-45 | Continuum" src="/img/skins/ump-45/continuum.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Continuum" title="UMP-45 | Continuum" href="/ru/topic/skin/ump-45-continuum"><strong>Континуум</strong></a>
+                <span class="kc-price"><small>от</small> $0,34</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Континуум"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-crime-scene" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Crime Scene">
+                <div class="kc-art"><img alt="UMP-45 | Crime Scene" src="/img/skins/ump-45/crime-scene.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Crime Scene" title="UMP-45 | Crime Scene" href="/ru/topic/skin/ump-45-crime-scene"><strong>Место преступления</strong></a>
+                <span class="kc-price"><small>от</small> $59,14</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Место преступления"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-exposure" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Exposure">
+                <div class="kc-art"><img alt="UMP-45 | Exposure" src="/img/skins/ump-45/exposure.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Exposure" title="UMP-45 | Exposure" href="/ru/topic/skin/ump-45-exposure"><strong>Облучение</strong></a>
+                <span class="kc-price"><small>от</small> $0,85</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Облучение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-indigo" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Indigo">
+                <div class="kc-art"><img alt="UMP-45 | Indigo" src="/img/skins/ump-45/indigo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Indigo" title="UMP-45 | Indigo" href="/ru/topic/skin/ump-45-indigo"><strong>Индиго</strong></a>
+                <span class="kc-price"><small>от</small> $1,30</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Индиго"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-minotaur-s-labyrinth" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Minotaur's Labyrinth">
+                <div class="kc-art"><img alt="UMP-45 | Minotaur's Labyrinth" src="/img/skins/ump-45/minotaurs-labyrinth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Minotaur's Labyrinth" title="UMP-45 | Minotaur's Labyrinth" href="/ru/topic/skin/ump-45-minotaur-s-labyrinth"><strong>Лабиринт минотавра</strong></a>
+                <span class="kc-price"><small>от</small> $63,52</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лабиринт минотавра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-moonrise" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Moonrise">
+                <div class="kc-art"><img alt="UMP-45 | Moonrise" src="/img/skins/ump-45/moonrise.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Moonrise" title="UMP-45 | Moonrise" href="/ru/topic/skin/ump-45-moonrise"><strong>Лунная ночь</strong></a>
+                <span class="kc-price"><small>от</small> $0,46</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лунная ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-neo-noir" data-rarity="pink" style="--grade:#d32ce6" weapon="ump-45" skin-id="Neo-Noir">
+                <div class="kc-art"><img alt="UMP-45 | Neo-Noir" src="/img/skins/ump-45/neo-noir.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Neo-Noir" title="UMP-45 | Neo-Noir" href="/ru/topic/skin/ump-45-neo-noir"><strong>Неонуар</strong></a>
+                <span class="kc-price"><small>от</small> $3,00</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неонуар"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-gunsmoke" data-rarity="lblue" style="--grade:#5e98d9" weapon="ump-45" skin-id="Gunsmoke">
+                <div class="kc-art"><img alt="UMP-45 | Gunsmoke" src="/img/skins/ump-45/gunsmoke.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Gunsmoke" title="UMP-45 | Gunsmoke" href="/ru/topic/skin/ump-45-gunsmoke"><strong>Пороховой дым</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пороховой дым"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-mudder" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Mudder">
+                <div class="kc-art"><img alt="UMP-45 | Mudder" src="/img/skins/ump-45/mudder.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mudder" title="UMP-45 | Mudder" href="/ru/topic/skin/ump-45-mudder"><strong>Внедорожник</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Внедорожник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-gold-bismuth" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Gold Bismuth">
+                <div class="kc-art"><img alt="UMP-45 | Gold Bismuth" src="/img/skins/ump-45/gold-bismuth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Gold Bismuth" title="UMP-45 | Gold Bismuth" href="/ru/topic/skin/ump-45-gold-bismuth"><strong>Золотой висмут</strong></a>
+                <span class="kc-price"><small>от</small> $1,80</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Золотой висмут"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-houndstooth" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Houndstooth">
+                <div class="kc-art"><img alt="UMP-45 | Houndstooth" src="/img/skins/ump-45/houndstooth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Houndstooth" title="UMP-45 | Houndstooth" href="/ru/topic/skin/ump-45-houndstooth"><strong>Гусиные лапки</strong></a>
+                <span class="kc-price"><small>от</small> $1,74</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гусиные лапки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-mechanism" data-rarity="lblue" style="--grade:#5e98d9" weapon="ump-45" skin-id="Mechanism">
+                <div class="kc-art"><img alt="UMP-45 | Mechanism" src="/img/skins/ump-45/mechanism.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mechanism" title="UMP-45 | Mechanism" href="/ru/topic/skin/ump-45-mechanism"><strong>Механизм</strong></a>
+                <span class="kc-price"><small>от</small> $1,13</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Механизм"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-labyrinth" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Labyrinth">
+                <div class="kc-art"><img alt="UMP-45 | Labyrinth" src="/img/skins/ump-45/labyrinth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Labyrinth" title="UMP-45 | Labyrinth" href="/ru/topic/skin/ump-45-labyrinth"><strong>Лабиринт</strong></a>
+                <span class="kc-price"><small>от</small> $0,34</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лабиринт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-arctic-wolf" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Arctic Wolf">
+                <div class="kc-art"><img alt="UMP-45 | Arctic Wolf" src="/img/skins/ump-45/arctic-wolf.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Arctic Wolf" title="UMP-45 | Arctic Wolf" href="/ru/topic/skin/ump-45-arctic-wolf"><strong>Арктический волк</strong></a>
+                <span class="kc-price"><small>от</small> $0,31</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Арктический волк"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-urban-ddpat" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Urban DDPAT">
+                <div class="kc-art"><img alt="UMP-45 | Urban DDPAT" src="/img/skins/ump-45/urban-ddpat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban DDPAT" title="UMP-45 | Urban DDPAT" href="/ru/topic/skin/ump-45-urban-ddpat"><strong>Пиксельный камуфляж «Город»</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Город»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-late-night-transit" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Late Night Transit">
+                <div class="kc-art"><img alt="UMP-45 | Late Night Transit" src="/img/skins/ump-45/late-night-transit.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Late Night Transit" title="UMP-45 | Late Night Transit" href="/ru/topic/skin/ump-45-late-night-transit"><strong>Поздняя поездка</strong></a>
+                <span class="kc-price"><small>от</small> $0,11</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поздняя поездка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-briefing" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Briefing">
+                <div class="kc-art"><img alt="UMP-45 | Briefing" src="/img/skins/ump-45/briefing.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Briefing" title="UMP-45 | Briefing" href="/ru/topic/skin/ump-45-briefing"><strong>Брифинг</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Брифинг"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-motorized" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Motorized">
+                <div class="kc-art"><img alt="UMP-45 | Motorized" src="/img/skins/ump-45/motorized.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Motorized" title="UMP-45 | Motorized" href="/ru/topic/skin/ump-45-motorized"><strong>Мотор</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мотор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-facility-dark" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Facility Dark">
+                <div class="kc-art"><img alt="UMP-45 | Facility Dark" src="/img/skins/ump-45/facility-dark.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Facility Dark" title="UMP-45 | Facility Dark" href="/ru/topic/skin/ump-45-facility-dark"><strong>Чертёж-гравировка</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чертёж-гравировка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-metal-flowers" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Metal Flowers">
+                <div class="kc-art"><img alt="UMP-45 | Metal Flowers" src="/img/skins/ump-45/metal-flowers.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Metal Flowers" title="UMP-45 | Metal Flowers" href="/ru/topic/skin/ump-45-metal-flowers"><strong>Металлические цветы</strong></a>
+                <span class="kc-price"><small>от</small> $2,76</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Металлические цветы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-carbon-fiber" data-rarity="lblue" style="--grade:#5e98d9" weapon="ump-45" skin-id="Carbon Fiber">
+                <div class="kc-art"><img alt="UMP-45 | Carbon Fiber" src="/img/skins/ump-45/carbon-fiber.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Carbon Fiber" title="UMP-45 | Carbon Fiber" href="/ru/topic/skin/ump-45-carbon-fiber"><strong>Углепластик</strong></a>
+                <span class="kc-price"><small>от</small> $0,07</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Углепластик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-scorched" data-rarity="white" style="--grade:#b0c3d9" weapon="ump-45" skin-id="Scorched">
+                <div class="kc-art"><img alt="UMP-45 | Scorched" src="/img/skins/ump-45/scorched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scorched" title="UMP-45 | Scorched" href="/ru/topic/skin/ump-45-scorched"><strong>Сажа</strong></a>
+                <span class="kc-price"><small>от</small> $0,18</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сажа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-roadblock" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Roadblock">
+                <div class="kc-art"><img alt="UMP-45 | Roadblock" src="/img/skins/ump-45/roadblock.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Roadblock" title="UMP-45 | Roadblock" href="/ru/topic/skin/ump-45-roadblock"><strong>Блокпост</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Блокпост"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"ump-45-k-o-factory":{"id":"K.O. Factory","name":"Фабрика нокаутов","source":"Fever Case","grade":"pink","image":"/img/skins/ump-45/ko-factory.webp","market":"UMP-45 | K.O. Factory","group":"Fever Case","colors":["cyan","red"],"tone":{"signature":"0b79e4ff902d4008","h":355,"c":67,"l":127},"images":{"fn":"/img/skins/ump-45/ko-factory-factory-new.webp","mw":"/img/skins/ump-45/ko-factory-factory-new.webp","ft":"/img/skins/ump-45/ko-factory-field-tested.webp","ww":"/img/skins/ump-45/ko-factory-field-tested.webp","bs":"/img/skins/ump-45/ko-factory-battle-scarred.webp"},"offers":{"normal":{"fn":1303,"mw":510,"ft":367,"ww":359,"bs":334},"stattrak":{"fn":1932,"mw":809,"ft":481,"ww":433,"bs":392}}},"ump-45-momentum":{"id":"Momentum","name":"Динамика","source":"Danger Zone Case","grade":"pink","image":"/img/skins/ump-45/momentum.webp","market":"UMP-45 | Momentum","group":"Danger Zone Case","colors":["cyan","red"],"tone":{"signature":"09b25eea5cff0f68","h":0,"c":59,"l":116},"images":{"fn":"/img/skins/ump-45/momentum-factory-new.webp","mw":"/img/skins/ump-45/momentum-factory-new.webp","ft":"/img/skins/ump-45/momentum-field-tested.webp","ww":"/img/skins/ump-45/momentum-field-tested.webp","bs":"/img/skins/ump-45/momentum-battle-scarred.webp"},"offers":{"normal":{"fn":861,"mw":418,"ft":391,"ww":407,"bs":426},"stattrak":{"fn":1112,"mw":652,"ft":528,"ww":559,"bs":538}}},"ump-45-fallout-warning":{"id":"Fallout Warning","name":"Радиоактивные осадки","source":"The Nuke Collection","grade":"lblue","image":"/img/skins/ump-45/fallout-warning.webp","market":"UMP-45 | Fallout Warning","group":"The Nuke Collection","colors":["red"],"tone":{"signature":"d8af300c02953fea","h":0,"c":33,"l":76},"images":{"fn":"/img/skins/ump-45/fallout-warning-factory-new.webp","mw":"/img/skins/ump-45/fallout-warning-factory-new.webp","ft":"/img/skins/ump-45/fallout-warning-field-tested.webp","ww":"/img/skins/ump-45/fallout-warning-field-tested.webp","bs":"/img/skins/ump-45/fallout-warning-battle-scarred.webp"},"offers":{"normal":{"fn":4385,"mw":1624,"ft":669,"ww":596,"bs":532},"souvenir":{"fn":9421,"mw":2000,"ft":606,"ww":745,"bs":602}}},"ump-45-fragment":{"id":"Fragment","name":"Фрагмент","source":"Sealed Dead Hand Terminal","grade":"blue","image":"/img/skins/ump-45/fragment.webp","market":"UMP-45 | Fragment","group":"Sealed Dead Hand Terminal","colors":["red"],"tone":{"signature":"01fbeb492af2351c","h":5,"c":20,"l":86},"images":{"fn":"/img/skins/ump-45/fragment-factory-new.webp","mw":"/img/skins/ump-45/fragment-factory-new.webp","ft":"/img/skins/ump-45/fragment-field-tested.webp","ww":"/img/skins/ump-45/fragment-field-tested.webp","bs":"/img/skins/ump-45/fragment-battle-scarred.webp"},"offers":{"normal":{"fn":95,"mw":17,"ft":9,"ww":7,"bs":5},"stattrak":{"fn":101,"mw":41,"ft":18,"ww":17,"bs":13}}},"ump-45-crimson-foil":{"id":"Crimson Foil","name":"Багровая фольга","source":"The Sport & Field Collection","grade":"purple","image":"/img/skins/ump-45/crimson-foil.webp","market":"UMP-45 | Crimson Foil","group":"The Sport & Field Collection","colors":["red"],"tone":{"signature":"926784658ad8d86c","h":5,"c":26,"l":70},"images":{"fn":"/img/skins/ump-45/crimson-foil-factory-new.webp","mw":"/img/skins/ump-45/crimson-foil-factory-new.webp","ft":"/img/skins/ump-45/crimson-foil-field-tested.webp","ww":"/img/skins/ump-45/crimson-foil-field-tested.webp","bs":"/img/skins/ump-45/crimson-foil-battle-scarred.webp"},"offers":{"normal":{"fn":423,"mw":213,"ft":198,"ww":207,"bs":202}}},"ump-45-full-stop":{"id":"Full Stop","name":"Полная остановка","source":"The 2021 Train Collection","grade":"blue","image":"/img/skins/ump-45/full-stop.webp","market":"UMP-45 | Full Stop","group":"The 2021 Train Collection","colors":["red"],"tone":{"signature":"59897eb61f229273","h":10,"c":39,"l":69},"images":{"fn":"/img/skins/ump-45/full-stop-factory-new.webp","mw":"/img/skins/ump-45/full-stop-factory-new.webp","ft":"/img/skins/ump-45/full-stop-field-tested.webp","ww":"/img/skins/ump-45/full-stop-field-tested.webp","bs":"/img/skins/ump-45/full-stop-battle-scarred.webp"},"offers":{"normal":{"fn":283,"mw":137,"ft":109,"ww":123,"bs":111}}},"ump-45-warm-blooded":{"id":"Warm Blooded","name":"Теплокровное","source":"The Harlequin Collection","grade":"blue","image":"/img/skins/ump-45/warm-blooded.webp","market":"UMP-45 | Warm Blooded","group":"The Harlequin Collection","colors":["red","orange"],"tone":{"signature":"36aee91134c37f5c","h":15,"c":75,"l":87},"images":{"fn":"/img/skins/ump-45/warm-blooded-factory-new.webp","mw":"/img/skins/ump-45/warm-blooded-factory-new.webp","ft":"/img/skins/ump-45/warm-blooded-field-tested.webp","ww":"/img/skins/ump-45/warm-blooded-field-tested.webp","bs":"/img/skins/ump-45/warm-blooded-battle-scarred.webp"},"offers":{"normal":{"fn":70,"mw":32,"ft":13,"ww":15,"bs":11}}},"ump-45-oscillator":{"id":"Oscillator","name":"Осциллятор","source":"Snakebite Case","grade":"blue","image":"/img/skins/ump-45/oscillator.webp","market":"UMP-45 | Oscillator","group":"Snakebite Case","colors":["orange"],"tone":{"signature":"a6ba0544b5ca7904","h":25,"c":47,"l":87},"images":{"fn":"/img/skins/ump-45/oscillator-factory-new.webp","mw":"/img/skins/ump-45/oscillator-factory-new.webp","ft":"/img/skins/ump-45/oscillator-field-tested.webp","ww":"/img/skins/ump-45/oscillator-field-tested.webp","bs":"/img/skins/ump-45/oscillator-battle-scarred.webp"},"offers":{"normal":{"fn":33,"mw":23,"ft":23,"ww":21,"bs":24},"stattrak":{"fn":78,"mw":36,"ft":29,"ww":27,"bs":29}}},"ump-45-blaze":{"id":"Blaze","name":"Пламя","source":"The Mirage Collection","grade":"blue","image":"/img/skins/ump-45/blaze.webp","market":"UMP-45 | Blaze","group":"The Mirage Collection","colors":["orange","yellow"],"tone":{"signature":"282eda99ffcc4321","h":30,"c":50,"l":70},"images":{"fn":"/img/skins/ump-45/blaze-factory-new.webp","mw":"/img/skins/ump-45/blaze-factory-new.webp"},"offers":{"normal":{"fn":1743,"mw":3646},"souvenir":{"fn":2042,"mw":3383}}},"ump-45-caramel":{"id":"Caramel","name":"Карамель","source":"The Assault Collection","grade":"white","image":"/img/skins/ump-45/caramel.webp","market":"UMP-45 | Caramel","group":"The Assault Collection","colors":["orange"],"tone":{"signature":"6299af4574b900b4","h":35,"c":66,"l":99},"images":{"fn":"/img/skins/ump-45/caramel-factory-new.webp","mw":"/img/skins/ump-45/caramel-factory-new.webp","ft":"/img/skins/ump-45/caramel-field-tested.webp","ww":"/img/skins/ump-45/caramel-field-tested.webp","bs":"/img/skins/ump-45/caramel-battle-scarred.webp"},"offers":{"normal":{"fn":5226,"mw":824,"ft":721,"ww":757,"bs":742}}},"ump-45-corporal":{"id":"Corporal","name":"Капрал","source":"Operation Phoenix Weapon Case","grade":"blue","image":"/img/skins/ump-45/corporal.webp","market":"UMP-45 | Corporal","group":"Operation Phoenix Weapon Case","colors":["golden"],"tone":{"signature":"0e566235361e9a38","h":35,"c":23,"l":105},"images":{"fn":"/img/skins/ump-45/corporal-factory-new.webp","mw":"/img/skins/ump-45/corporal-factory-new.webp","ft":"/img/skins/ump-45/corporal-field-tested.webp","ww":"/img/skins/ump-45/corporal-field-tested.webp","bs":"/img/skins/ump-45/corporal-battle-scarred.webp"},"offers":{"normal":{"fn":190,"mw":51,"ft":58,"ww":48,"bs":45},"stattrak":{"fn":227,"mw":67,"ft":35,"ww":39,"bs":30}}},"ump-45-grand-prix":{"id":"Grand Prix","name":"Гран-при","source":"Chroma 2 Case","grade":"purple","image":"/img/skins/ump-45/grand-prix.webp","market":"UMP-45 | Grand Prix","group":"Chroma 2 Case","colors":["golden"],"tone":{"signature":"2a9b3cb21cfbf872","h":35,"c":38,"l":105},"images":{"ft":"/img/skins/ump-45/grand-prix-field-tested.webp"},"offers":{"normal":{"ft":103},"stattrak":{"ft":107}}},"ump-45-fade":{"id":"Fade","name":"Градиент","source":"The 2021 Dust 2 Collection","grade":"pink","image":"/img/skins/ump-45/fade.webp","market":"UMP-45 | Fade","group":"The 2021 Dust 2 Collection","colors":["pink","yellow"],"tone":{"signature":"938f2997b061db9e","h":30,"c":40,"l":76},"images":{"fn":"/img/skins/ump-45/fade-factory-new.webp","mw":"/img/skins/ump-45/fade-factory-new.webp"},"offers":{"normal":{"fn":17808,"mw":23694},"souvenir":{"fn":13546,"mw":15535}}},"ump-45-delusion":{"id":"Delusion","name":"Заблуждение","source":"Operation Vanguard Weapon Case","grade":"blue","image":"/img/skins/ump-45/delusion.webp","market":"UMP-45 | Delusion","group":"Operation Vanguard Weapon Case","colors":["green"],"tone":{"signature":"e135b93c5aae4119","h":65,"c":95,"l":145},"images":{"fn":"/img/skins/ump-45/delusion-factory-new.webp","mw":"/img/skins/ump-45/delusion-factory-new.webp","ft":"/img/skins/ump-45/delusion-field-tested.webp"},"offers":{"normal":{"fn":394,"mw":99,"ft":39},"stattrak":{"fn":498,"mw":116,"ft":84}}},"ump-45-green-swirl":{"id":"Green Swirl","name":"Зелёные завитки","source":"The Boreal Collection","grade":"white","image":"/img/skins/ump-45/green-swirl.webp","market":"UMP-45 | Green Swirl","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"d82ec7e03bf3a0ae","h":75,"c":30,"l":92},"images":{"fn":"/img/skins/ump-45/green-swirl-factory-new.webp","mw":"/img/skins/ump-45/green-swirl-factory-new.webp","ft":"/img/skins/ump-45/green-swirl-field-tested.webp","ww":"/img/skins/ump-45/green-swirl-field-tested.webp","bs":"/img/skins/ump-45/green-swirl-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"ump-45-bone-pile":{"id":"Bone Pile","name":"Груда костей","source":"Operation Bravo Case","grade":"blue","image":"/img/skins/ump-45/bone-pile.webp","market":"UMP-45 | Bone Pile","group":"Operation Bravo Case","colors":["green"],"tone":{"signature":"67ce5c002471d683","h":75,"c":26,"l":89},"images":{"fn":"/img/skins/ump-45/bone-pile-factory-new.webp","mw":"/img/skins/ump-45/bone-pile-factory-new.webp","ft":"/img/skins/ump-45/bone-pile-field-tested.webp"},"offers":{"normal":{"fn":1402,"mw":380,"ft":274},"stattrak":{"fn":3000,"mw":402,"ft":305}}},"ump-45-riot":{"id":"Riot","name":"Бунт","source":"Falchion Case","grade":"blue","image":"/img/skins/ump-45/riot.webp","market":"UMP-45 | Riot","group":"Falchion Case","colors":["green"],"tone":{"signature":"fcdc29b5888458ef","h":60,"c":25,"l":86},"images":{"fn":"/img/skins/ump-45/riot-factory-new.webp","mw":"/img/skins/ump-45/riot-factory-new.webp","ft":"/img/skins/ump-45/riot-field-tested.webp","ww":"/img/skins/ump-45/riot-field-tested.webp","bs":"/img/skins/ump-45/riot-battle-scarred.webp"},"offers":{"normal":{"fn":73,"mw":55,"ft":50,"ww":54,"bs":49},"stattrak":{"fn":105,"mw":48,"ft":28,"ww":27,"bs":30}}},"ump-45-day-lily":{"id":"Day Lily","name":"Дневная лилия","source":"The St. Marc Collection","grade":"blue","image":"/img/skins/ump-45/day-lily.webp","market":"UMP-45 | Day Lily","group":"The St. Marc Collection","colors":["green"],"tone":{"signature":"5c149221982c4f8b","h":10,"c":19,"l":79},"images":{"fn":"/img/skins/ump-45/day-lily-factory-new.webp","mw":"/img/skins/ump-45/day-lily-factory-new.webp","ft":"/img/skins/ump-45/day-lily-field-tested.webp","ww":"/img/skins/ump-45/day-lily-field-tested.webp","bs":"/img/skins/ump-45/day-lily-battle-scarred.webp"},"offers":{"normal":{"fn":5588,"mw":4700,"ft":4551,"ww":5842,"bs":10897}}},"ump-45-plastique":{"id":"Plastique","name":"Взрывчатка","source":"CS20 Case","grade":"purple","image":"/img/skins/ump-45/plastique.webp","market":"UMP-45 | Plastique","group":"CS20 Case","colors":["green"],"tone":{"signature":"6af186ca14cda8a0","h":130,"c":27,"l":89},"images":{"fn":"/img/skins/ump-45/plastique-factory-new.webp","mw":"/img/skins/ump-45/plastique-factory-new.webp","ft":"/img/skins/ump-45/plastique-field-tested.webp","ww":"/img/skins/ump-45/plastique-field-tested.webp","bs":"/img/skins/ump-45/plastique-battle-scarred.webp"},"offers":{"normal":{"fn":255,"mw":82,"ft":39,"ww":39,"bs":40},"stattrak":{"fn":393,"mw":134,"ft":66,"ww":78,"bs":51}}},"ump-45-wild-child":{"id":"Wild Child","name":"Дикое дитя","source":"Revolution Case","grade":"pink","image":"/img/skins/ump-45/wild-child.webp","market":"UMP-45 | Wild Child","group":"Revolution Case","colors":["cyan","pink","purple"],"tone":{"signature":"ff1667bd343abd87","h":170,"c":76,"l":121},"images":{"fn":"/img/skins/ump-45/wild-child-factory-new.webp","mw":"/img/skins/ump-45/wild-child-factory-new.webp","ft":"/img/skins/ump-45/wild-child-field-tested.webp","ww":"/img/skins/ump-45/wild-child-field-tested.webp","bs":"/img/skins/ump-45/wild-child-battle-scarred.webp"},"offers":{"normal":{"fn":1301,"mw":461,"ft":308,"ww":264,"bs":248},"stattrak":{"fn":1713,"mw":548,"ft":275,"ww":250,"bs":242}}},"ump-45-primal-saber":{"id":"Primal Saber","name":"Первобытный саблезуб","source":"Chroma 3 Case","grade":"pink","image":"/img/skins/ump-45/primal-saber.webp","market":"UMP-45 | Primal Saber","group":"Chroma 3 Case","colors":["cyan"],"tone":{"signature":"fea02c340a28a570","h":170,"c":47,"l":120},"images":{"fn":"/img/skins/ump-45/primal-saber-factory-new.webp","mw":"/img/skins/ump-45/primal-saber-factory-new.webp","ft":"/img/skins/ump-45/primal-saber-field-tested.webp","ww":"/img/skins/ump-45/primal-saber-field-tested.webp","bs":"/img/skins/ump-45/primal-saber-battle-scarred.webp"},"offers":{"normal":{"fn":1625,"mw":1086,"ft":1046,"ww":983,"bs":993},"stattrak":{"fn":2135,"mw":1113,"ft":843,"ww":905,"bs":862}}},"ump-45-scaffold":{"id":"Scaffold","name":"Каркас","source":"Spectrum Case","grade":"purple","image":"/img/skins/ump-45/scaffold.webp","market":"UMP-45 | Scaffold","group":"Spectrum Case","colors":["cyan"],"tone":{"signature":"58e2b343474014d7","h":180,"c":55,"l":92},"images":{"fn":"/img/skins/ump-45/scaffold-factory-new.webp","mw":"/img/skins/ump-45/scaffold-factory-new.webp","ft":"/img/skins/ump-45/scaffold-field-tested.webp","ww":"/img/skins/ump-45/scaffold-field-tested.webp","bs":"/img/skins/ump-45/scaffold-battle-scarred.webp"},"offers":{"normal":{"fn":479,"mw":183,"ft":111,"ww":101,"bs":97},"stattrak":{"fn":632,"mw":306,"ft":176,"ww":172,"bs":170}}},"ump-45-continuum":{"id":"Continuum","name":"Континуум","source":"Sealed Genesis Terminal","grade":"purple","image":"/img/skins/ump-45/continuum.webp","market":"UMP-45 | Continuum","group":"Sealed Genesis Terminal","colors":["cyan","blue"],"tone":{"signature":"6fa0358137f4f978","h":195,"c":23,"l":86},"images":{"fn":"/img/skins/ump-45/continuum-factory-new.webp","mw":"/img/skins/ump-45/continuum-factory-new.webp","ft":"/img/skins/ump-45/continuum-field-tested.webp","ww":"/img/skins/ump-45/continuum-field-tested.webp","bs":"/img/skins/ump-45/continuum-battle-scarred.webp"},"offers":{"normal":{"fn":352,"mw":107,"ft":51,"ww":43,"bs":34},"stattrak":{"fn":549,"mw":238,"ft":132,"ww":122,"bs":77}}},"ump-45-crime-scene":{"id":"Crime Scene","name":"Место преступления","source":"The Control Collection","grade":"purple","image":"/img/skins/ump-45/crime-scene.webp","market":"UMP-45 | Crime Scene","group":"The Control Collection","colors":["blue","red"],"tone":{"signature":"5e7ff3a3632d948a","h":45,"c":67,"l":93},"images":{"fn":"/img/skins/ump-45/crime-scene-factory-new.webp","mw":"/img/skins/ump-45/crime-scene-factory-new.webp","ft":"/img/skins/ump-45/crime-scene-field-tested.webp","ww":"/img/skins/ump-45/crime-scene-field-tested.webp","bs":"/img/skins/ump-45/crime-scene-battle-scarred.webp"},"offers":{"normal":{"fn":7361,"mw":6876,"ft":5914,"ww":9324,"bs":7278}}},"ump-45-exposure":{"id":"Exposure","name":"Облучение","source":"Spectrum 2 Case","grade":"purple","image":"/img/skins/ump-45/exposure.webp","market":"UMP-45 | Exposure","group":"Spectrum 2 Case","colors":["blue"],"tone":{"signature":"adef37a497a4a2df","h":195,"c":72,"l":93},"images":{"fn":"/img/skins/ump-45/exposure-factory-new.webp","mw":"/img/skins/ump-45/exposure-factory-new.webp","ft":"/img/skins/ump-45/exposure-field-tested.webp","ww":"/img/skins/ump-45/exposure-field-tested.webp","bs":"/img/skins/ump-45/exposure-battle-scarred.webp"},"offers":{"normal":{"fn":176,"mw":96,"ft":88,"ww":85,"bs":88},"stattrak":{"fn":217,"mw":105,"ft":83,"ww":89,"bs":93}}},"ump-45-indigo":{"id":"Indigo","name":"Индиго","source":"The Cobblestone Collection","grade":"white","image":"/img/skins/ump-45/indigo.webp","market":"UMP-45 | Indigo","group":"The Cobblestone Collection","colors":["blue"],"tone":{"signature":"edd80c08ccb25749","h":225,"c":57,"l":106},"images":{"fn":"/img/skins/ump-45/indigo-factory-new.webp","mw":"/img/skins/ump-45/indigo-factory-new.webp","ft":"/img/skins/ump-45/indigo-field-tested.webp","ww":"/img/skins/ump-45/indigo-field-tested.webp","bs":"/img/skins/ump-45/indigo-battle-scarred.webp"},"offers":{"normal":{"fn":1079,"mw":217,"ft":132,"ww":130,"bs":164},"souvenir":{"fn":2913,"mw":226,"ft":133,"ww":129,"bs":136}}},"ump-45-minotaur-s-labyrinth":{"id":"Minotaur's Labyrinth","name":"Лабиринт минотавра","source":"The Gods and Monsters Collection","grade":"blue","image":"/img/skins/ump-45/minotaurs-labyrinth.webp","market":"UMP-45 | Minotaur's Labyrinth","group":"The Gods and Monsters Collection","colors":["purple"],"tone":{"signature":"2c9d24a4e29ede41","h":245,"c":28,"l":76},"images":{"fn":"/img/skins/ump-45/minotaurs-labyrinth-factory-new.webp","mw":"/img/skins/ump-45/minotaurs-labyrinth-factory-new.webp","ft":"/img/skins/ump-45/minotaurs-labyrinth-field-tested.webp","ww":"/img/skins/ump-45/minotaurs-labyrinth-field-tested.webp"},"offers":{"normal":{"fn":7637,"mw":7638,"ft":6352,"ww":14650}}},"ump-45-moonrise":{"id":"Moonrise","name":"Лунная ночь","source":"Prisma Case","grade":"purple","image":"/img/skins/ump-45/moonrise.webp","market":"UMP-45 | Moonrise","group":"Prisma Case","colors":["purple"],"tone":{"signature":"ae2d6746f18e6860","h":265,"c":24,"l":63},"images":{"fn":"/img/skins/ump-45/moonrise-factory-new.webp","mw":"/img/skins/ump-45/moonrise-factory-new.webp","ft":"/img/skins/ump-45/moonrise-field-tested.webp","ww":"/img/skins/ump-45/moonrise-field-tested.webp"},"offers":{"normal":{"fn":138,"mw":60,"ft":46,"ww":56},"stattrak":{"fn":184,"mw":78,"ft":53,"ww":134}}},"ump-45-neo-noir":{"id":"Neo-Noir","name":"Неонуар","source":"Gallery Case","grade":"pink","image":"/img/skins/ump-45/neo-noir.webp","market":"UMP-45 | Neo-Noir","group":"Gallery Case","colors":["pink","white"],"tone":{"signature":"804413dadc37aa29","h":335,"c":20,"l":76},"images":{"fn":"/img/skins/ump-45/neo-noir-factory-new.webp","mw":"/img/skins/ump-45/neo-noir-factory-new.webp","ft":"/img/skins/ump-45/neo-noir-field-tested.webp","ww":"/img/skins/ump-45/neo-noir-field-tested.webp","bs":"/img/skins/ump-45/neo-noir-battle-scarred.webp"},"offers":{"normal":{"fn":2024,"mw":827,"ft":351,"ww":324,"bs":300},"stattrak":{"fn":4619,"mw":1507,"ft":697,"ww":495,"bs":458}}},"ump-45-gunsmoke":{"id":"Gunsmoke","name":"Пороховой дым","source":"The Italy Collection","grade":"lblue","image":"/img/skins/ump-45/gunsmoke.webp","market":"UMP-45 | Gunsmoke","group":"The Italy Collection","colors":["brown","white"],"tone":{"signature":"d90d3f6496d21980","h":35,"c":22,"l":107},"images":{"fn":"/img/skins/ump-45/gunsmoke-factory-new.webp","mw":"/img/skins/ump-45/gunsmoke-factory-new.webp","ft":"/img/skins/ump-45/gunsmoke-field-tested.webp","ww":"/img/skins/ump-45/gunsmoke-field-tested.webp","bs":"/img/skins/ump-45/gunsmoke-battle-scarred.webp"},"offers":{"normal":{"fn":118,"mw":11,"ft":4,"ww":5,"bs":4},"souvenir":{"fn":1389,"mw":707,"ft":442,"ww":648,"bs":694}}},"ump-45-mudder":{"id":"Mudder","name":"Внедорожник","source":"The 2018 Inferno Collection","grade":"white","image":"/img/skins/ump-45/mudder.webp","market":"UMP-45 | Mudder","group":"The 2018 Inferno Collection","colors":["brown"],"tone":{"signature":"cf6e905f475cad74","h":40,"c":30,"l":90},"images":{"fn":"/img/skins/ump-45/mudder-factory-new.webp","mw":"/img/skins/ump-45/mudder-factory-new.webp","ft":"/img/skins/ump-45/mudder-field-tested.webp","ww":"/img/skins/ump-45/mudder-field-tested.webp","bs":"/img/skins/ump-45/mudder-battle-scarred.webp"},"offers":{"normal":{"fn":38,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":100,"mw":4,"ft":4,"ww":4,"bs":5}}},"ump-45-gold-bismuth":{"id":"Gold Bismuth","name":"Золотой висмут","source":"Operation Broken Fang Case","grade":"purple","image":"/img/skins/ump-45/gold-bismuth.webp","market":"UMP-45 | Gold Bismuth","group":"Operation Broken Fang Case","colors":["brown","white"],"tone":{"signature":"e7e562dfe9269eaf","h":35,"c":12,"l":81},"images":{"fn":"/img/skins/ump-45/gold-bismuth-factory-new.webp","mw":"/img/skins/ump-45/gold-bismuth-factory-new.webp","ft":"/img/skins/ump-45/gold-bismuth-field-tested.webp","ww":"/img/skins/ump-45/gold-bismuth-field-tested.webp","bs":"/img/skins/ump-45/gold-bismuth-battle-scarred.webp"},"offers":{"normal":{"fn":1568,"mw":483,"ft":208,"ww":228,"bs":180},"stattrak":{"fn":970,"mw":549,"ft":286,"ww":292,"bs":281}}},"ump-45-houndstooth":{"id":"Houndstooth","name":"Гусиные лапки","source":"The Havoc Collection","grade":"white","image":"/img/skins/ump-45/houndstooth.webp","market":"UMP-45 | Houndstooth","group":"The Havoc Collection","colors":["brown"],"tone":{"signature":"c81186015791a902","h":35,"c":22,"l":74},"images":{"fn":"/img/skins/ump-45/houndstooth-factory-new.webp","mw":"/img/skins/ump-45/houndstooth-factory-new.webp","ft":"/img/skins/ump-45/houndstooth-field-tested.webp","ww":"/img/skins/ump-45/houndstooth-field-tested.webp","bs":"/img/skins/ump-45/houndstooth-battle-scarred.webp"},"offers":{"normal":{"fn":441,"mw":307,"ft":174,"ww":369,"bs":182}}},"ump-45-mechanism":{"id":"Mechanism","name":"Механизм","source":"The 2021 Vertigo Collection","grade":"lblue","image":"/img/skins/ump-45/mechanism.webp","market":"UMP-45 | Mechanism","group":"The 2021 Vertigo Collection","colors":["brown"],"tone":{"signature":"f06b2b40978a297b","h":40,"c":15,"l":73},"images":{"fn":"/img/skins/ump-45/mechanism-factory-new.webp","mw":"/img/skins/ump-45/mechanism-factory-new.webp","ft":"/img/skins/ump-45/mechanism-field-tested.webp","ww":"/img/skins/ump-45/mechanism-field-tested.webp","bs":"/img/skins/ump-45/mechanism-battle-scarred.webp"},"offers":{"normal":{"fn":175,"mw":139,"ft":113,"ww":236,"bs":350},"souvenir":{"fn":176,"mw":125,"ft":105,"ww":118,"bs":137}}},"ump-45-labyrinth":{"id":"Labyrinth","name":"Лабиринт","source":"Operation Breakout Weapon Case","grade":"blue","image":"/img/skins/ump-45/labyrinth.webp","market":"UMP-45 | Labyrinth","group":"Operation Breakout Weapon Case","colors":["white"],"tone":{"signature":"c9753d4b5f06e437","h":40,"c":25,"l":128},"images":{"fn":"/img/skins/ump-45/labyrinth-factory-new.webp","mw":"/img/skins/ump-45/labyrinth-factory-new.webp","ft":"/img/skins/ump-45/labyrinth-field-tested.webp","ww":"/img/skins/ump-45/labyrinth-field-tested.webp"},"offers":{"normal":{"fn":46,"mw":34,"ft":38,"ww":60},"stattrak":{"fn":49,"mw":29,"ft":27,"ww":45}}},"ump-45-arctic-wolf":{"id":"Arctic Wolf","name":"Арктический волк","source":"Clutch Case","grade":"purple","image":"/img/skins/ump-45/arctic-wolf.webp","market":"UMP-45 | Arctic Wolf","group":"Clutch Case","colors":["gray","white"],"tone":{"signature":"44b952094270fe90","h":0,"c":9,"l":123},"images":{"fn":"/img/skins/ump-45/arctic-wolf-factory-new.webp","mw":"/img/skins/ump-45/arctic-wolf-factory-new.webp","ft":"/img/skins/ump-45/arctic-wolf-field-tested.webp","ww":"/img/skins/ump-45/arctic-wolf-field-tested.webp","bs":"/img/skins/ump-45/arctic-wolf-battle-scarred.webp"},"offers":{"normal":{"fn":200,"mw":69,"ft":34,"ww":38,"bs":31},"stattrak":{"fn":257,"mw":102,"ft":43,"ww":55,"bs":46}}},"ump-45-urban-ddpat":{"id":"Urban DDPAT","name":"Пиксельный камуфляж «Город»","source":"The Train Collection","grade":"white","image":"/img/skins/ump-45/urban-ddpat.webp","market":"UMP-45 | Urban DDPAT","group":"The Train Collection","colors":["gray"],"tone":{"signature":"ba60a28cc84c089c","h":45,"c":5,"l":110},"images":{"fn":"/img/skins/ump-45/urban-ddpat-factory-new.webp","mw":"/img/skins/ump-45/urban-ddpat-factory-new.webp","ft":"/img/skins/ump-45/urban-ddpat-field-tested.webp","ww":"/img/skins/ump-45/urban-ddpat-field-tested.webp","bs":"/img/skins/ump-45/urban-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":86,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":769,"mw":55,"ft":22,"ww":45,"bs":45}}},"ump-45-late-night-transit":{"id":"Late Night Transit","name":"Поздняя поездка","source":"The Train 2025 Collection","grade":"blue","image":"/img/skins/ump-45/late-night-transit.webp","market":"UMP-45 | Late Night Transit","group":"The Train 2025 Collection","colors":["black"],"tone":{"signature":"8d689c754749c4d0","h":195,"c":42,"l":93},"images":{"fn":"/img/skins/ump-45/late-night-transit-factory-new.webp","mw":"/img/skins/ump-45/late-night-transit-factory-new.webp","ft":"/img/skins/ump-45/late-night-transit-field-tested.webp","ww":"/img/skins/ump-45/late-night-transit-field-tested.webp","bs":"/img/skins/ump-45/late-night-transit-battle-scarred.webp"},"offers":{"normal":{"fn":238,"mw":70,"ft":18,"ww":12,"bs":11}}},"ump-45-briefing":{"id":"Briefing","name":"Брифинг","source":"Gamma 2 Case","grade":"blue","image":"/img/skins/ump-45/briefing.webp","market":"UMP-45 | Briefing","group":"Gamma 2 Case","colors":["gray"],"tone":{"signature":"3c9cd6c1267c922e","h":0,"c":20,"l":82},"images":{"fn":"/img/skins/ump-45/briefing-factory-new.webp","mw":"/img/skins/ump-45/briefing-factory-new.webp","ft":"/img/skins/ump-45/briefing-field-tested.webp","ww":"/img/skins/ump-45/briefing-field-tested.webp","bs":"/img/skins/ump-45/briefing-battle-scarred.webp"},"offers":{"normal":{"fn":136,"mw":38,"ft":39,"ww":29,"bs":32},"stattrak":{"fn":106,"mw":38,"ft":16,"ww":15,"bs":16}}},"ump-45-motorized":{"id":"Motorized","name":"Мотор","source":"Kilowatt Case","grade":"blue","image":"/img/skins/ump-45/motorized.webp","market":"UMP-45 | Motorized","group":"Kilowatt Case","colors":["black","gray"],"tone":{"signature":"99bf006e219c0176","h":5,"c":5,"l":70},"images":{"fn":"/img/skins/ump-45/motorized-factory-new.webp","mw":"/img/skins/ump-45/motorized-factory-new.webp","ft":"/img/skins/ump-45/motorized-field-tested.webp","ww":"/img/skins/ump-45/motorized-field-tested.webp","bs":"/img/skins/ump-45/motorized-battle-scarred.webp"},"offers":{"normal":{"fn":39,"mw":9,"ft":4,"ww":3,"bs":3},"stattrak":{"fn":40,"mw":13,"ft":5,"ww":4,"bs":5}}},"ump-45-facility-dark":{"id":"Facility Dark","name":"Чертёж-гравировка","source":"The 2018 Nuke Collection","grade":"white","image":"/img/skins/ump-45/facility-dark.webp","market":"UMP-45 | Facility Dark","group":"The 2018 Nuke Collection","colors":["gray"],"tone":{"signature":"2fe0c8a8036f7dae","h":10,"c":8,"l":69},"images":{"fn":"/img/skins/ump-45/facility-dark-factory-new.webp","mw":"/img/skins/ump-45/facility-dark-factory-new.webp","ft":"/img/skins/ump-45/facility-dark-field-tested.webp","ww":"/img/skins/ump-45/facility-dark-field-tested.webp","bs":"/img/skins/ump-45/facility-dark-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":5,"mw":4,"ft":4,"ww":4,"bs":7}}},"ump-45-metal-flowers":{"id":"Metal Flowers","name":"Металлические цветы","source":"Operation Hydra Case","grade":"blue","image":"/img/skins/ump-45/metal-flowers.webp","market":"UMP-45 | Metal Flowers","group":"Operation Hydra Case","colors":["black","gray"],"tone":{"signature":"1e8326260b38ce02","h":45,"c":2,"l":69},"images":{"fn":"/img/skins/ump-45/metal-flowers-factory-new.webp","mw":"/img/skins/ump-45/metal-flowers-factory-new.webp","ft":"/img/skins/ump-45/metal-flowers-field-tested.webp","ww":"/img/skins/ump-45/metal-flowers-field-tested.webp","bs":"/img/skins/ump-45/metal-flowers-battle-scarred.webp"},"offers":{"normal":{"fn":612,"mw":377,"ft":294,"ww":330,"bs":276},"stattrak":{"fn":670,"mw":475,"ft":260,"ww":406,"bs":254}}},"ump-45-carbon-fiber":{"id":"Carbon Fiber","name":"Углепластик","source":"The Bank Collection","grade":"lblue","image":"/img/skins/ump-45/carbon-fiber.webp","market":"UMP-45 | Carbon Fiber","group":"The Bank Collection","colors":["black","gray"],"tone":{"signature":"933b8d840573eb45","h":40,"c":2,"l":66},"images":{"fn":"/img/skins/ump-45/carbon-fiber-factory-new.webp","mw":"/img/skins/ump-45/carbon-fiber-factory-new.webp"},"offers":{"normal":{"fn":7,"mw":7}}},"ump-45-scorched":{"id":"Scorched","name":"Сажа","source":"The Overpass Collection","grade":"white","image":"/img/skins/ump-45/scorched.webp","market":"UMP-45 | Scorched","group":"The Overpass Collection","colors":["gray"],"tone":{"signature":"409b8c1b77e9355a","h":35,"c":5,"l":64},"images":{"fn":"/img/skins/ump-45/scorched-factory-new.webp","mw":"/img/skins/ump-45/scorched-factory-new.webp","ft":"/img/skins/ump-45/scorched-field-tested.webp","ww":"/img/skins/ump-45/scorched-field-tested.webp","bs":"/img/skins/ump-45/scorched-battle-scarred.webp"},"offers":{"normal":{"fn":534,"mw":42,"ft":18,"ww":34,"bs":25},"souvenir":{"fn":234,"mw":27,"ft":15,"ww":19,"bs":13}}},"ump-45-roadblock":{"id":"Roadblock","name":"Блокпост","source":"Recoil Case","grade":"blue","image":"/img/skins/ump-45/roadblock.webp","market":"UMP-45 | Roadblock","group":"Recoil Case","colors":["black"],"tone":{"signature":"bb0d10196113b171","h":20,"c":6,"l":48},"images":{"fn":"/img/skins/ump-45/roadblock-factory-new.webp","mw":"/img/skins/ump-45/roadblock-factory-new.webp","ft":"/img/skins/ump-45/roadblock-field-tested.webp","ww":"/img/skins/ump-45/roadblock-field-tested.webp","bs":"/img/skins/ump-45/roadblock-battle-scarred.webp"},"offers":{"normal":{"fn":69,"mw":12,"ft":6,"ww":4,"bs":4},"stattrak":{"fn":65,"mw":13,"ft":7,"ww":6,"bs":4}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/cases/prisma-case">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/cases/prisma-case">
     <meta content="Ознакомьтесь с полной коллекцией скинов из кейса «Призма», добавленного в Марте 2019 года." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3eefa0bc6d06faf303601f108f383caa76506cc9">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="4774372b1008566ae39060edc6fa3e7ab1c9f577">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -483,36 +484,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Prisma Case" draggable="false" src="/img/skins/cases/prisma-case.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/cases/prisma-case.webp" alt="Prisma Case" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="cases">
+                <strong data-en="Prisma Case"><span>Prisma Case</span></strong>
+                <span class="wc-type">Оружейный кейс</span><a class="wc-quote" href="/ru/topic/skin/prisma-case.html" title="Цена кейса · Prisma Case" aria-label="Цена кейса от $1,00">
+                <small>от</small> $1,00<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">17</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -527,95 +532,532 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="The Emperor" weapon="m4a4">
-              <img src="/img/skins/m4a4/the-emperor.webp" draggable="false" alt="M4A4 | The Emperor">
-              <div class="skin-desc-name">M4A4 | The Emperor</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="cases" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Prisma Case</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="7">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Angry Mob" weapon="five-seven">
-              <img src="/img/skins/five-seven/angry-mob.webp" draggable="false" alt="Five-SeveN | Angry Mob">
-              <div class="skin-desc-name">Five-SeveN | Angry Mob</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin pink" skin-id="Momentum" weapon="aug">
-              <img src="/img/skins/aug/momentum.webp" draggable="false" alt="AUG | Momentum">
-              <div class="skin-desc-name">AUG | Momentum</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin pink" skin-id="Skull Crusher" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/skull-crusher.webp" draggable="false" alt="R8 Revolver | Skull Crusher">
-              <div class="skin-desc-name">R8 Revolver | Skull Crusher</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-weapon" aria-label="Модель" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все модели</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Модель" id="kc-list-weapon" hidden></div>
+              <select hidden data-kc="weapon" aria-label="Модель"><option value="">Все модели</option><option value="galil-ar">Автомат «Галиль»</option><option value="r8-revolver">Револьвер R8</option><option value="ak-47">AK-47</option><option value="aug">AUG</option><option value="awp">AWP</option><option value="desert-eagle">Desert Eagle</option><option value="famas">FAMAS</option><option value="five-seven">Five-SeveN</option><option value="m4a4">M4A4</option><option value="mac-10">MAC-10</option><option value="mp5-sd">MP5-SD</option><option value="mp7">MP7</option><option value="p250">P250</option><option value="p90">P90</option><option value="tec-9">Tec-9</option><option value="ump-45">UMP-45</option><option value="xm1014">XM1014</option></select>
             </div>
-            <div class="skin pink" skin-id="Incinegator" weapon="xm1014">
-              <img src="/img/skins/xm1014/incinegator.webp" draggable="false" alt="XM1014 | Incinegator">
-              <div class="skin-desc-name">XM1014 | Incinegator</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin purple" skin-id="Atheris" weapon="awp">
-              <img src="/img/skins/awp/atheris.webp" draggable="false" alt="AWP | Atheris">
-              <div class="skin-desc-name">AWP | Atheris</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin purple" skin-id="Light Rail" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/light-rail.webp" draggable="false" alt="Desert Eagle | Light Rail">
-              <div class="skin-desc-name">Desert Eagle | Light Rail</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin purple" skin-id="Bamboozle" weapon="tec-9">
-              <img src="/img/skins/tec-9/bamboozle.webp" draggable="false" alt="Tec-9 | Bamboozle">
-              <div class="skin-desc-name">Tec-9 | Bamboozle</div>
-              <div class="skin-price-info loading"></div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <a class="kc-card wc-pool" href="?pool=rare" aria-label="Ножи · 52">
+              <span class="wc-four"><img src="/img/skins/knives/talon-doppler-black-pearl.webp" alt="★ Talon Knife | Doppler Black Pearl" draggable="false" decoding="async"><img src="/img/skins/knives/talon-ruby.webp" alt="★ Talon Knife | Doppler Ruby" draggable="false" decoding="async"><img src="/img/skins/knives/stiletto-doppler-black-pearl.webp" alt="★ Stiletto Knife | Doppler Black Pearl" draggable="false" decoding="async"><img src="/img/skins/knives/stiletto-knife-ruby.webp" alt="★ Stiletto Knife | Doppler Ruby" draggable="false" decoding="async"></span>
+              <strong>Ножи<svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></strong>
+              <span><svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>52</span>
+            </a><article class="kc-card wc-skin" data-slug="m4a4-the-emperor" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a4" skin-id="The Emperor">
+                <div class="kc-art"><img alt="M4A4 | The Emperor" src="/img/skins/m4a4/the-emperor.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="The Emperor" title="M4A4 | The Emperor" href="/ru/topic/skin/m4a4-the-emperor.html"><strong>Император</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M4A4">M4A4</span><span class="kc-price"><small>от</small> $48,71</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Император"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="five-seven-angry-mob" data-rarity="red" style="--grade:#eb4b4b" weapon="five-seven" skin-id="Angry Mob">
+                <div class="kc-art"><img alt="Five-SeveN | Angry Mob" src="/img/skins/five-seven/angry-mob.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Angry Mob" title="Five-SeveN | Angry Mob" href="/ru/topic/skin/five-seven-angry-mob.html"><strong>Разъярённая толпа</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Five-SeveN">Five-SeveN</span><span class="kc-price"><small>от</small> $43,49</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Разъярённая толпа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="aug-momentum" data-rarity="pink" style="--grade:#d32ce6" weapon="aug" skin-id="Momentum">
+                <div class="kc-art"><img alt="AUG | Momentum" src="/img/skins/aug/momentum.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Momentum" title="AUG | Momentum" href="/ru/topic/skin/aug-momentum.html"><strong>Динамика</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AUG">AUG</span><span class="kc-price"><small>от</small> $4,28</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Динамика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-skull-crusher" data-rarity="pink" style="--grade:#d32ce6" weapon="r8-revolver" skin-id="Skull Crusher">
+                <div class="kc-art"><img alt="R8 Revolver | Skull Crusher" src="/img/skins/r8-revolver/skull-crusher.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Skull Crusher" title="R8 Revolver | Skull Crusher" href="/ru/topic/skin/r8-revolver-skull-crusher.html"><strong>Отбойный череп</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="R8 Revolver">Револьвер R8</span><span class="kc-price"><small>от</small> $4,18</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Отбойный череп"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="xm1014-incinegator" data-rarity="pink" style="--grade:#d32ce6" weapon="xm1014" skin-id="Incinegator">
+                <div class="kc-art"><img alt="XM1014 | Incinegator" src="/img/skins/xm1014/incinegator.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Incinegator" title="XM1014 | Incinegator" href="/ru/topic/skin/xm1014-incinegator.html"><strong>Поджигатор</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="XM1014">XM1014</span><span class="kc-price"><small>от</small> $4,56</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поджигатор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="awp-atheris" data-rarity="purple" style="--grade:#8847ff" weapon="awp" skin-id="Atheris">
+                <div class="kc-art"><img alt="AWP | Atheris" src="/img/skins/awp/atheris.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Atheris" title="AWP | Atheris" href="/ru/topic/skin/awp-atheris.html"><strong>Древесная гадюка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AWP">AWP</span><span class="kc-price"><small>от</small> $2,76</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Древесная гадюка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-light-rail" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Light Rail">
+                <div class="kc-art"><img alt="Desert Eagle | Light Rail" src="/img/skins/desert-eagle/light-rail.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Light Rail" title="Desert Eagle | Light Rail" href="/ru/topic/skin/desert-eagle-light-rail.html"><strong>Рельсотрон</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Desert Eagle">Desert Eagle</span><span class="kc-price"><small>от</small> $0,87</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рельсотрон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="tec-9-bamboozle" data-rarity="purple" style="--grade:#8847ff" weapon="tec-9" skin-id="Bamboozle">
+                <div class="kc-art"><img alt="Tec-9 | Bamboozle" src="/img/skins/tec-9/bamboozle.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bamboozle" title="Tec-9 | Bamboozle" href="/ru/topic/skin/tec-9-bamboozle.html"><strong>Стебель бамбука</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Tec-9">Tec-9</span><span class="kc-price"><small>от</small> $0,46</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стебель бамбука"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-moonrise" data-rarity="purple" style="--grade:#8847ff" weapon="ump-45" skin-id="Moonrise">
+                <div class="kc-art"><img alt="UMP-45 | Moonrise" src="/img/skins/ump-45/moonrise.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Moonrise" title="UMP-45 | Moonrise" href="/ru/topic/skin/ump-45-moonrise.html"><strong>Лунная ночь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="UMP-45">UMP-45</span><span class="kc-price"><small>от</small> $0,46</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лунная ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp5-sd-gauss" data-rarity="purple" style="--grade:#8847ff" weapon="mp5-sd" skin-id="Gauss">
+                <div class="kc-art"><img alt="MP5-SD | Gauss" src="/img/skins/mp5-sd/gauss.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gauss" title="MP5-SD | Gauss" href="/ru/topic/skin/mp5-sd-gauss.html"><strong>Гаусс</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP5-SD">MP5-SD</span><span class="kc-price"><small>от</small> $0,38</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гаусс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ak47-uncharted" data-rarity="blue" style="--grade:#4b69ff" weapon="ak-47" skin-id="Uncharted">
+                <div class="kc-art"><img alt="AK-47 | Uncharted" src="/img/skins/ak-47/uncharted.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Uncharted" title="AK-47 | Uncharted" href="/ru/topic/skin/ak47-uncharted.html"><strong>Затерянная земля</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AK-47">AK-47</span><span class="kc-price"><small>от</small> $0,52</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Затерянная земля"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-crypsis" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Crypsis">
+                <div class="kc-art"><img alt="FAMAS | Crypsis" src="/img/skins/famas/crypsis.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crypsis" title="FAMAS | Crypsis" href="/ru/topic/skin/famas-crypsis.html"><strong>Защитная окраска</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="FAMAS">FAMAS</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Защитная окраска"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-akoben" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Akoben">
+                <div class="kc-art"><img alt="Galil AR | Akoben" src="/img/skins/galil-ar/akoben.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Akoben" title="Galil AR | Akoben" href="/ru/topic/skin/galil-ar-akoben.html"><strong>Горн войны</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Galil AR">Автомат «Галиль»</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Горн войны"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p250-verdigris" data-rarity="blue" style="--grade:#4b69ff" weapon="p250" skin-id="Verdigris">
+                <div class="kc-art"><img alt="P250 | Verdigris" src="/img/skins/p250/verdigris.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Verdigris" title="P250 | Verdigris" href="/ru/topic/skin/p250-verdigris.html"><strong>Ярь-медянка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="P250">P250</span><span class="kc-price"><small>от</small> $0,30</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ярь-медянка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-off-world" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Off World">
+                <div class="kc-art"><img alt="P90 | Off World" src="/img/skins/p90/off-world.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Off World" title="P90 | Off World" href="/ru/topic/skin/p90-off-world.html"><strong>Пришелец</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="P90">P90</span><span class="kc-price"><small>от</small> $0,25</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пришелец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mac-10-whitefish" data-rarity="blue" style="--grade:#4b69ff" weapon="mac-10" skin-id="Whitefish">
+                <div class="kc-art"><img alt="MAC-10 | Whitefish" src="/img/skins/mac-10/whitefish.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Whitefish" title="MAC-10 | Whitefish" href="/ru/topic/skin/mac-10-whitefish.html"><strong>Белая рыба</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MAC-10">MAC-10</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Белая рыба"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp7-mischief" data-rarity="blue" style="--grade:#4b69ff" weapon="mp7" skin-id="Mischief">
+                <div class="kc-art"><img alt="MP7 | Mischief" src="/img/skins/mp7/mischief.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mischief" title="MP7 | Mischief" href="/ru/topic/skin/mp7-mischief.html"><strong>Озорник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP7">MP7</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Озорник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"m4a4-the-emperor":{"id":"The Emperor","weapon":"m4a4","grade":"red","market":"M4A4 | The Emperor","image":"/img/skins/m4a4/the-emperor.webp","name":"Император","en":"The Emperor","sub":"M4A4","subEn":"M4A4","offers":{"normal":{"fn":22523,"mw":6220,"ft":4871,"ww":4963,"bs":4893},"stattrak":{"fn":29500,"mw":12380,"ft":6026,"ww":6326,"bs":5198}},"images":{"fn":"/img/skins/m4a4/the-emperor-factory-new.webp","mw":"/img/skins/m4a4/the-emperor-factory-new.webp","ft":"/img/skins/m4a4/the-emperor-field-tested.webp","ww":"/img/skins/m4a4/the-emperor-field-tested.webp","bs":"/img/skins/m4a4/the-emperor-battle-scarred.webp"},"colors":["blue"],"min":4871},"five-seven-angry-mob":{"id":"Angry Mob","weapon":"five-seven","grade":"red","market":"Five-SeveN | Angry Mob","image":"/img/skins/five-seven/angry-mob.webp","name":"Разъярённая толпа","en":"Angry Mob","sub":"Five-SeveN","subEn":"Five-SeveN","offers":{"normal":{"fn":7944,"mw":5066,"ft":4475,"ww":4449,"bs":4349},"stattrak":{"fn":7142,"mw":4877,"ft":4515,"ww":4719,"bs":4408}},"images":{"fn":"/img/skins/five-seven/angry-mob-factory-new.webp","mw":"/img/skins/five-seven/angry-mob-factory-new.webp","ft":"/img/skins/five-seven/angry-mob-field-tested.webp","ww":"/img/skins/five-seven/angry-mob-field-tested.webp","bs":"/img/skins/five-seven/angry-mob-battle-scarred.webp"},"colors":["blue","orange"],"min":4349},"aug-momentum":{"id":"Momentum","weapon":"aug","grade":"pink","market":"AUG | Momentum","image":"/img/skins/aug/momentum.webp","name":"Динамика","en":"Momentum","sub":"AUG","subEn":"AUG","offers":{"normal":{"fn":3989,"mw":1289,"ft":452,"ww":444,"bs":428},"stattrak":{"fn":5762,"mw":1933,"ft":607,"ww":496,"bs":435}},"images":{"fn":"/img/skins/aug/momentum-factory-new.webp","mw":"/img/skins/aug/momentum-factory-new.webp","ft":"/img/skins/aug/momentum-field-tested.webp","ww":"/img/skins/aug/momentum-field-tested.webp","bs":"/img/skins/aug/momentum-battle-scarred.webp"},"colors":["cyan","red"],"min":428},"r8-revolver-skull-crusher":{"id":"Skull Crusher","weapon":"r8-revolver","grade":"pink","market":"R8 Revolver | Skull Crusher","image":"/img/skins/r8-revolver/skull-crusher.webp","name":"Отбойный череп","en":"Skull Crusher","sub":"Револьвер R8","subEn":"R8 Revolver","offers":{"normal":{"ft":541,"ww":426,"bs":418},"stattrak":{"ft":854,"ww":499,"bs":428}},"images":{"ft":"/img/skins/r8-revolver/skull-crusher-field-tested.webp","ww":"/img/skins/r8-revolver/skull-crusher-field-tested.webp","bs":"/img/skins/r8-revolver/skull-crusher-battle-scarred.webp"},"colors":["orange"],"min":418},"xm1014-incinegator":{"id":"Incinegator","weapon":"xm1014","grade":"pink","market":"XM1014 | Incinegator","image":"/img/skins/xm1014/incinegator.webp","name":"Поджигатор","en":"Incinegator","sub":"XM1014","subEn":"XM1014","offers":{"normal":{"mw":4499,"ft":477,"ww":492,"bs":456},"stattrak":{"mw":6189,"ft":520,"ww":513,"bs":407}},"images":{"mw":"/img/skins/xm1014/incinegator-minimal-wear.webp","ft":"/img/skins/xm1014/incinegator-field-tested.webp","ww":"/img/skins/xm1014/incinegator-field-tested.webp","bs":"/img/skins/xm1014/incinegator-battle-scarred.webp"},"colors":["green","orange"],"min":456},"awp-atheris":{"id":"Atheris","weapon":"awp","grade":"purple","market":"AWP | Atheris","image":"/img/skins/awp/atheris.webp","name":"Древесная гадюка","en":"Atheris","sub":"AWP","subEn":"AWP","offers":{"normal":{"fn":3085,"mw":689,"ft":389,"ww":303,"bs":276},"stattrak":{"fn":3211,"mw":1435,"ft":786,"ww":562,"bs":551}},"images":{"fn":"/img/skins/awp/atheris-factory-new.webp","mw":"/img/skins/awp/atheris-factory-new.webp","ft":"/img/skins/awp/atheris-field-tested.webp","ww":"/img/skins/awp/atheris-field-tested.webp","bs":"/img/skins/awp/atheris-battle-scarred.webp"},"colors":["green"],"min":276},"desert-eagle-light-rail":{"id":"Light Rail","weapon":"desert-eagle","grade":"purple","market":"Desert Eagle | Light Rail","image":"/img/skins/desert-eagle/light-rail.webp","name":"Рельсотрон","en":"Light Rail","sub":"Desert Eagle","subEn":"Desert Eagle","offers":{"normal":{"fn":1396,"mw":211,"ft":92,"ww":89,"bs":87},"stattrak":{"fn":1533,"mw":588,"ft":266,"ww":290,"bs":284}},"images":{"fn":"/img/skins/desert-eagle/light-rail-factory-new.webp","mw":"/img/skins/desert-eagle/light-rail-factory-new.webp","ft":"/img/skins/desert-eagle/light-rail-field-tested.webp","ww":"/img/skins/desert-eagle/light-rail-field-tested.webp","bs":"/img/skins/desert-eagle/light-rail-battle-scarred.webp"},"colors":["yellow"],"min":87},"tec-9-bamboozle":{"id":"Bamboozle","weapon":"tec-9","grade":"purple","market":"Tec-9 | Bamboozle","image":"/img/skins/tec-9/bamboozle.webp","name":"Стебель бамбука","en":"Bamboozle","sub":"Tec-9","subEn":"Tec-9","offers":{"normal":{"fn":600,"mw":107,"ft":48,"ww":53,"bs":46},"stattrak":{"fn":491,"mw":217,"ft":75,"ww":119,"bs":76}},"images":{"fn":"/img/skins/tec-9/bamboozle-factory-new.webp","mw":"/img/skins/tec-9/bamboozle-factory-new.webp","ft":"/img/skins/tec-9/bamboozle-field-tested.webp","ww":"/img/skins/tec-9/bamboozle-field-tested.webp","bs":"/img/skins/tec-9/bamboozle-battle-scarred.webp"},"colors":["green"],"min":46},"ump-45-moonrise":{"id":"Moonrise","weapon":"ump-45","grade":"purple","market":"UMP-45 | Moonrise","image":"/img/skins/ump-45/moonrise.webp","name":"Лунная ночь","en":"Moonrise","sub":"UMP-45","subEn":"UMP-45","offers":{"normal":{"fn":138,"mw":60,"ft":46,"ww":56},"stattrak":{"fn":184,"mw":78,"ft":53,"ww":134}},"images":{"fn":"/img/skins/ump-45/moonrise-factory-new.webp","mw":"/img/skins/ump-45/moonrise-factory-new.webp","ft":"/img/skins/ump-45/moonrise-field-tested.webp","ww":"/img/skins/ump-45/moonrise-field-tested.webp"},"colors":["purple"],"min":46},"mp5-sd-gauss":{"id":"Gauss","weapon":"mp5-sd","grade":"purple","market":"MP5-SD | Gauss","image":"/img/skins/mp5-sd/gauss.webp","name":"Гаусс","en":"Gauss","sub":"MP5-SD","subEn":"MP5-SD","offers":{"normal":{"fn":299,"mw":90,"ft":42,"ww":40,"bs":38},"stattrak":{"fn":358,"mw":130,"ft":53,"ww":45,"bs":45}},"images":{"fn":"/img/skins/mp5-sd/gauss-factory-new.webp","mw":"/img/skins/mp5-sd/gauss-factory-new.webp","ft":"/img/skins/mp5-sd/gauss-field-tested.webp","ww":"/img/skins/mp5-sd/gauss-field-tested.webp","bs":"/img/skins/mp5-sd/gauss-battle-scarred.webp"},"colors":["gray"],"min":38},"ak47-uncharted":{"id":"Uncharted","weapon":"ak-47","grade":"blue","market":"AK-47 | Uncharted","image":"/img/skins/ak-47/uncharted.webp","name":"Затерянная земля","en":"Uncharted","sub":"AK-47","subEn":"AK-47","offers":{"normal":{"fn":160,"mw":74,"ft":52,"ww":69,"bs":52},"stattrak":{"fn":409,"mw":218,"ft":173,"ww":206,"bs":180}},"images":{"fn":"/img/skins/ak-47/uncharted-factory-new.webp","mw":"/img/skins/ak-47/uncharted-factory-new.webp","ft":"/img/skins/ak-47/uncharted-field-tested.webp","ww":"/img/skins/ak-47/uncharted-field-tested.webp","bs":"/img/skins/ak-47/uncharted-battle-scarred.webp"},"colors":["brown"],"min":52},"famas-crypsis":{"id":"Crypsis","weapon":"famas","grade":"blue","market":"FAMAS | Crypsis","image":"/img/skins/famas/crypsis.webp","name":"Защитная окраска","en":"Crypsis","sub":"FAMAS","subEn":"FAMAS","offers":{"normal":{"fn":105,"mw":32,"ft":32,"ww":25,"bs":24},"stattrak":{"fn":98,"mw":55,"ft":27,"ww":28,"bs":27}},"images":{"fn":"/img/skins/famas/crypsis-factory-new.webp","mw":"/img/skins/famas/crypsis-factory-new.webp","ft":"/img/skins/famas/crypsis-field-tested.webp","ww":"/img/skins/famas/crypsis-field-tested.webp","bs":"/img/skins/famas/crypsis-battle-scarred.webp"},"colors":["brown"],"min":24},"galil-ar-akoben":{"id":"Akoben","weapon":"galil-ar","grade":"blue","market":"Galil AR | Akoben","image":"/img/skins/galil-ar/akoben.webp","name":"Горн войны","en":"Akoben","sub":"Автомат «Галиль»","subEn":"Galil AR","offers":{"normal":{"fn":170,"mw":39,"ft":24,"ww":29,"bs":21},"stattrak":{"fn":210,"mw":84,"ft":28,"ww":36,"bs":26}},"images":{"fn":"/img/skins/galil-ar/akoben-factory-new.webp","mw":"/img/skins/galil-ar/akoben-factory-new.webp","ft":"/img/skins/galil-ar/akoben-field-tested.webp","ww":"/img/skins/galil-ar/akoben-field-tested.webp","bs":"/img/skins/galil-ar/akoben-battle-scarred.webp"},"colors":["white"],"min":21},"p250-verdigris":{"id":"Verdigris","weapon":"p250","grade":"blue","market":"P250 | Verdigris","image":"/img/skins/p250/verdigris.webp","name":"Ярь-медянка","en":"Verdigris","sub":"P250","subEn":"P250","offers":{"normal":{"fn":120,"mw":33,"ft":32,"ww":31,"bs":30},"stattrak":{"fn":116,"mw":43,"ft":24,"ww":29,"bs":38}},"images":{"fn":"/img/skins/p250/verdigris-factory-new.webp","mw":"/img/skins/p250/verdigris-factory-new.webp","ft":"/img/skins/p250/verdigris-field-tested.webp","ww":"/img/skins/p250/verdigris-field-tested.webp","bs":"/img/skins/p250/verdigris-battle-scarred.webp"},"colors":["brown"],"min":30},"p90-off-world":{"id":"Off World","weapon":"p90","grade":"blue","market":"P90 | Off World","image":"/img/skins/p90/off-world.webp","name":"Пришелец","en":"Off World","sub":"P90","subEn":"P90","offers":{"normal":{"fn":86,"mw":33,"ft":26,"ww":26,"bs":25},"stattrak":{"fn":109,"mw":50,"ft":24,"ww":24,"bs":22}},"images":{"fn":"/img/skins/p90/off-world-factory-new.webp","mw":"/img/skins/p90/off-world-factory-new.webp","ft":"/img/skins/p90/off-world-field-tested.webp","ww":"/img/skins/p90/off-world-field-tested.webp","bs":"/img/skins/p90/off-world-battle-scarred.webp"},"colors":["blue"],"min":25},"mac-10-whitefish":{"id":"Whitefish","weapon":"mac-10","grade":"blue","market":"MAC-10 | Whitefish","image":"/img/skins/mac-10/whitefish.webp","name":"Белая рыба","en":"Whitefish","sub":"MAC-10","subEn":"MAC-10","offers":{"normal":{"fn":269,"mw":44,"ft":35,"ww":28,"bs":24},"stattrak":{"fn":277,"mw":58,"ft":31,"ww":20,"bs":20}},"images":{"fn":"/img/skins/mac-10/whitefish-factory-new.webp","mw":"/img/skins/mac-10/whitefish-factory-new.webp","ft":"/img/skins/mac-10/whitefish-field-tested.webp","ww":"/img/skins/mac-10/whitefish-field-tested.webp","bs":"/img/skins/mac-10/whitefish-battle-scarred.webp"},"colors":["gray"],"min":24},"mp7-mischief":{"id":"Mischief","weapon":"mp7","grade":"blue","market":"MP7 | Mischief","image":"/img/skins/mp7/mischief.webp","name":"Озорник","en":"Mischief","sub":"MP7","subEn":"MP7","offers":{"normal":{"mw":196,"ft":31,"ww":25,"bs":21},"stattrak":{"mw":229,"ft":46,"ww":30,"bs":26}},"images":{"mw":"/img/skins/mp7/mischief-minimal-wear.webp","ft":"/img/skins/mp7/mischief-field-tested.webp","ww":"/img/skins/mp7/mischief-field-tested.webp","bs":"/img/skins/mp7/mischief-battle-scarred.webp"},"colors":["red"],"min":21}}</script>
+              <template id="wc-rare" data-category="Knives">
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="Moonrise" weapon="ump-45">
-              <img src="/img/skins/ump-45/moonrise.webp" draggable="false" alt="UMP-45 | Moonrise">
-              <div class="skin-desc-name">UMP-45 | Moonrise</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="50">До $50</option><option value="100">До $100</option><option value="150">До $150</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option><option value="2500">До $2500</option><option value="5000">До $5000</option></select>
             </div>
-            <div class="skin purple" skin-id="Gauss" weapon="mp5-sd">
-              <img src="/img/skins/mp5-sd/gauss.webp" draggable="false" alt="MP5-SD | Gauss">
-              <div class="skin-desc-name">MP5-SD | Gauss</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-weapon" aria-label="Модель" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все модели</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Модель" id="kc-list-weapon" hidden></div>
+              <select hidden data-kc="weapon" aria-label="Модель"><option value="">Все модели</option><option value="talon-knife">Коготь</option><option value="ursus-knife">Медвежий нож</option><option value="navaja-knife">Наваха</option><option value="stiletto-knife">Стилет</option></select>
             </div>
-            <div class="skin blue" skin-id="Uncharted" weapon="ak-47">
-              <img src="/img/skins/ak-47/uncharted.webp" draggable="false" alt="AK-47 | Uncharted">
-              <div class="skin-desc-name">AK-47 | Uncharted</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin blue" skin-id="Crypsis" weapon="famas">
-              <img src="/img/skins/famas/crypsis.webp" draggable="false" alt="FAMAS | Crypsis">
-              <div class="skin-desc-name">FAMAS | Crypsis</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="Akoben" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/akoben.webp" draggable="false" alt="Galil AR | Akoben">
-              <div class="skin-desc-name">Galil AR | Akoben</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin blue" skin-id="Verdigris" weapon="p250">
-              <img src="/img/skins/p250/verdigris.webp" draggable="false" alt="P250 | Verdigris">
-              <div class="skin-desc-name">P250 | Verdigris</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="p90">
-              <img src="/img/skins/p90/off-world.webp" draggable="false" alt="P90 | Off World">
-              <div class="skin-desc-name">P90 | Off World</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Whitefish" weapon="mac-10">
-              <img src="/img/skins/mac-10/whitefish.webp" draggable="false" alt="MAC-10 | Whitefish">
-              <div class="skin-desc-name">MAC-10 | Whitefish</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Mischief" weapon="mp7">
-              <img src="/img/skins/mp7/mischief.webp" draggable="false" alt="MP7 | Mischief">
-              <div class="skin-desc-name">MP7 | Mischief</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <a class="kc-card wc-pool" href="/ru/topic/cases/prisma-case.html" aria-label="Скины · 17">
+              <span class="wc-four"><img src="/img/skins/m4a4/the-emperor.webp" alt="M4A4 | The Emperor" draggable="false" decoding="async"><img src="/img/skins/five-seven/angry-mob.webp" alt="Five-SeveN | Angry Mob" draggable="false" decoding="async"><img src="/img/skins/xm1014/incinegator.webp" alt="XM1014 | Incinegator" draggable="false" decoding="async"><img src="/img/skins/aug/momentum.webp" alt="AUG | Momentum" draggable="false" decoding="async"></span>
+              <strong>Скины<svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></strong>
+              <span><svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>17</span>
+            </a>
+                <article class="kc-card wc-skin" data-slug="talon-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Black Pearl" src="/img/skins/knives/talon-doppler-black-pearl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="★ Talon Knife | Doppler Black Pearl" href="/ru/topic/skin/talon-knife-doppler-black-pearl.html"><strong>Чёрная жемчужина</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $2 425,77</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Ruby" src="/img/skins/knives/talon-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="★ Talon Knife | Doppler Ruby" href="/ru/topic/skin/talon-knife-doppler-ruby.html"><strong>Рубин</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $2 314,46</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Black Pearl" src="/img/skins/knives/stiletto-doppler-black-pearl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="★ Stiletto Knife | Doppler Black Pearl" href="/ru/topic/skin/stiletto-knife-doppler-black-pearl.html"><strong>Чёрная жемчужина</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $1 679,33</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Ruby" src="/img/skins/knives/stiletto-knife-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="★ Stiletto Knife | Doppler Ruby" href="/ru/topic/skin/stiletto-knife-doppler-ruby.html"><strong>Рубин</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $1 520,81</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Sapphire" src="/img/skins/knives/talon-doppler-sapphire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="★ Talon Knife | Doppler Sapphire" href="/ru/topic/skin/talon-knife-doppler-sapphire.html"><strong>Сапфир</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $1 420,75</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Sapphire" src="/img/skins/knives/stiletto-doppler-sapphire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="★ Stiletto Knife | Doppler Sapphire" href="/ru/topic/skin/stiletto-knife-doppler-sapphire.html"><strong>Сапфир</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $862,03</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Phase 2" src="/img/skins/knives/talon-doppler-phase-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="★ Talon Knife | Doppler Phase 2" href="/ru/topic/skin/talon-knife-doppler-phase-2.html"><strong>Волны Phase 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $827,51</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Phase 4" src="/img/skins/knives/talon-doppler-phase-4.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="★ Talon Knife | Doppler Phase 4" href="/ru/topic/skin/talon-knife-doppler-phase-4.html"><strong>Волны Phase 4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $723,37</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Phase 1" src="/img/skins/knives/talon-doppler-phase-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="★ Talon Knife | Doppler Phase 1" href="/ru/topic/skin/talon-knife-doppler-phase-1.html"><strong>Волны Phase 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $675,02</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="★ Talon Knife | Doppler Phase 3" src="/img/skins/knives/talon-doppler-phase-3.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="★ Talon Knife | Doppler Phase 3" href="/ru/topic/skin/talon-knife-doppler-phase-3.html"><strong>Волны Phase 3</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $657,31</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Ruby" src="/img/skins/knives/ursus-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="★ Ursus Knife | Doppler Ruby" href="/ru/topic/skin/ursus-knife-doppler-ruby.html"><strong>Рубин</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $595,33</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Black Pearl" src="/img/skins/knives/ursus-doppler-black-pearl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="★ Ursus Knife | Doppler Black Pearl" href="/ru/topic/skin/ursus-knife-doppler-black-pearl.html"><strong>Чёрная жемчужина</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $548,19</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Phase 2" src="/img/skins/knives/stiletto-doppler-phase-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="★ Stiletto Knife | Doppler Phase 2" href="/ru/topic/skin/stiletto-knife-doppler-phase-2.html"><strong>Волны Phase 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $509,32</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="★ Talon Knife | Marble Fade" src="/img/skins/knives/talon-marble-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marble Fade" title="★ Talon Knife | Marble Fade" href="/ru/topic/skin/talon-knife-marble-fade.html"><strong>Мраморный градиент</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $466,46</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Phase 4" src="/img/skins/knives/stiletto-doppler-phase-4.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="★ Stiletto Knife | Doppler Phase 4" href="/ru/topic/skin/stiletto-knife-doppler-phase-4.html"><strong>Волны Phase 4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $422,26</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Sapphire" src="/img/skins/knives/ursus-doppler-sapphire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="★ Ursus Knife | Doppler Sapphire" href="/ru/topic/skin/ursus-knife-doppler-sapphire.html"><strong>Сапфир</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $414,22</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Phase 1" src="/img/skins/knives/stiletto-doppler-phase-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="★ Stiletto Knife | Doppler Phase 1" href="/ru/topic/skin/stiletto-knife-doppler-phase-1.html"><strong>Волны Phase 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $409,97</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Doppler Phase 3" src="/img/skins/knives/stiletto-doppler-phase-3.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="★ Stiletto Knife | Doppler Phase 3" href="/ru/topic/skin/stiletto-knife-doppler-phase-3.html"><strong>Волны Phase 3</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $400,01</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-tiger-tooth" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Tiger Tooth">
+                <div class="kc-art"><img alt="★ Talon Knife | Tiger Tooth" src="/img/skins/knives/talon-tiger-tooth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tiger Tooth" title="★ Talon Knife | Tiger Tooth" href="/ru/topic/skin/talon-knife-tiger-tooth.html"><strong>Зуб тигра</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $386,12</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зуб тигра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="navaja-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="navaja-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="★ Navaja Knife | Doppler Black Pearl" src="/img/skins/knives/navaja-doppler-black-pearl.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="★ Navaja Knife | Doppler Black Pearl" href="/ru/topic/skin/navaja-knife-doppler-black-pearl.html"><strong>Чёрная жемчужина</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Navaja Knife">Наваха</span><span class="kc-price"><small>от</small> $281,01</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="★ Talon Knife" src="/img/skins/knives/talon-vanilla.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vanilla" title="★ Talon Knife" href="/ru/topic/skin/talon-knife-vanilla.html"><strong>Ванилла</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $273,00</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ванилла"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Marble Fade" src="/img/skins/knives/stiletto-marble-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Marble Fade" title="★ Stiletto Knife | Marble Fade" href="/ru/topic/skin/stiletto-knife-marble-fade.html"><strong>Мраморный градиент</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $256,41</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-damascus-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Damascus Steel">
+                <div class="kc-art"><img alt="★ Talon Knife | Damascus Steel" src="/img/skins/knives/talon-damascus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Damascus Steel" title="★ Talon Knife | Damascus Steel" href="/ru/topic/skin/talon-knife-damascus-steel.html"><strong>Дамасская сталь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $255,01</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дамасская сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-tiger-tooth" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Tiger Tooth">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Tiger Tooth" src="/img/skins/knives/stiletto-tiger-tooth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tiger Tooth" title="★ Stiletto Knife | Tiger Tooth" href="/ru/topic/skin/stiletto-knife-tiger-tooth.html"><strong>Зуб тигра</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $238,06</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зуб тигра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="navaja-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="navaja-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="★ Navaja Knife | Doppler Ruby" src="/img/skins/knives/navaja-ruby.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="★ Navaja Knife | Doppler Ruby" href="/ru/topic/skin/navaja-knife-doppler-ruby.html"><strong>Рубин</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Navaja Knife">Наваха</span><span class="kc-price"><small>от</small> $233,50</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Phase 2" src="/img/skins/knives/ursus-doppler-phase-2.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="★ Ursus Knife | Doppler Phase 2" href="/ru/topic/skin/ursus-knife-doppler-phase-2.html"><strong>Волны Phase 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $216,92</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-rust-coat" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="★ Talon Knife | Rust Coat" src="/img/skins/knives/talon-rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="★ Talon Knife | Rust Coat" href="/ru/topic/skin/talon-knife-rust-coat.html"><strong>Пыльник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $210,90</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Ultraviolet">
+                <div class="kc-art"><img alt="★ Talon Knife | Ultraviolet" src="/img/skins/knives/talon-ultraviolet.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ultraviolet" title="★ Talon Knife | Ultraviolet" href="/ru/topic/skin/talon-knife-ultraviolet.html"><strong>Ультрафиолет</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Talon Knife">Коготь</span><span class="kc-price"><small>от</small> $210,77</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ультрафиолет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Phase 1" src="/img/skins/knives/ursus-doppler-phase-1.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="★ Ursus Knife | Doppler Phase 1" href="/ru/topic/skin/ursus-knife-doppler-phase-1.html"><strong>Волны Phase 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $200,37</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Phase 4" src="/img/skins/knives/ursus-doppler-phase-4.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="★ Ursus Knife | Doppler Phase 4" href="/ru/topic/skin/ursus-knife-doppler-phase-4.html"><strong>Волны Phase 4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $196,88</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="★ Ursus Knife | Doppler Phase 3" src="/img/skins/knives/ursus-doppler-phase-3.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="★ Ursus Knife | Doppler Phase 3" href="/ru/topic/skin/ursus-knife-doppler-phase-3.html"><strong>Волны Phase 3</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $196,32</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны Phase 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="★ Stiletto Knife" src="/img/skins/knives/stiletto-vanilla.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vanilla" title="★ Stiletto Knife" href="/ru/topic/skin/stiletto-knife-vanilla.html"><strong>Ванилла</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $162,21</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ванилла"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="navaja-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="navaja-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="★ Navaja Knife | Doppler Sapphire" src="/img/skins/knives/navaja-doppler-sapphire.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="★ Navaja Knife | Doppler Sapphire" href="/ru/topic/skin/navaja-knife-doppler-sapphire.html"><strong>Сапфир</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Navaja Knife">Наваха</span><span class="kc-price"><small>от</small> $152,32</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-damascus-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Damascus Steel">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Damascus Steel" src="/img/skins/knives/stiletto-damascus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Damascus Steel" title="★ Stiletto Knife | Damascus Steel" href="/ru/topic/skin/stiletto-knife-damascus-steel.html"><strong>Дамасская сталь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $145,08</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дамасская сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="stiletto-knife-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="stiletto-knife" skin-id="Ultraviolet">
+                <div class="kc-art"><img alt="★ Stiletto Knife | Ultraviolet" src="/img/skins/knives/stiletto-ultraviolet.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ultraviolet" title="★ Stiletto Knife | Ultraviolet" href="/ru/topic/skin/stiletto-knife-ultraviolet.html"><strong>Ультрафиолет</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Stiletto Knife">Стилет</span><span class="kc-price"><small>от</small> $131,79</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ультрафиолет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ursus-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="ursus-knife" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="★ Ursus Knife | Marble Fade" src="/img/skins/knives/ursus-marble-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Marble Fade" title="★ Ursus Knife | Marble Fade" href="/ru/topic/skin/ursus-knife-marble-fade.html"><strong>Мраморный градиент</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Ursus Knife">Медвежий нож</span><span class="kc-price"><small>от</small> $126,53</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                <script type="application/json" id="wc-rare-data">{"talon-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Black Pearl","image":"/img/skins/knives/talon-doppler-black-pearl.webp","name":"Чёрная жемчужина","en":"Doppler Black Pearl","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":242577,"mw":null},"stattrak":{"fn":418660,"mw":null}},"images":{"fn":"/img/skins/knives/talon-doppler-black-pearl.webp","mw":"/img/skins/knives/talon-doppler-black-pearl.webp"},"colors":["purple"],"min":242577},"talon-knife-doppler-ruby":{"id":"Doppler Ruby","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Ruby","image":"/img/skins/knives/talon-ruby.webp","name":"Рубин","en":"Doppler Ruby","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":231446,"mw":273385},"stattrak":{"fn":239565,"mw":null}},"images":{"fn":"/img/skins/knives/talon-ruby.webp","mw":"/img/skins/knives/talon-ruby.webp"},"colors":["red"],"min":231446},"stiletto-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Black Pearl","image":"/img/skins/knives/stiletto-doppler-black-pearl.webp","name":"Чёрная жемчужина","en":"Doppler Black Pearl","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":169559,"mw":167933},"stattrak":{"fn":162690,"mw":null}},"images":{"fn":"/img/skins/knives/stiletto-doppler-black-pearl.webp","mw":"/img/skins/knives/stiletto-doppler-black-pearl.webp"},"colors":["purple"],"min":167933},"stiletto-knife-doppler-ruby":{"id":"Doppler Ruby","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Ruby","image":"/img/skins/knives/stiletto-knife-ruby.webp","name":"Рубин","en":"Doppler Ruby","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":152081,"mw":194835},"stattrak":{"fn":139889,"mw":null}},"images":{"fn":"/img/skins/knives/stiletto-knife-ruby.webp","mw":"/img/skins/knives/stiletto-knife-ruby.webp"},"colors":["red"],"min":152081},"talon-knife-doppler-sapphire":{"id":"Doppler Sapphire","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Sapphire","image":"/img/skins/knives/talon-doppler-sapphire.webp","name":"Сапфир","en":"Doppler Sapphire","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":142075,"mw":164900},"stattrak":{"fn":171737,"mw":238029}},"images":{"fn":"/img/skins/knives/talon-doppler-sapphire.webp","mw":"/img/skins/knives/talon-doppler-sapphire.webp"},"colors":["blue"],"min":142075},"stiletto-knife-doppler-sapphire":{"id":"Doppler Sapphire","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Sapphire","image":"/img/skins/knives/stiletto-doppler-sapphire.webp","name":"Сапфир","en":"Doppler Sapphire","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":86203,"mw":106939},"stattrak":{"fn":88968,"mw":null}},"images":{"fn":"/img/skins/knives/stiletto-doppler-sapphire.webp","mw":"/img/skins/knives/stiletto-doppler-sapphire.webp"},"colors":["blue"],"min":86203},"talon-knife-doppler-phase-2":{"id":"Doppler Phase 2","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Phase 2","image":"/img/skins/knives/talon-doppler-phase-2.webp","name":"Волны Phase 2","en":"Doppler Phase 2","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":82751,"mw":99079},"stattrak":{"fn":92306,"mw":null}},"images":{"fn":"/img/skins/knives/talon-doppler-phase-2.webp","mw":"/img/skins/knives/talon-doppler-phase-2.webp"},"colors":["pink","purple"],"min":82751},"talon-knife-doppler-phase-4":{"id":"Doppler Phase 4","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Phase 4","image":"/img/skins/knives/talon-doppler-phase-4.webp","name":"Волны Phase 4","en":"Doppler Phase 4","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":72337,"mw":88096},"stattrak":{"fn":78623,"mw":92422}},"images":{"fn":"/img/skins/knives/talon-doppler-phase-4.webp","mw":"/img/skins/knives/talon-doppler-phase-4.webp"},"colors":["blue"],"min":72337},"talon-knife-doppler-phase-1":{"id":"Doppler Phase 1","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Phase 1","image":"/img/skins/knives/talon-doppler-phase-1.webp","name":"Волны Phase 1","en":"Doppler Phase 1","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":67502,"mw":90558},"stattrak":{"fn":91258,"mw":99070}},"images":{"fn":"/img/skins/knives/talon-doppler-phase-1.webp","mw":"/img/skins/knives/talon-doppler-phase-1.webp"},"colors":["purple"],"min":67502},"talon-knife-doppler-phase-3":{"id":"Doppler Phase 3","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Doppler Phase 3","image":"/img/skins/knives/talon-doppler-phase-3.webp","name":"Волны Phase 3","en":"Doppler Phase 3","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":65731,"mw":86321},"stattrak":{"fn":79881,"mw":99180}},"images":{"fn":"/img/skins/knives/talon-doppler-phase-3.webp","mw":"/img/skins/knives/talon-doppler-phase-3.webp"},"colors":["blue"],"min":65731},"ursus-knife-doppler-ruby":{"id":"Doppler Ruby","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Ruby","image":"/img/skins/knives/ursus-ruby.webp","name":"Рубин","en":"Doppler Ruby","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":59533,"mw":80341},"stattrak":{"fn":62161,"mw":null}},"images":{"fn":"/img/skins/knives/ursus-ruby.webp","mw":"/img/skins/knives/ursus-ruby.webp"},"colors":["red"],"min":59533},"ursus-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Black Pearl","image":"/img/skins/knives/ursus-doppler-black-pearl.webp","name":"Чёрная жемчужина","en":"Doppler Black Pearl","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":54819,"mw":null},"stattrak":{"fn":87418,"mw":null}},"images":{"fn":"/img/skins/knives/ursus-doppler-black-pearl.webp","mw":"/img/skins/knives/ursus-doppler-black-pearl.webp"},"colors":["purple"],"min":54819},"stiletto-knife-doppler-phase-2":{"id":"Doppler Phase 2","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Phase 2","image":"/img/skins/knives/stiletto-doppler-phase-2.webp","name":"Волны Phase 2","en":"Doppler Phase 2","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":50932,"mw":63885},"stattrak":{"fn":50799,"mw":120389}},"images":{"fn":"/img/skins/knives/stiletto-doppler-phase-2.webp","mw":"/img/skins/knives/stiletto-doppler-phase-2.webp"},"colors":["pink","purple"],"min":50932},"talon-knife-marble-fade":{"id":"Marble Fade","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Marble Fade","image":"/img/skins/knives/talon-marble-fade.webp","name":"Мраморный градиент","en":"Marble Fade","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":46646,"mw":48102},"stattrak":{"fn":52632,"mw":59151}},"images":{"fn":"/img/skins/knives/talon-marble-fade-factory-new.webp","mw":"/img/skins/knives/talon-marble-fade-factory-new.webp"},"colors":[],"min":46646},"stiletto-knife-doppler-phase-4":{"id":"Doppler Phase 4","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Phase 4","image":"/img/skins/knives/stiletto-doppler-phase-4.webp","name":"Волны Phase 4","en":"Doppler Phase 4","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":42226,"mw":55415},"stattrak":{"fn":43729,"mw":88342}},"images":{"fn":"/img/skins/knives/stiletto-doppler-phase-4.webp","mw":"/img/skins/knives/stiletto-doppler-phase-4.webp"},"colors":["blue"],"min":42226},"ursus-knife-doppler-sapphire":{"id":"Doppler Sapphire","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Sapphire","image":"/img/skins/knives/ursus-doppler-sapphire.webp","name":"Сапфир","en":"Doppler Sapphire","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":41422,"mw":55634},"stattrak":{"fn":43732,"mw":null}},"images":{"fn":"/img/skins/knives/ursus-doppler-sapphire.webp","mw":"/img/skins/knives/ursus-doppler-sapphire.webp"},"colors":["blue"],"min":41422},"stiletto-knife-doppler-phase-1":{"id":"Doppler Phase 1","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Phase 1","image":"/img/skins/knives/stiletto-doppler-phase-1.webp","name":"Волны Phase 1","en":"Doppler Phase 1","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":40997,"mw":51071},"stattrak":{"fn":41300,"mw":100000}},"images":{"fn":"/img/skins/knives/stiletto-doppler-phase-1.webp","mw":"/img/skins/knives/stiletto-doppler-phase-1.webp"},"colors":["purple"],"min":40997},"stiletto-knife-doppler-phase-3":{"id":"Doppler Phase 3","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Doppler Phase 3","image":"/img/skins/knives/stiletto-doppler-phase-3.webp","name":"Волны Phase 3","en":"Doppler Phase 3","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":40001,"mw":52135},"stattrak":{"fn":42201,"mw":64232}},"images":{"fn":"/img/skins/knives/stiletto-doppler-phase-3.webp","mw":"/img/skins/knives/stiletto-doppler-phase-3.webp"},"colors":["blue"],"min":40001},"talon-knife-tiger-tooth":{"id":"Tiger Tooth","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Tiger Tooth","image":"/img/skins/knives/talon-tiger-tooth.webp","name":"Зуб тигра","en":"Tiger Tooth","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":38612,"mw":43800},"stattrak":{"fn":43479,"mw":50801}},"images":{"fn":"/img/skins/knives/talon-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/talon-tiger-tooth-factory-new.webp"},"colors":["orange","yellow"],"min":38612},"navaja-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Black Pearl","image":"/img/skins/knives/navaja-doppler-black-pearl.webp","name":"Чёрная жемчужина","en":"Doppler Black Pearl","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":28101,"mw":null},"stattrak":{"fn":86725,"mw":null}},"images":{"fn":"/img/skins/knives/navaja-doppler-black-pearl.webp","mw":"/img/skins/knives/navaja-doppler-black-pearl.webp"},"colors":["purple"],"min":28101},"talon-knife-vanilla":{"id":"Vanilla","weapon":"talon-knife","grade":"red","market":"★ Talon Knife","image":"/img/skins/knives/talon-vanilla.webp","name":"Ванилла","en":"Vanilla","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"":27300},"stattrak":{"":27369}},"images":{},"colors":[],"min":27300},"stiletto-knife-marble-fade":{"id":"Marble Fade","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Marble Fade","image":"/img/skins/knives/stiletto-marble-fade.webp","name":"Мраморный градиент","en":"Marble Fade","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":25641,"mw":28999},"stattrak":{"fn":26323,"mw":36372}},"images":{"fn":"/img/skins/knives/stiletto-marble-fade-factory-new.webp","mw":"/img/skins/knives/stiletto-marble-fade-factory-new.webp"},"colors":[],"min":25641},"talon-knife-damascus-steel":{"id":"Damascus Steel","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Damascus Steel","image":"/img/skins/knives/talon-damascus.webp","name":"Дамасская сталь","en":"Damascus Steel","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":29657,"mw":27964,"ft":25501,"ww":26394,"bs":25632},"stattrak":{"fn":33036,"mw":29654,"ft":27251,"ww":31500,"bs":30899}},"images":{"fn":"/img/skins/knives/talon-damascus-factory-new.webp","mw":"/img/skins/knives/talon-damascus-factory-new.webp","ft":"/img/skins/knives/talon-damascus-field-tested.webp","ww":"/img/skins/knives/talon-damascus-field-tested.webp","bs":"/img/skins/knives/talon-damascus-battle-scarred.webp"},"colors":["white"],"min":25501},"stiletto-knife-tiger-tooth":{"id":"Tiger Tooth","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Tiger Tooth","image":"/img/skins/knives/stiletto-tiger-tooth.webp","name":"Зуб тигра","en":"Tiger Tooth","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":23806,"mw":28952},"stattrak":{"fn":24887,"mw":51000}},"images":{"fn":"/img/skins/knives/stiletto-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/stiletto-tiger-tooth-factory-new.webp"},"colors":["orange","yellow"],"min":23806},"navaja-knife-doppler-ruby":{"id":"Doppler Ruby","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Ruby","image":"/img/skins/knives/navaja-ruby.webp","name":"Рубин","en":"Doppler Ruby","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":23350,"mw":28387},"stattrak":{"fn":28323,"mw":null}},"images":{"fn":"/img/skins/knives/navaja-ruby.webp","mw":"/img/skins/knives/navaja-ruby.webp"},"colors":["red"],"min":23350},"ursus-knife-doppler-phase-2":{"id":"Doppler Phase 2","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Phase 2","image":"/img/skins/knives/ursus-doppler-phase-2.webp","name":"Волны Phase 2","en":"Doppler Phase 2","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":21692,"mw":33070},"stattrak":{"fn":24320,"mw":39151}},"images":{"fn":"/img/skins/knives/ursus-doppler-phase-2.webp","mw":"/img/skins/knives/ursus-doppler-phase-2.webp"},"colors":["pink","purple"],"min":21692},"talon-knife-rust-coat":{"id":"Rust Coat","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Rust Coat","image":"/img/skins/knives/talon-rust-coat.webp","name":"Пыльник","en":"Rust Coat","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"ww":23311,"bs":21090},"stattrak":{"ww":24335,"bs":22142}},"images":{"ww":"/img/skins/knives/talon-rust-coat-well-worn.webp","bs":"/img/skins/knives/talon-rust-coat-bs.webp"},"colors":[],"min":21090,"wearColors":{"bs":["brown"]}},"talon-knife-ultraviolet":{"id":"Ultraviolet","weapon":"talon-knife","grade":"red","market":"★ Talon Knife | Ultraviolet","image":"/img/skins/knives/talon-ultraviolet.webp","name":"Ультрафиолет","en":"Ultraviolet","sub":"Коготь","subEn":"Talon Knife","offers":{"normal":{"fn":85647,"mw":30314,"ft":23404,"ww":22451,"bs":21077},"stattrak":{"fn":null,"mw":32206,"ft":24230,"ww":24498,"bs":22657}},"images":{"fn":"/img/skins/knives/talon-ultraviolet-factory-new.webp","mw":"/img/skins/knives/talon-ultraviolet-factory-new.webp","ft":"/img/skins/knives/talon-ultraviolet-field-tested.webp","ww":"/img/skins/knives/talon-ultraviolet-field-tested.webp","bs":"/img/skins/knives/talon-ultraviolet-battle-scarred.webp"},"colors":["purple"],"min":21077},"ursus-knife-doppler-phase-1":{"id":"Doppler Phase 1","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Phase 1","image":"/img/skins/knives/ursus-doppler-phase-1.webp","name":"Волны Phase 1","en":"Doppler Phase 1","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":20037,"mw":28386},"stattrak":{"fn":22318,"mw":41659}},"images":{"fn":"/img/skins/knives/ursus-doppler-phase-1.webp","mw":"/img/skins/knives/ursus-doppler-phase-1.webp"},"colors":["purple"],"min":20037},"ursus-knife-doppler-phase-4":{"id":"Doppler Phase 4","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Phase 4","image":"/img/skins/knives/ursus-doppler-phase-4.webp","name":"Волны Phase 4","en":"Doppler Phase 4","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":19688,"mw":28568},"stattrak":{"fn":25830,"mw":43348}},"images":{"fn":"/img/skins/knives/ursus-doppler-phase-4.webp","mw":"/img/skins/knives/ursus-doppler-phase-4.webp"},"colors":["blue"],"min":19688},"ursus-knife-doppler-phase-3":{"id":"Doppler Phase 3","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Doppler Phase 3","image":"/img/skins/knives/ursus-doppler-phase-3.webp","name":"Волны Phase 3","en":"Doppler Phase 3","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":19632,"mw":28255},"stattrak":{"fn":23570,"mw":71487}},"images":{"fn":"/img/skins/knives/ursus-doppler-phase-3.webp","mw":"/img/skins/knives/ursus-doppler-phase-3.webp"},"colors":["blue"],"min":19632},"stiletto-knife-vanilla":{"id":"Vanilla","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife","image":"/img/skins/knives/stiletto-vanilla.webp","name":"Ванилла","en":"Vanilla","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"":16221},"stattrak":{"":17565}},"images":{},"colors":[],"min":16221},"navaja-knife-doppler-sapphire":{"id":"Doppler Sapphire","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Sapphire","image":"/img/skins/knives/navaja-doppler-sapphire.webp","name":"Сапфир","en":"Doppler Sapphire","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":15232,"mw":49770},"stattrak":{"fn":22330,"mw":null}},"images":{"fn":"/img/skins/knives/navaja-doppler-sapphire.webp","mw":"/img/skins/knives/navaja-doppler-sapphire.webp"},"colors":["blue"],"min":15232},"stiletto-knife-damascus-steel":{"id":"Damascus Steel","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Damascus Steel","image":"/img/skins/knives/stiletto-damascus.webp","name":"Дамасская сталь","en":"Damascus Steel","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":17910,"mw":16346,"ft":15143,"ww":14508,"bs":15674},"stattrak":{"fn":21699,"mw":16500,"ft":16913,"ww":28808,"bs":26416}},"images":{"fn":"/img/skins/knives/stiletto-damascus-factory-new.webp","mw":"/img/skins/knives/stiletto-damascus-factory-new.webp","ft":"/img/skins/knives/stiletto-damascus-field-tested.webp","ww":"/img/skins/knives/stiletto-damascus-field-tested.webp","bs":"/img/skins/knives/stiletto-damascus-battle-scarred.webp"},"colors":["white"],"min":14508},"stiletto-knife-ultraviolet":{"id":"Ultraviolet","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Ultraviolet","image":"/img/skins/knives/stiletto-ultraviolet.webp","name":"Ультрафиолет","en":"Ultraviolet","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"fn":40560,"mw":18110,"ft":14119,"ww":13585,"bs":13179},"stattrak":{"fn":null,"mw":21358,"ft":16765,"ww":15638,"bs":14311}},"images":{"fn":"/img/skins/knives/stiletto-ultraviolet-factory-new.webp","mw":"/img/skins/knives/stiletto-ultraviolet-factory-new.webp","ft":"/img/skins/knives/stiletto-ultraviolet-field-tested.webp","ww":"/img/skins/knives/stiletto-ultraviolet-field-tested.webp","bs":"/img/skins/knives/stiletto-ultraviolet-battle-scarred.webp"},"colors":["black","purple"],"min":13179},"ursus-knife-marble-fade":{"id":"Marble Fade","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Marble Fade","image":"/img/skins/knives/ursus-marble-fade.webp","name":"Мраморный градиент","en":"Marble Fade","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":12653,"mw":15528},"stattrak":{"fn":15179,"mw":36141}},"images":{"fn":"/img/skins/knives/ursus-marble-fade-factory-new.webp","mw":"/img/skins/knives/ursus-marble-fade-factory-new.webp"},"colors":[],"min":12653},"stiletto-knife-rust-coat":{"id":"Rust Coat","weapon":"stiletto-knife","grade":"red","market":"★ Stiletto Knife | Rust Coat","image":"/img/skins/knives/stiletto-rust-coat.webp","name":"Пыльник","en":"Rust Coat","sub":"Стилет","subEn":"Stiletto Knife","offers":{"normal":{"ww":13213,"bs":11368},"stattrak":{"ww":19499,"bs":11974}},"images":{"ww":"/img/skins/knives/stiletto-rust-coat-well-worn.webp","bs":"/img/skins/knives/stiletto-rust-coat-bs.webp"},"colors":[],"min":11368,"wearColors":{"bs":["brown"]}},"ursus-knife-tiger-tooth":{"id":"Tiger Tooth","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Tiger Tooth","image":"/img/skins/knives/ursus-tiger-tooth.webp","name":"Зуб тигра","en":"Tiger Tooth","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":10786,"mw":13399},"stattrak":{"fn":12560,"mw":19922}},"images":{"fn":"/img/skins/knives/ursus-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/ursus-tiger-tooth-factory-new.webp"},"colors":["orange","yellow"],"min":10786},"navaja-knife-doppler-phase-2":{"id":"Doppler Phase 2","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Phase 2","image":"/img/skins/knives/navaja-doppler-phase-2.webp","name":"Волны Phase 2","en":"Doppler Phase 2","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":10000,"mw":14996},"stattrak":{"fn":14475,"mw":30804}},"images":{"fn":"/img/skins/knives/navaja-doppler-phase-2.webp","mw":"/img/skins/knives/navaja-doppler-phase-2.webp"},"colors":["pink","purple"],"min":10000},"navaja-knife-doppler-phase-1":{"id":"Doppler Phase 1","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Phase 1","image":"/img/skins/knives/navaja-doppler-phase-1.webp","name":"Волны Phase 1","en":"Doppler Phase 1","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":9303,"mw":13901},"stattrak":{"fn":13691,"mw":null}},"images":{"fn":"/img/skins/knives/navaja-doppler-phase-1.webp","mw":"/img/skins/knives/navaja-doppler-phase-1.webp"},"colors":["purple"],"min":9303},"navaja-knife-doppler-phase-3":{"id":"Doppler Phase 3","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Phase 3","image":"/img/skins/knives/navaja-doppler-phase-3.webp","name":"Волны Phase 3","en":"Doppler Phase 3","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":9193,"mw":13244},"stattrak":{"fn":14350,"mw":null}},"images":{"fn":"/img/skins/knives/navaja-doppler-phase-3.webp","mw":"/img/skins/knives/navaja-doppler-phase-3.webp"},"colors":["blue"],"min":9193},"navaja-knife-doppler-phase-4":{"id":"Doppler Phase 4","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Doppler Phase 4","image":"/img/skins/knives/navaja-doppler-phase-4.webp","name":"Волны Phase 4","en":"Doppler Phase 4","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":9180,"mw":13953},"stattrak":{"fn":12377,"mw":29290}},"images":{"fn":"/img/skins/knives/navaja-doppler-phase-4.webp","mw":"/img/skins/knives/navaja-doppler-phase-4.webp"},"colors":["blue"],"min":9180},"navaja-knife-marble-fade":{"id":"Marble Fade","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Marble Fade","image":"/img/skins/knives/navaja-marble-fade.webp","name":"Мраморный градиент","en":"Marble Fade","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":7189,"mw":8917},"stattrak":{"fn":9620,"mw":19600}},"images":{"fn":"/img/skins/knives/navaja-marble-fade-factory-new.webp","mw":"/img/skins/knives/navaja-marble-fade-factory-new.webp"},"colors":[],"min":7189},"ursus-knife-vanilla":{"id":"Vanilla","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife","image":"/img/skins/knives/ursus-vanilla.webp","name":"Ванилла","en":"Vanilla","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"":6516},"stattrak":{"":6902}},"images":{},"colors":[],"min":6516},"ursus-knife-ultraviolet":{"id":"Ultraviolet","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Ultraviolet","image":"/img/skins/knives/ursus-ultraviolet.webp","name":"Ультрафиолет","en":"Ultraviolet","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":29022,"mw":9900,"ft":7198,"ww":6910,"bs":6503},"stattrak":{"fn":null,"mw":10189,"ft":8016,"ww":8404,"bs":8000}},"images":{"fn":"/img/skins/knives/ursus-ultraviolet-factory-new.webp","mw":"/img/skins/knives/ursus-ultraviolet-factory-new.webp","ft":"/img/skins/knives/ursus-ultraviolet-field-tested.webp","ww":"/img/skins/knives/ursus-ultraviolet-field-tested.webp","bs":"/img/skins/knives/ursus-ultraviolet-battle-scarred.webp"},"colors":["black","purple"],"min":6503},"ursus-knife-damascus-steel":{"id":"Damascus Steel","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Damascus Steel","image":"/img/skins/knives/ursus-damascus.webp","name":"Дамасская сталь","en":"Damascus Steel","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"fn":7121,"mw":6676,"ft":6362,"ww":6156,"bs":6228},"stattrak":{"fn":8413,"mw":7489,"ft":6838,"ww":8100,"bs":8463}},"images":{"fn":"/img/skins/knives/ursus-damascus-factory-new.webp","mw":"/img/skins/knives/ursus-damascus-factory-new.webp","ft":"/img/skins/knives/ursus-damascus-field-tested.webp","ww":"/img/skins/knives/ursus-damascus-field-tested.webp","bs":"/img/skins/knives/ursus-damascus-battle-scarred.webp"},"colors":["white"],"min":6156},"navaja-knife-tiger-tooth":{"id":"Tiger Tooth","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Tiger Tooth","image":"/img/skins/knives/navaja-tiger-tooth.webp","name":"Зуб тигра","en":"Tiger Tooth","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":5673,"mw":7636},"stattrak":{"fn":6664,"mw":10794}},"images":{"fn":"/img/skins/knives/navaja-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/navaja-tiger-tooth-factory-new.webp"},"colors":["orange","yellow"],"min":5673},"ursus-knife-rust-coat":{"id":"Rust Coat","weapon":"ursus-knife","grade":"red","market":"★ Ursus Knife | Rust Coat","image":"/img/skins/knives/ursus-rust-coat.webp","name":"Пыльник","en":"Rust Coat","sub":"Медвежий нож","subEn":"Ursus Knife","offers":{"normal":{"ww":4879,"bs":4316},"stattrak":{"ww":10124,"bs":5054}},"images":{"ww":"/img/skins/knives/ursus-rust-coat-well-worn.webp","bs":"/img/skins/knives/ursus-rust-coat-bs.webp"},"colors":[],"min":4316,"wearColors":{"bs":["brown"]}},"navaja-knife-ultraviolet":{"id":"Ultraviolet","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Ultraviolet","image":"/img/skins/knives/navaja-ultraviolet.webp","name":"Ультрафиолет","en":"Ultraviolet","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":10676,"mw":4845,"ft":3850,"ww":3747,"bs":3545},"stattrak":{"fn":null,"mw":7080,"ft":4636,"ww":6571,"bs":4612}},"images":{"fn":"/img/skins/knives/navaja-ultraviolet-factory-new.webp","mw":"/img/skins/knives/navaja-ultraviolet-factory-new.webp","ft":"/img/skins/knives/navaja-ultraviolet-field-tested.webp","ww":"/img/skins/knives/navaja-ultraviolet-field-tested.webp","bs":"/img/skins/knives/navaja-ultraviolet-battle-scarred.webp"},"colors":["black","purple"],"min":3545},"navaja-knife-damascus-steel":{"id":"Damascus Steel","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Damascus Steel","image":"/img/skins/knives/navaja-damascus.webp","name":"Дамасская сталь","en":"Damascus Steel","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"fn":4225,"mw":3723,"ft":3520,"ww":3901,"bs":4288},"stattrak":{"fn":6402,"mw":5172,"ft":4267,"ww":6759,"bs":12321}},"images":{"fn":"/img/skins/knives/navaja-damascus-factory-new.webp","mw":"/img/skins/knives/navaja-damascus-factory-new.webp","ft":"/img/skins/knives/navaja-damascus-field-tested.webp","ww":"/img/skins/knives/navaja-damascus-field-tested.webp","bs":"/img/skins/knives/navaja-damascus-battle-scarred.webp"},"colors":["white"],"min":3520},"navaja-knife-vanilla":{"id":"Vanilla","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife","image":"/img/skins/knives/navaja-vanilla.webp","name":"Ванилла","en":"Vanilla","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"":3256},"stattrak":{"":4064}},"images":{},"colors":[],"min":3256},"navaja-knife-rust-coat":{"id":"Rust Coat","weapon":"navaja-knife","grade":"red","market":"★ Navaja Knife | Rust Coat","image":"/img/skins/knives/navaja-rust-coat.webp","name":"Пыльник","en":"Rust Coat","sub":"Наваха","subEn":"Navaja Knife","offers":{"normal":{"ww":3471,"bs":3209},"stattrak":{"ww":8956,"bs":3770}},"images":{"ww":"/img/skins/knives/navaja-rust-coat-well-worn.webp","bs":"/img/skins/knives/navaja-rust-coat-bs.webp"},"colors":[],"min":3209,"wearColors":{"bs":["brown"]}}}</script>
+              </template>
+              <script>
+                // Choose the correct pool before the deferred catalog and image handlers run.
+                (() => {
+                  const root = document.currentScript.parentElement;
+                  const alternate = root.querySelector("#wc-rare");
+                  if (new URLSearchParams(location.search).get("pool") === "rare") {
+                    const view = alternate.content;
+                    root.dataset.group = alternate.dataset.category;
+                    root.querySelector(".wc-pickers").replaceWith(view.querySelector(".wc-pickers"));
+                    const payload = view.querySelector("#wc-rare-data");
+                    payload.id = "kc-data";
+                    root.querySelector("#kc-data").replaceWith(payload);
+                    root.querySelector(".kc-grid").replaceChildren(view);
+                    document.querySelector(".wc-count .kc-total").textContent = "52";
+                  }
+                  alternate.remove();
+                })();
+              </script>
+              <button class="wc-more" type="button" hidden data-step-size="36">Показать ещё <span></span><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/sugarface-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/sugarface-sticker-capsule">
     <meta content="Капсула включает разнообразные стикеры с яркими и стилизованными изображениями черепов, вдохновлёнными мексиканской культурой и эстетикой Dia de los Muertos. Выпущена 29 Сентября 2016 года вместе с обновлением «New CS:GO Merchandise»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="a2d7d34ea4c3d55485d3dc1935ec14ab7da3d9bd">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="47c156f20fc6e47683cb9955f028985b46d88c72">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Sugarface Stickers" draggable="false" src="/img/skins/sticker-capsules/sugarface-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/sugarface-capsule.webp" alt="Sugarface" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Sugarface"><span>Sugarface</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/sugarface-sticker-capsule.html" title="Цена капсулы · Sugarface Capsule" aria-label="Цена капсулы от $0,77">
+                <small>от</small> $0,77<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">14</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,80 +525,163 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin purple" skin-id="Boris (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/boris-holo.png" draggable="false" alt="Sticker | Boris (Holo)">
-              <div class="skin-desc-name">Boris (Holo)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Sugarface</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="Jack (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/jack-holo.png" draggable="false" alt="Sticker | Jack (Holo)">
-              <div class="skin-desc-name">Jack (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin purple" skin-id="Joan (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/joan-holo.png" draggable="false" alt="Sticker | Joan (Holo)">
-              <div class="skin-desc-name">Joan (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option></select>
             </div>
-            <div class="skin purple" skin-id="Max (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/max-holo.png" draggable="false" alt="Sticker | Max (Holo)">
-              <div class="skin-desc-name">Max (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option></select>
             </div>
-            <div class="skin purple" skin-id="Perry (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/perry-holo.png" draggable="false" alt="Sticker | Perry (Holo)">
-              <div class="skin-desc-name">Perry (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Stan (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/stan-holo.png" draggable="false" alt="Sticker | Stan (Holo)">
-              <div class="skin-desc-name">Stan (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Viggo (Holo)" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/viggo-holo.png" draggable="false" alt="Sticker | Viggo (Holo)">
-              <div class="skin-desc-name">Viggo (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Boris" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/boris.png" draggable="false" alt="Sticker | Boris">
-              <div class="skin-desc-name">Boris</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Jack" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/jack.png" draggable="false" alt="Sticker | Jack">
-              <div class="skin-desc-name">Jack</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Joan" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/joan.png" draggable="false" alt="Sticker | Joan">
-              <div class="skin-desc-name">Joan</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Max" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/max.png" draggable="false" alt="Sticker | Max">
-              <div class="skin-desc-name">Max</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Perry" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/perry.png" draggable="false" alt="Sticker | Perry">
-              <div class="skin-desc-name">Perry</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Stan" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/stan.png" draggable="false" alt="Sticker | Stan">
-              <div class="skin-desc-name">Stan</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Viggo" weapon="sugarface-sticker-capsule">
-              <img src="/img/skins/stickers/sugarface/viggo.png" draggable="false" alt="Sticker | Viggo">
-              <div class="skin-desc-name">Viggo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-boris-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Boris (Holo)">
+                <div class="kc-art"><img alt="Sticker | Boris (Holo)" src="/img/skins/stickers/sugarface/boris-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boris" title="Sticker | Boris (Holo)" href="/ru/topic/skin/sticker-boris-holo.html"><strong>Борис</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,95</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Борис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jack-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Jack (Holo)">
+                <div class="kc-art"><img alt="Sticker | Jack (Holo)" src="/img/skins/stickers/sugarface/jack-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jack" title="Sticker | Jack (Holo)" href="/ru/topic/skin/sticker-jack-holo.html"><strong>Джек</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,74</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Джек"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-joan-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Joan (Holo)">
+                <div class="kc-art"><img alt="Sticker | Joan (Holo)" src="/img/skins/stickers/sugarface/joan-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Joan" title="Sticker | Joan (Holo)" href="/ru/topic/skin/sticker-joan-holo.html"><strong>Джоан</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,59</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Джоан"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-max-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Max (Holo)">
+                <div class="kc-art"><img alt="Sticker | Max (Holo)" src="/img/skins/stickers/sugarface/max-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Max" title="Sticker | Max (Holo)" href="/ru/topic/skin/sticker-max-holo.html"><strong>Макс</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,71</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Макс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perry-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Perry (Holo)">
+                <div class="kc-art"><img alt="Sticker | Perry (Holo)" src="/img/skins/stickers/sugarface/perry-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perry" title="Sticker | Perry (Holo)" href="/ru/topic/skin/sticker-perry-holo.html"><strong>Перри</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,70</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Перри"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-stan-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Stan (Holo)">
+                <div class="kc-art"><img alt="Sticker | Stan (Holo)" src="/img/skins/stickers/sugarface/stan-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Stan" title="Sticker | Stan (Holo)" href="/ru/topic/skin/sticker-stan-holo.html"><strong>Стэн</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,65</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стэн"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-viggo-holo" data-rarity="purple" style="--grade:#8847ff" weapon="sugarface-sticker-capsule" skin-id="Viggo (Holo)">
+                <div class="kc-art"><img alt="Sticker | Viggo (Holo)" src="/img/skins/stickers/sugarface/viggo-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Viggo" title="Sticker | Viggo (Holo)" href="/ru/topic/skin/sticker-viggo-holo.html"><strong>Вигго</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,40</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вигго"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-boris" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Boris">
+                <div class="kc-art"><img alt="Sticker | Boris" src="/img/skins/stickers/sugarface/boris.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boris" title="Sticker | Boris" href="/ru/topic/skin/sticker-boris.html"><strong>Борис</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Борис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jack" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Jack">
+                <div class="kc-art"><img alt="Sticker | Jack" src="/img/skins/stickers/sugarface/jack.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jack" title="Sticker | Jack" href="/ru/topic/skin/sticker-jack.html"><strong>Джек</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,37</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Джек"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-joan" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Joan">
+                <div class="kc-art"><img alt="Sticker | Joan" src="/img/skins/stickers/sugarface/joan.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Joan" title="Sticker | Joan" href="/ru/topic/skin/sticker-joan.html"><strong>Джоан</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Джоан"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-max" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Max">
+                <div class="kc-art"><img alt="Sticker | Max" src="/img/skins/stickers/sugarface/max.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Max" title="Sticker | Max" href="/ru/topic/skin/sticker-max.html"><strong>Макс</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,14</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Макс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perry" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Perry">
+                <div class="kc-art"><img alt="Sticker | Perry" src="/img/skins/stickers/sugarface/perry.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perry" title="Sticker | Perry" href="/ru/topic/skin/sticker-perry.html"><strong>Перри</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,29</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Перри"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-stan" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Stan">
+                <div class="kc-art"><img alt="Sticker | Stan" src="/img/skins/stickers/sugarface/stan.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Stan" title="Sticker | Stan" href="/ru/topic/skin/sticker-stan.html"><strong>Стэн</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стэн"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-viggo" data-rarity="blue" style="--grade:#4b69ff" weapon="sugarface-sticker-capsule" skin-id="Viggo">
+                <div class="kc-art"><img alt="Sticker | Viggo" src="/img/skins/stickers/sugarface/viggo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Viggo" title="Sticker | Viggo" href="/ru/topic/skin/sticker-viggo.html"><strong>Вигго</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,28</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вигго"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-boris-holo":{"id":"Boris (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Boris (Holo)","image":"/img/skins/stickers/sugarface/boris-holo.png","name":"Борис","en":"Boris","sub":"Голографическая","subEn":"Holo","effect":"holo","min":95},"sticker-jack-holo":{"id":"Jack (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Jack (Holo)","image":"/img/skins/stickers/sugarface/jack-holo.png","name":"Джек","en":"Jack","sub":"Голографическая","subEn":"Holo","effect":"holo","min":174},"sticker-joan-holo":{"id":"Joan (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Joan (Holo)","image":"/img/skins/stickers/sugarface/joan-holo.png","name":"Джоан","en":"Joan","sub":"Голографическая","subEn":"Holo","effect":"holo","min":159},"sticker-max-holo":{"id":"Max (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Max (Holo)","image":"/img/skins/stickers/sugarface/max-holo.png","name":"Макс","en":"Max","sub":"Голографическая","subEn":"Holo","effect":"holo","min":71},"sticker-perry-holo":{"id":"Perry (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Perry (Holo)","image":"/img/skins/stickers/sugarface/perry-holo.png","name":"Перри","en":"Perry","sub":"Голографическая","subEn":"Holo","effect":"holo","min":270},"sticker-stan-holo":{"id":"Stan (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Stan (Holo)","image":"/img/skins/stickers/sugarface/stan-holo.png","name":"Стэн","en":"Stan","sub":"Голографическая","subEn":"Holo","effect":"holo","min":165},"sticker-viggo-holo":{"id":"Viggo (Holo)","weapon":"sugarface-sticker-capsule","grade":"purple","market":"Sticker | Viggo (Holo)","image":"/img/skins/stickers/sugarface/viggo-holo.png","name":"Вигго","en":"Viggo","sub":"Голографическая","subEn":"Holo","effect":"holo","min":140},"sticker-boris":{"id":"Boris","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Boris","image":"/img/skins/stickers/sugarface/boris.png","name":"Борис","en":"Boris","sub":"Бумажная","subEn":"Paper","effect":"paper","min":24},"sticker-jack":{"id":"Jack","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Jack","image":"/img/skins/stickers/sugarface/jack.png","name":"Джек","en":"Jack","sub":"Бумажная","subEn":"Paper","effect":"paper","min":37},"sticker-joan":{"id":"Joan","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Joan","image":"/img/skins/stickers/sugarface/joan.png","name":"Джоан","en":"Joan","sub":"Бумажная","subEn":"Paper","effect":"paper","min":21},"sticker-max":{"id":"Max","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Max","image":"/img/skins/stickers/sugarface/max.png","name":"Макс","en":"Max","sub":"Бумажная","subEn":"Paper","effect":"paper","min":14},"sticker-perry":{"id":"Perry","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Perry","image":"/img/skins/stickers/sugarface/perry.png","name":"Перри","en":"Perry","sub":"Бумажная","subEn":"Paper","effect":"paper","min":29},"sticker-stan":{"id":"Stan","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Stan","image":"/img/skins/stickers/sugarface/stan.png","name":"Стэн","en":"Stan","sub":"Бумажная","subEn":"Paper","effect":"paper","min":24},"sticker-viggo":{"id":"Viggo","weapon":"sugarface-sticker-capsule","grade":"blue","market":"Sticker | Viggo","image":"/img/skins/stickers/sugarface/viggo.png","name":"Вигго","en":"Viggo","sub":"Бумажная","subEn":"Paper","effect":"paper","min":28}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

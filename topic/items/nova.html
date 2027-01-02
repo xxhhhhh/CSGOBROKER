@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/nova">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/nova">
     <meta content="Explore the complete collection of Nova skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="c45ab58de2d7eeea66c391a786344d8a40269208">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="0fec083c67ee12c79f83836fa2ec07a832ab1e8c">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Nova" draggable="false" src="/img/skins/nova/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue enabled">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red notexist">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/nova/vanilla.webp" alt="Nova" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Shotguns">
+                <strong data-en="Nova"><span>Nova</span></strong>
+                <span class="wc-type">Shotgun</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">47</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,245 +520,408 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin purple" skin-id="Clear Polymer" weapon="nova">
-              <img src="/img/skins/nova/clear-polymer.webp" draggable="false" alt="Nova | Clear Polymer">
-              <div class="skin-desc-name">Nova | Clear Polymer</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Shotguns" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Nova Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin white" skin-id="Polar Mesh" weapon="nova">
-              <img src="/img/skins/nova/polar-mesh.webp" draggable="false" alt="Nova | Polar Mesh">
-              <div class="skin-desc-name">Nova | Polar Mesh</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Rising Skull" weapon="nova">
-              <img src="/img/skins/nova/rising-skull.webp" draggable="false" alt="Nova | Rising Skull">
-              <div class="skin-desc-name">Nova | Rising Skull</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="white" data-tint="#b0c3d9">Consumer Grade</option><option value="lblue" data-tint="#5e98d9">Industrial Grade</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option></select>
             </div>
-            <div class="skin blue" skin-id="Modern Hunter" weapon="nova">
-              <img src="/img/skins/nova/modern-hunter.webp" draggable="false" alt="Nova | Modern Hunter">
-              <div class="skin-desc-name">Nova | Modern Hunter</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option><option value="souvenir">Souvenir</option></select>
             </div>
-            <div class="skin white" skin-id="Mandrel" weapon="nova">
-              <img src="/img/skins/nova/mandrel.webp" draggable="false" alt="Nova | Mandrel">
-              <div class="skin-desc-name">Nova | Mandrel</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin white" skin-id="Currents" weapon="nova">
-              <img src="/img/skins/nova/currents.webp" draggable="false" alt="Nova | Currents">
-              <div class="skin-desc-name">Nova | Currents</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="golden" data-tint="#e7b357">Gold</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin lblue" skin-id="Rust Coat" weapon="nova">
-              <img src="/img/skins/nova/rust-coat.webp" draggable="false" alt="Nova | Rust Coat">
-              <div class="skin-desc-name">Nova | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Caged Steel" weapon="nova">
-              <img src="/img/skins/nova/caged-steel.webp" draggable="false" alt="Nova | Caged Steel">
-              <div class="skin-desc-name">Nova | Caged Steel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Graphite" weapon="nova">
-              <img src="/img/skins/nova/graphite.webp" draggable="false" alt="Nova | Graphite">
-              <div class="skin-desc-name">Nova | Graphite</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dark Sigil" weapon="nova">
-              <img src="/img/skins/nova/dark-sigil.webp" draggable="false" alt="Nova | Dark Sigil">
-              <div class="skin-desc-name">Nova | Dark Sigil</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Walnut" weapon="nova">
-              <img src="/img/skins/nova/walnut.webp" draggable="false" alt="Nova | Walnut">
-              <div class="skin-desc-name">Nova | Walnut</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Plume" weapon="nova">
-              <img src="/img/skins/nova/plume.webp" draggable="false" alt="Nova | Plume">
-              <div class="skin-desc-name">Nova | Plume</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Marsh Grass" weapon="nova">
-              <img src="/img/skins/nova/marsh-grass.webp" draggable="false" alt="Nova | Marsh Grass">
-              <div class="skin-desc-name">Nova | Marsh Grass</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Wild Six" weapon="nova">
-              <img src="/img/skins/nova/wild-six.webp" draggable="false" alt="Nova | Wild Six">
-              <div class="skin-desc-name">Nova | Wild Six</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Gila" weapon="nova">
-              <img src="/img/skins/nova/gila.webp" draggable="false" alt="Nova | Gila">
-              <div class="skin-desc-name">Nova | Gila</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Sobek's Bite" weapon="nova">
-              <img src="/img/skins/nova/sobek's-bite.webp" draggable="false" alt="Nova | Sobek's Bite">
-              <div class="skin-desc-name">Nova | Sobek's Bite</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Morning Sun" weapon="nova">
-              <img src="/img/skins/nova/morning-sun.webp" draggable="false" alt="Nova | Morning Sun">
-              <div class="skin-desc-name">Nova | Morning Sun</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Quick Sand" weapon="nova">
-              <img src="/img/skins/nova/quick-sand.webp" draggable="false" alt="Nova | Quick Sand">
-              <div class="skin-desc-name">Nova | Quick Sand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Sand Dune" weapon="nova">
-              <img src="/img/skins/nova/sand-dune.webp" draggable="false" alt="Nova | Sand Dune">
-              <div class="skin-desc-name">Nova | Sand Dune</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Candy Apple" weapon="nova">
-              <img src="/img/skins/nova/candy-apple.webp" draggable="false" alt="Nova | Candy Apple">
-              <div class="skin-desc-name">Nova | Candy Apple</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Bloomstick" weapon="nova">
-              <img src="/img/skins/nova/bloomstick.webp" draggable="false" alt="Nova | Bloomstick">
-              <div class="skin-desc-name">Nova | Bloomstick</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Koi" weapon="nova">
-              <img src="/img/skins/nova/koi.webp" draggable="false" alt="Nova | Koi">
-              <div class="skin-desc-name">Nova | Koi</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Blaze Orange" weapon="nova">
-              <img src="/img/skins/nova/blaze-orange.webp" draggable="false" alt="Nova | Blaze Orange">
-              <div class="skin-desc-name">Nova | Blaze Orange</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Wurst Hölle" weapon="nova">
-              <img src="/img/skins/nova/wurst-hölle.webp" draggable="false" alt="Nova | Wurst Hölle">
-              <div class="skin-desc-name">Nova | Wurst Hölle</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Antique" weapon="nova">
-              <img src="/img/skins/nova/antique.webp" draggable="false" alt="Nova | Antique">
-              <div class="skin-desc-name">Nova | Antique</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Red Quartz" weapon="nova">
-              <img src="/img/skins/nova/red-quartz.webp" draggable="false" alt="Nova | Red Quartz">
-              <div class="skin-desc-name">Nova | Red Quartz</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Baroque Orange" weapon="nova">
-              <img src="/img/skins/nova/baroque-orange.webp" draggable="false" alt="Nova | Baroque Orange">
-              <div class="skin-desc-name">Nova | Baroque Orange</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Yorkshire" weapon="nova">
-              <img src="/img/skins/nova/yorkshire.webp" draggable="false" alt="Nova | Yorkshire">
-              <div class="skin-desc-name">Nova | Yorkshire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Interlock" weapon="nova">
-              <img src="/img/skins/nova/interlock.webp" draggable="false" alt="Nova | Interlock">
-              <div class="skin-desc-name">Nova | Interlock</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Green Apple" weapon="nova">
-              <img src="/img/skins/nova/green-apple.webp" draggable="false" alt="Nova | Green Apple">
-              <div class="skin-desc-name">Nova | Green Apple</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Toy Soldier" weapon="nova">
-              <img src="/img/skins/nova/toy-soldier.webp" draggable="false" alt="Nova | Toy Soldier">
-              <div class="skin-desc-name">Nova | Toy Soldier</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Forest Leaves" weapon="nova">
-              <img src="/img/skins/nova/forest-leaves.webp" draggable="false" alt="Nova | Forest Leaves">
-              <div class="skin-desc-name">Nova | Forest Leaves</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Wood Fired" weapon="nova">
-              <img src="/img/skins/nova/wood-fired.webp" draggable="false" alt="Nova | Wood Fired">
-              <div class="skin-desc-name">Nova | Wood Fired</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ranger" weapon="nova">
-              <img src="/img/skins/nova/ranger.webp" draggable="false" alt="Nova | Ranger">
-              <div class="skin-desc-name">Nova | Ranger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Army Sheen" weapon="nova">
-              <img src="/img/skins/nova/army-sheen.webp" draggable="false" alt="Nova | Army Sheen">
-              <div class="skin-desc-name">Nova | Army Sheen</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Predator" weapon="nova">
-              <img src="/img/skins/nova/predator.webp" draggable="false" alt="Nova | Predator">
-              <div class="skin-desc-name">Nova | Predator</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Hyper Beast" weapon="nova">
-              <img src="/img/skins/nova/hyper-beast.webp" draggable="false" alt="Nova | Hyper Beast">
-              <div class="skin-desc-name">Nova | Hyper Beast</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Windblown" weapon="nova">
-              <img src="/img/skins/nova/windblown.webp" draggable="false" alt="Nova | Windblown">
-              <div class="skin-desc-name">Nova | Windblown</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Rising Sun" weapon="nova">
-              <img src="/img/skins/nova/rising-sun.webp" draggable="false" alt="Nova | Rising Sun">
-              <div class="skin-desc-name">Nova | Rising Sun</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Rain Station" weapon="nova">
-              <img src="/img/skins/nova/rain-station.webp" draggable="false" alt="Nova | Rain Station">
-              <div class="skin-desc-name">Nova | Rain Station</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Turquoise Pour" weapon="nova">
-              <img src="/img/skins/nova/turquoise-pour.webp" draggable="false" alt="Nova | Turquoise Pour">
-              <div class="skin-desc-name">Nova | Turquoise Pour</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ocular" weapon="nova">
-              <img src="/img/skins/nova/ocular.webp" draggable="false" alt="Nova | Ocular">
-              <div class="skin-desc-name">Nova | Ocular</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Tempest" weapon="nova">
-              <img src="/img/skins/nova/tempest.webp" draggable="false" alt="Nova | Tempest">
-              <div class="skin-desc-name">Nova | Tempest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Moon in Libra" weapon="nova">
-              <img src="/img/skins/nova/moon-in-libra.webp" draggable="false" alt="Nova | Moon in Libra">
-              <div class="skin-desc-name">Nova | Moon in Libra</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ghost Camo" weapon="nova">
-              <img src="/img/skins/nova/ghost-camo.webp" draggable="false" alt="Nova | Ghost Camo">
-              <div class="skin-desc-name">Nova | Ghost Camo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Exo" weapon="nova">
-              <img src="/img/skins/nova/exo.webp" draggable="false" alt="Nova | Exo">
-              <div class="skin-desc-name">Nova | Exo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Smart Gun" weapon="nova">
-              <img src="/img/skins/nova/smart-gun.webp" draggable="false" alt="Nova | Smart Gun">
-              <div class="skin-desc-name">Nova | Smart Gun</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="nova-rising-sun" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Rising Sun">
+                <div class="kc-art"><img alt="Nova | Rising Sun" src="/img/skins/nova/rising-sun.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rising Sun" title="Nova | Rising Sun" href="/topic/skin/nova-rising-sun.html"><strong>Rising Sun</strong></a>
+                <span class="kc-price"><small>from</small> $0.32</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rising Sun"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-candy-apple" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Candy Apple">
+                <div class="kc-art"><img alt="Nova | Candy Apple" src="/img/skins/nova/candy-apple.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Candy Apple" title="Nova | Candy Apple" href="/topic/skin/nova-candy-apple.html"><strong>Candy Apple</strong></a>
+                <span class="kc-price"><small>from</small> $0.11</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Candy Apple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-koi" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Koi">
+                <div class="kc-art"><img alt="Nova | Koi" src="/img/skins/nova/koi.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Koi" title="Nova | Koi" href="/topic/skin/nova-koi.html"><strong>Koi</strong></a>
+                <span class="kc-price"><small>from</small> $1.92</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Koi"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-ghost-camo" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Ghost Camo">
+                <div class="kc-art"><img alt="Nova | Ghost Camo" src="/img/skins/nova/ghost-camo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ghost Camo" title="Nova | Ghost Camo" href="/topic/skin/nova-ghost-camo.html"><strong>Ghost Camo</strong></a>
+                <span class="kc-price"><small>from</small> $1.15</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ghost Camo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-bloomstick" data-rarity="pink" style="--grade:#d32ce6" weapon="nova" skin-id="Bloomstick">
+                <div class="kc-art"><img alt="Nova | Bloomstick" src="/img/skins/nova/bloomstick.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bloomstick" title="Nova | Bloomstick" href="/topic/skin/nova-bloomstick.html"><strong>Bloomstick</strong></a>
+                <span class="kc-price"><small>from</small> $7.62</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bloomstick"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-blaze-orange" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Blaze Orange">
+                <div class="kc-art"><img alt="Nova | Blaze Orange" src="/img/skins/nova/blaze-orange.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blaze Orange" title="Nova | Blaze Orange" href="/topic/skin/nova-blaze-orange.html"><strong>Blaze Orange</strong></a>
+                <span class="kc-price"><small>from</small> $13.30</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blaze Orange"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-wurst-holle" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Wurst Hölle">
+                <div class="kc-art"><img alt="Nova | Wurst Hölle" src="/img/skins/nova/wurst-hölle.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wurst Hölle" title="Nova | Wurst Hölle" href="/topic/skin/nova-wurst-holle.html"><strong>Wurst Hölle</strong></a>
+                <span class="kc-price"><small>from</small> $0.13</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Wurst Hölle"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-red-quartz" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Red Quartz">
+                <div class="kc-art"><img alt="Nova | Red Quartz" src="/img/skins/nova/red-quartz.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Red Quartz" title="Nova | Red Quartz" href="/topic/skin/nova-red-quartz.html"><strong>Red Quartz</strong></a>
+                <span class="kc-price"><small>from</small> $4.52</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Red Quartz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-baroque-orange" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Baroque Orange">
+                <div class="kc-art"><img alt="Nova | Baroque Orange" src="/img/skins/nova/baroque-orange.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Baroque Orange" title="Nova | Baroque Orange" href="/topic/skin/nova-baroque-orange.html"><strong>Baroque Orange</strong></a>
+                <span class="kc-price"><small>from</small> $67.05</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Baroque Orange"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-sand-dune" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Sand Dune">
+                <div class="kc-art"><img alt="Nova | Sand Dune" src="/img/skins/nova/sand-dune.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sand Dune" title="Nova | Sand Dune" href="/topic/skin/nova-sand-dune.html"><strong>Sand Dune</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sand Dune"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-yorkshire" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Yorkshire">
+                <div class="kc-art"><img alt="Nova | Yorkshire" src="/img/skins/nova/yorkshire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Yorkshire" title="Nova | Yorkshire" href="/topic/skin/nova-yorkshire.html"><strong>Yorkshire</strong></a>
+                <span class="kc-price"><small>from</small> $0.19</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Yorkshire"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-wild-six" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Wild Six">
+                <div class="kc-art"><img alt="Nova | Wild Six" src="/img/skins/nova/wild-six.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wild Six" title="Nova | Wild Six" href="/topic/skin/nova-wild-six.html"><strong>Wild Six</strong></a>
+                <span class="kc-price"><small>from</small> $0.31</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Wild Six"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-ranger" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Ranger">
+                <div class="kc-art"><img alt="Nova | Ranger" src="/img/skins/nova/ranger.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ranger" title="Nova | Ranger" href="/topic/skin/nova-ranger.html"><strong>Ranger</strong></a>
+                <span class="kc-price"><small>from</small> $0.41</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ranger"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-interlock" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Interlock">
+                <div class="kc-art"><img alt="Nova | Interlock" src="/img/skins/nova/interlock.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Interlock" title="Nova | Interlock" href="/topic/skin/nova-interlock.html"><strong>Interlock</strong></a>
+                <span class="kc-price"><small>from</small> $3.85</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Interlock"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-wood-fired" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Wood Fired">
+                <div class="kc-art"><img alt="Nova | Wood Fired" src="/img/skins/nova/wood-fired.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wood Fired" title="Nova | Wood Fired" href="/topic/skin/nova-wood-fired.html"><strong>Wood Fired</strong></a>
+                <span class="kc-price"><small>from</small> $0.20</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Wood Fired"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-hyper-beast" data-rarity="pink" style="--grade:#d32ce6" weapon="nova" skin-id="Hyper Beast">
+                <div class="kc-art"><img alt="Nova | Hyper Beast" src="/img/skins/nova/hyper-beast.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hyper Beast" title="Nova | Hyper Beast" href="/topic/skin/nova-hyper-beast.html"><strong>Hyper Beast</strong></a>
+                <span class="kc-price"><small>from</small> $8.59</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hyper Beast"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-forest-leaves" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Forest Leaves">
+                <div class="kc-art"><img alt="Nova | Forest Leaves" src="/img/skins/nova/forest-leaves.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest Leaves" title="Nova | Forest Leaves" href="/topic/skin/nova-forest-leaves.html"><strong>Forest Leaves</strong></a>
+                <span class="kc-price"><small>from</small> $0.94</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Forest Leaves"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-predator" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Predator">
+                <div class="kc-art"><img alt="Nova | Predator" src="/img/skins/nova/predator.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Predator" title="Nova | Predator" href="/topic/skin/nova-predator.html"><strong>Predator</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Predator"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-army-sheen" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Army Sheen">
+                <div class="kc-art"><img alt="Nova | Army Sheen" src="/img/skins/nova/army-sheen.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Army Sheen" title="Nova | Army Sheen" href="/topic/skin/nova-army-sheen.html"><strong>Army Sheen</strong></a>
+                <span class="kc-price"><small>from</small> $0.29</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Army Sheen"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-toy-soldier" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Toy Soldier">
+                <div class="kc-art"><img alt="Nova | Toy Soldier" src="/img/skins/nova/toy-soldier.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Toy Soldier" title="Nova | Toy Soldier" href="/topic/skin/nova-toy-soldier.html"><strong>Toy Soldier</strong></a>
+                <span class="kc-price"><small>from</small> $0.49</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Toy Soldier"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-green-apple" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Green Apple">
+                <div class="kc-art"><img alt="Nova | Green Apple" src="/img/skins/nova/green-apple.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Green Apple" title="Nova | Green Apple" href="/topic/skin/nova-green-apple.html"><strong>Green Apple</strong></a>
+                <span class="kc-price"><small>from</small> $6.72</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Green Apple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-windblown" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Windblown">
+                <div class="kc-art"><img alt="Nova | Windblown" src="/img/skins/nova/windblown.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Windblown" title="Nova | Windblown" href="/topic/skin/nova-windblown.html"><strong>Windblown</strong></a>
+                <span class="kc-price"><small>from</small> $0.22</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Windblown"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-ocular" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Ocular">
+                <div class="kc-art"><img alt="Nova | Ocular" src="/img/skins/nova/ocular.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ocular" title="Nova | Ocular" href="/topic/skin/nova-ocular.html"><strong>Ocular</strong></a>
+                <span class="kc-price"><small>from</small> $0.34</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ocular"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-turquoise-pour" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Turquoise Pour">
+                <div class="kc-art"><img alt="Nova | Turquoise Pour" src="/img/skins/nova/turquoise-pour.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Turquoise Pour" title="Nova | Turquoise Pour" href="/topic/skin/nova-turquoise-pour.html"><strong>Turquoise Pour</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Turquoise Pour"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-rain-station" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Rain Station">
+                <div class="kc-art"><img alt="Nova | Rain Station" src="/img/skins/nova/rain-station.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rain Station" title="Nova | Rain Station" href="/topic/skin/nova-rain-station.html"><strong>Rain Station</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rain Station"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-rust-coat" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="Nova | Rust Coat" src="/img/skins/nova/rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="Nova | Rust Coat" href="/topic/skin/nova-rust-coat.html"><strong>Rust Coat</strong></a>
+                <span class="kc-price"><small>from</small> $1.91</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rust Coat"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-tempest" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Tempest">
+                <div class="kc-art"><img alt="Nova | Tempest" src="/img/skins/nova/tempest.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tempest" title="Nova | Tempest" href="/topic/skin/nova-tempest.html"><strong>Tempest</strong></a>
+                <span class="kc-price"><small>from</small> $3.58</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tempest"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-moon-in-libra" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Moon in Libra">
+                <div class="kc-art"><img alt="Nova | Moon in Libra" src="/img/skins/nova/moon-in-libra.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Moon in Libra" title="Nova | Moon in Libra" href="/topic/skin/nova-moon-in-libra.html"><strong>Moon in Libra</strong></a>
+                <span class="kc-price"><small>from</small> $3.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Moon in Libra"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-quick-sand" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Quick Sand">
+                <div class="kc-art"><img alt="Nova | Quick Sand" src="/img/skins/nova/quick-sand.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Quick Sand" title="Nova | Quick Sand" href="/topic/skin/nova-quick-sand.html"><strong>Quick Sand</strong></a>
+                <span class="kc-price"><small>from</small> $4.33</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Quick Sand"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-smart-gun" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Smart Gun">
+                <div class="kc-art"><img alt="Nova | Smart Gun" src="/img/skins/nova/smart-gun.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Smart Gun" title="Nova | Smart Gun" href="/topic/skin/nova-smart-gun.html"><strong>Smart Gun</strong></a>
+                <span class="kc-price"><small>from</small> $4.03</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Smart Gun"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-exo" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Exo">
+                <div class="kc-art"><img alt="Nova | Exo" src="/img/skins/nova/exo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Exo" title="Nova | Exo" href="/topic/skin/nova-exo.html"><strong>Exo</strong></a>
+                <span class="kc-price"><small>from</small> $0.32</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Exo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-morning-sun" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Morning Sun">
+                <div class="kc-art"><img alt="Nova | Morning Sun" src="/img/skins/nova/morning-sun.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Morning Sun" title="Nova | Morning Sun" href="/topic/skin/nova-morning-sun.html"><strong>Morning Sun</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Morning Sun"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-plume" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Plume">
+                <div class="kc-art"><img alt="Nova | Plume" src="/img/skins/nova/plume.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Plume" title="Nova | Plume" href="/topic/skin/nova-plume.html"><strong>Plume</strong></a>
+                <span class="kc-price"><small>from</small> $0.58</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Plume"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-marsh-grass" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Marsh Grass">
+                <div class="kc-art"><img alt="Nova | Marsh Grass" src="/img/skins/nova/marsh-grass.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Marsh Grass" title="Nova | Marsh Grass" href="/topic/skin/nova-marsh-grass.html"><strong>Marsh Grass</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Marsh Grass"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-walnut" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Walnut">
+                <div class="kc-art"><img alt="Nova | Walnut" src="/img/skins/nova/walnut.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Walnut" title="Nova | Walnut" href="/topic/skin/nova-walnut.html"><strong>Walnut</strong></a>
+                <span class="kc-price"><small>from</small> $0.93</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Walnut"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-antique" data-rarity="pink" style="--grade:#d32ce6" weapon="nova" skin-id="Antique">
+                <div class="kc-art"><img alt="Nova | Antique" src="/img/skins/nova/antique.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Antique" title="Nova | Antique" href="/topic/skin/nova-antique.html"><strong>Antique</strong></a>
+                <span class="kc-price"><small>from</small> $7.60</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Antique"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-dark-sigil" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Dark Sigil">
+                <div class="kc-art"><img alt="Nova | Dark Sigil" src="/img/skins/nova/dark-sigil.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dark Sigil" title="Nova | Dark Sigil" href="/topic/skin/nova-dark-sigil.html"><strong>Dark Sigil</strong></a>
+                <span class="kc-price"><small>from</small> $0.03</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dark Sigil"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-gila" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Gila">
+                <div class="kc-art"><img alt="Nova | Gila" src="/img/skins/nova/gila.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Gila" title="Nova | Gila" href="/topic/skin/nova-gila.html"><strong>Gila</strong></a>
+                <span class="kc-price"><small>from</small> $2.91</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Gila"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-rising-skull" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Rising Skull">
+                <div class="kc-art"><img alt="Nova | Rising Skull" src="/img/skins/nova/rising-skull.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rising Skull" title="Nova | Rising Skull" href="/topic/skin/nova-rising-skull.html"><strong>Rising Skull</strong></a>
+                <span class="kc-price"><small>from</small> $3.79</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rising Skull"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-polar-mesh" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Polar Mesh">
+                <div class="kc-art"><img alt="Nova | Polar Mesh" src="/img/skins/nova/polar-mesh.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Polar Mesh" title="Nova | Polar Mesh" href="/topic/skin/nova-polar-mesh.html"><strong>Polar Mesh</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Polar Mesh"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-mandrel" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Mandrel">
+                <div class="kc-art"><img alt="Nova | Mandrel" src="/img/skins/nova/mandrel.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mandrel" title="Nova | Mandrel" href="/topic/skin/nova-mandrel.html"><strong>Mandrel</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mandrel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-clear-polymer" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Clear Polymer">
+                <div class="kc-art"><img alt="Nova | Clear Polymer" src="/img/skins/nova/clear-polymer.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Clear Polymer" title="Nova | Clear Polymer" href="/topic/skin/nova-clear-polymer.html"><strong>Clear Polymer</strong></a>
+                <span class="kc-price"><small>from</small> $1.68</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Clear Polymer"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-currents" data-rarity="white" style="--grade:#b0c3d9" weapon="nova" skin-id="Currents">
+                <div class="kc-art"><img alt="Nova | Currents" src="/img/skins/nova/currents.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Currents" title="Nova | Currents" href="/topic/skin/nova-currents.html"><strong>Currents</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Currents"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-modern-hunter" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Modern Hunter">
+                <div class="kc-art"><img alt="Nova | Modern Hunter" src="/img/skins/nova/modern-hunter.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Modern Hunter" title="Nova | Modern Hunter" href="/topic/skin/nova-modern-hunter.html"><strong>Modern Hunter</strong></a>
+                <span class="kc-price"><small>from</small> $15.17</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Modern Hunter"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-caged-steel" data-rarity="lblue" style="--grade:#5e98d9" weapon="nova" skin-id="Caged Steel">
+                <div class="kc-art"><img alt="Nova | Caged Steel" src="/img/skins/nova/caged-steel.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Caged Steel" title="Nova | Caged Steel" href="/topic/skin/nova-caged-steel.html"><strong>Caged Steel</strong></a>
+                <span class="kc-price"><small>from</small> $0.06</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Caged Steel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-graphite" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Graphite">
+                <div class="kc-art"><img alt="Nova | Graphite" src="/img/skins/nova/graphite.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Graphite" title="Nova | Graphite" href="/topic/skin/nova-graphite.html"><strong>Graphite</strong></a>
+                <span class="kc-price"><small>from</small> $6.82</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Graphite"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-sobek-s-bite" data-rarity="purple" style="--grade:#8847ff" weapon="nova" skin-id="Sobek's Bite">
+                <div class="kc-art"><img alt="Nova | Sobek's Bite" src="/img/skins/nova/sobek's-bite.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sobek's Bite" title="Nova | Sobek's Bite" href="/topic/skin/nova-sobek-s-bite.html"><strong>Sobek's Bite</strong></a>
+                <span class="kc-price"><small>from</small> $3.54</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sobek's Bite"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"nova-rising-sun":{"id":"Rising Sun","name":"Rising Sun","source":"Fever Case","grade":"purple","image":"/img/skins/nova/rising-sun.webp","market":"Nova | Rising Sun","group":"Fever Case","colors":["red"],"tone":{"signature":"08dda970852caef2","h":355,"c":15,"l":103},"images":{"fn":"/img/skins/nova/rising-sun-factory-new.webp","mw":"/img/skins/nova/rising-sun-factory-new.webp","ft":"/img/skins/nova/rising-sun-field-tested.webp","ww":"/img/skins/nova/rising-sun-field-tested.webp","bs":"/img/skins/nova/rising-sun-battle-scarred.webp"},"offers":{"normal":{"fn":379,"mw":78,"ft":37,"ww":34,"bs":32},"stattrak":{"fn":576,"mw":144,"ft":62,"ww":52,"bs":44}}},"nova-candy-apple":{"id":"Candy Apple","name":"Candy Apple","source":"The Italy Collection","grade":"lblue","image":"/img/skins/nova/candy-apple.webp","market":"Nova | Candy Apple","group":"The Italy Collection","colors":["red"],"tone":{"signature":"270d954fc867d6ee","h":0,"c":102,"l":77},"images":{"fn":"/img/skins/nova/candy-apple-factory-new.webp","mw":"/img/skins/nova/candy-apple-factory-new.webp","ft":"/img/skins/nova/candy-apple-field-tested.webp"},"offers":{"normal":{"fn":17,"mw":11,"ft":12},"souvenir":{"fn":338,"mw":340,"ft":357}}},"nova-koi":{"id":"Koi","name":"Koi","source":"Operation Breakout Weapon Case","grade":"purple","image":"/img/skins/nova/koi.webp","market":"Nova | Koi","group":"Operation Breakout Weapon Case","colors":["red","white"],"tone":{"signature":"8dae475300c69fe6","h":5,"c":64,"l":105},"images":{"fn":"/img/skins/nova/koi-factory-new.webp","mw":"/img/skins/nova/koi-factory-new.webp","ft":"/img/skins/nova/koi-field-tested.webp"},"offers":{"normal":{"fn":341,"mw":192,"ft":213},"stattrak":{"fn":289,"mw":178,"ft":159}}},"nova-ghost-camo":{"id":"Ghost Camo","name":"Ghost Camo","source":"eSports 2013 Winter Case","grade":"blue","image":"/img/skins/nova/ghost-camo.webp","market":"Nova | Ghost Camo","group":"eSports 2013 Winter Case","colors":["blue","red"],"tone":{"signature":"69fd699537654617","h":5,"c":21,"l":66},"images":{"fn":"/img/skins/nova/ghost-camo-factory-new.webp","mw":"/img/skins/nova/ghost-camo-factory-new.webp","ft":"/img/skins/nova/ghost-camo-field-tested.webp","ww":"/img/skins/nova/ghost-camo-field-tested.webp"},"offers":{"normal":{"fn":158,"mw":122,"ft":115,"ww":253},"stattrak":{"fn":261,"mw":244,"ft":192,"ww":506}}},"nova-bloomstick":{"id":"Bloomstick","name":"Bloomstick","source":"eSports 2014 Summer Case","grade":"pink","image":"/img/skins/nova/bloomstick.webp","market":"Nova | Bloomstick","group":"eSports 2014 Summer Case","colors":["red"],"tone":{"signature":"ff1dc89d01174357","h":5,"c":72,"l":65},"images":{"fn":"/img/skins/nova/bloomstick-factory-new.webp","mw":"/img/skins/nova/bloomstick-factory-new.webp","ft":"/img/skins/nova/bloomstick-field-tested.webp","ww":"/img/skins/nova/bloomstick-field-tested.webp","bs":"/img/skins/nova/bloomstick-battle-scarred.webp"},"offers":{"normal":{"fn":6187,"mw":2452,"ft":805,"ww":1161,"bs":762},"stattrak":{"fn":24665,"mw":4584,"ft":1525,"ww":1903,"bs":1785}}},"nova-blaze-orange":{"id":"Blaze Orange","name":"Blaze Orange","source":"The Militia Collection","grade":"blue","image":"/img/skins/nova/blaze-orange.webp","market":"Nova | Blaze Orange","group":"The Militia Collection","colors":["orange"],"tone":{"signature":"4fe31f18b1e99427","h":20,"c":80,"l":76},"images":{"fn":"/img/skins/nova/blaze-orange-factory-new.webp","mw":"/img/skins/nova/blaze-orange-factory-new.webp","ft":"/img/skins/nova/blaze-orange-field-tested.webp","ww":"/img/skins/nova/blaze-orange-field-tested.webp","bs":"/img/skins/nova/blaze-orange-battle-scarred.webp"},"offers":{"normal":{"fn":36000,"mw":4413,"ft":1816,"ww":1330,"bs":2231}}},"nova-wurst-holle":{"id":"Wurst Hölle","name":"Wurst Hölle","source":"The Overpass 2024 Collection","grade":"blue","image":"/img/skins/nova/wurst-hölle.webp","market":"Nova | Wurst Hölle","group":"The Overpass 2024 Collection","colors":["orange"],"tone":{"signature":"240a6ba083bf6fe6","h":25,"c":79,"l":76},"images":{"fn":"/img/skins/nova/wurst-hölle-factory-new.webp","mw":"/img/skins/nova/wurst-hölle-factory-new.webp","ft":"/img/skins/nova/wurst-hölle-field-tested.webp","ww":"/img/skins/nova/wurst-hölle-field-tested.webp","bs":"/img/skins/nova/wurst-hölle-battle-scarred.webp"},"offers":{"normal":{"fn":139,"mw":44,"ft":17,"ww":15,"bs":13}}},"nova-red-quartz":{"id":"Red Quartz","name":"Red Quartz","source":"The 2021 Train Collection","grade":"purple","image":"/img/skins/nova/red-quartz.webp","market":"Nova | Red Quartz","group":"The 2021 Train Collection","colors":["orange"],"tone":{"signature":"99795030428a9732","h":25,"c":32,"l":45},"images":{"fn":"/img/skins/nova/red-quartz-factory-new.webp","mw":"/img/skins/nova/red-quartz-factory-new.webp","ft":"/img/skins/nova/red-quartz-field-tested.webp","ww":"/img/skins/nova/red-quartz-field-tested.webp"},"offers":{"normal":{"fn":1019,"mw":511,"ft":452,"ww":607}}},"nova-baroque-orange":{"id":"Baroque Orange","name":"Baroque Orange","source":"The Canals Collection","grade":"purple","image":"/img/skins/nova/baroque-orange.webp","market":"Nova | Baroque Orange","group":"The Canals Collection","colors":["gray","orange"],"tone":{"signature":"2771a9f6241e316d","h":30,"c":25,"l":76},"images":{"fn":"/img/skins/nova/baroque-orange-factory-new.webp","mw":"/img/skins/nova/baroque-orange-factory-new.webp","ft":"/img/skins/nova/baroque-orange-field-tested.webp","ww":"/img/skins/nova/baroque-orange-field-tested.webp","bs":"/img/skins/nova/baroque-orange-battle-scarred.webp"},"offers":{"normal":{"fn":9993,"mw":7791,"ft":6705,"ww":33538,"bs":14320}}},"nova-sand-dune":{"id":"Sand Dune","name":"Sand Dune","source":"The Italy Collection","grade":"white","image":"/img/skins/nova/sand-dune.webp","market":"Nova | Sand Dune","group":"The Italy Collection","colors":["golden"],"tone":{"signature":"5a961d3be12d4167","h":40,"c":46,"l":149},"images":{"fn":"/img/skins/nova/sand-dune-factory-new.webp","mw":"/img/skins/nova/sand-dune-factory-new.webp","ft":"/img/skins/nova/sand-dune-field-tested.webp","ww":"/img/skins/nova/sand-dune-field-tested.webp","bs":"/img/skins/nova/sand-dune-battle-scarred.webp"},"offers":{"normal":{"fn":60,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":240,"mw":270,"ft":461,"ww":250,"bs":444}}},"nova-yorkshire":{"id":"Yorkshire","name":"Yorkshire","source":"The Sport & Field Collection","grade":"blue","image":"/img/skins/nova/yorkshire.webp","market":"Nova | Yorkshire","group":"The Sport & Field Collection","colors":["golden"],"tone":{"signature":"cad12691a4bb0414","h":40,"c":20,"l":56},"images":{"fn":"/img/skins/nova/yorkshire-factory-new.webp","mw":"/img/skins/nova/yorkshire-factory-new.webp","ft":"/img/skins/nova/yorkshire-field-tested.webp","ww":"/img/skins/nova/yorkshire-field-tested.webp","bs":"/img/skins/nova/yorkshire-battle-scarred.webp"},"offers":{"normal":{"fn":194,"mw":39,"ft":21,"ww":21,"bs":19}}},"nova-wild-six":{"id":"Wild Six","name":"Wild Six","source":"Clutch Case","grade":"purple","image":"/img/skins/nova/wild-six.webp","market":"Nova | Wild Six","group":"Clutch Case","colors":["brown","yellow"],"tone":{"signature":"15ff4e56f4e2a58b","h":30,"c":45,"l":68},"images":{"fn":"/img/skins/nova/wild-six-factory-new.webp","mw":"/img/skins/nova/wild-six-factory-new.webp","ft":"/img/skins/nova/wild-six-field-tested.webp","ww":"/img/skins/nova/wild-six-field-tested.webp","bs":"/img/skins/nova/wild-six-battle-scarred.webp"},"offers":{"normal":{"fn":201,"mw":60,"ft":31,"ww":37,"bs":33},"stattrak":{"fn":236,"mw":81,"ft":45,"ww":48,"bs":45}}},"nova-ranger":{"id":"Ranger","name":"Ranger","source":"Falchion Case","grade":"blue","image":"/img/skins/nova/ranger.webp","market":"Nova | Ranger","group":"Falchion Case","colors":["yellow"],"tone":{"signature":"f23124c262fd6666","h":50,"c":25,"l":82},"images":{"fn":"/img/skins/nova/ranger-factory-new.webp","mw":"/img/skins/nova/ranger-factory-new.webp","ft":"/img/skins/nova/ranger-field-tested.webp","ww":"/img/skins/nova/ranger-field-tested.webp","bs":"/img/skins/nova/ranger-battle-scarred.webp"},"offers":{"normal":{"fn":145,"mw":49,"ft":52,"ww":43,"bs":41},"stattrak":{"fn":197,"mw":56,"ft":39,"ww":27,"bs":28}}},"nova-interlock":{"id":"Interlock","name":"Interlock","source":"The 2021 Vertigo Collection","grade":"blue","image":"/img/skins/nova/interlock.webp","market":"Nova | Interlock","group":"The 2021 Vertigo Collection","colors":["blue","yellow"],"tone":{"signature":"dc845a05f4a5e768","h":55,"c":58,"l":98},"images":{"fn":"/img/skins/nova/interlock-factory-new.webp","mw":"/img/skins/nova/interlock-factory-new.webp","ft":"/img/skins/nova/interlock-field-tested.webp","ww":"/img/skins/nova/interlock-field-tested.webp","bs":"/img/skins/nova/interlock-battle-scarred.webp"},"offers":{"normal":{"fn":415,"mw":385,"ft":386,"ww":1727,"bs":1358},"souvenir":{"fn":398,"mw":342,"ft":311,"ww":548,"bs":711}}},"nova-wood-fired":{"id":"Wood Fired","name":"Wood Fired","source":"Danger Zone Case","grade":"blue","image":"/img/skins/nova/wood-fired.webp","market":"Nova | Wood Fired","group":"Danger Zone Case","colors":["yellow"],"tone":{"signature":"3dfca05bc70f7ccb","h":55,"c":26,"l":68},"images":{"fn":"/img/skins/nova/wood-fired-factory-new.webp","mw":"/img/skins/nova/wood-fired-factory-new.webp","ft":"/img/skins/nova/wood-fired-field-tested.webp","ww":"/img/skins/nova/wood-fired-field-tested.webp","bs":"/img/skins/nova/wood-fired-battle-scarred.webp"},"offers":{"normal":{"fn":42,"mw":23,"ft":26,"ww":33,"bs":20},"stattrak":{"fn":57,"mw":24,"ft":12,"ww":13,"bs":13}}},"nova-hyper-beast":{"id":"Hyper Beast","name":"Hyper Beast","source":"Operation Wildfire Case","grade":"pink","image":"/img/skins/nova/hyper-beast.webp","market":"Nova | Hyper Beast","group":"Operation Wildfire Case","colors":["green"],"tone":{"signature":"4ef02e6880434838","h":340,"c":61,"l":83},"images":{"fn":"/img/skins/nova/hyper-beast-factory-new.webp","mw":"/img/skins/nova/hyper-beast-factory-new.webp","ft":"/img/skins/nova/hyper-beast-field-tested.webp","ww":"/img/skins/nova/hyper-beast-field-tested.webp","bs":"/img/skins/nova/hyper-beast-battle-scarred.webp"},"offers":{"normal":{"fn":2253,"mw":1368,"ft":897,"ww":957,"bs":859},"stattrak":{"fn":5973,"mw":3680,"ft":2289,"ww":2314,"bs":2022}}},"nova-forest-leaves":{"id":"Forest Leaves","name":"Forest Leaves","source":"The Aztec Collection","grade":"white","image":"/img/skins/nova/forest-leaves.webp","market":"Nova | Forest Leaves","group":"The Aztec Collection","colors":["green"],"tone":{"signature":"47e4868d73008ddd","h":50,"c":35,"l":70},"images":{"fn":"/img/skins/nova/forest-leaves-factory-new.webp","mw":"/img/skins/nova/forest-leaves-factory-new.webp","ft":"/img/skins/nova/forest-leaves-field-tested.webp","ww":"/img/skins/nova/forest-leaves-field-tested.webp","bs":"/img/skins/nova/forest-leaves-battle-scarred.webp"},"offers":{"normal":{"fn":4550,"mw":608,"ft":105,"ww":157,"bs":94}}},"nova-predator":{"id":"Predator","name":"Predator","source":"The Dust 2 Collection","grade":"white","image":"/img/skins/nova/predator.webp","market":"Nova | Predator","group":"The Dust 2 Collection","colors":["brown","green"],"tone":{"signature":"11e8d7bee1898910","h":25,"c":32,"l":67},"images":{"fn":"/img/skins/nova/predator-factory-new.webp","mw":"/img/skins/nova/predator-factory-new.webp","ft":"/img/skins/nova/predator-field-tested.webp","ww":"/img/skins/nova/predator-field-tested.webp","bs":"/img/skins/nova/predator-battle-scarred.webp"},"offers":{"normal":{"fn":60,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":448,"mw":36,"ft":25,"ww":53,"bs":44}}},"nova-army-sheen":{"id":"Army Sheen","name":"Army Sheen","source":"The Ancient Collection","grade":"white","image":"/img/skins/nova/army-sheen.webp","market":"Nova | Army Sheen","group":"The Ancient Collection","colors":["green"],"tone":{"signature":"dae319887ecb2e27","h":40,"c":8,"l":61},"images":{"fn":"/img/skins/nova/army-sheen-factory-new.webp","mw":"/img/skins/nova/army-sheen-factory-new.webp","ft":"/img/skins/nova/army-sheen-field-tested.webp"},"offers":{"normal":{"fn":41,"mw":29,"ft":29},"souvenir":{"fn":24,"mw":18,"ft":20}}},"nova-toy-soldier":{"id":"Toy Soldier","name":"Toy Soldier","source":"Horizon Case","grade":"purple","image":"/img/skins/nova/toy-soldier.webp","market":"Nova | Toy Soldier","group":"Horizon Case","colors":["green"],"tone":{"signature":"dfc708effaaa726b","h":85,"c":50,"l":100},"images":{"fn":"/img/skins/nova/toy-soldier-factory-new.webp","mw":"/img/skins/nova/toy-soldier-factory-new.webp","ft":"/img/skins/nova/toy-soldier-field-tested.webp","ww":"/img/skins/nova/toy-soldier-field-tested.webp","bs":"/img/skins/nova/toy-soldier-battle-scarred.webp"},"offers":{"normal":{"fn":1009,"mw":284,"ft":62,"ww":51,"bs":49},"stattrak":{"fn":840,"mw":298,"ft":119,"ww":101,"bs":99}}},"nova-green-apple":{"id":"Green Apple","name":"Green Apple","source":"The Cobblestone Collection","grade":"lblue","image":"/img/skins/nova/green-apple.webp","market":"Nova | Green Apple","group":"The Cobblestone Collection","colors":["green"],"tone":{"signature":"e734df502bfc27d3","h":100,"c":60,"l":94},"images":{"fn":"/img/skins/nova/green-apple-factory-new.webp","mw":"/img/skins/nova/green-apple-factory-new.webp","ft":"/img/skins/nova/green-apple-field-tested.webp"},"offers":{"normal":{"fn":720,"mw":672,"ft":766},"souvenir":{"fn":686,"mw":602,"ft":646}}},"nova-windblown":{"id":"Windblown","name":"Windblown","source":"Snakebite Case","grade":"blue","image":"/img/skins/nova/windblown.webp","market":"Nova | Windblown","group":"Snakebite Case","colors":["blue","white"],"tone":{"signature":"2eb099538efe60a7","h":195,"c":27,"l":106},"images":{"fn":"/img/skins/nova/windblown-factory-new.webp","mw":"/img/skins/nova/windblown-factory-new.webp","ft":"/img/skins/nova/windblown-field-tested.webp","ww":"/img/skins/nova/windblown-field-tested.webp","bs":"/img/skins/nova/windblown-battle-scarred.webp"},"offers":{"normal":{"fn":32,"mw":22,"ft":23,"ww":22,"bs":22},"stattrak":{"fn":77,"mw":43,"ft":31,"ww":31,"bs":29}}},"nova-ocular":{"id":"Ocular","name":"Ocular","source":"Sealed Genesis Terminal","grade":"purple","image":"/img/skins/nova/ocular.webp","market":"Nova | Ocular","group":"Sealed Genesis Terminal","colors":["blue"],"tone":{"signature":"818de5a3be92e515","h":200,"c":27,"l":92},"images":{"fn":"/img/skins/nova/ocular-factory-new.webp","mw":"/img/skins/nova/ocular-factory-new.webp","ft":"/img/skins/nova/ocular-field-tested.webp","ww":"/img/skins/nova/ocular-field-tested.webp","bs":"/img/skins/nova/ocular-battle-scarred.webp"},"offers":{"normal":{"fn":344,"mw":110,"ft":54,"ww":44,"bs":34},"stattrak":{"fn":598,"mw":262,"ft":125,"ww":112,"bs":89}}},"nova-turquoise-pour":{"id":"Turquoise Pour","name":"Turquoise Pour","source":"The Ascent Collection","grade":"lblue","image":"/img/skins/nova/turquoise-pour.webp","market":"Nova | Turquoise Pour","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"d45c031a87f62f92","h":210,"c":21,"l":87},"images":{"fn":"/img/skins/nova/turquoise-pour-factory-new.webp","mw":"/img/skins/nova/turquoise-pour-factory-new.webp","ft":"/img/skins/nova/turquoise-pour-field-tested.webp","ww":"/img/skins/nova/turquoise-pour-field-tested.webp","bs":"/img/skins/nova/turquoise-pour-battle-scarred.webp"},"offers":{"normal":{"fn":11,"mw":2,"ft":1,"ww":1,"bs":1}}},"nova-rain-station":{"id":"Rain Station","name":"Rain Station","source":"The Train 2025 Collection","grade":"lblue","image":"/img/skins/nova/rain-station.webp","market":"Nova | Rain Station","group":"The Train 2025 Collection","colors":["blue"],"tone":{"signature":"d53856ab23b918cd","h":210,"c":20,"l":79},"images":{"fn":"/img/skins/nova/rain-station-factory-new.webp","mw":"/img/skins/nova/rain-station-factory-new.webp","ft":"/img/skins/nova/rain-station-field-tested.webp"},"offers":{"normal":{"fn":13,"mw":3,"ft":2}}},"nova-rust-coat":{"id":"Rust Coat","name":"Rust Coat","source":"The Havoc Collection","grade":"lblue","image":"/img/skins/nova/rust-coat.webp","market":"Nova | Rust Coat","group":"The Havoc Collection","colors":["blue"],"tone":{"signature":"3358838881a3e783","h":210,"c":4,"l":61},"images":{"fn":"/img/skins/nova/rust-coat-factory-new.webp","mw":"/img/skins/nova/rust-coat-factory-new.webp","ft":"/img/skins/nova/rust-coat-field-tested.webp","ww":"/img/skins/nova/rust-coat-field-tested.webp","bs":"/img/skins/nova/rust-coat-bs.webp"},"offers":{"normal":{"fn":460,"mw":347,"ft":191,"ww":312,"bs":207}},"wearColors":{"bs":["brown"]}},"nova-tempest":{"id":"Tempest","name":"Tempest","source":"Operation Bravo Case","grade":"blue","image":"/img/skins/nova/tempest.webp","market":"Nova | Tempest","group":"Operation Bravo Case","colors":["blue"],"tone":{"signature":"834d98de6b5cf441","h":220,"c":38,"l":61},"images":{"fn":"/img/skins/nova/tempest-factory-new.webp","mw":"/img/skins/nova/tempest-factory-new.webp","ft":"/img/skins/nova/tempest-field-tested.webp"},"offers":{"normal":{"fn":1419,"mw":358,"ft":398},"stattrak":{"fn":4675,"mw":445,"ft":428}}},"nova-moon-in-libra":{"id":"Moon in Libra","name":"Moon in Libra","source":"The Gods and Monsters Collection","grade":"lblue","image":"/img/skins/nova/moon-in-libra.webp","market":"Nova | Moon in Libra","group":"The Gods and Monsters Collection","colors":["blue"],"tone":{"signature":"3f81bbff8bec55e2","h":230,"c":40,"l":51},"images":{"fn":"/img/skins/nova/moon-in-libra-factory-new.webp","mw":"/img/skins/nova/moon-in-libra-factory-new.webp","ft":"/img/skins/nova/moon-in-libra-field-tested.webp","ww":"/img/skins/nova/moon-in-libra-field-tested.webp","bs":"/img/skins/nova/moon-in-libra-battle-scarred.webp"},"offers":{"normal":{"fn":450,"mw":391,"ft":325,"ww":373,"bs":302}}},"nova-quick-sand":{"id":"Quick Sand","name":"Quick Sand","source":"The 2021 Dust 2 Collection","grade":"blue","image":"/img/skins/nova/quick-sand.webp","market":"Nova | Quick Sand","group":"The 2021 Dust 2 Collection","colors":["blue"],"tone":{"signature":"704aaf296f30229d","h":35,"c":42,"l":110},"images":{"fn":"/img/skins/nova/quick-sand-factory-new.webp","mw":"/img/skins/nova/quick-sand-factory-new.webp","ft":"/img/skins/nova/quick-sand-field-tested.webp","ww":"/img/skins/nova/quick-sand-field-tested.webp","bs":"/img/skins/nova/quick-sand-battle-scarred.webp"},"offers":{"normal":{"fn":860,"mw":710,"ft":449,"ww":433,"bs":446},"souvenir":{"fn":685,"mw":629,"ft":354,"ww":270,"bs":275}}},"nova-smart-gun":{"id":"Smart Gun","name":"Smart Gun","source":"The Spy Tech Collection","grade":"purple","image":"/img/skins/nova/smart-gun.webp","market":"Nova | Smart Gun","group":"The Spy Tech Collection","colors":["purple","pink"],"tone":{"signature":"e1402add98acb8b5","h":275,"c":27,"l":81},"images":{"fn":"/img/skins/nova/smart-gun.webp","mw":"/img/skins/nova/smart-gun.webp","ft":"/img/skins/nova/smart-gun.webp","ww":"/img/skins/nova/smart-gun.webp","bs":"/img/skins/nova/smart-gun.webp"},"offers":{"normal":{"fn":4368,"mw":2155,"ft":617,"ww":454,"bs":403}}},"nova-exo":{"id":"Exo","name":"Exo","source":"Gamma Case","grade":"blue","image":"/img/skins/nova/exo.webp","market":"Nova | Exo","group":"Gamma Case","colors":["purple"],"tone":{"signature":"5b464742dfaeafcd","h":45,"c":4,"l":68},"images":{"fn":"/img/skins/nova/exo-factory-new.webp","mw":"/img/skins/nova/exo-factory-new.webp","ft":"/img/skins/nova/exo-field-tested.webp","ww":"/img/skins/nova/exo-field-tested.webp","bs":"/img/skins/nova/exo-battle-scarred.webp"},"offers":{"normal":{"fn":44,"mw":40,"ft":39,"ww":36,"bs":32},"stattrak":{"fn":61,"mw":34,"ft":20,"ww":23,"bs":24}}},"nova-morning-sun":{"id":"Morning Sun","name":"Morning Sun","source":"The Arabesque Collection","grade":"lblue","image":"/img/skins/nova/morning-sun.webp","market":"Nova | Morning Sun","group":"The Arabesque Collection","colors":["brown"],"tone":{"signature":"dc6a799520074823","h":40,"c":52,"l":152},"images":{"fn":"/img/skins/nova/morning-sun.webp","mw":"/img/skins/nova/morning-sun.webp","ft":"/img/skins/nova/morning-sun.webp","ww":"/img/skins/nova/morning-sun.webp","bs":"/img/skins/nova/morning-sun.webp"},"offers":{"normal":{"fn":120,"mw":21,"ft":8,"ww":4,"bs":1}}},"nova-plume":{"id":"Plume","name":"Plume","source":"Shattered Web Case","grade":"blue","image":"/img/skins/nova/plume.webp","market":"Nova | Plume","group":"Shattered Web Case","colors":["brown"],"tone":{"signature":"137cfb23515886b2","h":25,"c":41,"l":102},"images":{"fn":"/img/skins/nova/plume-factory-new.webp","mw":"/img/skins/nova/plume-factory-new.webp","ft":"/img/skins/nova/plume-field-tested.webp","ww":"/img/skins/nova/plume-field-tested.webp","bs":"/img/skins/nova/plume-battle-scarred.webp"},"offers":{"normal":{"fn":221,"mw":119,"ft":70,"ww":58,"bs":59},"stattrak":{"fn":294,"mw":144,"ft":52,"ww":121,"bs":70}}},"nova-marsh-grass":{"id":"Marsh Grass","name":"Marsh Grass","source":"The Radiant Collection","grade":"white","image":"/img/skins/nova/marsh-grass.webp","market":"Nova | Marsh Grass","group":"The Radiant Collection","colors":["brown"],"tone":{"signature":"d19a2ebeb08883ff","h":40,"c":42,"l":96},"images":{"fn":"/img/skins/nova/marsh-grass-factory-new.webp","mw":"/img/skins/nova/marsh-grass-factory-new.webp","ft":"/img/skins/nova/marsh-grass-field-tested.webp","ww":"/img/skins/nova/marsh-grass-field-tested.webp","bs":"/img/skins/nova/marsh-grass-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"nova-walnut":{"id":"Walnut","name":"Walnut","source":"The Inferno Collection","grade":"white","image":"/img/skins/nova/walnut.webp","market":"Nova | Walnut","group":"The Inferno Collection","colors":["brown"],"tone":{"signature":"3afa12c51379cf8d","h":20,"c":29,"l":73},"images":{"fn":"/img/skins/nova/walnut-factory-new.webp","mw":"/img/skins/nova/walnut-factory-new.webp","ft":"/img/skins/nova/walnut-field-tested.webp","ww":"/img/skins/nova/walnut-field-tested.webp","bs":"/img/skins/nova/walnut-battle-scarred.webp"},"offers":{"normal":{"fn":1969,"mw":331,"ft":102,"ww":143,"bs":93},"souvenir":{"fn":1650,"mw":244,"ft":100,"ww":108,"bs":75}}},"nova-antique":{"id":"Antique","name":"Antique","source":"Operation Phoenix Weapon Case","grade":"pink","image":"/img/skins/nova/antique.webp","market":"Nova | Antique","group":"Operation Phoenix Weapon Case","colors":["brown"],"tone":{"signature":"499f7ddce58f1faa","h":20,"c":66,"l":70},"images":{"fn":"/img/skins/nova/antique-factory-new.webp","mw":"/img/skins/nova/antique-factory-new.webp","ft":"/img/skins/nova/antique-field-tested.webp"},"offers":{"normal":{"fn":949,"mw":760,"ft":836},"stattrak":{"fn":1479,"mw":1043,"ft":1286}}},"nova-dark-sigil":{"id":"Dark Sigil","name":"Dark Sigil","source":"Kilowatt Case","grade":"blue","image":"/img/skins/nova/dark-sigil.webp","market":"Nova | Dark Sigil","group":"Kilowatt Case","colors":["brown","gray"],"tone":{"signature":"ab46eada0395a72e","h":30,"c":24,"l":68},"images":{"fn":"/img/skins/nova/dark-sigil-factory-new.webp","mw":"/img/skins/nova/dark-sigil-factory-new.webp","ft":"/img/skins/nova/dark-sigil-field-tested.webp","ww":"/img/skins/nova/dark-sigil-field-tested.webp","bs":"/img/skins/nova/dark-sigil-battle-scarred.webp"},"offers":{"normal":{"fn":33,"mw":7,"ft":3,"ww":3,"bs":4},"stattrak":{"fn":32,"mw":12,"ft":5,"ww":5,"bs":5}}},"nova-gila":{"id":"Gila","name":"Gila","source":"Glove Case","grade":"purple","image":"/img/skins/nova/gila.webp","market":"Nova | Gila","group":"Glove Case","colors":["brown"],"tone":{"signature":"bf2c47624bfc1cb5","h":35,"c":13,"l":53},"images":{"fn":"/img/skins/nova/gila-factory-new.webp","mw":"/img/skins/nova/gila-factory-new.webp","ft":"/img/skins/nova/gila-field-tested.webp"},"offers":{"normal":{"fn":559,"mw":291,"ft":299},"stattrak":{"fn":186,"mw":102,"ft":95}}},"nova-rising-skull":{"id":"Rising Skull","name":"Rising Skull","source":"Winter Offensive Weapon Case","grade":"purple","image":"/img/skins/nova/rising-skull.webp","market":"Nova | Rising Skull","group":"Winter Offensive Weapon Case","colors":["white"],"tone":{"signature":"0bda90d4862e7961","h":40,"c":40,"l":127},"images":{"fn":"/img/skins/nova/rising-skull-factory-new.webp","mw":"/img/skins/nova/rising-skull-factory-new.webp","ft":"/img/skins/nova/rising-skull-field-tested.webp","ww":"/img/skins/nova/rising-skull-field-tested.webp","bs":"/img/skins/nova/rising-skull-battle-scarred.webp"},"offers":{"normal":{"fn":551,"mw":402,"ft":379,"ww":417,"bs":449},"stattrak":{"fn":923,"mw":667,"ft":545,"ww":601,"bs":600}}},"nova-polar-mesh":{"id":"Polar Mesh","name":"Polar Mesh","source":"The Train Collection","grade":"white","image":"/img/skins/nova/polar-mesh.webp","market":"Nova | Polar Mesh","group":"The Train Collection","colors":["gray"],"tone":{"signature":"80bf4626ed5fde53","h":45,"c":7,"l":113},"images":{"fn":"/img/skins/nova/polar-mesh-factory-new.webp","mw":"/img/skins/nova/polar-mesh-factory-new.webp","ft":"/img/skins/nova/polar-mesh-field-tested.webp","ww":"/img/skins/nova/polar-mesh-field-tested.webp","bs":"/img/skins/nova/polar-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":92,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":577,"mw":71,"ft":26,"ww":65,"bs":49}}},"nova-mandrel":{"id":"Mandrel","name":"Mandrel","source":"The 2018 Nuke Collection","grade":"white","image":"/img/skins/nova/mandrel.webp","market":"Nova | Mandrel","group":"The 2018 Nuke Collection","colors":["gray"],"tone":{"signature":"3aefe0066528c619","h":45,"c":18,"l":105},"images":{"fn":"/img/skins/nova/mandrel-factory-new.webp","mw":"/img/skins/nova/mandrel-factory-new.webp","ft":"/img/skins/nova/mandrel-field-tested.webp","ww":"/img/skins/nova/mandrel-field-tested.webp","bs":"/img/skins/nova/mandrel-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":7,"mw":4,"ft":4,"ww":6,"bs":11}}},"nova-clear-polymer":{"id":"Clear Polymer","name":"Clear Polymer","source":"Operation Broken Fang Case","grade":"purple","image":"/img/skins/nova/clear-polymer.webp","market":"Nova | Clear Polymer","group":"Operation Broken Fang Case","colors":["white"],"tone":{"signature":"fd3f3b1de2f63b51","h":120,"c":18,"l":103},"images":{"fn":"/img/skins/nova/clear-polymer-factory-new.webp","mw":"/img/skins/nova/clear-polymer-factory-new.webp","ft":"/img/skins/nova/clear-polymer-field-tested.webp","ww":"/img/skins/nova/clear-polymer-field-tested.webp","bs":"/img/skins/nova/clear-polymer-battle-scarred.webp"},"offers":{"normal":{"fn":1943,"mw":751,"ft":222,"ww":186,"bs":168},"stattrak":{"fn":1159,"mw":582,"ft":347,"ww":228,"bs":244}}},"nova-currents":{"id":"Currents","name":"Currents","source":"The Achroma Collection","grade":"white","image":"/img/skins/nova/currents.webp","market":"Nova | Currents","group":"The Achroma Collection","colors":["gray"],"tone":{"signature":"8c9294aed37ab43f","h":55,"c":2,"l":101},"images":{"fn":"/img/skins/nova/currents-factory-new.webp","mw":"/img/skins/nova/currents-factory-new.webp","ft":"/img/skins/nova/currents-field-tested.webp","ww":"/img/skins/nova/currents-field-tested.webp","bs":"/img/skins/nova/currents-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"nova-modern-hunter":{"id":"Modern Hunter","name":"Modern Hunter","source":"The Militia Collection","grade":"blue","image":"/img/skins/nova/modern-hunter.webp","market":"Nova | Modern Hunter","group":"The Militia Collection","colors":["gray"],"tone":{"signature":"82ce13e4821f4bae","h":35,"c":30,"l":99},"images":{"fn":"/img/skins/nova/modern-hunter-factory-new.webp","mw":"/img/skins/nova/modern-hunter-factory-new.webp","ft":"/img/skins/nova/modern-hunter-field-tested.webp","ww":"/img/skins/nova/modern-hunter-field-tested.webp","bs":"/img/skins/nova/modern-hunter-battle-scarred.webp"},"offers":{"normal":{"fn":16842,"mw":5131,"ft":1517,"ww":1700,"bs":1677}}},"nova-caged-steel":{"id":"Caged Steel","name":"Caged Steel","source":"The Bank Collection","grade":"lblue","image":"/img/skins/nova/caged-steel.webp","market":"Nova | Caged Steel","group":"The Bank Collection","colors":["black","gray"],"tone":{"signature":"83d82a6cf1601d1a","h":205,"c":3,"l":49},"images":{"fn":"/img/skins/nova/caged-steel-factory-new.webp","mw":"/img/skins/nova/caged-steel-factory-new.webp","ft":"/img/skins/nova/caged-steel-field-tested.webp"},"offers":{"normal":{"fn":8,"mw":6,"ft":6}}},"nova-graphite":{"id":"Graphite","name":"Graphite","source":"CS:GO Weapon Case 2","grade":"purple","image":"/img/skins/nova/graphite.webp","market":"Nova | Graphite","group":"CS:GO Weapon Case 2","colors":["gray"],"tone":{"signature":"2ad78dd26ff36a1b","h":200,"c":3,"l":43},"images":{"fn":"/img/skins/nova/graphite-factory-new.webp","mw":"/img/skins/nova/graphite-factory-new.webp"},"offers":{"normal":{"fn":758,"mw":682},"stattrak":{"fn":1239,"mw":1133}}},"nova-sobek-s-bite":{"id":"Sobek's Bite","name":"Sobek's Bite","source":"The Anubis Collection","grade":"purple","image":"/img/skins/nova/sobek's-bite.webp","market":"Nova | Sobek's Bite","group":"The Anubis Collection","colors":["black"],"tone":{"signature":"df913c9e4e34764e","h":35,"c":11,"l":32},"images":{"fn":"/img/skins/nova/sobek's-bite-factory-new.webp","mw":"/img/skins/nova/sobek's-bite-factory-new.webp","ft":"/img/skins/nova/sobek's-bite-field-tested.webp","ww":"/img/skins/nova/sobek's-bite-field-tested.webp","bs":"/img/skins/nova/sobek's-bite-battle-scarred.webp"},"offers":{"normal":{"fn":1527,"mw":1266,"ft":453,"ww":433,"bs":354},"souvenir":{"fn":2628,"mw":884,"ft":553,"ww":427,"bs":346}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

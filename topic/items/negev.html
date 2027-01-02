@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/negev">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/negev">
     <meta content="Explore the complete collection of Negev skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b026623480058c2589add6ce7045b301fcf7ea69">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="5e90f0cea05c2fb45297189b11608eef1398cc25">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Negev" draggable="false" src="/img/skins/negev/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue enabled">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red notexist">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/negev/vanilla.webp" alt="Negev" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Machineguns">
+                <strong data-en="Negev"><span>Negev</span></strong>
+                <span class="wc-type">Machine Gun</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">25</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,135 +520,254 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Dazzle" weapon="negev">
-              <img src="/img/skins/negev/dazzle.webp" draggable="false" alt="Negev | Dazzle">
-              <div class="skin-desc-name">Negev | Dazzle</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Machineguns" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Negev Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin blue" skin-id="Prototype" weapon="negev">
-              <img src="/img/skins/negev/prototype.webp" draggable="false" alt="Negev | Prototype">
-              <div class="skin-desc-name">Negev | Prototype</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Ultralight" weapon="negev">
-              <img src="/img/skins/negev/ultralight.webp" draggable="false" alt="Negev | Ultralight">
-              <div class="skin-desc-name">Negev | Ultralight</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="white" data-tint="#b0c3d9">Consumer Grade</option><option value="lblue" data-tint="#5e98d9">Industrial Grade</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option></select>
             </div>
-            <div class="skin white" skin-id="Boroque Sand" weapon="negev">
-              <img src="/img/skins/negev/boroque-sand.webp" draggable="false" alt="Negev | Boroque Sand">
-              <div class="skin-desc-name">Negev | Boroque Sand</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option><option value="souvenir">Souvenir</option></select>
             </div>
-            <div class="skin blue" skin-id="Desert-Strike" weapon="negev">
-              <img src="/img/skins/negev/desert-strike.webp" draggable="false" alt="Negev | Desert-Strike">
-              <div class="skin-desc-name">Negev | Desert-Strike</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin lblue" skin-id="Palm" weapon="negev">
-              <img src="/img/skins/negev/palm.webp" draggable="false" alt="Negev | Palm">
-              <div class="skin-desc-name">Negev | Palm</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="golden" data-tint="#e7b357">Gold</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin white" skin-id="Raw Ceramic" weapon="negev">
-              <img src="/img/skins/negev/raw-ceramic.webp" draggable="false" alt="Negev | Raw Ceramic">
-              <div class="skin-desc-name">Negev | Raw Ceramic</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Infrastructure" weapon="negev">
-              <img src="/img/skins/negev/infrastructure.webp" draggable="false" alt="Negev | Infrastructure">
-              <div class="skin-desc-name">Negev | Infrastructure</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="CaliCamo" weapon="negev">
-              <img src="/img/skins/negev/calicamo.webp" draggable="false" alt="Negev | CaliCamo">
-              <div class="skin-desc-name">Negev | CaliCamo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Drop Me" weapon="negev">
-              <img src="/img/skins/negev/drop-me.webp" draggable="false" alt="Negev | Drop Me">
-              <div class="skin-desc-name">Negev | Drop Me</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Phoenix Stencil" weapon="negev">
-              <img src="/img/skins/negev/phoenix-stencil.webp" draggable="false" alt="Negev | Phoenix Stencil">
-              <div class="skin-desc-name">Negev | Phoenix Stencil</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Mjölnir" weapon="negev">
-              <img src="/img/skins/negev/mjolnir.webp" draggable="false" alt="Negev | Mjölnir">
-              <div class="skin-desc-name">Negev | Mjölnir</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Lionfish" weapon="negev">
-              <img src="/img/skins/negev/lionfish.webp" draggable="false" alt="Negev | Lionfish">
-              <div class="skin-desc-name">Negev | Lionfish</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Wall Bang" weapon="negev">
-              <img src="/img/skins/negev/wall-bang.webp" draggable="false" alt="Negev | Wall Bang">
-              <div class="skin-desc-name">Negev | Wall Bang</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Nuclear Waste" weapon="negev">
-              <img src="/img/skins/negev/nuclear-waste.webp" draggable="false" alt="Negev | Nuclear Waste">
-              <div class="skin-desc-name">Negev | Nuclear Waste</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="dev_texture" weapon="negev">
-              <img src="/img/skins/negev/dev-texture.webp" draggable="false" alt="Negev | dev_texture">
-              <div class="skin-desc-name">Negev | dev_texture</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bratatat" weapon="negev">
-              <img src="/img/skins/negev/bratatat.webp" draggable="false" alt="Negev | Bratatat">
-              <div class="skin-desc-name">Negev | Bratatat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Power Loader" weapon="negev">
-              <img src="/img/skins/negev/power-loader.webp" draggable="false" alt="Negev | Power Loader">
-              <div class="skin-desc-name">Negev | Power Loader</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Bulkhead" weapon="negev">
-              <img src="/img/skins/negev/bulkhead.webp" draggable="false" alt="Negev | Bulkhead">
-              <div class="skin-desc-name">Negev | Bulkhead</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Loudmouth" weapon="negev">
-              <img src="/img/skins/negev/loudmouth.webp" draggable="false" alt="Negev | Loudmouth">
-              <div class="skin-desc-name">Negev | Loudmouth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Army Sheen" weapon="negev">
-              <img src="/img/skins/negev/army-sheen.webp" draggable="false" alt="Negev | Army Sheen">
-              <div class="skin-desc-name">Negev | Army Sheen</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Terrain" weapon="negev">
-              <img src="/img/skins/negev/terrain.webp" draggable="false" alt="Negev | Terrain">
-              <div class="skin-desc-name">Negev | Terrain</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Man-o'-war" weapon="negev">
-              <img src="/img/skins/negev/man-o-war.webp" draggable="false" alt="Negev | Man-o'-war">
-              <div class="skin-desc-name">Negev | Man-o'-war</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Anodized Navy" weapon="negev">
-              <img src="/img/skins/negev/anodized-navy.webp" draggable="false" alt="Negev | Anodized Navy">
-              <div class="skin-desc-name">Negev | Anodized Navy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Sour Grapes" weapon="negev">
-              <img src="/img/skins/negev/sour-grapes.webp" draggable="false" alt="Negev | Sour Grapes">
-              <div class="skin-desc-name">Negev | Sour Grapes</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="negev-lionfish" data-rarity="purple" style="--grade:#8847ff" weapon="negev" skin-id="Lionfish">
+                <div class="kc-art"><img alt="Negev | Lionfish" src="/img/skins/negev/lionfish.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lionfish" title="Negev | Lionfish" href="/topic/skin/negev-lionfish.html"><strong>Lionfish</strong></a>
+                <span class="kc-price"><small>from</small> $0.35</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lionfish"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-mjolnir" data-rarity="pink" style="--grade:#d32ce6" weapon="negev" skin-id="Mjölnir">
+                <div class="kc-art"><img alt="Negev | Mjölnir" src="/img/skins/negev/mjolnir.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mjölnir" title="Negev | Mjölnir" href="/topic/skin/negev-mjolnir.html"><strong>Mjölnir</strong></a>
+                <span class="kc-price"><small>from</small> $1,921.25</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mjölnir"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-phoenix-stencil" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Phoenix Stencil">
+                <div class="kc-art"><img alt="Negev | Phoenix Stencil" src="/img/skins/negev/phoenix-stencil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Phoenix Stencil" title="Negev | Phoenix Stencil" href="/topic/skin/negev-phoenix-stencil.html"><strong>Phoenix Stencil</strong></a>
+                <span class="kc-price"><small>from</small> $8.74</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Phoenix Stencil"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-wall-bang" data-rarity="lblue" style="--grade:#5e98d9" weapon="negev" skin-id="Wall Bang">
+                <div class="kc-art"><img alt="Negev | Wall Bang" src="/img/skins/negev/wall-bang.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wall Bang" title="Negev | Wall Bang" href="/topic/skin/negev-wall-bang.html"><strong>Wall Bang</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Wall Bang"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-dev-texture" data-rarity="purple" style="--grade:#8847ff" weapon="negev" skin-id="dev_texture">
+                <div class="kc-art"><img alt="Negev | dev_texture" src="/img/skins/negev/dev-texture.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="dev_texture" title="Negev | dev_texture" href="/topic/skin/negev-dev-texture.html"><strong>dev_texture</strong></a>
+                <span class="kc-price"><small>from</small> $0.32</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect dev_texture"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-nuclear-waste" data-rarity="lblue" style="--grade:#5e98d9" weapon="negev" skin-id="Nuclear Waste">
+                <div class="kc-art"><img alt="Negev | Nuclear Waste" src="/img/skins/negev/nuclear-waste.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nuclear Waste" title="Negev | Nuclear Waste" href="/topic/skin/negev-nuclear-waste.html"><strong>Nuclear Waste</strong></a>
+                <span class="kc-price"><small>from</small> $1.73</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Nuclear Waste"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-loudmouth" data-rarity="purple" style="--grade:#8847ff" weapon="negev" skin-id="Loudmouth">
+                <div class="kc-art"><img alt="Negev | Loudmouth" src="/img/skins/negev/loudmouth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Loudmouth" title="Negev | Loudmouth" href="/topic/skin/negev-loudmouth.html"><strong>Loudmouth</strong></a>
+                <span class="kc-price"><small>from</small> $0.58</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Loudmouth"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-palm" data-rarity="lblue" style="--grade:#5e98d9" weapon="negev" skin-id="Palm">
+                <div class="kc-art"><img alt="Negev | Palm" src="/img/skins/negev/palm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Palm" title="Negev | Palm" href="/topic/skin/negev-palm.html"><strong>Palm</strong></a>
+                <span class="kc-price"><small>from</small> $4.24</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Palm"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-raw-ceramic" data-rarity="white" style="--grade:#b0c3d9" weapon="negev" skin-id="Raw Ceramic">
+                <div class="kc-art"><img alt="Negev | Raw Ceramic" src="/img/skins/negev/raw-ceramic.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Raw Ceramic" title="Negev | Raw Ceramic" href="/topic/skin/negev-raw-ceramic.html"><strong>Raw Ceramic</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Raw Ceramic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-power-loader" data-rarity="purple" style="--grade:#8847ff" weapon="negev" skin-id="Power Loader">
+                <div class="kc-art"><img alt="Negev | Power Loader" src="/img/skins/negev/power-loader.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Power Loader" title="Negev | Power Loader" href="/topic/skin/negev-power-loader.html"><strong>Power Loader</strong></a>
+                <span class="kc-price"><small>from</small> $0.84</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Power Loader"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-bulkhead" data-rarity="lblue" style="--grade:#5e98d9" weapon="negev" skin-id="Bulkhead">
+                <div class="kc-art"><img alt="Negev | Bulkhead" src="/img/skins/negev/bulkhead.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bulkhead" title="Negev | Bulkhead" href="/topic/skin/negev-bulkhead.html"><strong>Bulkhead</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bulkhead"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-boroque-sand" data-rarity="white" style="--grade:#b0c3d9" weapon="negev" skin-id="Boroque Sand">
+                <div class="kc-art"><img alt="Negev | Boroque Sand" src="/img/skins/negev/boroque-sand.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boroque Sand" title="Negev | Boroque Sand" href="/topic/skin/negev-boroque-sand.html"><strong>Boroque Sand</strong></a>
+                <span class="kc-price"><small>from</small> $1.16</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Boroque Sand"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-army-sheen" data-rarity="white" style="--grade:#b0c3d9" weapon="negev" skin-id="Army Sheen">
+                <div class="kc-art"><img alt="Negev | Army Sheen" src="/img/skins/negev/army-sheen.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Army Sheen" title="Negev | Army Sheen" href="/topic/skin/negev-army-sheen.html"><strong>Army Sheen</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Army Sheen"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-terrain" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Terrain">
+                <div class="kc-art"><img alt="Negev | Terrain" src="/img/skins/negev/terrain.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Terrain" title="Negev | Terrain" href="/topic/skin/negev-terrain.html"><strong>Terrain</strong></a>
+                <span class="kc-price"><small>from</small> $0.36</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Terrain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-anodized-navy" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Anodized Navy">
+                <div class="kc-art"><img alt="Negev | Anodized Navy" src="/img/skins/negev/anodized-navy.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Anodized Navy" title="Negev | Anodized Navy" href="/topic/skin/negev-anodized-navy.html"><strong>Anodized Navy</strong></a>
+                <span class="kc-price"><small>from</small> $220.42</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Anodized Navy"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-dazzle" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Dazzle">
+                <div class="kc-art"><img alt="Negev | Dazzle" src="/img/skins/negev/dazzle.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dazzle" title="Negev | Dazzle" href="/topic/skin/negev-dazzle.html"><strong>Dazzle</strong></a>
+                <span class="kc-price"><small>from</small> $0.27</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dazzle"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-man-o-war" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Man-o'-war">
+                <div class="kc-art"><img alt="Negev | Man-o'-war" src="/img/skins/negev/man-o-war.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Man-o'-war" title="Negev | Man-o'-war" href="/topic/skin/negev-man-o-war.html"><strong>Man-o'-war</strong></a>
+                <span class="kc-price"><small>from</small> $0.22</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Man-o'-war"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-sour-grapes" data-rarity="lblue" style="--grade:#5e98d9" weapon="negev" skin-id="Sour Grapes">
+                <div class="kc-art"><img alt="Negev | Sour Grapes" src="/img/skins/negev/sour-grapes.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sour Grapes" title="Negev | Sour Grapes" href="/topic/skin/negev-sour-grapes.html"><strong>Sour Grapes</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sour Grapes"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-calicamo" data-rarity="lblue" style="--grade:#5e98d9" weapon="negev" skin-id="CaliCamo">
+                <div class="kc-art"><img alt="Negev | CaliCamo" src="/img/skins/negev/calicamo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="CaliCamo" title="Negev | CaliCamo" href="/topic/skin/negev-calicamo.html"><strong>CaliCamo</strong></a>
+                <span class="kc-price"><small>from</small> $12.49</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect CaliCamo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-drop-me" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Drop Me">
+                <div class="kc-art"><img alt="Negev | Drop Me" src="/img/skins/negev/drop-me.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Drop Me" title="Negev | Drop Me" href="/topic/skin/negev-drop-me.html"><strong>Drop Me</strong></a>
+                <span class="kc-price"><small>from</small> $0.04</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Drop Me"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-desert-strike" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Desert-Strike">
+                <div class="kc-art"><img alt="Negev | Desert-Strike" src="/img/skins/negev/desert-strike.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Desert-Strike" title="Negev | Desert-Strike" href="/topic/skin/negev-desert-strike.html"><strong>Desert-Strike</strong></a>
+                <span class="kc-price"><small>from</small> $0.28</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Desert-Strike"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-prototype" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Prototype">
+                <div class="kc-art"><img alt="Negev | Prototype" src="/img/skins/negev/prototype.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Prototype" title="Negev | Prototype" href="/topic/skin/negev-prototype.html"><strong>Prototype</strong></a>
+                <span class="kc-price"><small>from</small> $0.22</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Prototype"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-bratatat" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Bratatat">
+                <div class="kc-art"><img alt="Negev | Bratatat" src="/img/skins/negev/bratatat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bratatat" title="Negev | Bratatat" href="/topic/skin/negev-bratatat.html"><strong>Bratatat</strong></a>
+                <span class="kc-price"><small>from</small> $1.26</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bratatat"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-infrastructure" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Infrastructure">
+                <div class="kc-art"><img alt="Negev | Infrastructure" src="/img/skins/negev/infrastructure.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Infrastructure" title="Negev | Infrastructure" href="/topic/skin/negev-infrastructure.html"><strong>Infrastructure</strong></a>
+                <span class="kc-price"><small>from</small> $3.73</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Infrastructure"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-ultralight" data-rarity="blue" style="--grade:#4b69ff" weapon="negev" skin-id="Ultralight">
+                <div class="kc-art"><img alt="Negev | Ultralight" src="/img/skins/negev/ultralight.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ultralight" title="Negev | Ultralight" href="/topic/skin/negev-ultralight.html"><strong>Ultralight</strong></a>
+                <span class="kc-price"><small>from</small> $0.06</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ultralight"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"negev-lionfish":{"id":"Lionfish","name":"Lionfish","source":"Clutch Case","grade":"purple","image":"/img/skins/negev/lionfish.webp","market":"Negev | Lionfish","group":"Clutch Case","colors":["red"],"tone":{"signature":"3c61f70e787da82e","h":10,"c":62,"l":89},"images":{"fn":"/img/skins/negev/lionfish-factory-new.webp","mw":"/img/skins/negev/lionfish-factory-new.webp","ft":"/img/skins/negev/lionfish-field-tested.webp","ww":"/img/skins/negev/lionfish-field-tested.webp","bs":"/img/skins/negev/lionfish-battle-scarred.webp"},"offers":{"normal":{"fn":123,"mw":57,"ft":35,"ww":41,"bs":37},"stattrak":{"fn":237,"mw":98,"ft":48,"ww":54,"bs":47}}},"negev-mjolnir":{"id":"Mjölnir","name":"Mjölnir","source":"The Norse Collection","grade":"pink","image":"/img/skins/negev/mjolnir.webp","market":"Negev | Mjölnir","group":"The Norse Collection","colors":["orange","red"],"tone":{"signature":"ea43a20d9db4ef59","h":10,"c":91,"l":71},"images":{"fn":"/img/skins/negev/mjolnir-factory-new.webp","mw":"/img/skins/negev/mjolnir-factory-new.webp","ft":"/img/skins/negev/mjolnir-field-tested.webp","ww":"/img/skins/negev/mjolnir-field-tested.webp","bs":"/img/skins/negev/mjolnir.webp"},"offers":{"normal":{"fn":222500,"mw":192125,"ft":195383,"ww":250000,"bs":null}}},"negev-phoenix-stencil":{"id":"Phoenix Stencil","name":"Phoenix Stencil","source":"The Havoc Collection","grade":"blue","image":"/img/skins/negev/phoenix-stencil.webp","market":"Negev | Phoenix Stencil","group":"The Havoc Collection","colors":["red"],"tone":{"signature":"67b7aedcfdc8f26d","h":30,"c":26,"l":67},"images":{"fn":"/img/skins/negev/phoenix-stencil-factory-new.webp","mw":"/img/skins/negev/phoenix-stencil-factory-new.webp","ft":"/img/skins/negev/phoenix-stencil-field-tested.webp","ww":"/img/skins/negev/phoenix-stencil-field-tested.webp","bs":"/img/skins/negev/phoenix-stencil-battle-scarred.webp"},"offers":{"normal":{"fn":1457,"mw":1294,"ft":1110,"ww":3039,"bs":874}}},"negev-wall-bang":{"id":"Wall Bang","name":"Wall Bang","source":"The Overpass 2024 Collection","grade":"lblue","image":"/img/skins/negev/wall-bang.webp","market":"Negev | Wall Bang","group":"The Overpass 2024 Collection","colors":["red"],"tone":{"signature":"4060ff8d00c1c304","h":150,"c":35,"l":77},"images":{"fn":"/img/skins/negev/wall-bang-factory-new.webp","mw":"/img/skins/negev/wall-bang-factory-new.webp","ft":"/img/skins/negev/wall-bang-field-tested.webp","ww":"/img/skins/negev/wall-bang-field-tested.webp","bs":"/img/skins/negev/wall-bang-battle-scarred.webp"},"offers":{"normal":{"fn":54,"mw":6,"ft":2,"ww":2,"bs":1}}},"negev-dev-texture":{"id":"dev_texture","name":"dev_texture","source":"Snakebite Case","grade":"purple","image":"/img/skins/negev/dev-texture.webp","market":"Negev | dev_texture","group":"Snakebite Case","colors":["orange"],"tone":{"signature":"28523ad2874e978d","h":25,"c":68,"l":81},"images":{"fn":"/img/skins/negev/dev-texture-factory-new.webp","mw":"/img/skins/negev/dev-texture-factory-new.webp","ft":"/img/skins/negev/dev-texture-field-tested.webp","ww":"/img/skins/negev/dev-texture-field-tested.webp","bs":"/img/skins/negev/dev-texture-battle-scarred.webp"},"offers":{"normal":{"fn":158,"mw":57,"ft":33,"ww":32,"bs":32},"stattrak":{"fn":243,"mw":100,"ft":43,"ww":41,"bs":39}}},"negev-nuclear-waste":{"id":"Nuclear Waste","name":"Nuclear Waste","source":"The Cache Collection","grade":"lblue","image":"/img/skins/negev/nuclear-waste.webp","market":"Negev | Nuclear Waste","group":"The Cache Collection","colors":["orange"],"tone":{"signature":"1c8d2af22d38c206","h":35,"c":95,"l":80},"images":{"fn":"/img/skins/negev/nuclear-waste-factory-new.webp","mw":"/img/skins/negev/nuclear-waste-factory-new.webp","ft":"/img/skins/negev/nuclear-waste-field-tested.webp","ww":"/img/skins/negev/nuclear-waste-field-tested.webp"},"offers":{"normal":{"fn":459,"mw":255,"ft":173,"ww":357},"souvenir":{"fn":448,"mw":250,"ft":160,"ww":401}}},"negev-loudmouth":{"id":"Loudmouth","name":"Loudmouth","source":"Falchion Case","grade":"purple","image":"/img/skins/negev/loudmouth.webp","market":"Negev | Loudmouth","group":"Falchion Case","colors":["orange"],"tone":{"signature":"8abf77c199641d8f","h":40,"c":80,"l":96},"images":{"mw":"/img/skins/negev/loudmouth-minimal-wear.webp","ft":"/img/skins/negev/loudmouth-field-tested.webp","ww":"/img/skins/negev/loudmouth-field-tested.webp","bs":"/img/skins/negev/loudmouth-battle-scarred.webp"},"offers":{"normal":{"mw":955,"ft":72,"ww":63,"bs":58},"stattrak":{"mw":3384,"ft":130,"ww":135,"bs":117}}},"negev-palm":{"id":"Palm","name":"Palm","source":"The Alpha Collection","grade":"lblue","image":"/img/skins/negev/palm.webp","market":"Negev | Palm","group":"The Alpha Collection","colors":["golden"],"tone":{"signature":"cd5c838eeccc08a2","h":45,"c":42,"l":131},"images":{"fn":"/img/skins/negev/palm-factory-new.webp","mw":"/img/skins/negev/palm-factory-new.webp","ft":"/img/skins/negev/palm-field-tested.webp","ww":"/img/skins/negev/palm-field-tested.webp","bs":"/img/skins/negev/palm-battle-scarred.webp"},"offers":{"normal":{"fn":4559,"mw":735,"ft":424,"ww":454,"bs":483}}},"negev-raw-ceramic":{"id":"Raw Ceramic","name":"Raw Ceramic","source":"The Boreal Collection","grade":"white","image":"/img/skins/negev/raw-ceramic.webp","market":"Negev | Raw Ceramic","group":"The Boreal Collection","colors":["golden"],"tone":{"signature":"21594d3c22443cf3","h":45,"c":25,"l":96},"images":{"fn":"/img/skins/negev/raw-ceramic-factory-new.webp","mw":"/img/skins/negev/raw-ceramic-factory-new.webp","ft":"/img/skins/negev/raw-ceramic-field-tested.webp","ww":"/img/skins/negev/raw-ceramic-field-tested.webp","bs":"/img/skins/negev/raw-ceramic-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1}}},"negev-power-loader":{"id":"Power Loader","name":"Power Loader","source":"Revolver Case","grade":"purple","image":"/img/skins/negev/power-loader.webp","market":"Negev | Power Loader","group":"Revolver Case","colors":["yellow"],"tone":{"signature":"cfee1edd47eea684","h":45,"c":112,"l":109},"images":{"fn":"/img/skins/negev/power-loader-factory-new.webp","mw":"/img/skins/negev/power-loader-factory-new.webp","ft":"/img/skins/negev/power-loader-field-tested.webp","ww":"/img/skins/negev/power-loader-field-tested.webp","bs":"/img/skins/negev/power-loader-battle-scarred.webp"},"offers":{"normal":{"fn":646,"mw":315,"ft":129,"ww":85,"bs":84},"stattrak":{"fn":2610,"mw":1003,"ft":390,"ww":210,"bs":184}}},"negev-bulkhead":{"id":"Bulkhead","name":"Bulkhead","source":"The 2018 Nuke Collection","grade":"lblue","image":"/img/skins/negev/bulkhead.webp","market":"Negev | Bulkhead","group":"The 2018 Nuke Collection","colors":["brown","yellow"],"tone":{"signature":"48d5ba6b98610ff7","h":45,"c":85,"l":106},"images":{"fn":"/img/skins/negev/bulkhead-factory-new.webp","mw":"/img/skins/negev/bulkhead-factory-new.webp","ft":"/img/skins/negev/bulkhead-field-tested.webp","ww":"/img/skins/negev/bulkhead-field-tested.webp","bs":"/img/skins/negev/bulkhead-battle-scarred.webp"},"offers":{"normal":{"fn":19,"mw":4,"ft":2,"ww":2,"bs":6},"souvenir":{"fn":108,"mw":60,"ft":28,"ww":73,"bs":51}}},"negev-boroque-sand":{"id":"Boroque Sand","name":"Boroque Sand","source":"The Canals Collection","grade":"white","image":"/img/skins/negev/boroque-sand.webp","market":"Negev | Boroque Sand","group":"The Canals Collection","colors":["yellow"],"tone":{"signature":"67102b1a99ed1d3e","h":55,"c":26,"l":103},"images":{"fn":"/img/skins/negev/boroque-sand-factory-new.webp","mw":"/img/skins/negev/boroque-sand-factory-new.webp","ft":"/img/skins/negev/boroque-sand-field-tested.webp","ww":"/img/skins/negev/boroque-sand-field-tested.webp","bs":"/img/skins/negev/boroque-sand-battle-scarred.webp"},"offers":{"normal":{"fn":477,"mw":268,"ft":185,"ww":190,"bs":116}}},"negev-army-sheen":{"id":"Army Sheen","name":"Army Sheen","source":"The Bank Collection","grade":"white","image":"/img/skins/negev/army-sheen.webp","market":"Negev | Army Sheen","group":"The Bank Collection","colors":["green"],"tone":{"signature":"ec8e59fa977d59c8","h":70,"c":8,"l":69},"images":{"fn":"/img/skins/negev/army-sheen-factory-new.webp","mw":"/img/skins/negev/army-sheen-factory-new.webp","ft":"/img/skins/negev/army-sheen-field-tested.webp"},"offers":{"normal":{"fn":3,"mw":1,"ft":2}}},"negev-terrain":{"id":"Terrain","name":"Terrain","source":"Operation Phoenix Weapon Case","grade":"blue","image":"/img/skins/negev/terrain.webp","market":"Negev | Terrain","group":"Operation Phoenix Weapon Case","colors":["cyan"],"tone":{"signature":"1f3156c4dab6b112","h":165,"c":40,"l":69},"images":{"fn":"/img/skins/negev/terrain-factory-new.webp","mw":"/img/skins/negev/terrain-factory-new.webp","ft":"/img/skins/negev/terrain-field-tested.webp","ww":"/img/skins/negev/terrain-field-tested.webp"},"offers":{"normal":{"fn":55,"mw":43,"ft":43,"ww":36},"stattrak":{"fn":97,"mw":62,"ft":42,"ww":40}}},"negev-anodized-navy":{"id":"Anodized Navy","name":"Anodized Navy","source":"The Assault Collection","grade":"blue","image":"/img/skins/negev/anodized-navy.webp","market":"Negev | Anodized Navy","group":"The Assault Collection","colors":["blue"],"tone":{"signature":"6bc9a9d4810c3b9c","h":210,"c":8,"l":71},"images":{"fn":"/img/skins/negev/anodized-navy-factory-new.webp","mw":"/img/skins/negev/anodized-navy.webp"},"offers":{"normal":{"fn":22042,"mw":22200}}},"negev-dazzle":{"id":"Dazzle","name":"Dazzle","source":"Gamma 2 Case","grade":"blue","image":"/img/skins/negev/dazzle.webp","market":"Negev | Dazzle","group":"Gamma 2 Case","colors":["blue","white"],"tone":{"signature":"e10f26c2a0f61483","h":215,"c":20,"l":114},"images":{"mw":"/img/skins/negev/dazzle-minimal-wear.webp","ft":"/img/skins/negev/dazzle-field-tested.webp","ww":"/img/skins/negev/dazzle-field-tested.webp","bs":"/img/skins/negev/dazzle-battle-scarred.webp"},"offers":{"normal":{"mw":129,"ft":28,"ww":27,"bs":27},"stattrak":{"mw":328,"ft":34,"ww":37,"bs":29}}},"negev-man-o-war":{"id":"Man-o'-war","name":"Man-o'-war","source":"Chroma 2 Case","grade":"blue","image":"/img/skins/negev/man-o-war.webp","market":"Negev | Man-o'-war","group":"Chroma 2 Case","colors":["blue"],"tone":{"signature":"68be7499c1edd75a","h":225,"c":12,"l":65},"images":{"mw":"/img/skins/negev/man-o-war-minimal-wear.webp","ft":"/img/skins/negev/man-o-war-field-tested.webp"},"offers":{"normal":{"mw":22,"ft":27},"stattrak":{"mw":38,"ft":30}}},"negev-sour-grapes":{"id":"Sour Grapes","name":"Sour Grapes","source":"The Ascent Collection","grade":"lblue","image":"/img/skins/negev/sour-grapes.webp","market":"Negev | Sour Grapes","group":"The Ascent Collection","colors":["purple"],"tone":{"signature":"c6ff18bd9aa5bd40","h":265,"c":16,"l":65},"images":{"fn":"/img/skins/negev/sour-grapes-factory-new.webp","mw":"/img/skins/negev/sour-grapes-factory-new.webp","ft":"/img/skins/negev/sour-grapes-field-tested.webp","ww":"/img/skins/negev/sour-grapes-field-tested.webp","bs":"/img/skins/negev/sour-grapes-battle-scarred.webp"},"offers":{"normal":{"fn":27,"mw":4,"ft":1,"ww":2,"bs":1}}},"negev-calicamo":{"id":"CaliCamo","name":"CaliCamo","source":"The Mirage Collection","grade":"lblue","image":"/img/skins/negev/calicamo.webp","market":"Negev | CaliCamo","group":"The Mirage Collection","colors":["brown"],"tone":{"signature":"dcc95fff8047a84e","h":30,"c":42,"l":86},"images":{"fn":"/img/skins/negev/calicamo-factory-new.webp","mw":"/img/skins/negev/calicamo-factory-new.webp","ft":"/img/skins/negev/calicamo-field-tested.webp","ww":"/img/skins/negev/calicamo-field-tested.webp","bs":"/img/skins/negev/calicamo-battle-scarred.webp"},"offers":{"normal":{"fn":1459,"mw":1331,"ft":1249,"ww":33827,"bs":1580},"souvenir":{"fn":1327,"mw":1271,"ft":1282,"ww":1368,"bs":1385}}},"negev-drop-me":{"id":"Drop Me","name":"Drop Me","source":"Recoil Case","grade":"blue","image":"/img/skins/negev/drop-me.webp","market":"Negev | Drop Me","group":"Recoil Case","colors":["brown"],"tone":{"signature":"2d81f42ecd5c81f4","h":30,"c":41,"l":85},"images":{"fn":"/img/skins/negev/drop-me-factory-new.webp","mw":"/img/skins/negev/drop-me-factory-new.webp","ft":"/img/skins/negev/drop-me-field-tested.webp","ww":"/img/skins/negev/drop-me-field-tested.webp","bs":"/img/skins/negev/drop-me-battle-scarred.webp"},"offers":{"normal":{"fn":73,"mw":12,"ft":7,"ww":4,"bs":4},"stattrak":{"fn":71,"mw":14,"ft":6,"ww":4,"bs":6}}},"negev-desert-strike":{"id":"Desert-Strike","name":"Desert-Strike","source":"Operation Breakout Weapon Case","grade":"blue","image":"/img/skins/negev/desert-strike.webp","market":"Negev | Desert-Strike","group":"Operation Breakout Weapon Case","colors":["black"],"tone":{"signature":"ad6931abaf2c1ade","h":40,"c":34,"l":87},"images":{"fn":"/img/skins/negev/desert-strike-factory-new.webp","mw":"/img/skins/negev/desert-strike-factory-new.webp","ft":"/img/skins/negev/desert-strike-field-tested.webp","ww":"/img/skins/negev/desert-strike-field-tested.webp","bs":"/img/skins/negev/desert-strike-battle-scarred.webp"},"offers":{"normal":{"fn":50,"mw":32,"ft":31,"ww":28,"bs":38},"stattrak":{"fn":49,"mw":32,"ft":25,"ww":23,"bs":35}}},"negev-prototype":{"id":"Prototype","name":"Prototype","source":"Prisma 2 Case","grade":"blue","image":"/img/skins/negev/prototype.webp","market":"Negev | Prototype","group":"Prisma 2 Case","colors":["gray","white"],"tone":{"signature":"dd0cab44b610b5ae","h":15,"c":5,"l":83},"images":{"fn":"/img/skins/negev/prototype-factory-new.webp","mw":"/img/skins/negev/prototype-factory-new.webp","ft":"/img/skins/negev/prototype-field-tested.webp","ww":"/img/skins/negev/prototype-field-tested.webp","bs":"/img/skins/negev/prototype-battle-scarred.webp"},"offers":{"normal":{"fn":46,"mw":26,"ft":26,"ww":22,"bs":22},"stattrak":{"fn":114,"mw":39,"ft":15,"ww":19,"bs":18}}},"negev-bratatat":{"id":"Bratatat","name":"Bratatat","source":"eSports 2014 Summer Case","grade":"blue","image":"/img/skins/negev/bratatat.webp","market":"Negev | Bratatat","group":"eSports 2014 Summer Case","colors":["black"],"tone":{"signature":"b92ebbeb0f9780da","h":15,"c":43,"l":80},"images":{"fn":"/img/skins/negev/bratatat-factory-new.webp","mw":"/img/skins/negev/bratatat-factory-new.webp","ft":"/img/skins/negev/bratatat-field-tested.webp","ww":"/img/skins/negev/bratatat-field-tested.webp","bs":"/img/skins/negev/bratatat-battle-scarred.webp"},"offers":{"normal":{"fn":609,"mw":212,"ft":145,"ww":126,"bs":129},"stattrak":{"fn":1780,"mw":404,"ft":194,"ww":145,"bs":156}}},"negev-infrastructure":{"id":"Infrastructure","name":"Infrastructure","source":"The 2021 Vertigo Collection","grade":"blue","image":"/img/skins/negev/infrastructure.webp","market":"Negev | Infrastructure","group":"The 2021 Vertigo Collection","colors":["black"],"tone":{"signature":"911e62a82a25a2b6","h":40,"c":45,"l":79},"images":{"fn":"/img/skins/negev/infrastructure-factory-new.webp","mw":"/img/skins/negev/infrastructure-factory-new.webp","ft":"/img/skins/negev/infrastructure-field-tested.webp","ww":"/img/skins/negev/infrastructure-field-tested.webp","bs":"/img/skins/negev/infrastructure-battle-scarred.webp"},"offers":{"normal":{"fn":403,"mw":373,"ft":384,"ww":833,"bs":2382},"souvenir":{"fn":396,"mw":331,"ft":188,"ww":448,"bs":628}}},"negev-ultralight":{"id":"Ultralight","name":"Ultralight","source":"Fracture Case","grade":"blue","image":"/img/skins/negev/ultralight.webp","market":"Negev | Ultralight","group":"Fracture Case","colors":["black"],"tone":{"signature":"552c012e1cbc1045","h":70,"c":7,"l":79},"images":{"fn":"/img/skins/negev/ultralight-factory-new.webp","mw":"/img/skins/negev/ultralight-factory-new.webp","ft":"/img/skins/negev/ultralight-field-tested.webp","ww":"/img/skins/negev/ultralight-field-tested.webp","bs":"/img/skins/negev/ultralight-battle-scarred.webp"},"offers":{"normal":{"fn":38,"mw":9,"ft":6,"ww":9,"bs":6},"stattrak":{"fn":42,"mw":11,"ft":5,"ww":6,"bs":6}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

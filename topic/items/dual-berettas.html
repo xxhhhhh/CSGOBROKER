@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/dual-berettas">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/dual-berettas">
     <meta content="Explore the complete collection of Dual Berettas skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="d6c3a645563980fd04b136a422ac2533be537f48">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="e7b46e66eaf92d305fe0edf8f4abeb58acbefd3f">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Dual Berettas" draggable="false" src="/img/skins/dual-berettas/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue enabled">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red notexist">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/dual-berettas/vanilla.webp" alt="Dual Berettas" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Pistols">
+                <strong data-en="Dual Berettas"><span>Dual Berettas</span></strong>
+                <span class="wc-type">Pistol</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">43</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,225 +520,380 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin white" skin-id="Heist" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/heist.webp" draggable="false" alt="Dual Berettas | Heist">
-              <div class="skin-desc-name">Dual Berettas | Heist</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Pistols" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Dual Berettas Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin white" skin-id="Silver Pour" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/silver-pour.webp" draggable="false" alt="Dual Berettas | Silver Pour">
-              <div class="skin-desc-name">Dual Berettas | Silver Pour</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Dezastre" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/dezastre.webp" draggable="false" alt="Dual Berettas | Dezastre">
-              <div class="skin-desc-name">Dual Berettas | Dezastre</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="white" data-tint="#b0c3d9">Consumer Grade</option><option value="lblue" data-tint="#5e98d9">Industrial Grade</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option></select>
             </div>
-            <div class="skin lblue" skin-id="Stained" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/stained.webp" draggable="false" alt="Dual Berettas | Stained">
-              <div class="skin-desc-name">Dual Berettas | Stained</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option><option value="souvenir">Souvenir</option></select>
             </div>
-            <div class="skin blue" skin-id="Elite 1.6" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/elite1.6.webp" draggable="false" alt="Dual Berettas | Elite 1.6">
-              <div class="skin-desc-name">Dual Berettas | Elite 1.6</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin white" skin-id="BorDeux" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/bordeux.webp" draggable="false" alt="Dual Berettas | BorDeux">
-              <div class="skin-desc-name">Dual Berettas | BorDeux</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin blue" skin-id="Tread" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/tread.webp" draggable="false" alt="Dual Berettas | Tread">
-              <div class="skin-desc-name">Dual Berettas | Tread</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ventilators" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/ventilators.webp" draggable="false" alt="Dual Berettas | Ventilators">
-              <div class="skin-desc-name">Dual Berettas | Ventilators</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Balance" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/balance.webp" draggable="false" alt="Dual Berettas | Balance">
-              <div class="skin-desc-name">Dual Berettas | Balance</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cartel" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/cartel.webp" draggable="false" alt="Dual Berettas | Cartel">
-              <div class="skin-desc-name">Dual Berettas | Cartel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Black Limba" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/black-limba.webp" draggable="false" alt="Dual Berettas | Black Limba">
-              <div class="skin-desc-name">Dual Berettas | Black Limba</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dualing Dragons" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/dualing-dragons.webp" draggable="false" alt="Dual Berettas | Dualing Dragons">
-              <div class="skin-desc-name">Dual Berettas | Dualing Dragons</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Angel Eyes" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/angel-eyes.webp" draggable="false" alt="Dual Berettas | Angel Eyes">
-              <div class="skin-desc-name">Dual Berettas | Angel Eyes</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hideout" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/hideout.webp" draggable="false" alt="Dual Berettas | Hideout">
-              <div class="skin-desc-name">Dual Berettas | Hideout</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Contractor" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/contractor.webp" draggable="false" alt="Dual Berettas | Contractor">
-              <div class="skin-desc-name">Dual Berettas | Contractor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Mystic Conjunction" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/mystic-conjunction.webp" draggable="false" alt="Dual Berettas | Mystic Conjunction">
-              <div class="skin-desc-name">Dual Berettas | Mystic Conjunction</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Drift Wood" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/drift-wood.webp" draggable="false" alt="Dual Berettas | Drift Wood">
-              <div class="skin-desc-name">Dual Berettas | Drift Wood</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Oil Change" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/oil-change.webp" draggable="false" alt="Dual Berettas | Oil Change">
-              <div class="skin-desc-name">Dual Berettas | Oil Change</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Pyre" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/pyre.webp" draggable="false" alt="Dual Berettas | Pyre">
-              <div class="skin-desc-name">Dual Berettas | Pyre</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Rose Nacre" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/rose-nacre.webp" draggable="false" alt="Dual Berettas | Rose Nacre">
-              <div class="skin-desc-name">Dual Berettas | Rose Nacre</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Panther" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/panther.webp" draggable="false" alt="Dual Berettas | Panther">
-              <div class="skin-desc-name">Dual Berettas | Panther</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Twin Turbo" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/twin-turbo.webp" draggable="false" alt="Dual Berettas | Twin Turbo">
-              <div class="skin-desc-name">Dual Berettas | Twin Turbo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hemoglobin" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/hemoglobin.webp" draggable="false" alt="Dual Berettas | Hemoglobin">
-              <div class="skin-desc-name">Dual Berettas | Hemoglobin</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Melondrama" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/melondrama.webp" draggable="false" alt="Dual Berettas | Melondrama">
-              <div class="skin-desc-name">Dual Berettas | Melondrama</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Demolition" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/demolition.webp" draggable="false" alt="Dual Berettas | Demolition">
-              <div class="skin-desc-name">Dual Berettas | Demolition</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Marina" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/marina.webp" draggable="false" alt="Dual Berettas | Marina">
-              <div class="skin-desc-name">Dual Berettas | Marina</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Colony" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/colony.webp" draggable="false" alt="Dual Berettas | Colony">
-              <div class="skin-desc-name">Dual Berettas | Colony</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Switch Board" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/switch-board.webp" draggable="false" alt="Dual Berettas | Switch Board">
-              <div class="skin-desc-name">Dual Berettas | Switch Board</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Retribution" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/retribution.webp" draggable="false" alt="Dual Berettas | Retribution">
-              <div class="skin-desc-name">Dual Berettas | Retribution</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Royal Consorts" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/royal-consorts.webp" draggable="false" alt="Dual Berettas | Royal Consorts">
-              <div class="skin-desc-name">Dual Berettas | Royal Consorts</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Briar" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/briar.webp" draggable="false" alt="Dual Berettas | Briar">
-              <div class="skin-desc-name">Dual Berettas | Briar</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Cobra Strike" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/cobra-strike.webp" draggable="false" alt="Dual Berettas | Cobra Strike">
-              <div class="skin-desc-name">Dual Berettas | Cobra Strike</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Polished Malachite" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/polished-malachite.webp" draggable="false" alt="Dual Berettas | Polished Malachite">
-              <div class="skin-desc-name">Dual Berettas | Polished Malachite</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Emerald" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/emerald.webp" draggable="false" alt="Dual Berettas | Emerald">
-              <div class="skin-desc-name">Dual Berettas | Emerald</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Shred" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/shred.webp" draggable="false" alt="Dual Berettas | Shred">
-              <div class="skin-desc-name">Dual Berettas | Shred</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hydro Strike" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/hydro-strike.webp" draggable="false" alt="Dual Berettas | Hydro Strike">
-              <div class="skin-desc-name">Dual Berettas | Hydro Strike</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Cobalt Quartz" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/cobalt-quartz.webp" draggable="false" alt="Dual Berettas | Cobalt Quartz">
-              <div class="skin-desc-name">Dual Berettas | Cobalt Quartz</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Urban Shock" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/urban-shock.webp" draggable="false" alt="Dual Berettas | Urban Shock">
-              <div class="skin-desc-name">Dual Berettas | Urban Shock</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Anodized Navy" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/anodized-navy.webp" draggable="false" alt="Dual Berettas | Anodized Navy">
-              <div class="skin-desc-name">Dual Berettas | Anodized Navy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Duelist" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/duelist.webp" draggable="false" alt="Dual Berettas | Duelist">
-              <div class="skin-desc-name">Dual Berettas | Duelist</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Moon in Libra" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/moon-in-libra.webp" draggable="false" alt="Dual Berettas | Moon in Libra">
-              <div class="skin-desc-name">Dual Berettas | Moon in Libra</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Sweet Little Angels" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/sweet-little-angels.webp" draggable="false" alt="Dual Berettas | Sweet Little Angels">
-              <div class="skin-desc-name">Dual Berettas | Sweet Little Angels</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Flora Carnivora" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/flora-carnivora.webp" draggable="false" alt="Dual Berettas | Flora Carnivora">
-              <div class="skin-desc-name">Dual Berettas | Flora Carnivora</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="dual-berettas-twin-turbo" data-rarity="pink" style="--grade:#d32ce6" weapon="dual-berettas" skin-id="Twin Turbo">
+                <div class="kc-art"><img alt="Dual Berettas | Twin Turbo" src="/img/skins/dual-berettas/twin-turbo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Twin Turbo" title="Dual Berettas | Twin Turbo" href="/topic/skin/dual-berettas-twin-turbo.html"><strong>Twin Turbo</strong></a>
+                <span class="kc-price"><small>from</small> $1.43</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Twin Turbo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-panther" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Panther">
+                <div class="kc-art"><img alt="Dual Berettas | Panther" src="/img/skins/dual-berettas/panther.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Panther" title="Dual Berettas | Panther" href="/topic/skin/dual-berettas-panther.html"><strong>Panther</strong></a>
+                <span class="kc-price"><small>from</small> $2.12</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Panther"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-hemoglobin" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Hemoglobin">
+                <div class="kc-art"><img alt="Dual Berettas | Hemoglobin" src="/img/skins/dual-berettas/hemoglobin.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hemoglobin" title="Dual Berettas | Hemoglobin" href="/topic/skin/dual-berettas-hemoglobin.html"><strong>Hemoglobin</strong></a>
+                <span class="kc-price"><small>from</small> $11.59</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hemoglobin"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-pyre" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Pyre">
+                <div class="kc-art"><img alt="Dual Berettas | Pyre" src="/img/skins/dual-berettas/pyre.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pyre" title="Dual Berettas | Pyre" href="/topic/skin/dual-berettas-pyre.html"><strong>Pyre</strong></a>
+                <span class="kc-price"><small>from</small> $8.91</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pyre"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-demolition" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Demolition">
+                <div class="kc-art"><img alt="Dual Berettas | Demolition" src="/img/skins/dual-berettas/demolition.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Demolition" title="Dual Berettas | Demolition" href="/topic/skin/dual-berettas-demolition.html"><strong>Demolition</strong></a>
+                <span class="kc-price"><small>from</small> $5.59</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Demolition"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-marina" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Marina">
+                <div class="kc-art"><img alt="Dual Berettas | Marina" src="/img/skins/dual-berettas/marina.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marina" title="Dual Berettas | Marina" href="/topic/skin/dual-berettas-marina.html"><strong>Marina</strong></a>
+                <span class="kc-price"><small>from</small> $2.88</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Marina"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-tread" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Tread">
+                <div class="kc-art"><img alt="Dual Berettas | Tread" src="/img/skins/dual-berettas/tread.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tread" title="Dual Berettas | Tread" href="/topic/skin/dual-berettas-tread.html"><strong>Tread</strong></a>
+                <span class="kc-price"><small>from</small> $0.38</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tread"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-switch-board" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Switch Board">
+                <div class="kc-art"><img alt="Dual Berettas | Switch Board" src="/img/skins/dual-berettas/switch-board.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Switch Board" title="Dual Berettas | Switch Board" href="/topic/skin/dual-berettas-switch-board.html"><strong>Switch Board</strong></a>
+                <span class="kc-price"><small>from</small> $1.33</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Switch Board"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-colony" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Colony">
+                <div class="kc-art"><img alt="Dual Berettas | Colony" src="/img/skins/dual-berettas/colony.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Colony" title="Dual Berettas | Colony" href="/topic/skin/dual-berettas-colony.html"><strong>Colony</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Colony"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-retribution" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Retribution">
+                <div class="kc-art"><img alt="Dual Berettas | Retribution" src="/img/skins/dual-berettas/retribution.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Retribution" title="Dual Berettas | Retribution" href="/topic/skin/dual-berettas-retribution.html"><strong>Retribution</strong></a>
+                <span class="kc-price"><small>from</small> $2.16</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Retribution"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-royal-consorts" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Royal Consorts">
+                <div class="kc-art"><img alt="Dual Berettas | Royal Consorts" src="/img/skins/dual-berettas/royal-consorts.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Royal Consorts" title="Dual Berettas | Royal Consorts" href="/topic/skin/dual-berettas-royal-consorts.html"><strong>Royal Consorts</strong></a>
+                <span class="kc-price"><small>from</small> $2.61</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Royal Consorts"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-briar" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Briar">
+                <div class="kc-art"><img alt="Dual Berettas | Briar" src="/img/skins/dual-berettas/briar.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Briar" title="Dual Berettas | Briar" href="/topic/skin/dual-berettas-briar.html"><strong>Briar</strong></a>
+                <span class="kc-price"><small>from</small> $1.42</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Briar"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-cobra-strike" data-rarity="pink" style="--grade:#d32ce6" weapon="dual-berettas" skin-id="Cobra Strike">
+                <div class="kc-art"><img alt="Dual Berettas | Cobra Strike" src="/img/skins/dual-berettas/cobra-strike.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cobra Strike" title="Dual Berettas | Cobra Strike" href="/topic/skin/dual-berettas-cobra-strike.html"><strong>Cobra Strike</strong></a>
+                <span class="kc-price"><small>from</small> $35.10</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cobra Strike"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-polished-malachite" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Polished Malachite">
+                <div class="kc-art"><img alt="Dual Berettas | Polished Malachite" src="/img/skins/dual-berettas/polished-malachite.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Polished Malachite" title="Dual Berettas | Polished Malachite" href="/topic/skin/dual-berettas-polished-malachite.html"><strong>Polished Malachite</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Polished Malachite"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-emerald" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Emerald">
+                <div class="kc-art"><img alt="Dual Berettas | Emerald" src="/img/skins/dual-berettas/emerald.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Emerald" title="Dual Berettas | Emerald" href="/topic/skin/dual-berettas-emerald.html"><strong>Emerald</strong></a>
+                <span class="kc-price"><small>from</small> $25.11</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Emerald"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-sweet-little-angels" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Sweet Little Angels">
+                <div class="kc-art"><img alt="Dual Berettas | Sweet Little Angels" src="/img/skins/dual-berettas/sweet-little-angels.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sweet Little Angels" title="Dual Berettas | Sweet Little Angels" href="/topic/skin/dual-berettas-sweet-little-angels.html"><strong>Sweet Little Angels</strong></a>
+                <span class="kc-price"><small>from</small> $1.29</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sweet Little Angels"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-hydro-strike" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Hydro Strike">
+                <div class="kc-art"><img alt="Dual Berettas | Hydro Strike" src="/img/skins/dual-berettas/hydro-strike.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hydro Strike" title="Dual Berettas | Hydro Strike" href="/topic/skin/dual-berettas-hydro-strike.html"><strong>Hydro Strike</strong></a>
+                <span class="kc-price"><small>from</small> $0.74</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hydro Strike"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-urban-shock" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Urban Shock">
+                <div class="kc-art"><img alt="Dual Berettas | Urban Shock" src="/img/skins/dual-berettas/urban-shock.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Urban Shock" title="Dual Berettas | Urban Shock" href="/topic/skin/dual-berettas-urban-shock.html"><strong>Urban Shock</strong></a>
+                <span class="kc-price"><small>from</small> $1.54</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Urban Shock"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-shred" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Shred">
+                <div class="kc-art"><img alt="Dual Berettas | Shred" src="/img/skins/dual-berettas/shred.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Shred" title="Dual Berettas | Shred" href="/topic/skin/dual-berettas-shred.html"><strong>Shred</strong></a>
+                <span class="kc-price"><small>from</small> $0.32</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Shred"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-cobalt-quartz" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Cobalt Quartz">
+                <div class="kc-art"><img alt="Dual Berettas | Cobalt Quartz" src="/img/skins/dual-berettas/cobalt-quartz.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cobalt Quartz" title="Dual Berettas | Cobalt Quartz" href="/topic/skin/dual-berettas-cobalt-quartz.html"><strong>Cobalt Quartz</strong></a>
+                <span class="kc-price"><small>from</small> $0.23</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cobalt Quartz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-anodized-navy" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Anodized Navy">
+                <div class="kc-art"><img alt="Dual Berettas | Anodized Navy" src="/img/skins/dual-berettas/anodized-navy.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Anodized Navy" title="Dual Berettas | Anodized Navy" href="/topic/skin/dual-berettas-anodized-navy.html"><strong>Anodized Navy</strong></a>
+                <span class="kc-price"><small>from</small> $17.28</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Anodized Navy"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-moon-in-libra" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Moon in Libra">
+                <div class="kc-art"><img alt="Dual Berettas | Moon in Libra" src="/img/skins/dual-berettas/moon-in-libra.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Moon in Libra" title="Dual Berettas | Moon in Libra" href="/topic/skin/dual-berettas-moon-in-libra.html"><strong>Moon in Libra</strong></a>
+                <span class="kc-price"><small>from</small> $3.12</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Moon in Libra"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-flora-carnivora" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Flora Carnivora">
+                <div class="kc-art"><img alt="Dual Berettas | Flora Carnivora" src="/img/skins/dual-berettas/flora-carnivora.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Flora Carnivora" title="Dual Berettas | Flora Carnivora" href="/topic/skin/dual-berettas-flora-carnivora.html"><strong>Flora Carnivora</strong></a>
+                <span class="kc-price"><small>from</small> $0.29</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Flora Carnivora"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-melondrama" data-rarity="pink" style="--grade:#d32ce6" weapon="dual-berettas" skin-id="Melondrama">
+                <div class="kc-art"><img alt="Dual Berettas | Melondrama" src="/img/skins/dual-berettas/melondrama.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Melondrama" title="Dual Berettas | Melondrama" href="/topic/skin/dual-berettas-melondrama.html"><strong>Melondrama</strong></a>
+                <span class="kc-price"><small>from</small> $4.73</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Melondrama"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-bordeux" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="BorDeux">
+                <div class="kc-art"><img alt="Dual Berettas | BorDeux" src="/img/skins/dual-berettas/bordeux.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="BorDeux" title="Dual Berettas | BorDeux" href="/topic/skin/dual-berettas-bordeux.html"><strong>BorDeux</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect BorDeux"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-mystic-conjunction" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Mystic Conjunction">
+                <div class="kc-art"><img alt="Dual Berettas | Mystic Conjunction" src="/img/skins/dual-berettas/mystic-conjunction.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mystic Conjunction" title="Dual Berettas | Mystic Conjunction" href="/topic/skin/dual-berettas-mystic-conjunction.html"><strong>Mystic Conjunction</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mystic Conjunction"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-hideout" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Hideout">
+                <div class="kc-art"><img alt="Dual Berettas | Hideout" src="/img/skins/dual-berettas/hideout.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hideout" title="Dual Berettas | Hideout" href="/topic/skin/dual-berettas-hideout.html"><strong>Hideout</strong></a>
+                <span class="kc-price"><small>from</small> $0.04</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hideout"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-contractor" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Contractor">
+                <div class="kc-art"><img alt="Dual Berettas | Contractor" src="/img/skins/dual-berettas/contractor.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Contractor" title="Dual Berettas | Contractor" href="/topic/skin/dual-berettas-contractor.html"><strong>Contractor</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Contractor"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-black-limba" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Black Limba">
+                <div class="kc-art"><img alt="Dual Berettas | Black Limba" src="/img/skins/dual-berettas/black-limba.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Limba" title="Dual Berettas | Black Limba" href="/topic/skin/dual-berettas-black-limba.html"><strong>Black Limba</strong></a>
+                <span class="kc-price"><small>from</small> $2.92</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Black Limba"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-rose-nacre" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Rose Nacre">
+                <div class="kc-art"><img alt="Dual Berettas | Rose Nacre" src="/img/skins/dual-berettas/rose-nacre.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rose Nacre" title="Dual Berettas | Rose Nacre" href="/topic/skin/dual-berettas-rose-nacre.html"><strong>Rose Nacre</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rose Nacre"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-drift-wood" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Drift Wood">
+                <div class="kc-art"><img alt="Dual Berettas | Drift Wood" src="/img/skins/dual-berettas/drift-wood.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Drift Wood" title="Dual Berettas | Drift Wood" href="/topic/skin/dual-berettas-drift-wood.html"><strong>Drift Wood</strong></a>
+                <span class="kc-price"><small>from</small> $0.25</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Drift Wood"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-dualing-dragons" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Dualing Dragons">
+                <div class="kc-art"><img alt="Dual Berettas | Dualing Dragons" src="/img/skins/dual-berettas/dualing-dragons.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dualing Dragons" title="Dual Berettas | Dualing Dragons" href="/topic/skin/dual-berettas-dualing-dragons.html"><strong>Dualing Dragons</strong></a>
+                <span class="kc-price"><small>from</small> $0.24</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dualing Dragons"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-oil-change" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Oil Change">
+                <div class="kc-art"><img alt="Dual Berettas | Oil Change" src="/img/skins/dual-berettas/oil-change.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Oil Change" title="Dual Berettas | Oil Change" href="/topic/skin/dual-berettas-oil-change.html"><strong>Oil Change</strong></a>
+                <span class="kc-price"><small>from</small> $0.46</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Oil Change"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-silver-pour" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Silver Pour">
+                <div class="kc-art"><img alt="Dual Berettas | Silver Pour" src="/img/skins/dual-berettas/silver-pour.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Silver Pour" title="Dual Berettas | Silver Pour" href="/topic/skin/dual-berettas-silver-pour.html"><strong>Silver Pour</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Silver Pour"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-heist" data-rarity="white" style="--grade:#b0c3d9" weapon="dual-berettas" skin-id="Heist">
+                <div class="kc-art"><img alt="Dual Berettas | Heist" src="/img/skins/dual-berettas/heist.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Heist" title="Dual Berettas | Heist" href="/topic/skin/dual-berettas-heist.html"><strong>Heist</strong></a>
+                <span class="kc-price"><small>from</small> $0.46</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Heist"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-cartel" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Cartel">
+                <div class="kc-art"><img alt="Dual Berettas | Cartel" src="/img/skins/dual-berettas/cartel.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cartel" title="Dual Berettas | Cartel" href="/topic/skin/dual-berettas-cartel.html"><strong>Cartel</strong></a>
+                <span class="kc-price"><small>from</small> $0.39</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cartel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-balance" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Balance">
+                <div class="kc-art"><img alt="Dual Berettas | Balance" src="/img/skins/dual-berettas/balance.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Balance" title="Dual Berettas | Balance" href="/topic/skin/dual-berettas-balance.html"><strong>Balance</strong></a>
+                <span class="kc-price"><small>from</small> $0.77</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Balance"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-dezastre" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Dezastre">
+                <div class="kc-art"><img alt="Dual Berettas | Dezastre" src="/img/skins/dual-berettas/dezastre.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dezastre" title="Dual Berettas | Dezastre" href="/topic/skin/dual-berettas-dezastre.html"><strong>Dezastre</strong></a>
+                <span class="kc-price"><small>from</small> $2.56</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dezastre"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-angel-eyes" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Angel Eyes">
+                <div class="kc-art"><img alt="Dual Berettas | Angel Eyes" src="/img/skins/dual-berettas/angel-eyes.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Angel Eyes" title="Dual Berettas | Angel Eyes" href="/topic/skin/dual-berettas-angel-eyes.html"><strong>Angel Eyes</strong></a>
+                <span class="kc-price"><small>from</small> $0.33</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Angel Eyes"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-stained" data-rarity="lblue" style="--grade:#5e98d9" weapon="dual-berettas" skin-id="Stained">
+                <div class="kc-art"><img alt="Dual Berettas | Stained" src="/img/skins/dual-berettas/stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stained" title="Dual Berettas | Stained" href="/topic/skin/dual-berettas-stained.html"><strong>Stained</strong></a>
+                <span class="kc-price"><small>from</small> $0.04</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Stained"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-ventilators" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Ventilators">
+                <div class="kc-art"><img alt="Dual Berettas | Ventilators" src="/img/skins/dual-berettas/ventilators.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ventilators" title="Dual Berettas | Ventilators" href="/topic/skin/dual-berettas-ventilators.html"><strong>Ventilators</strong></a>
+                <span class="kc-price"><small>from</small> $0.26</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ventilators"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-elite-1-6" data-rarity="blue" style="--grade:#4b69ff" weapon="dual-berettas" skin-id="Elite 1.6">
+                <div class="kc-art"><img alt="Dual Berettas | Elite 1.6" src="/img/skins/dual-berettas/elite1.6.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Elite 1.6" title="Dual Berettas | Elite 1.6" href="/topic/skin/dual-berettas-elite-1-6.html"><strong>Elite 1.6</strong></a>
+                <span class="kc-price"><small>from</small> $0.31</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Elite 1.6"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="dual-berettas-duelist" data-rarity="purple" style="--grade:#8847ff" weapon="dual-berettas" skin-id="Duelist">
+                <div class="kc-art"><img alt="Dual Berettas | Duelist" src="/img/skins/dual-berettas/duelist.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Duelist" title="Dual Berettas | Duelist" href="/topic/skin/dual-berettas-duelist.html"><strong>Duelist</strong></a>
+                <span class="kc-price"><small>from</small> $174.82</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Duelist"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"dual-berettas-twin-turbo":{"id":"Twin Turbo","name":"Twin Turbo","source":"The 2018 Inferno Collection","grade":"pink","image":"/img/skins/dual-berettas/twin-turbo.webp","market":"Dual Berettas | Twin Turbo","group":"The 2018 Inferno Collection","colors":["green","red"],"tone":{"signature":"3400e4730e95d107","h":0,"c":81,"l":97},"images":{"fn":"/img/skins/dual-berettas/twin-turbo-factory-new.webp","mw":"/img/skins/dual-berettas/twin-turbo-factory-new.webp","ft":"/img/skins/dual-berettas/twin-turbo-field-tested.webp","ww":"/img/skins/dual-berettas/twin-turbo-field-tested.webp","bs":"/img/skins/dual-berettas/twin-turbo-battle-scarred.webp"},"offers":{"normal":{"fn":1428,"mw":469,"ft":267,"ww":164,"bs":143},"souvenir":{"fn":5200,"mw":2360,"ft":1372,"ww":946,"bs":833}}},"dual-berettas-panther":{"id":"Panther","name":"Panther","source":"CS:GO Weapon Case 3","grade":"blue","image":"/img/skins/dual-berettas/panther.webp","market":"Dual Berettas | Panther","group":"CS:GO Weapon Case 3","colors":["black","red"],"tone":{"signature":"2b3e6df8eb09ca7d","h":0,"c":50,"l":71},"images":{"fn":"/img/skins/dual-berettas/panther-factory-new.webp","mw":"/img/skins/dual-berettas/panther-factory-new.webp","ft":"/img/skins/dual-berettas/panther-field-tested.webp","ww":"/img/skins/dual-berettas/panther-field-tested.webp","bs":"/img/skins/dual-berettas/panther-battle-scarred.webp"},"offers":{"normal":{"fn":577,"mw":388,"ft":233,"ww":244,"bs":212},"stattrak":{"fn":812,"mw":458,"ft":279,"ww":336,"bs":303}}},"dual-berettas-hemoglobin":{"id":"Hemoglobin","name":"Hemoglobin","source":"CS:GO Weapon Case 2","grade":"purple","image":"/img/skins/dual-berettas/hemoglobin.webp","market":"Dual Berettas | Hemoglobin","group":"CS:GO Weapon Case 2","colors":["red"],"tone":{"signature":"3d0082b9be6a139f","h":0,"c":53,"l":55},"images":{"fn":"/img/skins/dual-berettas/hemoglobin-factory-new.webp","mw":"/img/skins/dual-berettas/hemoglobin-factory-new.webp","ft":"/img/skins/dual-berettas/hemoglobin-field-tested.webp"},"offers":{"normal":{"fn":1292,"mw":1265,"ft":1159},"stattrak":{"fn":2548,"mw":2107,"ft":2335}}},"dual-berettas-pyre":{"id":"Pyre","name":"Pyre","source":"The Norse Collection","grade":"lblue","image":"/img/skins/dual-berettas/pyre.webp","market":"Dual Berettas | Pyre","group":"The Norse Collection","colors":["red"],"tone":{"signature":"710bf5e4bac8402b","h":20,"c":31,"l":59},"images":{"fn":"/img/skins/dual-berettas/pyre-factory-new.webp","mw":"/img/skins/dual-berettas/pyre-factory-new.webp","ft":"/img/skins/dual-berettas/pyre-field-tested.webp","ww":"/img/skins/dual-berettas/pyre-field-tested.webp","bs":"/img/skins/dual-berettas/pyre-battle-scarred.webp"},"offers":{"normal":{"fn":2062,"mw":1053,"ft":891,"ww":1054,"bs":1156}}},"dual-berettas-demolition":{"id":"Demolition","name":"Demolition","source":"The Vertigo Collection","grade":"purple","image":"/img/skins/dual-berettas/demolition.webp","market":"Dual Berettas | Demolition","group":"The Vertigo Collection","colors":["orange"],"tone":{"signature":"478d9271b256f5cb","h":20,"c":139,"l":107},"images":{"ft":"/img/skins/dual-berettas/demolition-field-tested.webp","ww":"/img/skins/dual-berettas/demolition-field-tested.webp","bs":"/img/skins/dual-berettas/demolition-battle-scarred.webp"},"offers":{"normal":{"ft":1290,"ww":559,"bs":571},"souvenir":{"ft":1680,"ww":601,"bs":759}}},"dual-berettas-marina":{"id":"Marina","name":"Marina","source":"Winter Offensive Weapon Case","grade":"purple","image":"/img/skins/dual-berettas/marina.webp","market":"Dual Berettas | Marina","group":"Winter Offensive Weapon Case","colors":["blue","yellow"],"tone":{"signature":"018fde16ea1c2c8d","h":35,"c":132,"l":97},"images":{"fn":"/img/skins/dual-berettas/marina-factory-new.webp","mw":"/img/skins/dual-berettas/marina-factory-new.webp","ft":"/img/skins/dual-berettas/marina-field-tested.webp","ww":"/img/skins/dual-berettas/marina-field-tested.webp","bs":"/img/skins/dual-berettas/marina-battle-scarred.webp"},"offers":{"normal":{"fn":1570,"mw":518,"ft":288,"ww":420,"bs":393},"stattrak":{"fn":4756,"mw":1073,"ft":691,"ww":609,"bs":623}}},"dual-berettas-tread":{"id":"Tread","name":"Tread","source":"Operation Riptide Case","grade":"blue","image":"/img/skins/dual-berettas/tread.webp","market":"Dual Berettas | Tread","group":"Operation Riptide Case","colors":["gray","yellow"],"tone":{"signature":"3f06ae2d6e508ff8","h":35,"c":17,"l":69},"images":{"fn":"/img/skins/dual-berettas/tread-factory-new.webp","mw":"/img/skins/dual-berettas/tread-factory-new.webp","ft":"/img/skins/dual-berettas/tread-field-tested.webp","ww":"/img/skins/dual-berettas/tread-field-tested.webp","bs":"/img/skins/dual-berettas/tread-battle-scarred.webp"},"offers":{"normal":{"fn":374,"mw":133,"ft":56,"ww":42,"bs":38},"stattrak":{"fn":582,"mw":224,"ft":118,"ww":77,"bs":51}}},"dual-berettas-switch-board":{"id":"Switch Board","name":"Switch Board","source":"The Control Collection","grade":"lblue","image":"/img/skins/dual-berettas/switch-board.webp","market":"Dual Berettas | Switch Board","group":"The Control Collection","colors":["yellow"],"tone":{"signature":"af0a959f9e073b1b","h":55,"c":47,"l":99},"images":{"fn":"/img/skins/dual-berettas/switch-board-factory-new.webp","mw":"/img/skins/dual-berettas/switch-board-factory-new.webp","ft":"/img/skins/dual-berettas/switch-board-field-tested.webp","ww":"/img/skins/dual-berettas/switch-board-field-tested.webp","bs":"/img/skins/dual-berettas/switch-board-battle-scarred.webp"},"offers":{"normal":{"fn":559,"mw":230,"ft":148,"ww":133,"bs":141}}},"dual-berettas-colony":{"id":"Colony","name":"Colony","source":"The Train Collection","grade":"white","image":"/img/skins/dual-berettas/colony.webp","market":"Dual Berettas | Colony","group":"The Train Collection","colors":["green"],"tone":{"signature":"c385a32c7bcae889","h":50,"c":45,"l":121},"images":{"fn":"/img/skins/dual-berettas/colony-factory-new.webp","mw":"/img/skins/dual-berettas/colony-factory-new.webp","ft":"/img/skins/dual-berettas/colony-field-tested.webp","ww":"/img/skins/dual-berettas/colony-field-tested.webp","bs":"/img/skins/dual-berettas/colony-battle-scarred.webp"},"offers":{"normal":{"fn":169,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":449,"mw":94,"ft":32,"ww":63,"bs":43}}},"dual-berettas-retribution":{"id":"Retribution","name":"Retribution","source":"The Huntsman Collection","grade":"blue","image":"/img/skins/dual-berettas/retribution.webp","market":"Dual Berettas | Retribution","group":"The Huntsman Collection","colors":["green"],"tone":{"signature":"7292eff08a4345ce","h":60,"c":27,"l":76},"images":{"fn":"/img/skins/dual-berettas/retribution-factory-new.webp","mw":"/img/skins/dual-berettas/retribution-factory-new.webp","ft":"/img/skins/dual-berettas/retribution-factory-new.webp","ww":"/img/skins/dual-berettas/retribution-factory-new.webp"},"offers":{"normal":{"fn":310,"mw":314,"ft":216,"ww":1277},"stattrak":{"fn":320,"mw":259,"ft":234,"ww":1108}}},"dual-berettas-royal-consorts":{"id":"Royal Consorts","name":"Royal Consorts","source":"Glove Case","grade":"purple","image":"/img/skins/dual-berettas/royal-consorts.webp","market":"Dual Berettas | Royal Consorts","group":"Glove Case","colors":["green"],"tone":{"signature":"ec7c0e1bd19b597c","h":40,"c":23,"l":60},"images":{"fn":"/img/skins/dual-berettas/royal-consorts-factory-new.webp","mw":"/img/skins/dual-berettas/royal-consorts-factory-new.webp","ft":"/img/skins/dual-berettas/royal-consorts-field-tested.webp","ww":"/img/skins/dual-berettas/royal-consorts-field-tested.webp","bs":"/img/skins/dual-berettas/royal-consorts-battle-scarred.webp"},"offers":{"normal":{"fn":1949,"mw":611,"ft":292,"ww":261,"bs":266},"stattrak":{"fn":1300,"mw":425,"ft":155,"ww":138,"bs":140}}},"dual-berettas-briar":{"id":"Briar","name":"Briar","source":"The Cobblestone Collection","grade":"white","image":"/img/skins/dual-berettas/briar.webp","market":"Dual Berettas | Briar","group":"The Cobblestone Collection","colors":["green"],"tone":{"signature":"e597bafe59939c18","h":85,"c":27,"l":68},"images":{"fn":"/img/skins/dual-berettas/briar-factory-new.webp","mw":"/img/skins/dual-berettas/briar-factory-new.webp","ft":"/img/skins/dual-berettas/briar-field-tested.webp"},"offers":{"normal":{"fn":772,"mw":142,"ft":150},"souvenir":{"fn":247,"mw":158,"ft":153}}},"dual-berettas-cobra-strike":{"id":"Cobra Strike","name":"Cobra Strike","source":"Operation Hydra Case","grade":"pink","image":"/img/skins/dual-berettas/cobra-strike.webp","market":"Dual Berettas | Cobra Strike","group":"Operation Hydra Case","colors":["green"],"tone":{"signature":"76751a15f5e1ac47","h":95,"c":41,"l":63},"images":{"fn":"/img/skins/dual-berettas/cobra-strike-factory-new.webp","mw":"/img/skins/dual-berettas/cobra-strike-factory-new.webp","ft":"/img/skins/dual-berettas/cobra-strike-field-tested.webp","ww":"/img/skins/dual-berettas/cobra-strike-field-tested.webp","bs":"/img/skins/dual-berettas/cobra-strike-battle-scarred.webp"},"offers":{"normal":{"fn":10943,"mw":5357,"ft":4055,"ww":3533,"bs":3510},"stattrak":{"fn":12261,"mw":8194,"ft":6482,"ww":6386,"bs":7913}}},"dual-berettas-polished-malachite":{"id":"Polished Malachite","name":"Polished Malachite","source":"The Boreal Collection","grade":"lblue","image":"/img/skins/dual-berettas/polished-malachite.webp","market":"Dual Berettas | Polished Malachite","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"0637c9d40ebab829","h":140,"c":34,"l":62},"images":{"fn":"/img/skins/dual-berettas/polished-malachite-factory-new.webp","mw":"/img/skins/dual-berettas/polished-malachite-factory-new.webp","ft":"/img/skins/dual-berettas/polished-malachite-field-tested.webp","ww":"/img/skins/dual-berettas/polished-malachite-field-tested.webp","bs":"/img/skins/dual-berettas/polished-malachite-battle-scarred.webp"},"offers":{"normal":{"fn":57,"mw":11,"ft":2,"ww":4,"bs":2}}},"dual-berettas-emerald":{"id":"Emerald","name":"Emerald","source":"The Canals Collection","grade":"blue","image":"/img/skins/dual-berettas/emerald.webp","market":"Dual Berettas | Emerald","group":"The Canals Collection","colors":["green"],"tone":{"signature":"5d2e70057a81983a","h":145,"c":56,"l":68},"images":{"fn":"/img/skins/dual-berettas/emerald-factory-new.webp","mw":"/img/skins/dual-berettas/emerald-factory-new.webp"},"offers":{"normal":{"fn":2511,"mw":3791}}},"dual-berettas-sweet-little-angels":{"id":"Sweet Little Angels","name":"Sweet Little Angels","source":"The Overpass 2024 Collection","grade":"purple","image":"/img/skins/dual-berettas/sweet-little-angels.webp","market":"Dual Berettas | Sweet Little Angels","group":"The Overpass 2024 Collection","colors":["cyan","pink"],"tone":{"signature":"d296075db9f37bef","h":20,"c":69,"l":150},"images":{"fn":"/img/skins/dual-berettas/sweet-little-angels-factory-new.webp","mw":"/img/skins/dual-berettas/sweet-little-angels-factory-new.webp","ft":"/img/skins/dual-berettas/sweet-little-angels-field-tested.webp","ww":"/img/skins/dual-berettas/sweet-little-angels-field-tested.webp","bs":"/img/skins/dual-berettas/sweet-little-angels-battle-scarred.webp"},"offers":{"normal":{"fn":724,"mw":345,"ft":149,"ww":170,"bs":129}}},"dual-berettas-hydro-strike":{"id":"Hydro Strike","name":"Hydro Strike","source":"Gallery Case","grade":"purple","image":"/img/skins/dual-berettas/hydro-strike.webp","market":"Dual Berettas | Hydro Strike","group":"Gallery Case","colors":["blue"],"tone":{"signature":"87387e6796b6eeba","h":200,"c":68,"l":99},"images":{"fn":"/img/skins/dual-berettas/hydro-strike-factory-new.webp","mw":"/img/skins/dual-berettas/hydro-strike-factory-new.webp","ft":"/img/skins/dual-berettas/hydro-strike-field-tested.webp","ww":"/img/skins/dual-berettas/hydro-strike-field-tested.webp","bs":"/img/skins/dual-berettas/hydro-strike-battle-scarred.webp"},"offers":{"normal":{"fn":469,"mw":219,"ft":86,"ww":80,"bs":74},"stattrak":{"fn":1061,"mw":393,"ft":141,"ww":184,"bs":109}}},"dual-berettas-urban-shock":{"id":"Urban Shock","name":"Urban Shock","source":"Chroma Case","grade":"purple","image":"/img/skins/dual-berettas/urban-shock.webp","market":"Dual Berettas | Urban Shock","group":"Chroma Case","colors":["blue"],"tone":{"signature":"a054c67ded86826f","h":200,"c":59,"l":88},"images":{"fn":"/img/skins/dual-berettas/urban-shock-factory-new.webp","mw":"/img/skins/dual-berettas/urban-shock-factory-new.webp","ft":"/img/skins/dual-berettas/urban-shock-field-tested.webp","ww":"/img/skins/dual-berettas/urban-shock-field-tested.webp","bs":"/img/skins/dual-berettas/urban-shock-battle-scarred.webp"},"offers":{"normal":{"fn":345,"mw":195,"ft":154,"ww":211,"bs":231},"stattrak":{"fn":626,"mw":440,"ft":286,"ww":370,"bs":428}}},"dual-berettas-shred":{"id":"Shred","name":"Shred","source":"Horizon Case","grade":"blue","image":"/img/skins/dual-berettas/shred.webp","market":"Dual Berettas | Shred","group":"Horizon Case","colors":["black","blue"],"tone":{"signature":"8a932f8435e1fef4","h":200,"c":36,"l":68},"images":{"fn":"/img/skins/dual-berettas/shred-factory-new.webp","mw":"/img/skins/dual-berettas/shred-factory-new.webp","ft":"/img/skins/dual-berettas/shred-field-tested.webp","ww":"/img/skins/dual-berettas/shred-field-tested.webp","bs":"/img/skins/dual-berettas/shred-battle-scarred.webp"},"offers":{"normal":{"fn":65,"mw":35,"ft":34,"ww":32,"bs":32},"stattrak":{"fn":96,"mw":66,"ft":30,"ww":30,"bs":32}}},"dual-berettas-cobalt-quartz":{"id":"Cobalt Quartz","name":"Cobalt Quartz","source":"The Lake Collection","grade":"purple","image":"/img/skins/dual-berettas/cobalt-quartz.webp","market":"Dual Berettas | Cobalt Quartz","group":"The Lake Collection","colors":["blue"],"tone":{"signature":"85441270c45f7f26","h":210,"c":44,"l":58},"images":{"fn":"/img/skins/dual-berettas/cobalt-quartz-factory-new.webp","mw":"/img/skins/dual-berettas/cobalt-quartz-factory-new.webp","ft":"/img/skins/dual-berettas/cobalt-quartz-field-tested.webp","ww":"/img/skins/dual-berettas/cobalt-quartz-field-tested.webp"},"offers":{"normal":{"fn":52,"mw":29,"ft":23,"ww":32},"souvenir":{"fn":1650,"mw":1947,"ft":2532,"ww":7767}}},"dual-berettas-anodized-navy":{"id":"Anodized Navy","name":"Anodized Navy","source":"The Inferno Collection","grade":"blue","image":"/img/skins/dual-berettas/anodized-navy.webp","market":"Dual Berettas | Anodized Navy","group":"The Inferno Collection","colors":["blue"],"tone":{"signature":"cdb1485f01f5ef82","h":215,"c":21,"l":61},"images":{"fn":"/img/skins/dual-berettas/anodized-navy-factory-new.webp","mw":"/img/skins/dual-berettas/anodized-navy-factory-new.webp"},"offers":{"normal":{"fn":2227,"mw":1728},"souvenir":{"fn":1124,"mw":1700}}},"dual-berettas-moon-in-libra":{"id":"Moon in Libra","name":"Moon in Libra","source":"The Gods and Monsters Collection","grade":"white","image":"/img/skins/dual-berettas/moon-in-libra.webp","market":"Dual Berettas | Moon in Libra","group":"The Gods and Monsters Collection","colors":["blue"],"tone":{"signature":"b6fe2ae1587ee777","h":230,"c":34,"l":46},"images":{"fn":"/img/skins/dual-berettas/moon-in-libra-factory-new.webp","mw":"/img/skins/dual-berettas/moon-in-libra-factory-new.webp","ft":"/img/skins/dual-berettas/moon-in-libra-field-tested.webp","ww":"/img/skins/dual-berettas/moon-in-libra-field-tested.webp","bs":"/img/skins/dual-berettas/moon-in-libra-battle-scarred.webp"},"offers":{"normal":{"fn":532,"mw":385,"ft":314,"ww":312,"bs":370}}},"dual-berettas-flora-carnivora":{"id":"Flora Carnivora","name":"Flora Carnivora","source":"Recoil Case","grade":"purple","image":"/img/skins/dual-berettas/flora-carnivora.webp","market":"Dual Berettas | Flora Carnivora","group":"Recoil Case","colors":["purple"],"tone":{"signature":"48ca28241d569aaa","h":285,"c":38,"l":107},"images":{"fn":"/img/skins/dual-berettas/flora-carnivora-factory-new.webp","mw":"/img/skins/dual-berettas/flora-carnivora-factory-new.webp","ft":"/img/skins/dual-berettas/flora-carnivora-field-tested.webp","ww":"/img/skins/dual-berettas/flora-carnivora-field-tested.webp","bs":"/img/skins/dual-berettas/flora-carnivora-battle-scarred.webp"},"offers":{"normal":{"fn":350,"mw":96,"ft":35,"ww":31,"bs":29},"stattrak":{"fn":598,"mw":138,"ft":58,"ww":46,"bs":45}}},"dual-berettas-melondrama":{"id":"Melondrama","name":"Melondrama","source":"Dreams & Nightmares Case","grade":"pink","image":"/img/skins/dual-berettas/melondrama.webp","market":"Dual Berettas | Melondrama","group":"Dreams & Nightmares Case","colors":["blue","cyan","pink"],"tone":{"signature":"3ebfa5f7be1ada36","h":350,"c":83,"l":80},"images":{"fn":"/img/skins/dual-berettas/melondrama-factory-new.webp","mw":"/img/skins/dual-berettas/melondrama-factory-new.webp","ft":"/img/skins/dual-berettas/melondrama-field-tested.webp","ww":"/img/skins/dual-berettas/melondrama-field-tested.webp","bs":"/img/skins/dual-berettas/melondrama-battle-scarred.webp"},"offers":{"normal":{"fn":1543,"mw":653,"ft":509,"ww":483,"bs":473},"stattrak":{"fn":1368,"mw":580,"ft":447,"ww":432,"bs":451}}},"dual-berettas-bordeux":{"id":"BorDeux","name":"BorDeux","source":"The Radiant Collection","grade":"white","image":"/img/skins/dual-berettas/bordeux.webp","market":"Dual Berettas | BorDeux","group":"The Radiant Collection","colors":["black","pink"],"tone":{"signature":"10899e2f4fdd848c","h":350,"c":17,"l":56},"images":{"fn":"/img/skins/dual-berettas/bordeux-factory-new.webp","mw":"/img/skins/dual-berettas/bordeux-factory-new.webp","ft":"/img/skins/dual-berettas/bordeux-field-tested.webp","ww":"/img/skins/dual-berettas/bordeux-field-tested.webp","bs":"/img/skins/dual-berettas/bordeux-battle-scarred.webp"},"offers":{"normal":{"fn":3,"mw":1,"ft":1,"ww":1,"bs":1}}},"dual-berettas-mystic-conjunction":{"id":"Mystic Conjunction","name":"Mystic Conjunction","source":"The Arabesque Collection","grade":"lblue","image":"/img/skins/dual-berettas/mystic-conjunction.webp","market":"Dual Berettas | Mystic Conjunction","group":"The Arabesque Collection","colors":["brown"],"tone":{"signature":"d0b7cf5554007db8","h":25,"c":30,"l":89},"images":{"fn":"/img/skins/dual-berettas/mystic-conjunction.webp","mw":"/img/skins/dual-berettas/mystic-conjunction.webp","ft":"/img/skins/dual-berettas/mystic-conjunction.webp","ww":"/img/skins/dual-berettas/mystic-conjunction.webp","bs":"/img/skins/dual-berettas/mystic-conjunction.webp"},"offers":{"normal":{"fn":128,"mw":20,"ft":7,"ww":4,"bs":1}}},"dual-berettas-hideout":{"id":"Hideout","name":"Hideout","source":"Kilowatt Case","grade":"blue","image":"/img/skins/dual-berettas/hideout.webp","market":"Dual Berettas | Hideout","group":"Kilowatt Case","colors":["brown"],"tone":{"signature":"be2d0eb9bf61be4e","h":30,"c":34,"l":84},"images":{"fn":"/img/skins/dual-berettas/hideout-factory-new.webp","mw":"/img/skins/dual-berettas/hideout-factory-new.webp","ft":"/img/skins/dual-berettas/hideout-field-tested.webp","ww":"/img/skins/dual-berettas/hideout-field-tested.webp","bs":"/img/skins/dual-berettas/hideout-battle-scarred.webp"},"offers":{"normal":{"fn":35,"mw":9,"ft":4,"ww":4,"bs":4},"stattrak":{"fn":32,"mw":14,"ft":5,"ww":5,"bs":5}}},"dual-berettas-contractor":{"id":"Contractor","name":"Contractor","source":"The Safehouse Collection","grade":"white","image":"/img/skins/dual-berettas/contractor.webp","market":"Dual Berettas | Contractor","group":"The Safehouse Collection","colors":["brown"],"tone":{"signature":"5e9ca3fd201144c1","h":35,"c":16,"l":79},"images":{"fn":"/img/skins/dual-berettas/contractor-factory-new.webp","mw":"/img/skins/dual-berettas/contractor-factory-new.webp","ft":"/img/skins/dual-berettas/contractor-field-tested.webp","ww":"/img/skins/dual-berettas/contractor-field-tested.webp","bs":"/img/skins/dual-berettas/contractor-battle-scarred.webp"},"offers":{"normal":{"fn":44,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":789,"mw":225,"ft":102,"ww":277,"bs":178}}},"dual-berettas-black-limba":{"id":"Black Limba","name":"Black Limba","source":"Operation Bravo Case","grade":"blue","image":"/img/skins/dual-berettas/black-limba.webp","market":"Dual Berettas | Black Limba","group":"Operation Bravo Case","colors":["brown"],"tone":{"signature":"6e4fe35e2b60aa7d","h":30,"c":30,"l":73},"images":{"fn":"/img/skins/dual-berettas/black-limba-factory-new.webp","mw":"/img/skins/dual-berettas/black-limba-factory-new.webp","ft":"/img/skins/dual-berettas/black-limba-field-tested.webp","ww":"/img/skins/dual-berettas/black-limba-field-tested.webp","bs":"/img/skins/dual-berettas/black-limba-battle-scarred.webp"},"offers":{"normal":{"fn":2428,"mw":400,"ft":342,"ww":311,"bs":292},"stattrak":{"fn":8691,"mw":619,"ft":325,"ww":485,"bs":492}}},"dual-berettas-rose-nacre":{"id":"Rose Nacre","name":"Rose Nacre","source":"The Ascent Collection","grade":"lblue","image":"/img/skins/dual-berettas/rose-nacre.webp","market":"Dual Berettas | Rose Nacre","group":"The Ascent Collection","colors":["brown"],"tone":{"signature":"211cfa77d0dee15d","h":20,"c":20,"l":68},"images":{"fn":"/img/skins/dual-berettas/rose-nacre-factory-new.webp","mw":"/img/skins/dual-berettas/rose-nacre-factory-new.webp","ft":"/img/skins/dual-berettas/rose-nacre-field-tested.webp","ww":"/img/skins/dual-berettas/rose-nacre-field-tested.webp","bs":"/img/skins/dual-berettas/rose-nacre-battle-scarred.webp"},"offers":{"normal":{"fn":17,"mw":2,"ft":1,"ww":1,"bs":1}}},"dual-berettas-drift-wood":{"id":"Drift Wood","name":"Drift Wood","source":"The 2021 Mirage Collection","grade":"lblue","image":"/img/skins/dual-berettas/drift-wood.webp","market":"Dual Berettas | Drift Wood","group":"The 2021 Mirage Collection","colors":["brown"],"tone":{"signature":"e2bccd855ae191a9","h":30,"c":24,"l":62},"images":{"fn":"/img/skins/dual-berettas/drift-wood-factory-new.webp","mw":"/img/skins/dual-berettas/drift-wood-factory-new.webp","ft":"/img/skins/dual-berettas/drift-wood-field-tested.webp","ww":"/img/skins/dual-berettas/drift-wood-field-tested.webp","bs":"/img/skins/dual-berettas/drift-wood-battle-scarred.webp"},"offers":{"normal":{"fn":149,"mw":69,"ft":25,"ww":30,"bs":34},"souvenir":{"fn":100,"mw":72,"ft":19,"ww":21,"bs":19}}},"dual-berettas-dualing-dragons":{"id":"Dualing Dragons","name":"Dualing Dragons","source":"Shadow Case","grade":"blue","image":"/img/skins/dual-berettas/dualing-dragons.webp","market":"Dual Berettas | Dualing Dragons","group":"Shadow Case","colors":["black","brown","gray"],"tone":{"signature":"c9d04c86b52b2445","h":15,"c":37,"l":59},"images":{"fn":"/img/skins/dual-berettas/dualing-dragons-factory-new.webp","mw":"/img/skins/dual-berettas/dualing-dragons-factory-new.webp","ft":"/img/skins/dual-berettas/dualing-dragons-field-tested.webp","ww":"/img/skins/dual-berettas/dualing-dragons-field-tested.webp","bs":"/img/skins/dual-berettas/dualing-dragons-battle-scarred.webp"},"offers":{"normal":{"fn":305,"mw":63,"ft":31,"ww":24,"bs":26},"stattrak":{"fn":614,"mw":131,"ft":58,"ww":39,"bs":40}}},"dual-berettas-oil-change":{"id":"Oil Change","name":"Oil Change","source":"The 2021 Vertigo Collection","grade":"white","image":"/img/skins/dual-berettas/oil-change.webp","market":"Dual Berettas | Oil Change","group":"The 2021 Vertigo Collection","colors":["brown"],"tone":{"signature":"5d5bf6d2a0842087","h":30,"c":15,"l":49},"images":{"fn":"/img/skins/dual-berettas/oil-change-factory-new.webp","mw":"/img/skins/dual-berettas/oil-change-factory-new.webp","ft":"/img/skins/dual-berettas/oil-change-field-tested.webp","ww":"/img/skins/dual-berettas/oil-change-field-tested.webp","bs":"/img/skins/dual-berettas/oil-change-battle-scarred.webp"},"offers":{"normal":{"fn":273,"mw":62,"ft":46,"ww":60,"bs":55},"souvenir":{"fn":59,"mw":42,"ft":35,"ww":27,"bs":20}}},"dual-berettas-silver-pour":{"id":"Silver Pour","name":"Silver Pour","source":"The Achroma Collection","grade":"white","image":"/img/skins/dual-berettas/silver-pour.webp","market":"Dual Berettas | Silver Pour","group":"The Achroma Collection","colors":["white","gray"],"tone":{"signature":"7d31b2fbd5d62563","h":45,"c":6,"l":113},"images":{"fn":"/img/skins/dual-berettas/silver-pour-factory-new.webp","mw":"/img/skins/dual-berettas/silver-pour-factory-new.webp","ft":"/img/skins/dual-berettas/silver-pour-field-tested.webp","ww":"/img/skins/dual-berettas/silver-pour-field-tested.webp","bs":"/img/skins/dual-berettas/silver-pour-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"dual-berettas-heist":{"id":"Heist","name":"Heist","source":"The Havoc Collection","grade":"white","image":"/img/skins/dual-berettas/heist.webp","market":"Dual Berettas | Heist","group":"The Havoc Collection","colors":["gray"],"tone":{"signature":"d802db3b7fc4ba1a","h":45,"c":20,"l":112},"images":{"fn":"/img/skins/dual-berettas/heist-factory-new.webp","mw":"/img/skins/dual-berettas/heist-factory-new.webp","ft":"/img/skins/dual-berettas/heist-field-tested.webp","ww":"/img/skins/dual-berettas/heist-field-tested.webp","bs":"/img/skins/dual-berettas/heist-battle-scarred.webp"},"offers":{"normal":{"fn":959,"mw":105,"ft":46,"ww":3005,"bs":48}}},"dual-berettas-cartel":{"id":"Cartel","name":"Cartel","source":"Operation Wildfire Case","grade":"blue","image":"/img/skins/dual-berettas/cartel.webp","market":"Dual Berettas | Cartel","group":"Operation Wildfire Case","colors":["gray"],"tone":{"signature":"b14a3dc8a44d9284","h":30,"c":29,"l":87},"images":{"fn":"/img/skins/dual-berettas/cartel-factory-new.webp","mw":"/img/skins/dual-berettas/cartel-factory-new.webp","ft":"/img/skins/dual-berettas/cartel-field-tested.webp","ww":"/img/skins/dual-berettas/cartel-field-tested.webp","bs":"/img/skins/dual-berettas/cartel-battle-scarred.webp"},"offers":{"normal":{"fn":362,"mw":125,"ft":57,"ww":40,"bs":39},"stattrak":{"fn":695,"mw":137,"ft":69,"ww":39,"bs":43}}},"dual-berettas-balance":{"id":"Balance","name":"Balance","source":"Shattered Web Case","grade":"blue","image":"/img/skins/dual-berettas/balance.webp","market":"Dual Berettas | Balance","group":"Shattered Web Case","colors":["black","gray"],"tone":{"signature":"97c2777030f79aa8","h":45,"c":14,"l":86},"images":{"fn":"/img/skins/dual-berettas/balance-factory-new.webp","mw":"/img/skins/dual-berettas/balance-factory-new.webp","ft":"/img/skins/dual-berettas/balance-field-tested.webp","ww":"/img/skins/dual-berettas/balance-field-tested.webp","bs":"/img/skins/dual-berettas/balance-battle-scarred.webp"},"offers":{"normal":{"fn":706,"mw":233,"ft":133,"ww":84,"bs":77},"stattrak":{"fn":1246,"mw":378,"ft":185,"ww":116,"bs":115}}},"dual-berettas-dezastre":{"id":"Dezastre","name":"Dezastre","source":"Operation Broken Fang Case","grade":"purple","image":"/img/skins/dual-berettas/dezastre.webp","market":"Dual Berettas | Dezastre","group":"Operation Broken Fang Case","colors":["black","white"],"tone":{"signature":"35e755680048f421","h":175,"c":8,"l":76},"images":{"fn":"/img/skins/dual-berettas/dezastre-factory-new.webp","mw":"/img/skins/dual-berettas/dezastre-factory-new.webp","ft":"/img/skins/dual-berettas/dezastre-field-tested.webp","ww":"/img/skins/dual-berettas/dezastre-field-tested.webp","bs":"/img/skins/dual-berettas/dezastre-battle-scarred.webp"},"offers":{"normal":{"fn":1930,"mw":968,"ft":278,"ww":261,"bs":256},"stattrak":{"fn":2089,"mw":906,"ft":438,"ww":286,"bs":256}}},"dual-berettas-angel-eyes":{"id":"Angel Eyes","name":"Angel Eyes","source":"Sealed Genesis Terminal","grade":"purple","image":"/img/skins/dual-berettas/angel-eyes.webp","market":"Dual Berettas | Angel Eyes","group":"Sealed Genesis Terminal","colors":["gray"],"tone":{"signature":"7f71786e105409a0","h":30,"c":24,"l":72},"images":{"fn":"/img/skins/dual-berettas/angel-eyes-factory-new.webp","mw":"/img/skins/dual-berettas/angel-eyes-factory-new.webp","ft":"/img/skins/dual-berettas/angel-eyes-field-tested.webp","ww":"/img/skins/dual-berettas/angel-eyes-field-tested.webp","bs":"/img/skins/dual-berettas/angel-eyes-battle-scarred.webp"},"offers":{"normal":{"fn":350,"mw":111,"ft":55,"ww":46,"bs":33},"stattrak":{"fn":557,"mw":260,"ft":118,"ww":116,"bs":83}}},"dual-berettas-stained":{"id":"Stained","name":"Stained","source":"The Italy Collection","grade":"lblue","image":"/img/skins/dual-berettas/stained.webp","market":"Dual Berettas | Stained","group":"The Italy Collection","colors":["gray"],"tone":{"signature":"2b64c89be3c721da","h":45,"c":5,"l":68},"images":{"fn":"/img/skins/dual-berettas/stained-factory-new.webp","mw":"/img/skins/dual-berettas/stained-factory-new.webp","ft":"/img/skins/dual-berettas/stained-field-tested.webp","ww":"/img/skins/dual-berettas/stained-field-tested.webp","bs":"/img/skins/dual-berettas/stained-battle-scarred.webp"},"offers":{"normal":{"fn":59,"mw":10,"ft":4,"ww":4,"bs":7},"souvenir":{"fn":951,"mw":802,"ft":400,"ww":335,"bs":324}}},"dual-berettas-ventilators":{"id":"Ventilators","name":"Ventilators","source":"Chroma 3 Case","grade":"blue","image":"/img/skins/dual-berettas/ventilators.webp","market":"Dual Berettas | Ventilators","group":"Chroma 3 Case","colors":["gray"],"tone":{"signature":"72f35d3c500c040c","h":40,"c":12,"l":67},"images":{"fn":"/img/skins/dual-berettas/ventilators-factory-new.webp","mw":"/img/skins/dual-berettas/ventilators-factory-new.webp","ft":"/img/skins/dual-berettas/ventilators-field-tested.webp","ww":"/img/skins/dual-berettas/ventilators-field-tested.webp"},"offers":{"normal":{"fn":44,"mw":26,"ft":31,"ww":30},"stattrak":{"fn":67,"mw":34,"ft":20,"ww":24}}},"dual-berettas-elite-1-6":{"id":"Elite 1.6","name":"Elite 1.6","source":"CS20 Case","grade":"blue","image":"/img/skins/dual-berettas/elite1.6.webp","market":"Dual Berettas | Elite 1.6","group":"CS20 Case","colors":["gray"],"tone":{"signature":"1bc11758045f133d","h":5,"c":3,"l":64},"images":{"fn":"/img/skins/dual-berettas/elite1.6-factory-new.webp","mw":"/img/skins/dual-berettas/elite1.6-factory-new.webp","ft":"/img/skins/dual-berettas/elite1.6-field-tested.webp","ww":"/img/skins/dual-berettas/elite1.6-field-tested.webp","bs":"/img/skins/dual-berettas/elite1.6-battle-scarred.webp"},"offers":{"normal":{"fn":73,"mw":36,"ft":35,"ww":33,"bs":31},"stattrak":{"fn":123,"mw":46,"ft":18,"ww":24,"bs":20}}},"dual-berettas-duelist":{"id":"Duelist","name":"Duelist","source":"The Chop Shop Collection","grade":"purple","image":"/img/skins/dual-berettas/duelist.webp","market":"Dual Berettas | Duelist","group":"The Chop Shop Collection","colors":["black","black","gray"],"tone":{"signature":"6efa795a03c338ac","h":240,"c":17,"l":53},"images":{"fn":"/img/skins/dual-berettas/duelist-factory-new.webp","mw":"/img/skins/dual-berettas/duelist-factory-new.webp","ft":"/img/skins/dual-berettas/duelist-field-tested.webp","ww":"/img/skins/dual-berettas/duelist-field-tested.webp","bs":"/img/skins/dual-berettas/duelist-battle-scarred.webp"},"offers":{"normal":{"fn":28148,"mw":19299,"ft":17482,"ww":21059,"bs":21000}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

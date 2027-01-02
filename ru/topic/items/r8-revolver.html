@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/r8-revolver">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/r8-revolver">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на R8 Revolver. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f5bff86ea97567ac016002fb350fc95e10acf364">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="2331d4778e85f9d56083481c759206bee18addde">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="R8 Revolver" draggable="false" src="/img/skins/r8-revolver/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/r8-revolver/vanilla.webp" alt="R8 Revolver" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Pistols">
+                <strong data-en="R8 Revolver"><span>Револьвер R8</span></strong>
+                <span class="wc-type">Револьвер</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">27</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,144 +525,268 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin white" skin-id="Inlay" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/inlay.webp" draggable="false" alt="R8 Revolver | Inlay">
-              <div class="skin-desc-name">R8 Revolver | Inlay</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Pistols" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины R8 Revolver</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin blue" skin-id="Memento" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/memento.webp" draggable="false" alt="R8 Revolver | Memento">
-              <div class="skin-desc-name">R8 Revolver | Memento</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Grip" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/grip.webp" draggable="false" alt="R8 Revolver | Grip">
-              <div class="skin-desc-name">R8 Revolver | Grip</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin blue" skin-id="Bone Forged" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/bone-forged.webp" draggable="false" alt="R8 Revolver | Bone Forged">
-              <div class="skin-desc-name">R8 Revolver | Bone Forged</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin purple" skin-id="Reboot" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/reboot.webp" draggable="false" alt="R8 Revolver | Reboot">
-              <div class="skin-desc-name">R8 Revolver | Reboot</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin purple" skin-id="Crazy 8" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/crazy-8.webp" draggable="false" alt="R8 Revolver | Crazy 8">
-              <div class="skin-desc-name">R8 Revolver | Crazy 8</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="silver" data-tint="#bdcbd7">Серебряные</option></select>
             </div>
-            <div class="skin lblue" skin-id="Dark Chamber" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/dark-chamber.webp" draggable="false" alt="R8 Revolver | Dark Chamber">
-              <div class="skin-desc-name">R8 Revolver | Dark Chamber</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Night" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/night.webp" draggable="false" alt="R8 Revolver | Night">
-              <div class="skin-desc-name">R8 Revolver | Night</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Bone Mask" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/bone-mask.webp" draggable="false" alt="R8 Revolver | Bone Mask">
-              <div class="skin-desc-name">R8 Revolver | Bone Mask</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Monarch" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/monarch.webp" draggable="false" alt="R8 Revolver | Monarch">
-              <div class="skin-desc-name">R8 Revolver | Monarch</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Desert Brush" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/desert-brush.webp" draggable="false" alt="R8 Revolver | Desert Brush">
-              <div class="skin-desc-name">R8 Revolver | Desert Brush</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Amber Fade" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/amber-fade.webp" draggable="false" alt="R8 Revolver | Amber Fade">
-              <div class="skin-desc-name">R8 Revolver | Amber Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Crimson Web" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/crimson-web.webp" draggable="false" alt="R8 Revolver | Crimson Web">
-              <div class="skin-desc-name">R8 Revolver | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/fade.webp" draggable="false" alt="R8 Revolver | Fade">
-              <div class="skin-desc-name">R8 Revolver | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Junk Yard" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/junk-yard.webp" draggable="false" alt="R8 Revolver | Junk Yard">
-              <div class="skin-desc-name">R8 Revolver | Junk Yard</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Blaze" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/blaze.webp" draggable="false" alt="R8 Revolver | Blaze">
-              <div class="skin-desc-name">R8 Revolver | Blaze</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Nitro" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/nitro.webp" draggable="false" alt="R8 Revolver | Nitro">
-              <div class="skin-desc-name">R8 Revolver | Nitro</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Skull Crusher" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/skull-crusher.webp" draggable="false" alt="R8 Revolver | Skull Crusher">
-              <div class="skin-desc-name">R8 Revolver | Skull Crusher</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Banana Cannon" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/banana-cannon.webp" draggable="false" alt="R8 Revolver | Banana Cannon">
-              <div class="skin-desc-name">R8 Revolver | Banana Cannon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Tango" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/tango.webp" draggable="false" alt="R8 Revolver | Tango">
-              <div class="skin-desc-name">R8 Revolver | Tango</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Leafhopper" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/leafhopper.webp" draggable="false" alt="R8 Revolver | Leafhopper">
-              <div class="skin-desc-name">R8 Revolver | Leafhopper</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Survivalist" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/survivalist.webp" draggable="false" alt="R8 Revolver | Survivalist">
-              <div class="skin-desc-name">R8 Revolver | Survivalist</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Canal Spray" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/canal-spray.webp" draggable="false" alt="R8 Revolver | Canal Spray">
-              <div class="skin-desc-name">R8 Revolver | Canal Spray</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Phoenix Marker" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/phoenix-marker.webp" draggable="false" alt="R8 Revolver | Phoenix Marker">
-              <div class="skin-desc-name">R8 Revolver | Phoenix Marker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Cobalt Grip" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/cobalt-grip.webp" draggable="false" alt="R8 Revolver | Cobalt Grip">
-              <div class="skin-desc-name">R8 Revolver | Cobalt Grip</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Llama Cannon" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/llama-cannon.webp" draggable="false" alt="R8 Revolver | Llama Cannon">
-              <div class="skin-desc-name">R8 Revolver | Llama Cannon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Mauve Aside" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/mauve-aside.webp" draggable="false" alt="R8 Revolver | Mauve Aside">
-              <div class="skin-desc-name">R8 Revolver | Mauve Aside</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="r8-revolver-crimson-web" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="R8 Revolver | Crimson Web" src="/img/skins/r8-revolver/crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="R8 Revolver | Crimson Web" href="/ru/topic/skin/r8-revolver-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $0,31</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-junk-yard" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Junk Yard">
+                <div class="kc-art"><img alt="R8 Revolver | Junk Yard" src="/img/skins/r8-revolver/junk-yard.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Junk Yard" title="R8 Revolver | Junk Yard" href="/ru/topic/skin/r8-revolver-junk-yard"><strong>Автосвалка</strong></a>
+                <span class="kc-price"><small>от</small> $0,21</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Автосвалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-blaze" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Blaze">
+                <div class="kc-art"><img alt="R8 Revolver | Blaze" src="/img/skins/r8-revolver/blaze.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blaze" title="R8 Revolver | Blaze" href="/ru/topic/skin/r8-revolver-blaze"><strong>Пламя</strong></a>
+                <span class="kc-price"><small>от</small> $2,50</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пламя"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-skull-crusher" data-rarity="pink" style="--grade:#d32ce6" weapon="r8-revolver" skin-id="Skull Crusher">
+                <div class="kc-art"><img alt="R8 Revolver | Skull Crusher" src="/img/skins/r8-revolver/skull-crusher.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Skull Crusher" title="R8 Revolver | Skull Crusher" href="/ru/topic/skin/r8-revolver-skull-crusher"><strong>Отбойный череп</strong></a>
+                <span class="kc-price"><small>от</small> $4,18</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Отбойный череп"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-amber-fade" data-rarity="pink" style="--grade:#d32ce6" weapon="r8-revolver" skin-id="Amber Fade">
+                <div class="kc-art"><img alt="R8 Revolver | Amber Fade" src="/img/skins/r8-revolver/amber-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Amber Fade" title="R8 Revolver | Amber Fade" href="/ru/topic/skin/r8-revolver-amber-fade"><strong>Янтарный градиент</strong></a>
+                <span class="kc-price"><small>от</small> $0,80</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Янтарный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="r8-revolver" skin-id="Fade">
+                <div class="kc-art"><img alt="R8 Revolver | Fade" src="/img/skins/r8-revolver/fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="R8 Revolver | Fade" href="/ru/topic/skin/r8-revolver-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $69,82</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-banana-cannon" data-rarity="purple" style="--grade:#8847ff" weapon="r8-revolver" skin-id="Banana Cannon">
+                <div class="kc-art"><img alt="R8 Revolver | Banana Cannon" src="/img/skins/r8-revolver/banana-cannon.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Banana Cannon" title="R8 Revolver | Banana Cannon" href="/ru/topic/skin/r8-revolver-banana-cannon"><strong>Банановая пушка</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Банановая пушка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-leafhopper" data-rarity="lblue" style="--grade:#5e98d9" weapon="r8-revolver" skin-id="Leafhopper">
+                <div class="kc-art"><img alt="R8 Revolver | Leafhopper" src="/img/skins/r8-revolver/leafhopper.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Leafhopper" title="R8 Revolver | Leafhopper" href="/ru/topic/skin/r8-revolver-leafhopper"><strong>Цикадка</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Цикадка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-survivalist" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Survivalist">
+                <div class="kc-art"><img alt="R8 Revolver | Survivalist" src="/img/skins/r8-revolver/survivalist.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Survivalist" title="R8 Revolver | Survivalist" href="/ru/topic/skin/r8-revolver-survivalist"><strong>Выживший</strong></a>
+                <span class="kc-price"><small>от</small> $0,33</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Выживший"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-canal-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Canal Spray">
+                <div class="kc-art"><img alt="R8 Revolver | Canal Spray" src="/img/skins/r8-revolver/canal-spray.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Canal Spray" title="R8 Revolver | Canal Spray" href="/ru/topic/skin/r8-revolver-canal-spray"><strong>Брызги воды</strong></a>
+                <span class="kc-price"><small>от</small> $1,18</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Брызги воды"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-llama-cannon" data-rarity="pink" style="--grade:#d32ce6" weapon="r8-revolver" skin-id="Llama Cannon">
+                <div class="kc-art"><img alt="R8 Revolver | Llama Cannon" src="/img/skins/r8-revolver/llama-cannon.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Llama Cannon" title="R8 Revolver | Llama Cannon" href="/ru/topic/skin/r8-revolver-llama-cannon"><strong>Лама-пушка</strong></a>
+                <span class="kc-price"><small>от</small> $8,88</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лама-пушка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-grip" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Grip">
+                <div class="kc-art"><img alt="R8 Revolver | Grip" src="/img/skins/r8-revolver/grip.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Grip" title="R8 Revolver | Grip" href="/ru/topic/skin/r8-revolver-grip"><strong>Хватка</strong></a>
+                <span class="kc-price"><small>от</small> $0,17</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хватка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-night" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Night">
+                <div class="kc-art"><img alt="R8 Revolver | Night" src="/img/skins/r8-revolver/night.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night" title="R8 Revolver | Night" href="/ru/topic/skin/r8-revolver-night"><strong>Ночь</strong></a>
+                <span class="kc-price"><small>от</small> $0,33</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-phoenix-marker" data-rarity="lblue" style="--grade:#5e98d9" weapon="r8-revolver" skin-id="Phoenix Marker">
+                <div class="kc-art"><img alt="R8 Revolver | Phoenix Marker" src="/img/skins/r8-revolver/phoenix-marker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Phoenix Marker" title="R8 Revolver | Phoenix Marker" href="/ru/topic/skin/r8-revolver-phoenix-marker"><strong>Маркер «Феникса»</strong></a>
+                <span class="kc-price"><small>от</small> $2,36</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Маркер «Феникса»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-cobalt-grip" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Cobalt Grip">
+                <div class="kc-art"><img alt="R8 Revolver | Cobalt Grip" src="/img/skins/r8-revolver/cobalt-grip.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cobalt Grip" title="R8 Revolver | Cobalt Grip" href="/ru/topic/skin/r8-revolver-cobalt-grip"><strong>Кобальтовая рукоять</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кобальтовая рукоять"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-crazy-8" data-rarity="purple" style="--grade:#8847ff" weapon="r8-revolver" skin-id="Crazy 8">
+                <div class="kc-art"><img alt="R8 Revolver | Crazy 8" src="/img/skins/r8-revolver/crazy-8.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crazy 8" title="R8 Revolver | Crazy 8" href="/ru/topic/skin/r8-revolver-crazy-8"><strong>Безумная восьмёрка</strong></a>
+                <span class="kc-price"><small>от</small> $0,30</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Безумная восьмёрка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-mauve-aside" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Mauve Aside">
+                <div class="kc-art"><img alt="R8 Revolver | Mauve Aside" src="/img/skins/r8-revolver/mauve-aside.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mauve Aside" title="R8 Revolver | Mauve Aside" href="/ru/topic/skin/r8-revolver-mauve-aside"><strong>Лей не жалей</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лей не жалей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-desert-brush" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Desert Brush">
+                <div class="kc-art"><img alt="R8 Revolver | Desert Brush" src="/img/skins/r8-revolver/desert-brush.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Desert Brush" title="R8 Revolver | Desert Brush" href="/ru/topic/skin/r8-revolver-desert-brush"><strong>Пустынный окрас</strong></a>
+                <span class="kc-price"><small>от</small> $0,08</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пустынный окрас"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-monarch" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Monarch">
+                <div class="kc-art"><img alt="R8 Revolver | Monarch" src="/img/skins/r8-revolver/monarch.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Monarch" title="R8 Revolver | Monarch" href="/ru/topic/skin/r8-revolver-monarch"><strong>Монарх</strong></a>
+                <span class="kc-price"><small>от</small> $0,37</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Монарх"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-bone-mask" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Bone Mask">
+                <div class="kc-art"><img alt="R8 Revolver | Bone Mask" src="/img/skins/r8-revolver/bone-mask.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bone Mask" title="R8 Revolver | Bone Mask" href="/ru/topic/skin/r8-revolver-bone-mask"><strong>Костяная маска</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Костяная маска"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-tango" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Tango">
+                <div class="kc-art"><img alt="R8 Revolver | Tango" src="/img/skins/r8-revolver/tango.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tango" title="R8 Revolver | Tango" href="/ru/topic/skin/r8-revolver-tango"><strong>Танго</strong></a>
+                <span class="kc-price"><small>от</small> $0,20</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Танго"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-bone-forged" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Bone Forged">
+                <div class="kc-art"><img alt="R8 Revolver | Bone Forged" src="/img/skins/r8-revolver/bone-forged.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bone Forged" title="R8 Revolver | Bone Forged" href="/ru/topic/skin/r8-revolver-bone-forged"><strong>Кованая кость</strong></a>
+                <span class="kc-price"><small>от</small> $0,18</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кованая кость"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-nitro" data-rarity="lblue" style="--grade:#5e98d9" weapon="r8-revolver" skin-id="Nitro">
+                <div class="kc-art"><img alt="R8 Revolver | Nitro" src="/img/skins/r8-revolver/nitro.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Nitro" title="R8 Revolver | Nitro" href="/ru/topic/skin/r8-revolver-nitro"><strong>Нитро</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нитро"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-memento" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Memento">
+                <div class="kc-art"><img alt="R8 Revolver | Memento" src="/img/skins/r8-revolver/memento.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Memento" title="R8 Revolver | Memento" href="/ru/topic/skin/r8-revolver-memento"><strong>Реликвия</strong></a>
+                <span class="kc-price"><small>от</small> $0,61</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Реликвия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-dark-chamber" data-rarity="lblue" style="--grade:#5e98d9" weapon="r8-revolver" skin-id="Dark Chamber">
+                <div class="kc-art"><img alt="R8 Revolver | Dark Chamber" src="/img/skins/r8-revolver/dark-chamber.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dark Chamber" title="R8 Revolver | Dark Chamber" href="/ru/topic/skin/r8-revolver-dark-chamber"><strong>Тёмный барабан</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тёмный барабан"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-inlay" data-rarity="white" style="--grade:#b0c3d9" weapon="r8-revolver" skin-id="Inlay">
+                <div class="kc-art"><img alt="R8 Revolver | Inlay" src="/img/skins/r8-revolver/inlay.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Inlay" title="R8 Revolver | Inlay" href="/ru/topic/skin/r8-revolver-inlay"><strong>Облицовка</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Облицовка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-reboot" data-rarity="purple" style="--grade:#8847ff" weapon="r8-revolver" skin-id="Reboot">
+                <div class="kc-art"><img alt="R8 Revolver | Reboot" src="/img/skins/r8-revolver/reboot.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Reboot" title="R8 Revolver | Reboot" href="/ru/topic/skin/r8-revolver-reboot"><strong>Перезагрузка</strong></a>
+                <span class="kc-price"><small>от</small> $0,92</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Перезагрузка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"r8-revolver-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"Revolver Case","grade":"blue","image":"/img/skins/r8-revolver/crimson-web.webp","market":"R8 Revolver | Crimson Web","group":"Revolver Case","colors":["red"],"tone":{"signature":"2411eaac7fc00279","h":5,"c":70,"l":62},"images":{"fn":"/img/skins/r8-revolver/crimson-web-factory-new.webp","mw":"/img/skins/r8-revolver/crimson-web-factory-new.webp","ft":"/img/skins/r8-revolver/crimson-web-field-tested.webp","ww":"/img/skins/r8-revolver/crimson-web-field-tested.webp","bs":"/img/skins/r8-revolver/crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":811,"mw":80,"ft":44,"ww":37,"bs":31},"stattrak":{"fn":2117,"mw":212,"ft":42,"ww":44,"bs":31}}},"r8-revolver-junk-yard":{"id":"Junk Yard","name":"Автосвалка","source":"Snakebite Case","grade":"blue","image":"/img/skins/r8-revolver/junk-yard.webp","market":"R8 Revolver | Junk Yard","group":"Snakebite Case","colors":["red"],"tone":{"signature":"6c8f2864fd512e3b","h":25,"c":55,"l":68},"images":{"fn":"/img/skins/r8-revolver/junk-yard-factory-new.webp","mw":"/img/skins/r8-revolver/junk-yard-factory-new.webp","ft":"/img/skins/r8-revolver/junk-yard-field-tested.webp","ww":"/img/skins/r8-revolver/junk-yard-field-tested.webp","bs":"/img/skins/r8-revolver/junk-yard-battle-scarred.webp"},"offers":{"normal":{"fn":132,"mw":29,"ft":29,"ww":22,"bs":21},"stattrak":{"fn":173,"mw":55,"ft":30,"ww":25,"bs":24}}},"r8-revolver-blaze":{"id":"Blaze","name":"Пламя","source":"The 2021 Train Collection","grade":"blue","image":"/img/skins/r8-revolver/blaze.webp","market":"R8 Revolver | Blaze","group":"The 2021 Train Collection","colors":["orange","yellow"],"tone":{"signature":"fb6d9de58421c25c","h":30,"c":55,"l":65},"images":{"fn":"/img/skins/r8-revolver/blaze-factory-new.webp","mw":"/img/skins/r8-revolver/blaze-factory-new.webp"},"offers":{"normal":{"fn":250,"mw":267}}},"r8-revolver-skull-crusher":{"id":"Skull Crusher","name":"Отбойный череп","source":"Prisma Case","grade":"pink","image":"/img/skins/r8-revolver/skull-crusher.webp","market":"R8 Revolver | Skull Crusher","group":"Prisma Case","colors":["orange"],"tone":{"signature":"1828b9abe7880849","h":35,"c":102,"l":111},"images":{"ft":"/img/skins/r8-revolver/skull-crusher-field-tested.webp","ww":"/img/skins/r8-revolver/skull-crusher-field-tested.webp","bs":"/img/skins/r8-revolver/skull-crusher-battle-scarred.webp"},"offers":{"normal":{"ft":541,"ww":426,"bs":418},"stattrak":{"ft":854,"ww":499,"bs":428}}},"r8-revolver-amber-fade":{"id":"Amber Fade","name":"Янтарный градиент","source":"The Dust 2 Collection","grade":"pink","image":"/img/skins/r8-revolver/amber-fade.webp","market":"R8 Revolver | Amber Fade","group":"The Dust 2 Collection","colors":["yellow"],"tone":{"signature":"faaf820371b98469","h":25,"c":20,"l":69},"images":{"fn":"/img/skins/r8-revolver/amber-fade-factory-new.webp","mw":"/img/skins/r8-revolver/amber-fade-factory-new.webp","ft":"/img/skins/r8-revolver/amber-fade-field-tested.webp","ww":"/img/skins/r8-revolver/amber-fade-field-tested.webp"},"offers":{"normal":{"fn":292,"mw":93,"ft":80,"ww":202},"souvenir":{"fn":2466,"mw":1446,"ft":1404,"ww":787800}}},"r8-revolver-fade":{"id":"Fade","name":"Градиент","source":"Revolver Case","grade":"red","image":"/img/skins/r8-revolver/fade.webp","market":"R8 Revolver | Fade","group":"Revolver Case","colors":["pink","yellow"],"tone":{"signature":"eba6739d48fd1a0a","h":30,"c":38,"l":73},"images":{"fn":"/img/skins/r8-revolver/fade-factory-new.webp","mw":"/img/skins/r8-revolver/fade-factory-new.webp","ft":"/img/skins/r8-revolver/fade-field-tested.webp","ww":"/img/skins/r8-revolver/fade-field-tested.webp"},"offers":{"normal":{"fn":7790,"mw":6992,"ft":6982,"ww":7549},"stattrak":{"fn":9920,"mw":7234,"ft":6787,"ww":9794}}},"r8-revolver-banana-cannon":{"id":"Banana Cannon","name":"Банановая пушка","source":"Revolution Case","grade":"purple","image":"/img/skins/r8-revolver/banana-cannon.webp","market":"R8 Revolver | Banana Cannon","group":"Revolution Case","colors":["yellow"],"tone":{"signature":"f1bed1c1dd81990a","h":45,"c":109,"l":99},"images":{"fn":"/img/skins/r8-revolver/banana-cannon-factory-new.webp","mw":"/img/skins/r8-revolver/banana-cannon-factory-new.webp","ft":"/img/skins/r8-revolver/banana-cannon-field-tested.webp","ww":"/img/skins/r8-revolver/banana-cannon-field-tested.webp","bs":"/img/skins/r8-revolver/banana-cannon-battle-scarred.webp"},"offers":{"normal":{"fn":346,"mw":77,"ft":33,"ww":29,"bs":29},"stattrak":{"fn":381,"mw":77,"ft":34,"ww":30,"bs":28}}},"r8-revolver-leafhopper":{"id":"Leafhopper","name":"Цикадка","source":"The Boreal Collection","grade":"lblue","image":"/img/skins/r8-revolver/leafhopper.webp","market":"R8 Revolver | Leafhopper","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"273e21619d751dcf","h":35,"c":29,"l":80},"images":{"fn":"/img/skins/r8-revolver/leafhopper-factory-new.webp","mw":"/img/skins/r8-revolver/leafhopper-factory-new.webp","ft":"/img/skins/r8-revolver/leafhopper-field-tested.webp","ww":"/img/skins/r8-revolver/leafhopper-field-tested.webp","bs":"/img/skins/r8-revolver/leafhopper-battle-scarred.webp"},"offers":{"normal":{"fn":11,"mw":2,"ft":1,"ww":2,"bs":1}}},"r8-revolver-survivalist":{"id":"Survivalist","name":"Выживший","source":"Horizon Case","grade":"blue","image":"/img/skins/r8-revolver/survivalist.webp","market":"R8 Revolver | Survivalist","group":"Horizon Case","colors":["green"],"tone":{"signature":"c5d7add01f126570","h":85,"c":26,"l":90},"images":{"fn":"/img/skins/r8-revolver/survivalist-factory-new.webp","mw":"/img/skins/r8-revolver/survivalist-factory-new.webp","ft":"/img/skins/r8-revolver/survivalist-field-tested.webp","ww":"/img/skins/r8-revolver/survivalist-field-tested.webp","bs":"/img/skins/r8-revolver/survivalist-battle-scarred.webp"},"offers":{"normal":{"fn":94,"mw":38,"ft":41,"ww":38,"bs":33},"stattrak":{"fn":90,"mw":43,"ft":24,"ww":24,"bs":19}}},"r8-revolver-canal-spray":{"id":"Canal Spray","name":"Брызги воды","source":"The Canals Collection","grade":"white","image":"/img/skins/r8-revolver/canal-spray.webp","market":"R8 Revolver | Canal Spray","group":"The Canals Collection","colors":["cyan"],"tone":{"signature":"f3e114e1a33b9287","h":175,"c":27,"l":71},"images":{"fn":"/img/skins/r8-revolver/canal-spray-factory-new.webp","mw":"/img/skins/r8-revolver/canal-spray-factory-new.webp","ft":"/img/skins/r8-revolver/canal-spray-field-tested.webp","ww":"/img/skins/r8-revolver/canal-spray-field-tested.webp","bs":"/img/skins/r8-revolver/canal-spray-battle-scarred.webp"},"offers":{"normal":{"fn":1012,"mw":285,"ft":160,"ww":128,"bs":118}}},"r8-revolver-llama-cannon":{"id":"Llama Cannon","name":"Лама-пушка","source":"Spectrum 2 Case","grade":"pink","image":"/img/skins/r8-revolver/llama-cannon.webp","market":"R8 Revolver | Llama Cannon","group":"Spectrum 2 Case","colors":["blue"],"tone":{"signature":"98a6ad78ce29b107","h":50,"c":21,"l":55},"images":{"fn":"/img/skins/r8-revolver/llama-cannon-factory-new.webp","mw":"/img/skins/r8-revolver/llama-cannon-factory-new.webp","ft":"/img/skins/r8-revolver/llama-cannon-field-tested.webp","ww":"/img/skins/r8-revolver/llama-cannon-field-tested.webp","bs":"/img/skins/r8-revolver/llama-cannon-battle-scarred.webp"},"offers":{"normal":{"fn":2879,"mw":918,"ft":888,"ww":979,"bs":919},"stattrak":{"fn":4338,"mw":1365,"ft":807,"ww":815,"bs":689}}},"r8-revolver-grip":{"id":"Grip","name":"Хватка","source":"Clutch Case","grade":"blue","image":"/img/skins/r8-revolver/grip.webp","market":"R8 Revolver | Grip","group":"Clutch Case","colors":["blue","gray","silver"],"tone":{"signature":"1b94a19e215d6e72","h":195,"c":13,"l":72},"images":{"fn":"/img/skins/r8-revolver/grip-factory-new.webp","mw":"/img/skins/r8-revolver/grip-factory-new.webp","ft":"/img/skins/r8-revolver/grip-field-tested.webp","ww":"/img/skins/r8-revolver/grip-field-tested.webp","bs":"/img/skins/r8-revolver/grip-battle-scarred.webp"},"offers":{"normal":{"fn":115,"mw":21,"ft":18,"ww":17,"bs":17},"stattrak":{"fn":134,"mw":30,"ft":17,"ww":18,"bs":18}}},"r8-revolver-night":{"id":"Night","name":"Ночь","source":"The Ancient Collection","grade":"white","image":"/img/skins/r8-revolver/night.webp","market":"R8 Revolver | Night","group":"The Ancient Collection","colors":["blue"],"tone":{"signature":"b6599ffc9fc1a4f4","h":195,"c":3,"l":62},"images":{"fn":"/img/skins/r8-revolver/night-factory-new.webp","mw":"/img/skins/r8-revolver/night-factory-new.webp","ft":"/img/skins/r8-revolver/night-field-tested.webp","ww":"/img/skins/r8-revolver/night-field-tested.webp","bs":"/img/skins/r8-revolver/night-battle-scarred.webp"},"offers":{"normal":{"fn":969,"mw":50,"ft":33,"ww":367,"bs":37},"souvenir":{"fn":210,"mw":28,"ft":20,"ww":22,"bs":21}}},"r8-revolver-phoenix-marker":{"id":"Phoenix Marker","name":"Маркер «Феникса»","source":"The Havoc Collection","grade":"lblue","image":"/img/skins/r8-revolver/phoenix-marker.webp","market":"R8 Revolver | Phoenix Marker","group":"The Havoc Collection","colors":["blue"],"tone":{"signature":"01f591eaa72e4af7","h":215,"c":63,"l":105},"images":{"fn":"/img/skins/r8-revolver/phoenix-marker-factory-new.webp","mw":"/img/skins/r8-revolver/phoenix-marker-factory-new.webp","ft":"/img/skins/r8-revolver/phoenix-marker-field-tested.webp","ww":"/img/skins/r8-revolver/phoenix-marker-field-tested.webp","bs":"/img/skins/r8-revolver/phoenix-marker-battle-scarred.webp"},"offers":{"normal":{"fn":728,"mw":412,"ft":241,"ww":302,"bs":236}}},"r8-revolver-cobalt-grip":{"id":"Cobalt Grip","name":"Кобальтовая рукоять","source":"The Ascent Collection","grade":"white","image":"/img/skins/r8-revolver/cobalt-grip.webp","market":"R8 Revolver | Cobalt Grip","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"1b32b1897fc5422f","h":240,"c":29,"l":72},"images":{"fn":"/img/skins/r8-revolver/cobalt-grip-factory-new.webp","mw":"/img/skins/r8-revolver/cobalt-grip-factory-new.webp","ft":"/img/skins/r8-revolver/cobalt-grip-field-tested.webp","ww":"/img/skins/r8-revolver/cobalt-grip-field-tested.webp","bs":"/img/skins/r8-revolver/cobalt-grip-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1}}},"r8-revolver-crazy-8":{"id":"Crazy 8","name":"Безумная восьмёрка","source":"Recoil Case","grade":"purple","image":"/img/skins/r8-revolver/crazy-8.webp","market":"R8 Revolver | Crazy 8","group":"Recoil Case","colors":["purple"],"tone":{"signature":"fa3c417b3c7a37c7","h":250,"c":47,"l":78},"images":{"fn":"/img/skins/r8-revolver/crazy-8-factory-new.webp","mw":"/img/skins/r8-revolver/crazy-8-factory-new.webp","ft":"/img/skins/r8-revolver/crazy-8-field-tested.webp","ww":"/img/skins/r8-revolver/crazy-8-field-tested.webp","bs":"/img/skins/r8-revolver/crazy-8-battle-scarred.webp"},"offers":{"normal":{"fn":331,"mw":93,"ft":35,"ww":31,"bs":30},"stattrak":{"fn":536,"mw":140,"ft":56,"ww":48,"bs":43}}},"r8-revolver-mauve-aside":{"id":"Mauve Aside","name":"Лей не жалей","source":"The Harlequin Collection","grade":"white","image":"/img/skins/r8-revolver/mauve-aside.webp","market":"R8 Revolver | Mauve Aside","group":"The Harlequin Collection","colors":["pink"],"tone":{"signature":"2d6d1ae901498201","h":350,"c":18,"l":92},"images":{"fn":"/img/skins/r8-revolver/mauve-aside-factory-new.webp","mw":"/img/skins/r8-revolver/mauve-aside-factory-new.webp","ft":"/img/skins/r8-revolver/mauve-aside-field-tested.webp","ww":"/img/skins/r8-revolver/mauve-aside-field-tested.webp","bs":"/img/skins/r8-revolver/mauve-aside-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"r8-revolver-desert-brush":{"id":"Desert Brush","name":"Пустынный окрас","source":"The 2021 Dust 2 Collection","grade":"white","image":"/img/skins/r8-revolver/desert-brush.webp","market":"R8 Revolver | Desert Brush","group":"The 2021 Dust 2 Collection","colors":["brown"],"tone":{"signature":"606621243294fb0d","h":40,"c":48,"l":156},"images":{"fn":"/img/skins/r8-revolver/desert-brush-factory-new.webp","mw":"/img/skins/r8-revolver/desert-brush-factory-new.webp","ft":"/img/skins/r8-revolver/desert-brush-field-tested.webp","ww":"/img/skins/r8-revolver/desert-brush-field-tested.webp","bs":"/img/skins/r8-revolver/desert-brush-battle-scarred.webp"},"offers":{"normal":{"fn":50,"mw":21,"ft":8,"ww":31,"bs":16},"souvenir":{"fn":10,"mw":8,"ft":5,"ww":6,"bs":7}}},"r8-revolver-monarch":{"id":"Monarch","name":"Монарх","source":"The Spy Tech Collection","grade":"blue","image":"/img/skins/r8-revolver/monarch.webp","market":"R8 Revolver | Monarch","group":"The Spy Tech Collection","colors":["brown"],"tone":{"signature":"febc293f920adfb6","h":35,"c":42,"l":120},"images":{"fn":"/img/skins/r8-revolver/monarch.webp","mw":"/img/skins/r8-revolver/monarch.webp","ft":"/img/skins/r8-revolver/monarch.webp","ww":"/img/skins/r8-revolver/monarch.webp","bs":"/img/skins/r8-revolver/monarch.webp"},"offers":{"normal":{"fn":556,"mw":258,"ft":72,"ww":54,"bs":37}}},"r8-revolver-bone-mask":{"id":"Bone Mask","name":"Костяная маска","source":"The Bank Collection","grade":"white","image":"/img/skins/r8-revolver/bone-mask.webp","market":"R8 Revolver | Bone Mask","group":"The Bank Collection","colors":["brown"],"tone":{"signature":"a7b11239002c45f7","h":50,"c":24,"l":106},"images":{"fn":"/img/skins/r8-revolver/bone-mask-factory-new.webp","mw":"/img/skins/r8-revolver/bone-mask-factory-new.webp","ft":"/img/skins/r8-revolver/bone-mask-field-tested.webp","ww":"/img/skins/r8-revolver/bone-mask-field-tested.webp","bs":"/img/skins/r8-revolver/bone-mask-battle-scarred.webp"},"offers":{"normal":{"fn":91,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":808,"mw":102,"ft":352,"ww":368,"bs":888}}},"r8-revolver-tango":{"id":"Tango","name":"Танго","source":"Gallery Case","grade":"blue","image":"/img/skins/r8-revolver/tango.webp","market":"R8 Revolver | Tango","group":"Gallery Case","colors":["brown"],"tone":{"signature":"35f26714ddc216b6","h":30,"c":36,"l":71},"images":{"fn":"/img/skins/r8-revolver/tango-factory-new.webp","mw":"/img/skins/r8-revolver/tango-factory-new.webp","ft":"/img/skins/r8-revolver/tango-field-tested.webp","ww":"/img/skins/r8-revolver/tango-field-tested.webp","bs":"/img/skins/r8-revolver/tango-battle-scarred.webp"},"offers":{"normal":{"fn":192,"mw":37,"ft":24,"ww":27,"bs":20},"stattrak":{"fn":462,"mw":87,"ft":30,"ww":29,"bs":26}}},"r8-revolver-bone-forged":{"id":"Bone Forged","name":"Кованая кость","source":"Prisma 2 Case","grade":"blue","image":"/img/skins/r8-revolver/bone-forged.webp","market":"R8 Revolver | Bone Forged","group":"Prisma 2 Case","colors":["brown"],"tone":{"signature":"0f493cd3250fc0bb","h":35,"c":7,"l":68},"images":{"fn":"/img/skins/r8-revolver/bone-forged-factory-new.webp","mw":"/img/skins/r8-revolver/bone-forged-factory-new.webp","ft":"/img/skins/r8-revolver/bone-forged-field-tested.webp","ww":"/img/skins/r8-revolver/bone-forged-field-tested.webp","bs":"/img/skins/r8-revolver/bone-forged-battle-scarred.webp"},"offers":{"normal":{"fn":39,"mw":18,"ft":18,"ww":19,"bs":20},"stattrak":{"fn":56,"mw":24,"ft":17,"ww":18,"bs":18}}},"r8-revolver-nitro":{"id":"Nitro","name":"Нитро","source":"The 2018 Inferno Collection","grade":"lblue","image":"/img/skins/r8-revolver/nitro.webp","market":"R8 Revolver | Nitro","group":"The 2018 Inferno Collection","colors":["black"],"tone":{"signature":"79d0dc59cb2ea50a","h":20,"c":85,"l":108},"images":{"fn":"/img/skins/r8-revolver/nitro-factory-new.webp","mw":"/img/skins/r8-revolver/nitro-factory-new.webp","ft":"/img/skins/r8-revolver/nitro-field-tested.webp","ww":"/img/skins/r8-revolver/nitro-field-tested.webp","bs":"/img/skins/r8-revolver/nitro-battle-scarred.webp"},"offers":{"normal":{"fn":164,"mw":11,"ft":3,"ww":4,"bs":5},"souvenir":{"fn":778,"mw":16,"ft":10,"ww":16,"bs":10}}},"r8-revolver-memento":{"id":"Memento","name":"Реликвия","source":"Shattered Web Case","grade":"blue","image":"/img/skins/r8-revolver/memento.webp","market":"R8 Revolver | Memento","group":"Shattered Web Case","colors":["gray","silver"],"tone":{"signature":"e277610956a80ee4","h":40,"c":43,"l":99},"images":{"fn":"/img/skins/r8-revolver/memento-factory-new.webp","mw":"/img/skins/r8-revolver/memento-factory-new.webp","ft":"/img/skins/r8-revolver/memento-field-tested.webp","ww":"/img/skins/r8-revolver/memento-field-tested.webp","bs":"/img/skins/r8-revolver/memento-battle-scarred.webp"},"offers":{"normal":{"fn":410,"mw":153,"ft":70,"ww":90,"bs":61},"stattrak":{"fn":774,"mw":296,"ft":101,"ww":294,"bs":103}}},"r8-revolver-dark-chamber":{"id":"Dark Chamber","name":"Тёмный барабан","source":"The Achroma Collection","grade":"lblue","image":"/img/skins/r8-revolver/dark-chamber.webp","market":"R8 Revolver | Dark Chamber","group":"The Achroma Collection","colors":["gray"],"tone":{"signature":"73f293f49dee4719","h":200,"c":4,"l":84},"images":{"fn":"/img/skins/r8-revolver/dark-chamber-factory-new.webp","mw":"/img/skins/r8-revolver/dark-chamber-factory-new.webp","ft":"/img/skins/r8-revolver/dark-chamber-field-tested.webp","ww":"/img/skins/r8-revolver/dark-chamber-field-tested.webp","bs":"/img/skins/r8-revolver/dark-chamber-battle-scarred.webp"},"offers":{"normal":{"fn":18,"mw":2,"ft":1,"ww":1,"bs":1}}},"r8-revolver-inlay":{"id":"Inlay","name":"Облицовка","source":"The Anubis Collection","grade":"white","image":"/img/skins/r8-revolver/inlay.webp","market":"R8 Revolver | Inlay","group":"The Anubis Collection","colors":["gray"],"tone":{"signature":"bb0380f80e340ac8","h":40,"c":25,"l":80},"images":{"fn":"/img/skins/r8-revolver/inlay-factory-new.webp","mw":"/img/skins/r8-revolver/inlay-factory-new.webp","ft":"/img/skins/r8-revolver/inlay-field-tested.webp","ww":"/img/skins/r8-revolver/inlay-field-tested.webp","bs":"/img/skins/r8-revolver/inlay-battle-scarred.webp"},"offers":{"normal":{"fn":21,"mw":8,"ft":3,"ww":6,"bs":3},"souvenir":{"fn":28,"mw":10,"ft":4,"ww":8,"bs":7}}},"r8-revolver-reboot":{"id":"Reboot","name":"Перезагрузка","source":"Gamma Case","grade":"purple","image":"/img/skins/r8-revolver/reboot.webp","market":"R8 Revolver | Reboot","group":"Gamma Case","colors":["black","gray"],"tone":{"signature":"39cbcdb62651c17c","h":5,"c":14,"l":77},"images":{"fn":"/img/skins/r8-revolver/reboot-factory-new.webp","mw":"/img/skins/r8-revolver/reboot-factory-new.webp","ft":"/img/skins/r8-revolver/reboot-field-tested.webp","ww":"/img/skins/r8-revolver/reboot-field-tested.webp","bs":"/img/skins/r8-revolver/reboot-battle-scarred.webp"},"offers":{"normal":{"fn":526,"mw":183,"ft":106,"ww":99,"bs":92},"stattrak":{"fn":1146,"mw":402,"ft":180,"ww":112,"bs":101}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

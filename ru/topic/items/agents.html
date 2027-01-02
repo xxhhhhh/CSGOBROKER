@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/agents">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/agents">
     <meta name="description" content="Исследуйте полную коллекцию Агентов для CS2. Откройте для себя широкий выбор уникальных персонажей и стилей, чтобы разнообразить ваш игровой процесс.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b1a5d40a227c8314907f2e46363f6643b1bcf445">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="cdf1cb31022eafa4a212ba3b4e62f99b13f01f4a">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/agents/the-professionals/number-k.webp" draggable="false" alt="Number K | The Professionals">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/agents/the-professionals/number-k.webp" alt="Agents" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="agents">
+                <strong data-en="Agents"><span>Агенты</span></strong>
+                <span class="wc-type">Персонажи</span>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">63</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,324 +525,325 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-                    <div class="box-skins-list">
-                      <div class="skin red" skin-id="Special Agent Ava" weapon="agents-fbi">
-                        <img src="/img/skins/agents/fbi/special-agent-ava.webp" draggable="false" alt="Special Agent Ava | FBI">
-                        <div class="skin-desc-name">Special Agent Ava | FBI</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Number K" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/number-k.webp" draggable="false" alt="Number K | The Professionals">
-                        <div class="skin-desc-name">Number K | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Blackwolf" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/blackwolf.webp" draggable="false" alt="Blackwolf | Sabre">
-                        <div class="skin-desc-name">Blackwolf | Sabre</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Lt. Commander Ricksaw" weapon="agents-nswc-seal">
-                        <img src="/img/skins/agents/nswc-seal/lt-commander-ricksaw.webp" draggable="false" alt="Lt. Commander Ricksaw | NSWC SEAL">
-                        <div class="skin-desc-name">Lt. Commander Ricksaw | NSWC SEAL</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="'The Doctor' Romanov" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/the-doctor-romanov.webp" draggable="false" alt="'The Doctor' Romanov | Sabre">
-                        <div class="skin-desc-name">'The Doctor' Romanov | Sabre</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Sir Bloody Miami Darryl" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/sir-bloody-miami-darryl.webp" draggable="false" alt="Sir Bloody Miami Darryl | The Professionals">
-                        <div class="skin-desc-name">Sir Bloody Miami Darryl | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="The Elite Mr. Muhlik" weapon="agents-elite-crew">
-                        <img src="/img/skins/agents/elite-crew/the-elite-mr-muhlik.webp" draggable="false" alt="The Elite Mr. Muhlik | Elite Crew">
-                        <div class="skin-desc-name">The Elite Mr. Muhlik | Elite Crew</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Sir Bloody Silent Darryl" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/sir-bloody-silent-darryl.webp" draggable="false" alt="Sir Bloody Silent Darryl | The Professionals">
-                        <div class="skin-desc-name">Sir Bloody Silent Darryl | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Rezan The Ready" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/rezan-the-ready.webp" draggable="false" alt="Rezan The Ready | Sabre">
-                        <div class="skin-desc-name">Rezan The Ready | Sabre</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Ground Rebel" weapon="agents-elite-crew">
-                        <img src="/img/skins/agents/elite-crew/ground-rebel.webp" draggable="false" alt="Ground Rebel | Elite Crew">
-                        <div class="skin-desc-name">Ground Rebel | Elite Crew</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Operator" weapon="agents-fbi">
-                        <img src="/img/skins/agents/fbi/operator-swat.webp" draggable="false" alt="Operator | FBI SWAT">
-                        <div class="skin-desc-name">Operator | FBI SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Sir Bloody Skullhead Darryl" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/sir-bloody-skullhead-darryl.webp" draggable="false" alt="Sir Bloody Skullhead Darryl | The Professionals">
-                        <div class="skin-desc-name">Sir Bloody Skullhead Darryl | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Sir Bloody Darryl Royale" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/sir-bloody-darryl-royale.webp" draggable="false" alt="Sir Bloody Darryl Royale | The Professionals">
-                        <div class="skin-desc-name">Sir Bloody Darryl Royale | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Michael Syfers" weapon="agents-fbi">
-                        <img src="/img/skins/agents/fbi/michael-syfers-sniper.webp" draggable="false" alt="Michael Syfers | FBI Sniper">
-                        <div class="skin-desc-name">Michael Syfers | FBI Sniper</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Safecracker Voltzmann" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/safecracker-voltzmann.webp" draggable="false" alt="Safecracker Voltzmann | The Professionals">
-                        <div class="skin-desc-name">Safecracker Voltzmann | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Prof. Shahmat" weapon="agents-elite-crew">
-                        <img src="/img/skins/agents/elite-crew/prof-shahmat.webp" draggable="false" alt="Prof. Shahmat | Elite Crew">
-                        <div class="skin-desc-name">Prof. Shahmat | Elite Crew</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Buckshot" weapon="agents-nswc-seal">
-                        <img src="/img/skins/agents/nswc-seal/buckshot.webp" draggable="false" alt="Buckshot | NSWC SEAL">
-                        <div class="skin-desc-name">Buckshot | NSWC SEAL</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Seal Team 6 Soldier" weapon="agents-nswc-seal">
-                        <img src="/img/skins/agents/nswc-seal/seal-team-6-soldier.webp" draggable="false" alt="Seal Team 6 Soldier | NSWC SEAL">
-                        <div class="skin-desc-name">Seal Team 6 Soldier | NSWC SEAL</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Markus Delrow" weapon="agents-fbi">
-                        <img src="/img/skins/agents/fbi/markus-delrow-hrt.webp" draggable="false" alt="Markus Delrow | FBI HRT">
-                        <div class="skin-desc-name">Markus Delrow | FBI HRT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Lieutenant Rex Krikey" weapon="agents-seal-frogman">
-                        <img src="/img/skins/agents/seal-frogman/lieutenant-rex-krikey.webp" draggable="false" alt="Lieutenant Rex Krikey | SEAL Frogman">
-                        <div class="skin-desc-name">Lieutenant Rex Krikey | SEAL Frogman</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Osiris" weapon="agents-elite-crew">
-                        <img src="/img/skins/agents/elite-crew/osiris.webp" draggable="false" alt="Osiris | Elite Crew">
-                        <div class="skin-desc-name">Osiris | Elite Crew</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Bloody Darryl The Strapped" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/bloody-darryl-the-strapped.webp" draggable="false" alt="Bloody Darryl The Strapped | The Professionals">
-                        <div class="skin-desc-name">Bloody Darryl The Strapped | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="3rd Commando Company" weapon="agents-ksk">
-                        <img src="/img/skins/agents/ksk/3rd-commando-company.webp" draggable="false" alt="3rd Commando Company | KSK">
-                        <div class="skin-desc-name">3rd Commando Company | KSK</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Dragomir" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/dragomir.webp" draggable="false" alt="Dragomir | Sabre">
-                        <div class="skin-desc-name">Dragomir | Sabre</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Elite Trapper Solman" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/elite-trapper-solman.webp" draggable="false" alt="Elite Trapper Solman | Guerrilla Warfare">
-                        <div class="skin-desc-name">Elite Trapper Solman | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Cmdr. Frank 'Wet Sox' Baroud" weapon="agents-seal-frogman">
-                        <img src="/img/skins/agents/seal-frogman/cmdr-frank-wet-sox-baroud.webp" draggable="false" alt="Cmdr. Frank 'Wet Sox' Baroud | SEAL Frogman">
-                        <div class="skin-desc-name">Cmdr. Frank 'Wet Sox' Baroud | SEAL Frogman</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Chem-Haz Capitaine" weapon="agents-gendarmerie-nationale">
-                        <img src="/img/skins/agents/gendarmerie-nationale/chem-haz-capitaine.webp" draggable="false" alt="Chem-Haz Capitaine | Gendarmerie Nationale">
-                        <div class="skin-desc-name">Chem-Haz Capitaine | Gendarmerie Nationale</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Sir Bloody Loudmouth Darryl" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/sir-bloody-loudmouth-darryl.webp" draggable="false" alt="Sir Bloody Loudmouth Darryl | The Professionals">
-                        <div class="skin-desc-name">Sir Bloody Loudmouth Darryl | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Trapper Aggressor" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/trapper-aggressor.webp" draggable="false" alt="Trapper Aggressor | Guerrilla Warfare">
-                        <div class="skin-desc-name">Trapper Aggressor | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="'Two Times' McCoy (USAF)" weapon="agents-tacp">
-                        <img src="/img/skins/agents/tacp/two-times-mccoy-usaf.webp" draggable="false" alt="'Two Times' McCoy | USAF TACP">
-                        <div class="skin-desc-name">'Two Times' McCoy | USAF TACP</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Maximus" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/maximus.webp" draggable="false" alt="Maximus | Sabre">
-                        <div class="skin-desc-name">Maximus | Sabre</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Getaway Sally" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/getaway-sally.webp" draggable="false" alt="Getaway Sally | The Professionals">
-                        <div class="skin-desc-name">Getaway Sally | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Arno The Overgrown" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/arno-the-overgrown.webp" draggable="false" alt="Arno The Overgrown | Guerrilla Warfare">
-                        <div class="skin-desc-name">Arno The Overgrown | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="1st Lieutenant Farlow" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/1st-lieutenant-farlow.webp" draggable="false" alt="1st Lieutenant Farlow | SWAT">
-                        <div class="skin-desc-name">1st Lieutenant Farlow | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="B Squadron Officer" weapon="agents-sas">
-                        <img src="/img/skins/agents/sas/b-squadron-officer.webp" draggable="false" alt="B Squadron Officer | SAS">
-                        <div class="skin-desc-name">B Squadron Officer | SAS</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Slingshot" weapon="agents-phoenix">
-                        <img src="/img/skins/agents/phoenix/slingshot.webp" draggable="false" alt="Slingshot | Phoenix">
-                        <div class="skin-desc-name">Slingshot | Phoenix</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="D Squadron Officer" weapon="agents-sas">
-                        <img src="/img/skins/agents/sas/d-squadron-officer-nz.webp" draggable="false" alt="D Squadron Officer | NZSAS">
-                        <div class="skin-desc-name">D Squadron Officer | NZSAS</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Little Kev" weapon="agents-the-professionals">
-                        <img src="/img/skins/agents/the-professionals/little-kev.webp" draggable="false" alt="Little Kev | The Professionals">
-                        <div class="skin-desc-name">Little Kev | The Professionals</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Enforcer" weapon="agents-phoenix">
-                        <img src="/img/skins/agents/phoenix/enforcer.webp" draggable="false" alt="Enforcer | Phoenix">
-                        <div class="skin-desc-name">Enforcer | Phoenix</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Cmdr. Davida 'Goggles' Fernandez" weapon="agents-seal-frogman">
-                        <img src="/img/skins/agents/seal-frogman/cmdr-davida-goggles-fernandez.webp" draggable="false" alt="Cmdr. Davida 'Goggles' Fernandez | SEAL Frogman">
-                        <div class="skin-desc-name">Cmdr. Davida 'Goggles' Fernandez | SEAL Frogman</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="'Two Times' McCoy (Cavalry)" weapon="agents-tacp">
-                        <img src="/img/skins/agents/tacp/two-times-mccoy-cavalry.webp" draggable="false" alt="'Two Times' McCoy | TACP Cavalry">
-                        <div class="skin-desc-name">'Two Times' McCoy | TACP Cavalry</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Jungle Rebel" weapon="agents-elite-crew">
-                        <img src="/img/skins/agents/elite-crew/jungle-rebel.webp" draggable="false" alt="Jungle Rebel | Elite Crew">
-                        <div class="skin-desc-name">Jungle Rebel | Elite Crew</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Primeiro Tenente" weapon="agents-brazilian-1st-battalion">
-                        <img src="/img/skins/agents/brazilian-1st-battalion/primeiro-tenente.webp" draggable="false" alt="Primeiro Tenente | Brazilian 1st Battalion">
-                        <div class="skin-desc-name">Primeiro Tenente | Brazilian 1st Battalion</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Vypa Sista of the Revolution" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/vypa-sista-of-the-revolution.webp" draggable="false" alt="Vypa Sista of the Revolution | Guerrilla Warfare">
-                        <div class="skin-desc-name">Vypa Sista of the Revolution | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin pink" skin-id="Rezan the Redshirt" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/rezan-the-redshirt.webp" draggable="false" alt="Rezan the Redshirt | Sabre">
-                        <div class="skin-desc-name">Rezan the Redshirt | Sabre</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Soldier" weapon="agents-phoenix">
-                        <img src="/img/skins/agents/phoenix/soldier.webp" draggable="false" alt="Soldier | Phoenix">
-                        <div class="skin-desc-name">Soldier | Phoenix</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Aspirant" weapon="agents-gendarmerie-nationale">
-                        <img src="/img/skins/agents/gendarmerie-nationale/aspirant.webp" draggable="false" alt="Aspirant | Gendarmerie Nationale">
-                        <div class="skin-desc-name">Aspirant | Gendarmerie Nationale</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Street Soldier" weapon="agents-phoenix">
-                        <img src="/img/skins/agents/phoenix/street-soldier.webp" draggable="false" alt="Street Soldier | Phoenix">
-                        <div class="skin-desc-name">Street Soldier | Phoenix</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="'Blueberries' Buckshot" weapon="agents-nswc-seal">
-                        <img src="/img/skins/agents/nswc-seal/blueberries-buckshot.webp" draggable="false" alt="'Blueberries' Buckshot | NSWC SEAL">
-                        <div class="skin-desc-name">'Blueberries' Buckshot | NSWC SEAL</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Cmdr. Mae 'Dead Cold' Jamison" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/cmdr-mae-dead-cold-jamison.webp" draggable="false" alt="Cmdr. Mae 'Dead Cold' Jamison | SWAT">
-                        <div class="skin-desc-name">Cmdr. Mae 'Dead Cold' Jamison | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Bio-Haz Specialist" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/bio-haz-specialist.webp" draggable="false" alt="Bio-Haz Specialist | SWAT">
-                        <div class="skin-desc-name">Bio-Haz Specialist | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Col. Mangos Dabisi" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/col-mangos-dabisi.webp" draggable="false" alt="Col. Mangos Dabisi | Guerrilla Warfare">
-                        <div class="skin-desc-name">Col. Mangos Dabisi | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Trapper" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/trapper.webp" draggable="false" alt="Trapper | Guerrilla Warfare">
-                        <div class="skin-desc-name">Trapper | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Officer Jacques Beltram" weapon="agents-gendarmerie-nationale">
-                        <img src="/img/skins/agents/gendarmerie-nationale/officer-jacques-beltram.webp" draggable="false" alt="Officer Jacques Beltram | Gendarmerie Nationale">
-                        <div class="skin-desc-name">Officer Jacques Beltram | Gendarmerie Nationale</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="'Medium Rare' Crasswater" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/medium-rare-crasswater.webp" draggable="false" alt="'Medium Rare' Crasswater | Guerrilla Warfare">
-                        <div class="skin-desc-name">'Medium Rare' Crasswater | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Chem-Haz Specialist" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/chem-haz-specialist.webp" draggable="false" alt="Chem-Haz Specialist | SWAT">
-                        <div class="skin-desc-name">Chem-Haz Specialist | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="John 'Van Healen' Kask" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/john-van-healen-kask.webp" draggable="false" alt="John 'Van Healen' Kask | SWAT">
-                        <div class="skin-desc-name">John 'Van Healen' Kask | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Crasswater The Forgotten" weapon="agents-guerrilla-warfare">
-                        <img src="/img/skins/agents/guerrilla-warfare/crasswater-the-forgotten.webp" draggable="false" alt="Crasswater The Forgotten | Guerrilla Warfare">
-                        <div class="skin-desc-name">Crasswater The Forgotten | Guerrilla Warfare</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Sergeant Bombson" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/sergeant-bombson.webp" draggable="false" alt="Sergeant Bombson | SWAT">
-                        <div class="skin-desc-name">Sergeant Bombson | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Lieutenant 'Tree Hugger' Farlow" weapon="agents-swat">
-                        <img src="/img/skins/agents/swat/lieutenant-tree-hugger-farlow.webp" draggable="false" alt="Lieutenant 'Tree Hugger' Farlow | SWAT">
-                        <div class="skin-desc-name">Lieutenant 'Tree Hugger' Farlow | SWAT</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin red" skin-id="Chef d'Escadron Rouchard" weapon="agents-gendarmerie-nationale">
-                        <img src="/img/skins/agents/gendarmerie-nationale/chef-descadron-rouchard.webp" draggable="false" alt="Chef d'Escadron Rouchard | Gendarmerie Nationale">
-                        <div class="skin-desc-name">Chef d'Escadron Rouchard | Gendarmerie Nationale</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin purple" skin-id="Sous-Lieutenant Medic" weapon="agents-gendarmerie-nationale">
-                        <img src="/img/skins/agents/gendarmerie-nationale/sous-lieutenant-medic.webp" draggable="false" alt="Sous-Lieutenant Medic | Gendarmerie Nationale">
-                        <div class="skin-desc-name">Sous-Lieutenant Medic | Gendarmerie Nationale</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-                      <div class="skin blue" skin-id="Dragomir (Footsoldier)" weapon="agents-sabre">
-                        <img src="/img/skins/agents/sabre/dragomir-footsoldier.webp" draggable="false" alt="Dragomir | Sabre Footsoldier">
-                        <div class="skin-desc-name">Dragomir | Sabre Footsoldier</div>
-                        <div class="skin-price-info loading"></div>
-                      </div>
-          </div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="agents" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Агенты</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Особый</option><option value="purple" data-tint="#8847ff">Исключительный</option><option value="pink" data-tint="#d32ce6">Превосходный</option><option value="red" data-tint="#eb4b4b">Мастер</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-kind" aria-label="Сторона" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg><span class="kc-current">Обе стороны</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сторона" id="kc-list-kind" hidden></div>
+              <select hidden data-kc="kind" aria-label="Сторона"><option value="">Обе стороны</option><option value="ct">Спецназ</option><option value="t">Террористы</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-collection" aria-label="Операция" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все операции</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Операция" id="kc-list-collection" hidden></div>
+              <select hidden data-kc="collection" aria-label="Операция"><option value="">Все операции</option><option value="Shattered Web">Shattered Web</option><option value="Broken Fang">Broken Fang</option><option value="Operation Riptide">Operation Riptide</option></select>
+            </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="agent-special-agent-ava-fbi" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-fbi" skin-id="Special Agent Ava">
+                <div class="kc-art"><img alt="Special Agent Ava | FBI" src="/img/skins/agents/fbi/special-agent-ava.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Special Agent Ava" title="Special Agent Ava | FBI" href="/ru/topic/skin/agent-special-agent-ava-fbi.html"><strong>Особый агент Ава</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="FBI">ФБР</span><span class="kc-price"><small>от</small> $14,97</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Особый агент Ава"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-number-k-the-professionals" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-the-professionals" skin-id="Number K">
+                <div class="kc-art"><img alt="Number K | The Professionals" src="/img/skins/agents/the-professionals/number-k.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Number K" title="Number K | The Professionals" href="/ru/topic/skin/agent-number-k-the-professionals.html"><strong>Номер К</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $40,48</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Номер К"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-blackwolf-sabre" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-sabre" skin-id="Blackwolf">
+                <div class="kc-art"><img alt="Blackwolf | Sabre" src="/img/skins/agents/sabre/blackwolf.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blackwolf" title="Blackwolf | Sabre" href="/ru/topic/skin/agent-blackwolf-sabre.html"><strong>Черноволк</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sabre">Сабля</span><span class="kc-price"><small>от</small> $5,66</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Черноволк"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-lt-commander-ricksaw-nswc-seal" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-nswc-seal" skin-id="Lt. Commander Ricksaw">
+                <div class="kc-art"><img alt="Lt. Commander Ricksaw | NSWC SEAL" src="/img/skins/agents/nswc-seal/lt-commander-ricksaw.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lt. Commander Ricksaw" title="Lt. Commander Ricksaw | NSWC SEAL" href="/ru/topic/skin/agent-lt-commander-ricksaw-nswc-seal.html"><strong>Капитан 3-го ранга Риксоу</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="NSWC SEAL">NSWC SEAL</span><span class="kc-price"><small>от</small> $12,80</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Капитан 3-го ранга Риксоу"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-the-doctor-romanov-sabre" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-sabre" skin-id="'The Doctor' Romanov">
+                <div class="kc-art"><img alt="'The Doctor' Romanov | Sabre" src="/img/skins/agents/sabre/the-doctor-romanov.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="'The Doctor' Romanov" title="'The Doctor' Romanov | Sabre" href="/ru/topic/skin/agent-the-doctor-romanov-sabre.html"><strong>«Доктор» Романов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sabre">Сабля</span><span class="kc-price"><small>от</small> $8,56</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть «Доктор» Романов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-sir-bloody-miami-darryl-the-professionals" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-the-professionals" skin-id="Sir Bloody Miami Darryl">
+                <div class="kc-art"><img alt="Sir Bloody Miami Darryl | The Professionals" src="/img/skins/agents/the-professionals/sir-bloody-miami-darryl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sir Bloody Miami Darryl" title="Sir Bloody Miami Darryl | The Professionals" href="/ru/topic/skin/agent-sir-bloody-miami-darryl-the-professionals.html"><strong>Сэр «Чёртов Майами» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $66,80</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сэр «Чёртов Майами» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-the-elite-mr-muhlik-elite-crew" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-elite-crew" skin-id="The Elite Mr. Muhlik">
+                <div class="kc-art"><img alt="The Elite Mr. Muhlik | Elite Crew" src="/img/skins/agents/elite-crew/the-elite-mr-muhlik.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="The Elite Mr. Muhlik" title="The Elite Mr. Muhlik | Elite Crew" href="/ru/topic/skin/agent-the-elite-mr-muhlik-elite-crew.html"><strong>Элитный мистер Мохлик</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Elite Crew">Элитный отряд</span><span class="kc-price"><small>от</small> $7,81</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Элитный мистер Мохлик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-sir-bloody-silent-darryl-the-professionals" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-the-professionals" skin-id="Sir Bloody Silent Darryl">
+                <div class="kc-art"><img alt="Sir Bloody Silent Darryl | The Professionals" src="/img/skins/agents/the-professionals/sir-bloody-silent-darryl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sir Bloody Silent Darryl" title="Sir Bloody Silent Darryl | The Professionals" href="/ru/topic/skin/agent-sir-bloody-silent-darryl-the-professionals.html"><strong>Сэр «Чёртов тихоня» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $27,89</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сэр «Чёртов тихоня» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-rezan-the-ready-sabre" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-sabre" skin-id="Rezan The Ready">
+                <div class="kc-art"><img alt="Rezan The Ready | Sabre" src="/img/skins/agents/sabre/rezan-the-ready.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rezan The Ready" title="Rezan The Ready | Sabre" href="/ru/topic/skin/agent-rezan-the-ready-sabre.html"><strong>Резан Готовый</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sabre">Сабля</span><span class="kc-price"><small>от</small> $5,48</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Резан Готовый"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-ground-rebel-elite-crew" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-elite-crew" skin-id="Ground Rebel">
+                <div class="kc-art"><img alt="Ground Rebel | Elite Crew" src="/img/skins/agents/elite-crew/ground-rebel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ground Rebel" title="Ground Rebel | Elite Crew" href="/ru/topic/skin/agent-ground-rebel-elite-crew.html"><strong>Диверсант </strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Elite Crew">Элитный отряд</span><span class="kc-price"><small>от</small> $8,70</span></div>
+                <span class="wc-grade" title="Особый" aria-label="Особый"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Диверсант "><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-operator-fbi-swat" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-fbi" skin-id="Operator">
+                <div class="kc-art"><img alt="Operator | FBI SWAT" src="/img/skins/agents/fbi/operator-swat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Operator" title="Operator | FBI SWAT" href="/ru/topic/skin/agent-operator-fbi-swat.html"><strong>Оперативник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="FBI SWAT">ФБР: SWAT</span><span class="kc-price"><small>от</small> $9,01</span></div>
+                <span class="wc-grade" title="Особый" aria-label="Особый"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оперативник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-sir-bloody-skullhead-darryl-the-professionals" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-the-professionals" skin-id="Sir Bloody Skullhead Darryl">
+                <div class="kc-art"><img alt="Sir Bloody Skullhead Darryl | The Professionals" src="/img/skins/agents/the-professionals/sir-bloody-skullhead-darryl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sir Bloody Skullhead Darryl" title="Sir Bloody Skullhead Darryl | The Professionals" href="/ru/topic/skin/agent-sir-bloody-skullhead-darryl-the-professionals.html"><strong>Сэр «Чёртов череп» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $29,77</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сэр «Чёртов череп» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-sir-bloody-darryl-royale-the-professionals" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-the-professionals" skin-id="Sir Bloody Darryl Royale">
+                <div class="kc-art"><img alt="Sir Bloody Darryl Royale | The Professionals" src="/img/skins/agents/the-professionals/sir-bloody-darryl-royale.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sir Bloody Darryl Royale" title="Sir Bloody Darryl Royale | The Professionals" href="/ru/topic/skin/agent-sir-bloody-darryl-royale-the-professionals.html"><strong>Сэр «Чёртова знать» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $33,22</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сэр «Чёртова знать» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-michael-syfers-fbi-sniper" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-fbi" skin-id="Michael Syfers">
+                <div class="kc-art"><img alt="Michael Syfers | FBI Sniper" src="/img/skins/agents/fbi/michael-syfers-sniper.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Michael Syfers" title="Michael Syfers | FBI Sniper" href="/ru/topic/skin/agent-michael-syfers-fbi-sniper.html"><strong>Майкл Сайферс </strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="FBI Sniper">ФБР: снайпер</span><span class="kc-price"><small>от</small> $8,94</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Майкл Сайферс "><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-safecracker-voltzmann-the-professionals" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-the-professionals" skin-id="Safecracker Voltzmann">
+                <div class="kc-art"><img alt="Safecracker Voltzmann | The Professionals" src="/img/skins/agents/the-professionals/safecracker-voltzmann.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safecracker Voltzmann" title="Safecracker Voltzmann | The Professionals" href="/ru/topic/skin/agent-safecracker-voltzmann-the-professionals.html"><strong>Взломщица Вольцманн</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $13,91</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Взломщица Вольцманн"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-prof-shahmat-elite-crew" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-elite-crew" skin-id="Prof. Shahmat">
+                <div class="kc-art"><img alt="Prof. Shahmat | Elite Crew" src="/img/skins/agents/elite-crew/prof-shahmat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Prof. Shahmat" title="Prof. Shahmat | Elite Crew" href="/ru/topic/skin/agent-prof-shahmat-elite-crew.html"><strong>Профессор Шахмат</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Elite Crew">Элитный отряд</span><span class="kc-price"><small>от</small> $5,65</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Профессор Шахмат"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-buckshot-nswc-seal" data-rarity="purple" style="--grade:#8847ff" weapon="agents-nswc-seal" skin-id="Buckshot">
+                <div class="kc-art"><img alt="Buckshot | NSWC SEAL" src="/img/skins/agents/nswc-seal/buckshot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Buckshot" title="Buckshot | NSWC SEAL" href="/ru/topic/skin/agent-buckshot-nswc-seal.html"><strong>Бакшот</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="NSWC SEAL">NSWC SEAL</span><span class="kc-price"><small>от</small> $5,83</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бакшот"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-seal-team-6-soldier-nswc-seal" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-nswc-seal" skin-id="Seal Team 6 Soldier">
+                <div class="kc-art"><img alt="Seal Team 6 Soldier | NSWC SEAL" src="/img/skins/agents/nswc-seal/seal-team-6-soldier.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Seal Team 6 Soldier" title="Seal Team 6 Soldier | NSWC SEAL" href="/ru/topic/skin/agent-seal-team-6-soldier-nswc-seal.html"><strong>Солдат SEAL Team 6</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="NSWC SEAL">NSWC SEAL</span><span class="kc-price"><small>от</small> $8,59</span></div>
+                <span class="wc-grade" title="Особый" aria-label="Особый"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Солдат SEAL Team 6"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-markus-delrow-fbi-hrt" data-rarity="purple" style="--grade:#8847ff" weapon="agents-fbi" skin-id="Markus Delrow">
+                <div class="kc-art"><img alt="Markus Delrow | FBI HRT" src="/img/skins/agents/fbi/markus-delrow-hrt.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Markus Delrow" title="Markus Delrow | FBI HRT" href="/ru/topic/skin/agent-markus-delrow-fbi-hrt.html"><strong>Маркус Делроу</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="FBI HRT">ФБР: антитеррор</span><span class="kc-price"><small>от</small> $6,81</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Маркус Делроу"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-lieutenant-rex-krikey-seal-frogman" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-seal-frogman" skin-id="Lieutenant Rex Krikey">
+                <div class="kc-art"><img alt="Lieutenant Rex Krikey | SEAL Frogman" src="/img/skins/agents/seal-frogman/lieutenant-rex-krikey.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Lieutenant Rex Krikey" title="Lieutenant Rex Krikey | SEAL Frogman" href="/ru/topic/skin/agent-lieutenant-rex-krikey-seal-frogman.html"><strong>Лейтенант Рекс Крайки</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="SEAL Frogman">Боевые пловцы SEAL</span><span class="kc-price"><small>от</small> $14,84</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лейтенант Рекс Крайки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-osiris-elite-crew" data-rarity="purple" style="--grade:#8847ff" weapon="agents-elite-crew" skin-id="Osiris">
+                <div class="kc-art"><img alt="Osiris | Elite Crew" src="/img/skins/agents/elite-crew/osiris.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Osiris" title="Osiris | Elite Crew" href="/ru/topic/skin/agent-osiris-elite-crew.html"><strong>Осирис</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Elite Crew">Элитный отряд</span><span class="kc-price"><small>от</small> $7,39</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Осирис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-bloody-darryl-the-strapped-the-professionals" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-the-professionals" skin-id="Bloody Darryl The Strapped">
+                <div class="kc-art"><img alt="Bloody Darryl The Strapped | The Professionals" src="/img/skins/agents/the-professionals/bloody-darryl-the-strapped.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bloody Darryl The Strapped" title="Bloody Darryl The Strapped | The Professionals" href="/ru/topic/skin/agent-bloody-darryl-the-strapped-the-professionals.html"><strong>Сэр «Чёртовы ремни» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $26,52</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сэр «Чёртовы ремни» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-3rd-commando-company-ksk" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-ksk" skin-id="3rd Commando Company">
+                <div class="kc-art"><img alt="3rd Commando Company | KSK" src="/img/skins/agents/ksk/3rd-commando-company.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3rd Commando Company" title="3rd Commando Company | KSK" href="/ru/topic/skin/agent-3rd-commando-company-ksk.html"><strong>Третья рота коммандо</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="KSK">KSK</span><span class="kc-price"><small>от</small> $10,61</span></div>
+                <span class="wc-grade" title="Особый" aria-label="Особый"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Третья рота коммандо"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-dragomir-sabre" data-rarity="purple" style="--grade:#8847ff" weapon="agents-sabre" skin-id="Dragomir">
+                <div class="kc-art"><img alt="Dragomir | Sabre" src="/img/skins/agents/sabre/dragomir.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dragomir" title="Dragomir | Sabre" href="/ru/topic/skin/agent-dragomir-sabre.html"><strong>Драгомир</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sabre">Сабля</span><span class="kc-price"><small>от</small> $4,73</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Драгомир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-elite-trapper-solman-guerrilla-warfare" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-guerrilla-warfare" skin-id="Elite Trapper Solman">
+                <div class="kc-art"><img alt="Elite Trapper Solman | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/elite-trapper-solman.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Elite Trapper Solman" title="Elite Trapper Solman | Guerrilla Warfare" href="/ru/topic/skin/agent-elite-trapper-solman-guerrilla-warfare.html"><strong>Элитный охотник Солман</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Guerrilla Warfare">Партизаны</span><span class="kc-price"><small>от</small> $22,33</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Элитный охотник Солман"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-cmdr-frank-wet-sox-baroud-seal-frogman" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-seal-frogman" skin-id="Cmdr. Frank 'Wet Sox' Baroud">
+                <div class="kc-art"><img alt="Cmdr. Frank 'Wet Sox' Baroud | SEAL Frogman" src="/img/skins/agents/seal-frogman/cmdr-frank-wet-sox-baroud.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cmdr. Frank 'Wet Sox' Baroud" title="Cmdr. Frank 'Wet Sox' Baroud | SEAL Frogman" href="/ru/topic/skin/agent-cmdr-frank-wet-sox-baroud-seal-frogman.html"><strong>Капитан Фрэнк «Мокрые носки» Бару</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="SEAL Frogman">Боевые пловцы SEAL</span><span class="kc-price"><small>от</small> $34,81</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Капитан Фрэнк «Мокрые носки» Бару"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-chem-haz-capitaine-gendarmerie-nationale" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-gendarmerie-nationale" skin-id="Chem-Haz Capitaine">
+                <div class="kc-art"><img alt="Chem-Haz Capitaine | Gendarmerie Nationale" src="/img/skins/agents/gendarmerie-nationale/chem-haz-capitaine.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Chem-Haz Capitaine" title="Chem-Haz Capitaine | Gendarmerie Nationale" href="/ru/topic/skin/agent-chem-haz-capitaine-gendarmerie-nationale.html"><strong>Капитан химзащиты</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gendarmerie Nationale">Национальная жандармерия</span><span class="kc-price"><small>от</small> $16,08</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Капитан химзащиты"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-sir-bloody-loudmouth-darryl-the-professionals" data-rarity="red" style="--grade:#eb4b4b" weapon="agents-the-professionals" skin-id="Sir Bloody Loudmouth Darryl">
+                <div class="kc-art"><img alt="Sir Bloody Loudmouth Darryl | The Professionals" src="/img/skins/agents/the-professionals/sir-bloody-loudmouth-darryl.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sir Bloody Loudmouth Darryl" title="Sir Bloody Loudmouth Darryl | The Professionals" href="/ru/topic/skin/agent-sir-bloody-loudmouth-darryl-the-professionals.html"><strong>Сэр «Чёртов болтун» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $45,99</span></div>
+                <span class="wc-grade" title="Мастер" aria-label="Мастер"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сэр «Чёртов болтун» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-trapper-aggressor-guerrilla-warfare" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-guerrilla-warfare" skin-id="Trapper Aggressor">
+                <div class="kc-art"><img alt="Trapper Aggressor | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/trapper-aggressor.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Trapper Aggressor" title="Trapper Aggressor | Guerrilla Warfare" href="/ru/topic/skin/agent-trapper-aggressor-guerrilla-warfare.html"><strong>Охотник-агрессор</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Guerrilla Warfare">Партизаны</span><span class="kc-price"><small>от</small> $23,94</span></div>
+                <span class="wc-grade" title="Особый" aria-label="Особый"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Охотник-агрессор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-two-times-mccoy-usaf-tacp" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-tacp" skin-id="'Two Times' McCoy (USAF)">
+                <div class="kc-art"><img alt="'Two Times' McCoy | USAF TACP" src="/img/skins/agents/tacp/two-times-mccoy-usaf.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="'Two Times' McCoy" title="'Two Times' McCoy | USAF TACP" href="/ru/topic/skin/agent-two-times-mccoy-usaf-tacp.html"><strong>«Дважды» Маккой</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="USAF TACP">USAF TACP</span><span class="kc-price"><small>от</small> $5,96</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть «Дважды» Маккой"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-maximus-sabre" data-rarity="purple" style="--grade:#8847ff" weapon="agents-sabre" skin-id="Maximus">
+                <div class="kc-art"><img alt="Maximus | Sabre" src="/img/skins/agents/sabre/maximus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Maximus" title="Maximus | Sabre" href="/ru/topic/skin/agent-maximus-sabre.html"><strong>Максимус</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sabre">Сабля</span><span class="kc-price"><small>от</small> $4,73</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Максимус"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-getaway-sally-the-professionals" data-rarity="purple" style="--grade:#8847ff" weapon="agents-the-professionals" skin-id="Getaway Sally">
+                <div class="kc-art"><img alt="Getaway Sally | The Professionals" src="/img/skins/agents/the-professionals/getaway-sally.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Getaway Sally" title="Getaway Sally | The Professionals" href="/ru/topic/skin/agent-getaway-sally-the-professionals.html"><strong>Беглянка Салли</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="The Professionals">Профессионалы</span><span class="kc-price"><small>от</small> $59,50</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Беглянка Салли"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-arno-the-overgrown-guerrilla-warfare" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-guerrilla-warfare" skin-id="Arno The Overgrown">
+                <div class="kc-art"><img alt="Arno The Overgrown | Guerrilla Warfare" src="/img/skins/agents/guerrilla-warfare/arno-the-overgrown.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Arno The Overgrown" title="Arno The Overgrown | Guerrilla Warfare" href="/ru/topic/skin/agent-arno-the-overgrown-guerrilla-warfare.html"><strong>Переросток Арно</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Guerrilla Warfare">Партизаны</span><span class="kc-price"><small>от</small> $11,75</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Переросток Арно"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-1st-lieutenant-farlow-swat" data-rarity="pink" style="--grade:#d32ce6" weapon="agents-swat" skin-id="1st Lieutenant Farlow">
+                <div class="kc-art"><img alt="1st Lieutenant Farlow | SWAT" src="/img/skins/agents/swat/1st-lieutenant-farlow.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="1st Lieutenant Farlow" title="1st Lieutenant Farlow | SWAT" href="/ru/topic/skin/agent-1st-lieutenant-farlow-swat.html"><strong>Старший лейтенант Фарлоу</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="SWAT">SWAT</span><span class="kc-price"><small>от</small> $6,80</span></div>
+                <span class="wc-grade" title="Превосходный" aria-label="Превосходный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Старший лейтенант Фарлоу"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-b-squadron-officer-sas" data-rarity="blue" style="--grade:#4b69ff" weapon="agents-sas" skin-id="B Squadron Officer">
+                <div class="kc-art"><img alt="B Squadron Officer | SAS" src="/img/skins/agents/sas/b-squadron-officer.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="B Squadron Officer" title="B Squadron Officer | SAS" href="/ru/topic/skin/agent-b-squadron-officer-sas.html"><strong>Офицер отряда B</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="SAS">SAS</span><span class="kc-price"><small>от</small> $6,70</span></div>
+                <span class="wc-grade" title="Особый" aria-label="Особый"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Офицер отряда B"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="agent-slingshot-phoenix" data-rarity="purple" style="--grade:#8847ff" weapon="agents-phoenix" skin-id="Slingshot">
+                <div class="kc-art"><img alt="Slingshot | Phoenix" src="/img/skins/agents/phoenix/slingshot.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Slingshot" title="Slingshot | Phoenix" href="/ru/topic/skin/agent-slingshot-phoenix.html"><strong>Мясник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Phoenix">Феникс</span><span class="kc-price"><small>от</small> $5,62</span></div>
+                <span class="wc-grade" title="Исключительный" aria-label="Исключительный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мясник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"agent-special-agent-ava-fbi":{"id":"Special Agent Ava","weapon":"agents-fbi","grade":"red","market":"Special Agent Ava | FBI","image":"/img/skins/agents/fbi/special-agent-ava.webp","name":"Особый агент Ава","en":"Special Agent Ava","sub":"ФБР","subEn":"FBI","kind":"ct","collection":"Shattered Web","min":1497},"agent-number-k-the-professionals":{"id":"Number K","weapon":"agents-the-professionals","grade":"pink","market":"Number K | The Professionals","image":"/img/skins/agents/the-professionals/number-k.webp","name":"Номер К","en":"Number K","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":4048},"agent-blackwolf-sabre":{"id":"Blackwolf","weapon":"agents-sabre","grade":"pink","market":"Blackwolf | Sabre","image":"/img/skins/agents/sabre/blackwolf.webp","name":"Черноволк","en":"Blackwolf","sub":"Сабля","subEn":"Sabre","kind":"t","collection":"Shattered Web","min":566},"agent-lt-commander-ricksaw-nswc-seal":{"id":"Lt. Commander Ricksaw","weapon":"agents-nswc-seal","grade":"red","market":"Lt. Commander Ricksaw | NSWC SEAL","image":"/img/skins/agents/nswc-seal/lt-commander-ricksaw.webp","name":"Капитан 3-го ранга Риксоу","en":"Lt. Commander Ricksaw","sub":"NSWC SEAL","subEn":"NSWC SEAL","kind":"ct","collection":"Shattered Web","min":1280},"agent-the-doctor-romanov-sabre":{"id":"'The Doctor' Romanov","weapon":"agents-sabre","grade":"red","market":"'The Doctor' Romanov | Sabre","image":"/img/skins/agents/sabre/the-doctor-romanov.webp","name":"«Доктор» Романов","en":"'The Doctor' Romanov","sub":"Сабля","subEn":"Sabre","kind":"t","collection":"Shattered Web","min":856},"agent-sir-bloody-miami-darryl-the-professionals":{"id":"Sir Bloody Miami Darryl","weapon":"agents-the-professionals","grade":"red","market":"Sir Bloody Miami Darryl | The Professionals","image":"/img/skins/agents/the-professionals/sir-bloody-miami-darryl.webp","name":"Сэр «Чёртов Майами» Дэррил","en":"Sir Bloody Miami Darryl","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":6680},"agent-the-elite-mr-muhlik-elite-crew":{"id":"The Elite Mr. Muhlik","weapon":"agents-elite-crew","grade":"red","market":"The Elite Mr. Muhlik | Elite Crew","image":"/img/skins/agents/elite-crew/the-elite-mr-muhlik.webp","name":"Элитный мистер Мохлик","en":"The Elite Mr. Muhlik","sub":"Элитный отряд","subEn":"Elite Crew","kind":"t","collection":"Shattered Web","min":781},"agent-sir-bloody-silent-darryl-the-professionals":{"id":"Sir Bloody Silent Darryl","weapon":"agents-the-professionals","grade":"red","market":"Sir Bloody Silent Darryl | The Professionals","image":"/img/skins/agents/the-professionals/sir-bloody-silent-darryl.webp","name":"Сэр «Чёртов тихоня» Дэррил","en":"Sir Bloody Silent Darryl","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":2789},"agent-rezan-the-ready-sabre":{"id":"Rezan The Ready","weapon":"agents-sabre","grade":"pink","market":"Rezan The Ready | Sabre","image":"/img/skins/agents/sabre/rezan-the-ready.webp","name":"Резан Готовый","en":"Rezan The Ready","sub":"Сабля","subEn":"Sabre","kind":"t","collection":"Shattered Web","min":548},"agent-ground-rebel-elite-crew":{"id":"Ground Rebel","weapon":"agents-elite-crew","grade":"blue","market":"Ground Rebel | Elite Crew","image":"/img/skins/agents/elite-crew/ground-rebel.webp","name":"Диверсант ","en":"Ground Rebel","sub":"Элитный отряд","subEn":"Elite Crew","kind":"t","collection":"Shattered Web","min":870},"agent-operator-fbi-swat":{"id":"Operator","weapon":"agents-fbi","grade":"blue","market":"Operator | FBI SWAT","image":"/img/skins/agents/fbi/operator-swat.webp","name":"Оперативник","en":"Operator","sub":"ФБР: SWAT","subEn":"FBI SWAT","kind":"ct","collection":"Shattered Web","min":901},"agent-sir-bloody-skullhead-darryl-the-professionals":{"id":"Sir Bloody Skullhead Darryl","weapon":"agents-the-professionals","grade":"red","market":"Sir Bloody Skullhead Darryl | The Professionals","image":"/img/skins/agents/the-professionals/sir-bloody-skullhead-darryl.webp","name":"Сэр «Чёртов череп» Дэррил","en":"Sir Bloody Skullhead Darryl","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":2977},"agent-sir-bloody-darryl-royale-the-professionals":{"id":"Sir Bloody Darryl Royale","weapon":"agents-the-professionals","grade":"red","market":"Sir Bloody Darryl Royale | The Professionals","image":"/img/skins/agents/the-professionals/sir-bloody-darryl-royale.webp","name":"Сэр «Чёртова знать» Дэррил","en":"Sir Bloody Darryl Royale","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":3322},"agent-michael-syfers-fbi-sniper":{"id":"Michael Syfers","weapon":"agents-fbi","grade":"pink","market":"Michael Syfers | FBI Sniper","image":"/img/skins/agents/fbi/michael-syfers-sniper.webp","name":"Майкл Сайферс ","en":"Michael Syfers","sub":"ФБР: снайпер","subEn":"FBI Sniper","kind":"ct","collection":"Shattered Web","min":894},"agent-safecracker-voltzmann-the-professionals":{"id":"Safecracker Voltzmann","weapon":"agents-the-professionals","grade":"pink","market":"Safecracker Voltzmann | The Professionals","image":"/img/skins/agents/the-professionals/safecracker-voltzmann.webp","name":"Взломщица Вольцманн","en":"Safecracker Voltzmann","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":1391},"agent-prof-shahmat-elite-crew":{"id":"Prof. Shahmat","weapon":"agents-elite-crew","grade":"pink","market":"Prof. Shahmat | Elite Crew","image":"/img/skins/agents/elite-crew/prof-shahmat.webp","name":"Профессор Шахмат","en":"Prof. Shahmat","sub":"Элитный отряд","subEn":"Elite Crew","kind":"t","collection":"Shattered Web","min":565},"agent-buckshot-nswc-seal":{"id":"Buckshot","weapon":"agents-nswc-seal","grade":"purple","market":"Buckshot | NSWC SEAL","image":"/img/skins/agents/nswc-seal/buckshot.webp","name":"Бакшот","en":"Buckshot","sub":"NSWC SEAL","subEn":"NSWC SEAL","kind":"ct","collection":"Shattered Web","min":583},"agent-seal-team-6-soldier-nswc-seal":{"id":"Seal Team 6 Soldier","weapon":"agents-nswc-seal","grade":"blue","market":"Seal Team 6 Soldier | NSWC SEAL","image":"/img/skins/agents/nswc-seal/seal-team-6-soldier.webp","name":"Солдат SEAL Team 6","en":"Seal Team 6 Soldier","sub":"NSWC SEAL","subEn":"NSWC SEAL","kind":"ct","collection":"Shattered Web","min":859},"agent-markus-delrow-fbi-hrt":{"id":"Markus Delrow","weapon":"agents-fbi","grade":"purple","market":"Markus Delrow | FBI HRT","image":"/img/skins/agents/fbi/markus-delrow-hrt.webp","name":"Маркус Делроу","en":"Markus Delrow","sub":"ФБР: антитеррор","subEn":"FBI HRT","kind":"ct","collection":"Shattered Web","min":681},"agent-lieutenant-rex-krikey-seal-frogman":{"id":"Lieutenant Rex Krikey","weapon":"agents-seal-frogman","grade":"pink","market":"Lieutenant Rex Krikey | SEAL Frogman","image":"/img/skins/agents/seal-frogman/lieutenant-rex-krikey.webp","name":"Лейтенант Рекс Крайки","en":"Lieutenant Rex Krikey","sub":"Боевые пловцы SEAL","subEn":"SEAL Frogman","kind":"ct","collection":"Operation Riptide","min":1484},"agent-osiris-elite-crew":{"id":"Osiris","weapon":"agents-elite-crew","grade":"purple","market":"Osiris | Elite Crew","image":"/img/skins/agents/elite-crew/osiris.webp","name":"Осирис","en":"Osiris","sub":"Элитный отряд","subEn":"Elite Crew","kind":"t","collection":"Shattered Web","min":739},"agent-bloody-darryl-the-strapped-the-professionals":{"id":"Bloody Darryl The Strapped","weapon":"agents-the-professionals","grade":"pink","market":"Bloody Darryl The Strapped | The Professionals","image":"/img/skins/agents/the-professionals/bloody-darryl-the-strapped.webp","name":"Сэр «Чёртовы ремни» Дэррил","en":"Bloody Darryl The Strapped","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Operation Riptide","min":2652},"agent-3rd-commando-company-ksk":{"id":"3rd Commando Company","weapon":"agents-ksk","grade":"blue","market":"3rd Commando Company | KSK","image":"/img/skins/agents/ksk/3rd-commando-company.webp","name":"Третья рота коммандо","en":"3rd Commando Company","sub":"KSK","subEn":"KSK","kind":"ct","collection":"Shattered Web","min":1061},"agent-dragomir-sabre":{"id":"Dragomir","weapon":"agents-sabre","grade":"purple","market":"Dragomir | Sabre","image":"/img/skins/agents/sabre/dragomir.webp","name":"Драгомир","en":"Dragomir","sub":"Сабля","subEn":"Sabre","kind":"t","collection":"Shattered Web","min":473},"agent-elite-trapper-solman-guerrilla-warfare":{"id":"Elite Trapper Solman","weapon":"agents-guerrilla-warfare","grade":"pink","market":"Elite Trapper Solman | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/elite-trapper-solman.webp","name":"Элитный охотник Солман","en":"Elite Trapper Solman","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":2233},"agent-cmdr-frank-wet-sox-baroud-seal-frogman":{"id":"Cmdr. Frank 'Wet Sox' Baroud","weapon":"agents-seal-frogman","grade":"red","market":"Cmdr. Frank 'Wet Sox' Baroud | SEAL Frogman","image":"/img/skins/agents/seal-frogman/cmdr-frank-wet-sox-baroud.webp","name":"Капитан Фрэнк «Мокрые носки» Бару","en":"Cmdr. Frank 'Wet Sox' Baroud","sub":"Боевые пловцы SEAL","subEn":"SEAL Frogman","kind":"ct","collection":"Operation Riptide","min":3481},"agent-chem-haz-capitaine-gendarmerie-nationale":{"id":"Chem-Haz Capitaine","weapon":"agents-gendarmerie-nationale","grade":"pink","market":"Chem-Haz Capitaine | Gendarmerie Nationale","image":"/img/skins/agents/gendarmerie-nationale/chem-haz-capitaine.webp","name":"Капитан химзащиты","en":"Chem-Haz Capitaine","sub":"Национальная жандармерия","subEn":"Gendarmerie Nationale","kind":"ct","collection":"Operation Riptide","min":1608},"agent-sir-bloody-loudmouth-darryl-the-professionals":{"id":"Sir Bloody Loudmouth Darryl","weapon":"agents-the-professionals","grade":"red","market":"Sir Bloody Loudmouth Darryl | The Professionals","image":"/img/skins/agents/the-professionals/sir-bloody-loudmouth-darryl.webp","name":"Сэр «Чёртов болтун» Дэррил","en":"Sir Bloody Loudmouth Darryl","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":4599},"agent-trapper-aggressor-guerrilla-warfare":{"id":"Trapper Aggressor","weapon":"agents-guerrilla-warfare","grade":"blue","market":"Trapper Aggressor | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/trapper-aggressor.webp","name":"Охотник-агрессор","en":"Trapper Aggressor","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":2394},"agent-two-times-mccoy-usaf-tacp":{"id":"'Two Times' McCoy (USAF)","weapon":"agents-tacp","grade":"pink","market":"'Two Times' McCoy | USAF TACP","image":"/img/skins/agents/tacp/two-times-mccoy-usaf.webp","name":"«Дважды» Маккой","en":"'Two Times' McCoy","sub":"USAF TACP","subEn":"USAF TACP","kind":"ct","collection":"Shattered Web","min":596},"agent-maximus-sabre":{"id":"Maximus","weapon":"agents-sabre","grade":"purple","market":"Maximus | Sabre","image":"/img/skins/agents/sabre/maximus.webp","name":"Максимус","en":"Maximus","sub":"Сабля","subEn":"Sabre","kind":"t","collection":"Shattered Web","min":473},"agent-getaway-sally-the-professionals":{"id":"Getaway Sally","weapon":"agents-the-professionals","grade":"purple","market":"Getaway Sally | The Professionals","image":"/img/skins/agents/the-professionals/getaway-sally.webp","name":"Беглянка Салли","en":"Getaway Sally","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":5950},"agent-arno-the-overgrown-guerrilla-warfare":{"id":"Arno The Overgrown","weapon":"agents-guerrilla-warfare","grade":"pink","market":"Arno The Overgrown | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/arno-the-overgrown.webp","name":"Переросток Арно","en":"Arno The Overgrown","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":1175},"agent-1st-lieutenant-farlow-swat":{"id":"1st Lieutenant Farlow","weapon":"agents-swat","grade":"pink","market":"1st Lieutenant Farlow | SWAT","image":"/img/skins/agents/swat/1st-lieutenant-farlow.webp","name":"Старший лейтенант Фарлоу","en":"1st Lieutenant Farlow","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Broken Fang","min":680},"agent-b-squadron-officer-sas":{"id":"B Squadron Officer","weapon":"agents-sas","grade":"blue","market":"B Squadron Officer | SAS","image":"/img/skins/agents/sas/b-squadron-officer.webp","name":"Офицер отряда B","en":"B Squadron Officer","sub":"SAS","subEn":"SAS","kind":"ct","collection":"Shattered Web","min":670},"agent-slingshot-phoenix":{"id":"Slingshot","weapon":"agents-phoenix","grade":"purple","market":"Slingshot | Phoenix","image":"/img/skins/agents/phoenix/slingshot.webp","name":"Мясник","en":"Slingshot","sub":"Феникс","subEn":"Phoenix","kind":"t","collection":"Shattered Web","min":562},"agent-d-squadron-officer-nzsas":{"id":"D Squadron Officer","weapon":"agents-sas","grade":"blue","market":"D Squadron Officer | NZSAS","image":"/img/skins/agents/sas/d-squadron-officer-nz.webp","name":"Офицер отряда D","en":"D Squadron Officer","sub":"NZSAS","subEn":"NZSAS","kind":"ct","collection":"Operation Riptide","min":6252},"agent-little-kev-the-professionals":{"id":"Little Kev","weapon":"agents-the-professionals","grade":"purple","market":"Little Kev | The Professionals","image":"/img/skins/agents/the-professionals/little-kev.webp","name":"Крошка Кев","en":"Little Kev","sub":"Профессионалы","subEn":"The Professionals","kind":"t","collection":"Broken Fang","min":2158},"agent-enforcer-phoenix":{"id":"Enforcer","weapon":"agents-phoenix","grade":"blue","market":"Enforcer | Phoenix","image":"/img/skins/agents/phoenix/enforcer.webp","name":"Головорез","en":"Enforcer","sub":"Феникс","subEn":"Phoenix","kind":"t","collection":"Shattered Web","min":430},"agent-cmdr-davida-goggles-fernandez-seal-frogman":{"id":"Cmdr. Davida 'Goggles' Fernandez","weapon":"agents-seal-frogman","grade":"red","market":"Cmdr. Davida 'Goggles' Fernandez | SEAL Frogman","image":"/img/skins/agents/seal-frogman/cmdr-davida-goggles-fernandez.webp","name":"Капитан Давида «Окуляры» Фернандес","en":"Cmdr. Davida 'Goggles' Fernandez","sub":"Боевые пловцы SEAL","subEn":"SEAL Frogman","kind":"ct","collection":"Operation Riptide","min":3381},"agent-two-times-mccoy-tacp-cavalry":{"id":"'Two Times' McCoy (Cavalry)","weapon":"agents-tacp","grade":"pink","market":"'Two Times' McCoy | TACP Cavalry","image":"/img/skins/agents/tacp/two-times-mccoy-cavalry.webp","name":"«Дважды» Маккой","en":"'Two Times' McCoy","sub":"Кавалерия TACP","subEn":"TACP Cavalry","kind":"ct","collection":"Broken Fang","min":650},"agent-jungle-rebel-elite-crew":{"id":"Jungle Rebel","weapon":"agents-elite-crew","grade":"blue","market":"Jungle Rebel | Elite Crew","image":"/img/skins/agents/elite-crew/jungle-rebel.webp","name":"Тропический диверсант","en":"Jungle Rebel","sub":"Элитный отряд","subEn":"Elite Crew","kind":"t","collection":"Operation Riptide","min":1600},"agent-primeiro-tenente-brazilian-1st-battalion":{"id":"Primeiro Tenente","weapon":"agents-brazilian-1st-battalion","grade":"blue","market":"Primeiro Tenente | Brazilian 1st Battalion","image":"/img/skins/agents/brazilian-1st-battalion/primeiro-tenente.webp","name":"Старший лейтенант","en":"Primeiro Tenente","sub":"Первый батальон Бразилии","subEn":"Brazilian 1st Battalion","kind":"t","collection":"Operation Riptide","min":5974},"agent-vypa-sista-of-the-revolution-guerrilla-warfare":{"id":"Vypa Sista of the Revolution","weapon":"agents-guerrilla-warfare","grade":"red","market":"Vypa Sista of the Revolution | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/vypa-sista-of-the-revolution.webp","name":"Вайпа, сестра революции","en":"Vypa Sista of the Revolution","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":3291},"agent-rezan-the-redshirt-sabre":{"id":"Rezan the Redshirt","weapon":"agents-sabre","grade":"pink","market":"Rezan the Redshirt | Sabre","image":"/img/skins/agents/sabre/rezan-the-redshirt.webp","name":"Резан Красный","en":"Rezan the Redshirt","sub":"Сабля","subEn":"Sabre","kind":"t","collection":"Broken Fang","min":548},"agent-soldier-phoenix":{"id":"Soldier","weapon":"agents-phoenix","grade":"blue","market":"Soldier | Phoenix","image":"/img/skins/agents/phoenix/soldier.webp","name":"Солдат","en":"Soldier","sub":"Феникс","subEn":"Phoenix","kind":"t","collection":"Shattered Web","min":369},"agent-aspirant-gendarmerie-nationale":{"id":"Aspirant","weapon":"agents-gendarmerie-nationale","grade":"blue","market":"Aspirant | Gendarmerie Nationale","image":"/img/skins/agents/gendarmerie-nationale/aspirant.webp","name":"Кадет","en":"Aspirant","sub":"Национальная жандармерия","subEn":"Gendarmerie Nationale","kind":"ct","collection":"Operation Riptide","min":858},"agent-street-soldier-phoenix":{"id":"Street Soldier","weapon":"agents-phoenix","grade":"blue","market":"Street Soldier | Phoenix","image":"/img/skins/agents/phoenix/street-soldier.webp","name":"Уличный солдат","en":"Street Soldier","sub":"Феникс","subEn":"Phoenix","kind":"t","collection":"Broken Fang","min":1269},"agent-blueberries-buckshot-nswc-seal":{"id":"'Blueberries' Buckshot","weapon":"agents-nswc-seal","grade":"purple","market":"'Blueberries' Buckshot | NSWC SEAL","image":"/img/skins/agents/nswc-seal/blueberries-buckshot.webp","name":"«Черничный» Бакшот","en":"'Blueberries' Buckshot","sub":"NSWC SEAL","subEn":"NSWC SEAL","kind":"ct","collection":"Broken Fang","min":1023},"agent-cmdr-mae-dead-cold-jamison-swat":{"id":"Cmdr. Mae 'Dead Cold' Jamison","weapon":"agents-swat","grade":"red","market":"Cmdr. Mae 'Dead Cold' Jamison | SWAT","image":"/img/skins/agents/swat/cmdr-mae-dead-cold-jamison.webp","name":"Коммандер Мэй «Льдина» Джемисон","en":"Cmdr. Mae 'Dead Cold' Jamison","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Broken Fang","min":1198},"agent-bio-haz-specialist-swat":{"id":"Bio-Haz Specialist","weapon":"agents-swat","grade":"blue","market":"Bio-Haz Specialist | SWAT","image":"/img/skins/agents/swat/bio-haz-specialist.webp","name":"Специалист по биозащите","en":"Bio-Haz Specialist","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Broken Fang","min":923},"agent-col-mangos-dabisi-guerrilla-warfare":{"id":"Col. Mangos Dabisi","weapon":"agents-guerrilla-warfare","grade":"purple","market":"Col. Mangos Dabisi | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/col-mangos-dabisi.webp","name":"Полковник Мангос Дабиси","en":"Col. Mangos Dabisi","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":2114},"agent-trapper-guerrilla-warfare":{"id":"Trapper","weapon":"agents-guerrilla-warfare","grade":"purple","market":"Trapper | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/trapper.webp","name":"Охотник","en":"Trapper","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":2785},"agent-officer-jacques-beltram-gendarmerie-nationale":{"id":"Officer Jacques Beltram","weapon":"agents-gendarmerie-nationale","grade":"purple","market":"Officer Jacques Beltram | Gendarmerie Nationale","image":"/img/skins/agents/gendarmerie-nationale/officer-jacques-beltram.webp","name":"Офицер Жак Белтрам","en":"Officer Jacques Beltram","sub":"Национальная жандармерия","subEn":"Gendarmerie Nationale","kind":"ct","collection":"Operation Riptide","min":1342},"agent-medium-rare-crasswater-guerrilla-warfare":{"id":"'Medium Rare' Crasswater","weapon":"agents-guerrilla-warfare","grade":"red","market":"'Medium Rare' Crasswater | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/medium-rare-crasswater.webp","name":"Крэссуотер «Поджарый»","en":"'Medium Rare' Crasswater","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":1958},"agent-chem-haz-specialist-swat":{"id":"Chem-Haz Specialist","weapon":"agents-swat","grade":"blue","market":"Chem-Haz Specialist | SWAT","image":"/img/skins/agents/swat/chem-haz-specialist.webp","name":"Специалист по химзащите","en":"Chem-Haz Specialist","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Broken Fang","min":907},"agent-john-van-healen-kask-swat":{"id":"John 'Van Healen' Kask","weapon":"agents-swat","grade":"purple","market":"John 'Van Healen' Kask | SWAT","image":"/img/skins/agents/swat/john-van-healen-kask.webp","name":"Джон «Ван Лечитт» Каск","en":"John 'Van Healen' Kask","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Broken Fang","min":920},"agent-crasswater-the-forgotten-guerrilla-warfare":{"id":"Crasswater The Forgotten","weapon":"agents-guerrilla-warfare","grade":"red","market":"Crasswater The Forgotten | Guerrilla Warfare","image":"/img/skins/agents/guerrilla-warfare/crasswater-the-forgotten.webp","name":"Крэссуотер Забытый","en":"Crasswater The Forgotten","sub":"Партизаны","subEn":"Guerrilla Warfare","kind":"t","collection":"Operation Riptide","min":1567},"agent-sergeant-bombson-swat":{"id":"Sergeant Bombson","weapon":"agents-swat","grade":"purple","market":"Sergeant Bombson | SWAT","image":"/img/skins/agents/swat/sergeant-bombson.webp","name":"Сержант Бомбсон","en":"Sergeant Bombson","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Broken Fang","min":1002},"agent-lieutenant-tree-hugger-farlow-swat":{"id":"Lieutenant 'Tree Hugger' Farlow","weapon":"agents-swat","grade":"purple","market":"Lieutenant 'Tree Hugger' Farlow | SWAT","image":"/img/skins/agents/swat/lieutenant-tree-hugger-farlow.webp","name":"Лейтенант «Лесник» Фарлоу","en":"Lieutenant 'Tree Hugger' Farlow","sub":"SWAT","subEn":"SWAT","kind":"ct","collection":"Operation Riptide","min":1041},"agent-chef-d-escadron-rouchard-gendarmerie-nationale":{"id":"Chef d'Escadron Rouchard","weapon":"agents-gendarmerie-nationale","grade":"red","market":"Chef d'Escadron Rouchard | Gendarmerie Nationale","image":"/img/skins/agents/gendarmerie-nationale/chef-descadron-rouchard.webp","name":"Коммандант Рушар","en":"Chef d'Escadron Rouchard","sub":"Национальная жандармерия","subEn":"Gendarmerie Nationale","kind":"ct","collection":"Operation Riptide","min":1470},"agent-sous-lieutenant-medic-gendarmerie-nationale":{"id":"Sous-Lieutenant Medic","weapon":"agents-gendarmerie-nationale","grade":"purple","market":"Sous-Lieutenant Medic | Gendarmerie Nationale","image":"/img/skins/agents/gendarmerie-nationale/sous-lieutenant-medic.webp","name":"Второй лейтенант медслужбы","en":"Sous-Lieutenant Medic","sub":"Национальная жандармерия","subEn":"Gendarmerie Nationale","kind":"ct","collection":"Operation Riptide","min":850},"agent-dragomir-sabre-footsoldier":{"id":"Dragomir (Footsoldier)","weapon":"agents-sabre","grade":"blue","market":"Dragomir | Sabre Footsoldier","image":"/img/skins/agents/sabre/dragomir-footsoldier.webp","name":"Драгомир","en":"Dragomir","sub":"Пехота «Сабли»","subEn":"Sabre Footsoldier","kind":"t","collection":"Broken Fang","min":616}}</script>
+              <button class="wc-more" type="button" hidden data-step-size="36">Показать ещё <span></span><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><noscript><div class="wc-index"><a href="/ru/topic/skin/agent-d-squadron-officer-nzsas.html">D Squadron Officer | NZSAS</a> <a href="/ru/topic/skin/agent-little-kev-the-professionals.html">Little Kev | The Professionals</a> <a href="/ru/topic/skin/agent-enforcer-phoenix.html">Enforcer | Phoenix</a> <a href="/ru/topic/skin/agent-cmdr-davida-goggles-fernandez-seal-frogman.html">Cmdr. Davida 'Goggles' Fernandez | SEAL Frogman</a> <a href="/ru/topic/skin/agent-two-times-mccoy-tacp-cavalry.html">'Two Times' McCoy | TACP Cavalry</a> <a href="/ru/topic/skin/agent-jungle-rebel-elite-crew.html">Jungle Rebel | Elite Crew</a> <a href="/ru/topic/skin/agent-primeiro-tenente-brazilian-1st-battalion.html">Primeiro Tenente | Brazilian 1st Battalion</a> <a href="/ru/topic/skin/agent-vypa-sista-of-the-revolution-guerrilla-warfare.html">Vypa Sista of the Revolution | Guerrilla Warfare</a> <a href="/ru/topic/skin/agent-rezan-the-redshirt-sabre.html">Rezan the Redshirt | Sabre</a> <a href="/ru/topic/skin/agent-soldier-phoenix.html">Soldier | Phoenix</a> <a href="/ru/topic/skin/agent-aspirant-gendarmerie-nationale.html">Aspirant | Gendarmerie Nationale</a> <a href="/ru/topic/skin/agent-street-soldier-phoenix.html">Street Soldier | Phoenix</a> <a href="/ru/topic/skin/agent-blueberries-buckshot-nswc-seal.html">'Blueberries' Buckshot | NSWC SEAL</a> <a href="/ru/topic/skin/agent-cmdr-mae-dead-cold-jamison-swat.html">Cmdr. Mae 'Dead Cold' Jamison | SWAT</a> <a href="/ru/topic/skin/agent-bio-haz-specialist-swat.html">Bio-Haz Specialist | SWAT</a> <a href="/ru/topic/skin/agent-col-mangos-dabisi-guerrilla-warfare.html">Col. Mangos Dabisi | Guerrilla Warfare</a> <a href="/ru/topic/skin/agent-trapper-guerrilla-warfare.html">Trapper | Guerrilla Warfare</a> <a href="/ru/topic/skin/agent-officer-jacques-beltram-gendarmerie-nationale.html">Officer Jacques Beltram | Gendarmerie Nationale</a> <a href="/ru/topic/skin/agent-medium-rare-crasswater-guerrilla-warfare.html">'Medium Rare' Crasswater | Guerrilla Warfare</a> <a href="/ru/topic/skin/agent-chem-haz-specialist-swat.html">Chem-Haz Specialist | SWAT</a> <a href="/ru/topic/skin/agent-john-van-healen-kask-swat.html">John 'Van Healen' Kask | SWAT</a> <a href="/ru/topic/skin/agent-crasswater-the-forgotten-guerrilla-warfare.html">Crasswater The Forgotten | Guerrilla Warfare</a> <a href="/ru/topic/skin/agent-sergeant-bombson-swat.html">Sergeant Bombson | SWAT</a> <a href="/ru/topic/skin/agent-lieutenant-tree-hugger-farlow-swat.html">Lieutenant 'Tree Hugger' Farlow | SWAT</a> <a href="/ru/topic/skin/agent-chef-d-escadron-rouchard-gendarmerie-nationale.html">Chef d'Escadron Rouchard | Gendarmerie Nationale</a> <a href="/ru/topic/skin/agent-sous-lieutenant-medic-gendarmerie-nationale.html">Sous-Lieutenant Medic | Gendarmerie Nationale</a> <a href="/ru/topic/skin/agent-dragomir-sabre-footsoldier.html">Dragomir | Sabre Footsoldier</a></div></noscript>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

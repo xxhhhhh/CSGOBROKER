@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/antwerp-2022-champions-autograph-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/antwerp-2022-champions-autograph-capsule">
     <meta content="Содержит автографы чемпионов мейджора PGL Antwerp 2022, прошедших путь до финала и завоевавших титул. Капсула вышла 23 Мая 2022 года в честь победителей турнира." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="dc1978abf7d7a6e41f0d2b2739056ac5986c113d">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="214c3715d3436d75806eae19a9a2f88f81c13ee8">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Antwerp 2022 Champions Autograph Capsule" draggable="false" src="/img/skins/sticker-capsules/antwerp-2022-champions-autograph-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/antwerp-2022-champions-autograph-capsule.webp" alt="Antwerp 2022 Champions" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Antwerp 2022 Champions"><span>Antwerp 2022 Champions</span></strong>
+                <span class="wc-type">Капсула с автографами</span><a class="wc-quote" href="/ru/topic/skin/antwerp-2022-champions-autograph-capsule.html" title="Цена капсулы · Antwerp 2022 Champions Autograph Capsule" aria-label="Цена капсулы от $0,25">
+                <small>от</small> $0,25<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">20</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,110 +525,205 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="broky (Gold, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/broky-gold-champion-antwerp-2022.webp" draggable="false" alt="broky (Gold, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">broky (Gold, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Antwerp 2022 Champions</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="karrigan (Gold, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/karrigan-gold-champion-antwerp-2022.webp" draggable="false" alt="karrigan (Gold, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">karrigan (Gold, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin red" skin-id="rain (Gold, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/rain-gold-champion-antwerp-2022.webp" draggable="false" alt="rain (Gold, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">rain (Gold, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
             </div>
-            <div class="skin red" skin-id="ropz (Gold, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/ropz-gold-champion-antwerp-2022.webp" draggable="false" alt="ropz (Gold, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">ropz (Gold, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="glitter">С блёстками</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin red" skin-id="Twistzz (Gold, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/twistzz-gold-champion-antwerp-2022.webp" draggable="false" alt="Twistzz (Gold, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">Twistzz (Gold, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="broky (Holo, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/broky-holo-champion-antwerp-2022.webp" draggable="false" alt="broky (Holo, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">broky (Holo, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="karrigan (Holo, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/karrigan-holo-champion-antwerp-2022.webp" draggable="false" alt="karrigan (Holo, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">karrigan (Holo, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="rain (Holo, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/rain-holo-champion-antwerp-2022.webp" draggable="false" alt="rain (Holo, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">rain (Holo, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="ropz (Holo, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/ropz-holo-champion-antwerp-2022.webp" draggable="false" alt="ropz (Holo, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">ropz (Holo, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Twistzz (Holo, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/twistzz-holo-champion-antwerp-2022.webp" draggable="false" alt="Twistzz (Holo, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">Twistzz (Holo, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="broky (Glitter, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/broky-glitter-champion-antwerp-2022.webp" draggable="false" alt="broky (Glitter, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">broky (Glitter, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="karrigan (Glitter, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/karrigan-glitter-champion-antwerp-2022.webp" draggable="false" alt="karrigan (Glitter, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">karrigan (Glitter, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="rain (Glitter, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/rain-glitter-champion-antwerp-2022.webp" draggable="false" alt="rain (Glitter, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">rain (Glitter, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ropz (Glitter, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/ropz-glitter-champion-antwerp-2022.webp" draggable="false" alt="ropz (Glitter, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">ropz (Glitter, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Twistzz (Glitter, Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/twistzz-glitter-champion-antwerp-2022.webp" draggable="false" alt="Twistzz (Glitter, Champion) | Antwerp 2022">
-              <div class="skin-desc-name">Twistzz (Glitter, Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="broky (Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/broky-champion-antwerp-2022.webp" draggable="false" alt="broky (Champion) | Antwerp 2022">
-              <div class="skin-desc-name">broky (Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="karrigan (Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/karrigan-champion-antwerp-2022.webp" draggable="false" alt="karrigan (Champion) | Antwerp 2022">
-              <div class="skin-desc-name">karrigan (Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="rain (Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/rain-champion-antwerp-2022.webp" draggable="false" alt="rain (Champion) | Antwerp 2022">
-              <div class="skin-desc-name">rain (Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="ropz (Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/ropz-champion-antwerp-2022.webp" draggable="false" alt="ropz (Champion) | Antwerp 2022">
-              <div class="skin-desc-name">ropz (Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Twistzz (Champion)" weapon="antwerp-2022-champions-autograph-capsule">
-              <img src="/img/skins/stickers/antwerp-2022/twistzz-champion-antwerp-2022.webp" draggable="false" alt="Twistzz (Champion) | Antwerp 2022">
-              <div class="skin-desc-name">Twistzz (Champion) | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-broky-gold-champion-antwerp-2022" data-rarity="red" style="--grade:#eb4b4b" weapon="antwerp-2022-champions-autograph-capsule" skin-id="broky (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | broky (Gold, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/broky-gold-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="broky" title="Sticker | broky (Gold, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-broky-gold-champion-antwerp-2022.html"><strong>broky</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $9,76</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть broky"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-karrigan-gold-champion-antwerp-2022" data-rarity="red" style="--grade:#eb4b4b" weapon="antwerp-2022-champions-autograph-capsule" skin-id="karrigan (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | karrigan (Gold, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/karrigan-gold-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="karrigan" title="Sticker | karrigan (Gold, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-karrigan-gold-champion-antwerp-2022.html"><strong>karrigan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $7,53</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть karrigan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rain-gold-champion-antwerp-2022" data-rarity="red" style="--grade:#eb4b4b" weapon="antwerp-2022-champions-autograph-capsule" skin-id="rain (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | rain (Gold, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/rain-gold-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="rain" title="Sticker | rain (Gold, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-rain-gold-champion-antwerp-2022.html"><strong>rain</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $8,64</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть rain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ropz-gold-champion-antwerp-2022" data-rarity="red" style="--grade:#eb4b4b" weapon="antwerp-2022-champions-autograph-capsule" skin-id="ropz (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | ropz (Gold, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/ropz-gold-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="ropz" title="Sticker | ropz (Gold, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-ropz-gold-champion-antwerp-2022.html"><strong>ropz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $7,80</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ropz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-twistzz-gold-champion-antwerp-2022" data-rarity="red" style="--grade:#eb4b4b" weapon="antwerp-2022-champions-autograph-capsule" skin-id="Twistzz (Gold, Champion)">
+                <div class="kc-art"><img alt="Sticker | Twistzz (Gold, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/twistzz-gold-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Twistzz" title="Sticker | Twistzz (Gold, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-twistzz-gold-champion-antwerp-2022.html"><strong>Twistzz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold, Champion">Золотая, чемпион</span><span class="kc-price"><small>от</small> $13,63</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Twistzz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-broky-holo-champion-antwerp-2022" data-rarity="pink" style="--grade:#d32ce6" weapon="antwerp-2022-champions-autograph-capsule" skin-id="broky (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | broky (Holo, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/broky-holo-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="broky" title="Sticker | broky (Holo, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-broky-holo-champion-antwerp-2022.html"><strong>broky</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $1,19</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть broky"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-karrigan-holo-champion-antwerp-2022" data-rarity="pink" style="--grade:#d32ce6" weapon="antwerp-2022-champions-autograph-capsule" skin-id="karrigan (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | karrigan (Holo, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/karrigan-holo-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="karrigan" title="Sticker | karrigan (Holo, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-karrigan-holo-champion-antwerp-2022.html"><strong>karrigan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $0,95</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть karrigan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rain-holo-champion-antwerp-2022" data-rarity="pink" style="--grade:#d32ce6" weapon="antwerp-2022-champions-autograph-capsule" skin-id="rain (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | rain (Holo, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/rain-holo-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="rain" title="Sticker | rain (Holo, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-rain-holo-champion-antwerp-2022.html"><strong>rain</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $1,04</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть rain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ropz-holo-champion-antwerp-2022" data-rarity="pink" style="--grade:#d32ce6" weapon="antwerp-2022-champions-autograph-capsule" skin-id="ropz (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | ropz (Holo, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/ropz-holo-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="ropz" title="Sticker | ropz (Holo, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-ropz-holo-champion-antwerp-2022.html"><strong>ropz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $1,32</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ropz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-twistzz-holo-champion-antwerp-2022" data-rarity="pink" style="--grade:#d32ce6" weapon="antwerp-2022-champions-autograph-capsule" skin-id="Twistzz (Holo, Champion)">
+                <div class="kc-art"><img alt="Sticker | Twistzz (Holo, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/twistzz-holo-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Twistzz" title="Sticker | Twistzz (Holo, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-twistzz-holo-champion-antwerp-2022.html"><strong>Twistzz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo, Champion">Голографическая, чемпион</span><span class="kc-price"><small>от</small> $1,82</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Twistzz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-broky-glitter-champion-antwerp-2022" data-rarity="purple" style="--grade:#8847ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="broky (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | broky (Glitter, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/broky-glitter-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="broky" title="Sticker | broky (Glitter, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-broky-glitter-champion-antwerp-2022.html"><strong>broky</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,08</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть broky"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-karrigan-glitter-champion-antwerp-2022" data-rarity="purple" style="--grade:#8847ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="karrigan (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | karrigan (Glitter, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/karrigan-glitter-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="karrigan" title="Sticker | karrigan (Glitter, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-karrigan-glitter-champion-antwerp-2022.html"><strong>karrigan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть karrigan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rain-glitter-champion-antwerp-2022" data-rarity="purple" style="--grade:#8847ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="rain (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | rain (Glitter, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/rain-glitter-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="rain" title="Sticker | rain (Glitter, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-rain-glitter-champion-antwerp-2022.html"><strong>rain</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,10</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть rain"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ropz-glitter-champion-antwerp-2022" data-rarity="purple" style="--grade:#8847ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="ropz (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | ropz (Glitter, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/ropz-glitter-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="ropz" title="Sticker | ropz (Glitter, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-ropz-glitter-champion-antwerp-2022.html"><strong>ropz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ropz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-twistzz-glitter-champion-antwerp-2022" data-rarity="purple" style="--grade:#8847ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="Twistzz (Glitter, Champion)">
+                <div class="kc-art"><img alt="Sticker | Twistzz (Glitter, Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/twistzz-glitter-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Twistzz" title="Sticker | Twistzz (Glitter, Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-twistzz-glitter-champion-antwerp-2022.html"><strong>Twistzz</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter, Champion">С блёстками, чемпион</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Twistzz"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-broky-champion-antwerp-2022" data-rarity="blue" style="--grade:#4b69ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="broky (Champion)">
+                <div class="kc-art"><img alt="Sticker | broky (Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/broky-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="broky (Champion)" title="Sticker | broky (Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-broky-champion-antwerp-2022.html"><strong>broky (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть broky (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-karrigan-champion-antwerp-2022" data-rarity="blue" style="--grade:#4b69ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="karrigan (Champion)">
+                <div class="kc-art"><img alt="Sticker | karrigan (Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/karrigan-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="karrigan (Champion)" title="Sticker | karrigan (Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-karrigan-champion-antwerp-2022.html"><strong>karrigan (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть karrigan (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rain-champion-antwerp-2022" data-rarity="blue" style="--grade:#4b69ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="rain (Champion)">
+                <div class="kc-art"><img alt="Sticker | rain (Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/rain-champion-antwerp-2022.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="rain (Champion)" title="Sticker | rain (Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-rain-champion-antwerp-2022.html"><strong>rain (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть rain (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ropz-champion-antwerp-2022" data-rarity="blue" style="--grade:#4b69ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="ropz (Champion)">
+                <div class="kc-art"><img alt="Sticker | ropz (Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/ropz-champion-antwerp-2022.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="ropz (Champion)" title="Sticker | ropz (Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-ropz-champion-antwerp-2022.html"><strong>ropz (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ropz (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-twistzz-champion-antwerp-2022" data-rarity="blue" style="--grade:#4b69ff" weapon="antwerp-2022-champions-autograph-capsule" skin-id="Twistzz (Champion)">
+                <div class="kc-art"><img alt="Sticker | Twistzz (Champion) | Antwerp 2022" src="/img/skins/stickers/antwerp-2022/twistzz-champion-antwerp-2022.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Twistzz (Champion)" title="Sticker | Twistzz (Champion) | Antwerp 2022" href="/ru/topic/skin/sticker-twistzz-champion-antwerp-2022.html"><strong>Twistzz (чемпион)</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Twistzz (чемпион)"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-broky-gold-champion-antwerp-2022":{"id":"broky (Gold, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"red","market":"Sticker | broky (Gold, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/broky-gold-champion-antwerp-2022.webp","name":"broky","en":"broky","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":976,"kind":"Champion"},"sticker-karrigan-gold-champion-antwerp-2022":{"id":"karrigan (Gold, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"red","market":"Sticker | karrigan (Gold, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/karrigan-gold-champion-antwerp-2022.webp","name":"karrigan","en":"karrigan","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":753,"kind":"Champion"},"sticker-rain-gold-champion-antwerp-2022":{"id":"rain (Gold, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"red","market":"Sticker | rain (Gold, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/rain-gold-champion-antwerp-2022.webp","name":"rain","en":"rain","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":864,"kind":"Champion"},"sticker-ropz-gold-champion-antwerp-2022":{"id":"ropz (Gold, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"red","market":"Sticker | ropz (Gold, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/ropz-gold-champion-antwerp-2022.webp","name":"ropz","en":"ropz","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":780,"kind":"Champion"},"sticker-twistzz-gold-champion-antwerp-2022":{"id":"Twistzz (Gold, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"red","market":"Sticker | Twistzz (Gold, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/twistzz-gold-champion-antwerp-2022.webp","name":"Twistzz","en":"Twistzz","sub":"Золотая, чемпион","subEn":"Gold, Champion","effect":"gold","min":1363,"kind":"Champion"},"sticker-broky-holo-champion-antwerp-2022":{"id":"broky (Holo, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"pink","market":"Sticker | broky (Holo, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/broky-holo-champion-antwerp-2022.webp","name":"broky","en":"broky","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":119,"kind":"Champion"},"sticker-karrigan-holo-champion-antwerp-2022":{"id":"karrigan (Holo, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"pink","market":"Sticker | karrigan (Holo, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/karrigan-holo-champion-antwerp-2022.webp","name":"karrigan","en":"karrigan","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":95,"kind":"Champion"},"sticker-rain-holo-champion-antwerp-2022":{"id":"rain (Holo, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"pink","market":"Sticker | rain (Holo, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/rain-holo-champion-antwerp-2022.webp","name":"rain","en":"rain","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":104,"kind":"Champion"},"sticker-ropz-holo-champion-antwerp-2022":{"id":"ropz (Holo, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"pink","market":"Sticker | ropz (Holo, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/ropz-holo-champion-antwerp-2022.webp","name":"ropz","en":"ropz","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":132,"kind":"Champion"},"sticker-twistzz-holo-champion-antwerp-2022":{"id":"Twistzz (Holo, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"pink","market":"Sticker | Twistzz (Holo, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/twistzz-holo-champion-antwerp-2022.webp","name":"Twistzz","en":"Twistzz","sub":"Голографическая, чемпион","subEn":"Holo, Champion","effect":"holo","min":182,"kind":"Champion"},"sticker-broky-glitter-champion-antwerp-2022":{"id":"broky (Glitter, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"purple","market":"Sticker | broky (Glitter, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/broky-glitter-champion-antwerp-2022.webp","name":"broky","en":"broky","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":8,"kind":"Champion"},"sticker-karrigan-glitter-champion-antwerp-2022":{"id":"karrigan (Glitter, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"purple","market":"Sticker | karrigan (Glitter, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/karrigan-glitter-champion-antwerp-2022.webp","name":"karrigan","en":"karrigan","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":3,"kind":"Champion"},"sticker-rain-glitter-champion-antwerp-2022":{"id":"rain (Glitter, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"purple","market":"Sticker | rain (Glitter, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/rain-glitter-champion-antwerp-2022.webp","name":"rain","en":"rain","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":10,"kind":"Champion"},"sticker-ropz-glitter-champion-antwerp-2022":{"id":"ropz (Glitter, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"purple","market":"Sticker | ropz (Glitter, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/ropz-glitter-champion-antwerp-2022.webp","name":"ropz","en":"ropz","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":11,"kind":"Champion"},"sticker-twistzz-glitter-champion-antwerp-2022":{"id":"Twistzz (Glitter, Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"purple","market":"Sticker | Twistzz (Glitter, Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/twistzz-glitter-champion-antwerp-2022.webp","name":"Twistzz","en":"Twistzz","sub":"С блёстками, чемпион","subEn":"Glitter, Champion","effect":"glitter","min":12,"kind":"Champion"},"sticker-broky-champion-antwerp-2022":{"id":"broky (Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"blue","market":"Sticker | broky (Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/broky-champion-antwerp-2022.webp","name":"broky (чемпион)","en":"broky (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1,"kind":"Champion"},"sticker-karrigan-champion-antwerp-2022":{"id":"karrigan (Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"blue","market":"Sticker | karrigan (Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/karrigan-champion-antwerp-2022.webp","name":"karrigan (чемпион)","en":"karrigan (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2,"kind":"Champion"},"sticker-rain-champion-antwerp-2022":{"id":"rain (Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"blue","market":"Sticker | rain (Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/rain-champion-antwerp-2022.webp","name":"rain (чемпион)","en":"rain (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2,"kind":"Champion"},"sticker-ropz-champion-antwerp-2022":{"id":"ropz (Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"blue","market":"Sticker | ropz (Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/ropz-champion-antwerp-2022.webp","name":"ropz (чемпион)","en":"ropz (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2,"kind":"Champion"},"sticker-twistzz-champion-antwerp-2022":{"id":"Twistzz (Champion)","weapon":"antwerp-2022-champions-autograph-capsule","grade":"blue","market":"Sticker | Twistzz (Champion) | Antwerp 2022","image":"/img/skins/stickers/antwerp-2022/twistzz-champion-antwerp-2022.webp","name":"Twistzz (чемпион)","en":"Twistzz (Champion)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2,"kind":"Champion"}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

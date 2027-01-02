@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/talon-knife">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/talon-knife">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на Talon Knife. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="99a44437571d3346483675b8f4606e048ce8471a">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="e79bd7cda6e37583efb01e076beb9db54315c086">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Talon Knife | Vanilla" draggable="false" src="/img/skins/knives/talon-vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue notexist">Армейское</div>
-              <div class="navigation-weapon-type purple notexist">Запрещенное</div>
-              <div class="navigation-weapon-type pink notexist">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled solo-category">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/knives/talon-vanilla.webp" alt="Talon Knife" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Knives">
+                <strong data-en="Talon Knife"><span>Коготь</span></strong>
+                <span class="wc-type">Нож</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">25</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,129 +525,247 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Vanilla" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-vanilla.webp" draggable="false" alt="Talon Knife">
-              <div class="skin-desc-name">Talon Knife</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Knives" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Talon Knife</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Stained" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-stained.webp" draggable="false" alt="Talon Knife | Stained">
-              <div class="skin-desc-name">Talon Knife | Stained</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="50">До $50</option><option value="100">До $100</option><option value="150">До $150</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option><option value="2500">До $2500</option><option value="5000">До $5000</option></select>
             </div>
-            <div class="skin red" skin-id="Rust Coat" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-rust-coat.webp" draggable="false" alt="Talon Knife | Rust Coat">
-              <div class="skin-desc-name">Talon Knife | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin red" skin-id="Damascus Steel" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-damascus.webp" draggable="false" alt="Talon Knife | Damascus Steel">
-              <div class="skin-desc-name">Talon Knife | Damascus Steel</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin red" skin-id="Urban Masked" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-urban-masked.webp" draggable="false" alt="Talon Knife | Urban Masked">
-              <div class="skin-desc-name">Talon Knife | Urban Masked</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin red" skin-id="Scorched" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-scorched.webp" draggable="false" alt="Talon Knife | Scorched">
-              <div class="skin-desc-name">Talon Knife | Scorched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Night Stripe" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-night-stripe.webp" draggable="false" alt="Talon Knife | Night Stripe">
-              <div class="skin-desc-name">Talon Knife | Night Stripe</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blue Steel" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-blue-steel.webp" draggable="false" alt="Talon Knife | Blue Steel">
-              <div class="skin-desc-name">Talon Knife | Blue Steel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Safari Mesh" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-safari-mesh.webp" draggable="false" alt="Talon Knife | Safari Mesh">
-              <div class="skin-desc-name">Talon Knife | Safari Mesh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Boreal Forest" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-boreal.webp" draggable="false" alt="Talon Knife | Boreal Forest">
-              <div class="skin-desc-name">Talon Knife | Boreal Forest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Forest DDPAT" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-ddpat.webp" draggable="false" alt="Talon Knife | Forest DDPAT">
-              <div class="skin-desc-name">Talon Knife | Forest DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Ruby" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-ruby.webp" draggable="false" alt="Talon Knife | Doppler Ruby">
-              <div class="skin-desc-name">Talon Knife | Doppler Ruby</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Crimson Web" weapon="talon-knife">
-              <img src="/img/skins/knives/Talon Knife Crimson Web.webp" draggable="false" alt="Talon Knife | Crimson Web">
-              <div class="skin-desc-name">Talon Knife | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Slaughter" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-knife-slaughter.webp" draggable="false" alt="Talon Knife | Slaughter">
-              <div class="skin-desc-name">Talon Knife | Slaughter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-fade.webp" draggable="false" alt="Talon Knife | Fade">
-              <div class="skin-desc-name">Talon Knife | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Marble Fade" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-marble-fade.webp" draggable="false" alt="Talon Knife | Marble Fade">
-              <div class="skin-desc-name">Talon Knife | Marble Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Tiger Tooth" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-tiger-tooth.webp" draggable="false" alt="Talon Knife | Tiger Tooth">
-              <div class="skin-desc-name">Talon Knife | Tiger Tooth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Case Hardened" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-case-hardened.webp" draggable="false" alt="Talon Knife | Case Hardened">
-              <div class="skin-desc-name">Talon Knife | Case Hardened</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 3" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-doppler-phase-3.webp" draggable="false" alt="Talon Knife | Doppler Phase 3">
-              <div class="skin-desc-name">Talon Knife | Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 4" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-doppler-phase-4.webp" draggable="false" alt="Talon Knife | Doppler Phase 4">
-              <div class="skin-desc-name">Talon Knife | Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Sapphire" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-doppler-sapphire.webp" draggable="false" alt="Talon Knife | Doppler Sapphire">
-              <div class="skin-desc-name">Talon Knife | Doppler Sapphire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 1" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-doppler-phase-1.webp" draggable="false" alt="Talon Knife | Doppler Phase 1">
-              <div class="skin-desc-name">Talon Knife | Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 2" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-doppler-phase-2.webp" draggable="false" alt="Talon Knife | Doppler Phase 2">
-              <div class="skin-desc-name">Talon Knife | Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Ultraviolet" weapon="talon-knife">
-              <img src="/img/skins/knives/talon-ultraviolet.webp" draggable="false" alt="Talon Knife | Ultraviolet">
-              <div class="skin-desc-name">Talon Knife | Ultraviolet</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="talon-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Ruby" src="/img/skins/knives/talon-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="Talon Knife | Doppler Ruby" href="/ru/topic/skin/talon-knife-doppler-ruby"><strong>Рубин</strong></a>
+                <span class="kc-price"><small>от</small> $2 314,46</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-slaughter" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Slaughter">
+                <div class="kc-art"><img alt="Talon Knife | Slaughter" src="/img/skins/knives/talon-knife-slaughter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slaughter" title="Talon Knife | Slaughter" href="/ru/topic/skin/talon-knife-slaughter"><strong>Убийство</strong></a>
+                <span class="kc-price"><small>от</small> $421,10</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Убийство"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-crimson-web" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="Talon Knife | Crimson Web" src="/img/skins/knives/Talon Knife Crimson Web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="Talon Knife | Crimson Web" href="/ru/topic/skin/talon-knife-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $254,53</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-tiger-tooth" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Tiger Tooth">
+                <div class="kc-art"><img alt="Talon Knife | Tiger Tooth" src="/img/skins/knives/talon-tiger-tooth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tiger Tooth" title="Talon Knife | Tiger Tooth" href="/ru/topic/skin/talon-knife-tiger-tooth"><strong>Зуб тигра</strong></a>
+                <span class="kc-price"><small>от</small> $386,12</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зуб тигра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="Talon Knife | Marble Fade" src="/img/skins/knives/talon-marble-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marble Fade" title="Talon Knife | Marble Fade" href="/ru/topic/skin/talon-knife-marble-fade"><strong>Мраморный градиент</strong></a>
+                <span class="kc-price"><small>от</small> $466,46</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-case-hardened" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="Talon Knife | Case Hardened" src="/img/skins/knives/talon-case-hardened.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Case Hardened" title="Talon Knife | Case Hardened" href="/ru/topic/skin/talon-knife-case-hardened"><strong>Поверхностная закалка</strong></a>
+                <span class="kc-price"><small>от</small> $305,00</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поверхностная закалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="Talon Knife" src="/img/skins/knives/talon-vanilla.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vanilla" title="Talon Knife" href="/ru/topic/skin/talon-knife-vanilla"><strong>Ванилла</strong></a>
+                <span class="kc-price"><small>от</small> $273,00</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ванилла"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-rust-coat" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="Talon Knife | Rust Coat" src="/img/skins/knives/talon-rust-coat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rust Coat" title="Talon Knife | Rust Coat" href="/ru/topic/skin/talon-knife-rust-coat"><strong>Пыльник</strong></a>
+                <span class="kc-price"><small>от</small> $210,90</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-boreal-forest" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="Talon Knife | Boreal Forest" src="/img/skins/knives/talon-boreal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="Talon Knife | Boreal Forest" href="/ru/topic/skin/talon-knife-boreal-forest"><strong>Северный лес</strong></a>
+                <span class="kc-price"><small>от</small> $175,05</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Северный лес"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-forest-ddpat" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="Talon Knife | Forest DDPAT" src="/img/skins/knives/talon-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="Talon Knife | Forest DDPAT" href="/ru/topic/skin/talon-knife-forest-ddpat"><strong>Пиксельный камуфляж «Лес»</strong></a>
+                <span class="kc-price"><small>от</small> $175,97</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Лес»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-night-stripe" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Night Stripe">
+                <div class="kc-art"><img alt="Talon Knife | Night Stripe" src="/img/skins/knives/talon-night-stripe.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night Stripe" title="Talon Knife | Night Stripe" href="/ru/topic/skin/talon-knife-night-stripe"><strong>Ночная полоса</strong></a>
+                <span class="kc-price"><small>от</small> $202,93</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночная полоса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Blue Steel">
+                <div class="kc-art"><img alt="Talon Knife | Blue Steel" src="/img/skins/knives/talon-blue-steel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blue Steel" title="Talon Knife | Blue Steel" href="/ru/topic/skin/talon-knife-blue-steel"><strong>Вороненая сталь</strong></a>
+                <span class="kc-price"><small>от</small> $302,69</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вороненая сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Phase 4" src="/img/skins/knives/talon-doppler-phase-4.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="Talon Knife | Doppler Phase 4" href="/ru/topic/skin/talon-knife-doppler-phase-4"><strong>Волны · фаза 4</strong></a>
+                <span class="kc-price"><small>от</small> $723,37</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Sapphire" src="/img/skins/knives/talon-doppler-sapphire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="Talon Knife | Doppler Sapphire" href="/ru/topic/skin/talon-knife-doppler-sapphire"><strong>Сапфир</strong></a>
+                <span class="kc-price"><small>от</small> $1 420,75</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Phase 3" src="/img/skins/knives/talon-doppler-phase-3.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="Talon Knife | Doppler Phase 3" href="/ru/topic/skin/talon-knife-doppler-phase-3"><strong>Волны · фаза 3</strong></a>
+                <span class="kc-price"><small>от</small> $657,31</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Phase 1" src="/img/skins/knives/talon-doppler-phase-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="Talon Knife | Doppler Phase 1" href="/ru/topic/skin/talon-knife-doppler-phase-1"><strong>Волны · фаза 1</strong></a>
+                <span class="kc-price"><small>от</small> $675,02</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Black Pearl" src="/img/skins/knives/talon-doppler-black-pearl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="Talon Knife | Doppler Black Pearl" href="/ru/topic/skin/talon-knife-doppler-black-pearl"><strong>Чёрная жемчужина</strong></a>
+                <span class="kc-price"><small>от</small> $2 425,77</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Ultraviolet">
+                <div class="kc-art"><img alt="Talon Knife | Ultraviolet" src="/img/skins/knives/talon-ultraviolet.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ultraviolet" title="Talon Knife | Ultraviolet" href="/ru/topic/skin/talon-knife-ultraviolet"><strong>Ультрафиолет</strong></a>
+                <span class="kc-price"><small>от</small> $210,77</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ультрафиолет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="Talon Knife | Doppler Phase 2" src="/img/skins/knives/talon-doppler-phase-2.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="Talon Knife | Doppler Phase 2" href="/ru/topic/skin/talon-knife-doppler-phase-2"><strong>Волны · фаза 2</strong></a>
+                <span class="kc-price"><small>от</small> $827,51</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Fade">
+                <div class="kc-art"><img alt="Talon Knife | Fade" src="/img/skins/knives/talon-fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fade" title="Talon Knife | Fade" href="/ru/topic/skin/talon-knife-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $683,33</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-damascus-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Damascus Steel">
+                <div class="kc-art"><img alt="Talon Knife | Damascus Steel" src="/img/skins/knives/talon-damascus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Damascus Steel" title="Talon Knife | Damascus Steel" href="/ru/topic/skin/talon-knife-damascus-steel"><strong>Дамасская сталь</strong></a>
+                <span class="kc-price"><small>от</small> $255,01</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дамасская сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-stained" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Stained">
+                <div class="kc-art"><img alt="Talon Knife | Stained" src="/img/skins/knives/talon-stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stained" title="Talon Knife | Stained" href="/ru/topic/skin/talon-knife-stained"><strong>Патина</strong></a>
+                <span class="kc-price"><small>от</small> $231,88</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Патина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-urban-masked" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Urban Masked">
+                <div class="kc-art"><img alt="Talon Knife | Urban Masked" src="/img/skins/knives/talon-urban-masked.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Masked" title="Talon Knife | Urban Masked" href="/ru/topic/skin/talon-knife-urban-masked"><strong>Городская маскировка</strong></a>
+                <span class="kc-price"><small>от</small> $191,97</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городская маскировка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-scorched" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Scorched">
+                <div class="kc-art"><img alt="Talon Knife | Scorched" src="/img/skins/knives/talon-scorched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scorched" title="Talon Knife | Scorched" href="/ru/topic/skin/talon-knife-scorched"><strong>Сажа</strong></a>
+                <span class="kc-price"><small>от</small> $181,28</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сажа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="talon-knife-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="talon-knife" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="Talon Knife | Safari Mesh" src="/img/skins/knives/talon-safari-mesh.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="Talon Knife | Safari Mesh" href="/ru/topic/skin/talon-knife-safari-mesh"><strong>Африканская сетка</strong></a>
+                <span class="kc-price"><small>от</small> $170,51</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Африканская сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"talon-knife-doppler-ruby":{"id":"Doppler Ruby","name":"Рубин","source":"","grade":"red","image":"/img/skins/knives/talon-ruby.webp","market":"Talon Knife | Doppler Ruby","group":"","colors":["red"],"tone":{"signature":"bde216f4d5476694","h":355,"c":91,"l":115},"images":{"fn":"/img/skins/knives/talon-ruby.webp","mw":"/img/skins/knives/talon-ruby.webp"},"offers":{"normal":{"fn":231446,"mw":273385},"stattrak":{"fn":239565,"mw":null}}},"talon-knife-slaughter":{"id":"Slaughter","name":"Убийство","source":"","grade":"red","image":"/img/skins/knives/talon-knife-slaughter.webp","market":"Talon Knife | Slaughter","group":"","colors":["red"],"tone":{"signature":"4d8253c8780e5982","h":0,"c":66,"l":138},"images":{"fn":"/img/skins/knives/talon-knife-slaughter-factory-new.webp","mw":"/img/skins/knives/talon-knife-slaughter-factory-new.webp","ft":"/img/skins/knives/talon-knife-slaughter-field-tested.webp"},"offers":{"normal":{"fn":56036,"mw":47835,"ft":42110},"stattrak":{"fn":58619,"mw":46558,"ft":50256}}},"talon-knife-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"","grade":"red","image":"/img/skins/knives/Talon Knife Crimson Web.webp","market":"Talon Knife | Crimson Web","group":"","colors":["red"],"tone":{"signature":"a327b6a7d1ed5a1f","h":0,"c":52,"l":79},"images":{"fn":"/img/skins/knives/Talon Knife Crimson Web-factory-new.webp","mw":"/img/skins/knives/Talon Knife Crimson Web-factory-new.webp","ft":"/img/skins/knives/Talon Knife Crimson Web-field-tested.webp","ww":"/img/skins/knives/Talon Knife Crimson Web-field-tested.webp","bs":"/img/skins/knives/Talon Knife Crimson Web-battle-scarred.webp"},"offers":{"normal":{"fn":225000,"mw":44356,"ft":29215,"ww":31752,"bs":25453},"stattrak":{"fn":450000,"mw":51400,"ft":30206,"ww":47972,"bs":27068}}},"talon-knife-tiger-tooth":{"id":"Tiger Tooth","name":"Зуб тигра","source":"","grade":"red","image":"/img/skins/knives/talon-tiger-tooth.webp","market":"Talon Knife | Tiger Tooth","group":"","colors":["orange","yellow"],"tone":{"signature":"8561de77dc9b93f0","h":35,"c":109,"l":154},"images":{"fn":"/img/skins/knives/talon-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/talon-tiger-tooth-factory-new.webp"},"offers":{"normal":{"fn":38612,"mw":43800},"stattrak":{"fn":43479,"mw":50801}}},"talon-knife-marble-fade":{"id":"Marble Fade","name":"Мраморный градиент","source":"","grade":"red","image":"/img/skins/knives/talon-marble-fade.webp","market":"Talon Knife | Marble Fade","group":"","colors":["golden"],"tone":{"signature":"563b9335577ed697","h":45,"c":61,"l":125},"images":{"fn":"/img/skins/knives/talon-marble-fade-factory-new.webp","mw":"/img/skins/knives/talon-marble-fade-factory-new.webp"},"offers":{"normal":{"fn":46646,"mw":48102},"stattrak":{"fn":52632,"mw":59151}}},"talon-knife-case-hardened":{"id":"Case Hardened","name":"Поверхностная закалка","source":"","grade":"red","image":"/img/skins/knives/talon-case-hardened.webp","market":"Talon Knife | Case Hardened","group":"","colors":["yellow"],"tone":{"signature":"9bb531d45870da48","h":50,"c":36,"l":160},"images":{"fn":"/img/skins/knives/talon-case-hardened-factory-new.webp","mw":"/img/skins/knives/talon-case-hardened-factory-new.webp","ft":"/img/skins/knives/talon-case-hardened-field-tested.webp","ww":"/img/skins/knives/talon-case-hardened-field-tested.webp","bs":"/img/skins/knives/talon-case-hardened-battle-scarred.webp"},"offers":{"normal":{"fn":79166,"mw":40956,"ft":33782,"ww":30500,"bs":30950},"stattrak":{"fn":92382,"mw":60990,"ft":40624,"ww":41367,"bs":42346}}},"talon-knife-vanilla":{"id":"Vanilla","name":"Ванилла","source":"","grade":"red","image":"/img/skins/knives/talon-vanilla.webp","market":"Talon Knife","group":"","colors":["yellow"],"tone":{"signature":"d8c0f97ba7f1c49d","h":50,"c":17,"l":136},"images":{},"offers":{"normal":{"":27300},"stattrak":{"":27369}}},"talon-knife-rust-coat":{"id":"Rust Coat","name":"Пыльник","source":"","grade":"red","image":"/img/skins/knives/talon-rust-coat.webp","market":"Talon Knife | Rust Coat","group":"","colors":["yellow"],"tone":{"signature":"986ba6de12f04e98","h":50,"c":18,"l":133},"images":{"ww":"/img/skins/knives/talon-rust-coat-well-worn.webp","bs":"/img/skins/knives/talon-rust-coat-bs.webp"},"offers":{"normal":{"ww":23311,"bs":21090},"stattrak":{"ww":24335,"bs":22142}},"wearColors":{"bs":["brown"]}},"talon-knife-boreal-forest":{"id":"Boreal Forest","name":"Северный лес","source":"","grade":"red","image":"/img/skins/knives/talon-boreal.webp","market":"Talon Knife | Boreal Forest","group":"","colors":["green"],"tone":{"signature":"ce9ef2a2ec71e1d0","h":70,"c":23,"l":107},"images":{"fn":"/img/skins/knives/talon-boreal-factory-new.webp","mw":"/img/skins/knives/talon-boreal-factory-new.webp","ft":"/img/skins/knives/talon-boreal-field-tested.webp","ww":"/img/skins/knives/talon-boreal-field-tested.webp","bs":"/img/skins/knives/talon-boreal-battle-scarred.webp"},"offers":{"normal":{"fn":44166,"mw":19107,"ft":18511,"ww":17758,"bs":17505},"stattrak":{"fn":null,"mw":23022,"ft":19763,"ww":19400,"bs":18297}}},"talon-knife-forest-ddpat":{"id":"Forest DDPAT","name":"Пиксельный камуфляж «Лес»","source":"","grade":"red","image":"/img/skins/knives/talon-ddpat.webp","market":"Talon Knife | Forest DDPAT","group":"","colors":["green"],"tone":{"signature":"95f222ee812d952a","h":105,"c":28,"l":101},"images":{"fn":"/img/skins/knives/talon-ddpat-factory-new.webp","mw":"/img/skins/knives/talon-ddpat-factory-new.webp","ft":"/img/skins/knives/talon-ddpat-field-tested.webp","ww":"/img/skins/knives/talon-ddpat-field-tested.webp","bs":"/img/skins/knives/talon-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":32558,"mw":19982,"ft":18030,"ww":18676,"bs":17597},"stattrak":{"fn":null,"mw":26760,"ft":20045,"ww":25948,"bs":20820}}},"talon-knife-night-stripe":{"id":"Night Stripe","name":"Ночная полоса","source":"","grade":"red","image":"/img/skins/knives/talon-night-stripe.webp","market":"Talon Knife | Night Stripe","group":"","colors":["blue"],"tone":{"signature":"5caf2ac3b99c4aaf","h":200,"c":14,"l":71},"images":{"fn":"/img/skins/knives/talon-night-stripe-factory-new.webp","mw":"/img/skins/knives/talon-night-stripe-factory-new.webp","ft":"/img/skins/knives/talon-night-stripe-field-tested.webp","ww":"/img/skins/knives/talon-night-stripe-field-tested.webp","bs":"/img/skins/knives/talon-night-stripe-battle-scarred.webp"},"offers":{"normal":{"fn":null,"mw":25699,"ft":20293,"ww":20577,"bs":20294},"stattrak":{"fn":null,"mw":28487,"ft":23095,"ww":23077,"bs":23372}}},"talon-knife-blue-steel":{"id":"Blue Steel","name":"Вороненая сталь","source":"","grade":"red","image":"/img/skins/knives/talon-blue-steel.webp","market":"Talon Knife | Blue Steel","group":"","colors":["blue"],"tone":{"signature":"f8ced3493444b257","h":205,"c":27,"l":117},"images":{"fn":"/img/skins/knives/talon-blue-steel-factory-new.webp","mw":"/img/skins/knives/talon-blue-steel-factory-new.webp","ft":"/img/skins/knives/talon-blue-steel-field-tested.webp","ww":"/img/skins/knives/talon-blue-steel-field-tested.webp","bs":"/img/skins/knives/talon-blue-steel-battle-scarred.webp"},"offers":{"normal":{"fn":53161,"mw":35987,"ft":33999,"ww":30799,"bs":30269},"stattrak":{"fn":71760,"mw":39897,"ft":34256,"ww":35171,"bs":32212}}},"talon-knife-doppler-phase-4":{"id":"Doppler Phase 4","name":"Волны · фаза 4","source":"","grade":"red","image":"/img/skins/knives/talon-doppler-phase-4.webp","market":"Talon Knife | Doppler Phase 4","group":"","colors":["blue"],"tone":{"signature":"120452d8cce4cbf4","h":235,"c":59,"l":119},"images":{"fn":"/img/skins/knives/talon-doppler-phase-4.webp","mw":"/img/skins/knives/talon-doppler-phase-4.webp"},"offers":{"normal":{"fn":72337,"mw":88096},"stattrak":{"fn":78623,"mw":92422}}},"talon-knife-doppler-sapphire":{"id":"Doppler Sapphire","name":"Сапфир","source":"","grade":"red","image":"/img/skins/knives/talon-doppler-sapphire.webp","market":"Talon Knife | Doppler Sapphire","group":"","colors":["blue"],"tone":{"signature":"04cff746a5baeb66","h":240,"c":79,"l":119},"images":{"fn":"/img/skins/knives/talon-doppler-sapphire.webp","mw":"/img/skins/knives/talon-doppler-sapphire.webp"},"offers":{"normal":{"fn":142075,"mw":164900},"stattrak":{"fn":171737,"mw":238029}}},"talon-knife-doppler-phase-3":{"id":"Doppler Phase 3","name":"Волны · фаза 3","source":"","grade":"red","image":"/img/skins/knives/talon-doppler-phase-3.webp","market":"Talon Knife | Doppler Phase 3","group":"","colors":["blue"],"tone":{"signature":"ecb12f7e34b9273a","h":240,"c":58,"l":114},"images":{"fn":"/img/skins/knives/talon-doppler-phase-3.webp","mw":"/img/skins/knives/talon-doppler-phase-3.webp"},"offers":{"normal":{"fn":65731,"mw":86321},"stattrak":{"fn":79881,"mw":99180}}},"talon-knife-doppler-phase-1":{"id":"Doppler Phase 1","name":"Волны · фаза 1","source":"","grade":"red","image":"/img/skins/knives/talon-doppler-phase-1.webp","market":"Talon Knife | Doppler Phase 1","group":"","colors":["purple"],"tone":{"signature":"f0dc4d939f118240","h":230,"c":40,"l":133},"images":{"fn":"/img/skins/knives/talon-doppler-phase-1.webp","mw":"/img/skins/knives/talon-doppler-phase-1.webp"},"offers":{"normal":{"fn":67502,"mw":90558},"stattrak":{"fn":91258,"mw":99070}}},"talon-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","name":"Чёрная жемчужина","source":"","grade":"red","image":"/img/skins/knives/talon-doppler-black-pearl.webp","market":"Talon Knife | Doppler Black Pearl","group":"","colors":["purple"],"tone":{"signature":"1aada478a50f3cf0","h":235,"c":28,"l":109},"images":{"fn":"/img/skins/knives/talon-doppler-black-pearl.webp","mw":"/img/skins/knives/talon-doppler-black-pearl.webp"},"offers":{"normal":{"fn":242577,"mw":null},"stattrak":{"fn":418660,"mw":null}}},"talon-knife-ultraviolet":{"id":"Ultraviolet","name":"Ультрафиолет","source":"","grade":"red","image":"/img/skins/knives/talon-ultraviolet.webp","market":"Talon Knife | Ultraviolet","group":"","colors":["purple"],"tone":{"signature":"37ff3e647db6008b","h":270,"c":39,"l":76},"images":{"fn":"/img/skins/knives/talon-ultraviolet-factory-new.webp","mw":"/img/skins/knives/talon-ultraviolet-factory-new.webp","ft":"/img/skins/knives/talon-ultraviolet-field-tested.webp","ww":"/img/skins/knives/talon-ultraviolet-field-tested.webp","bs":"/img/skins/knives/talon-ultraviolet-battle-scarred.webp"},"offers":{"normal":{"fn":85647,"mw":30314,"ft":23404,"ww":22451,"bs":21077},"stattrak":{"fn":null,"mw":32206,"ft":24230,"ww":24498,"bs":22657}}},"talon-knife-doppler-phase-2":{"id":"Doppler Phase 2","name":"Волны · фаза 2","source":"","grade":"red","image":"/img/skins/knives/talon-doppler-phase-2.webp","market":"Talon Knife | Doppler Phase 2","group":"","colors":["pink","purple"],"tone":{"signature":"58d751f5e6e48572","h":330,"c":48,"l":134},"images":{"fn":"/img/skins/knives/talon-doppler-phase-2.webp","mw":"/img/skins/knives/talon-doppler-phase-2.webp"},"offers":{"normal":{"fn":82751,"mw":99079},"stattrak":{"fn":92306,"mw":null}}},"talon-knife-fade":{"id":"Fade","name":"Градиент","source":"","grade":"red","image":"/img/skins/knives/talon-fade.webp","market":"Talon Knife | Fade","group":"","colors":["pink"],"tone":{"signature":"a83cdd486950d7b7","h":340,"c":60,"l":130},"images":{"fn":"/img/skins/knives/talon-fade-factory-new.webp","mw":"/img/skins/knives/talon-fade-factory-new.webp"},"offers":{"normal":{"fn":68333,"mw":76201},"stattrak":{"fn":74999,"mw":100000}}},"talon-knife-damascus-steel":{"id":"Damascus Steel","name":"Дамасская сталь","source":"","grade":"red","image":"/img/skins/knives/talon-damascus.webp","market":"Talon Knife | Damascus Steel","group":"","colors":["white"],"tone":{"signature":"34c925b7b7e44486","h":50,"c":18,"l":161},"images":{"fn":"/img/skins/knives/talon-damascus-factory-new.webp","mw":"/img/skins/knives/talon-damascus-factory-new.webp","ft":"/img/skins/knives/talon-damascus-field-tested.webp","ww":"/img/skins/knives/talon-damascus-field-tested.webp","bs":"/img/skins/knives/talon-damascus-battle-scarred.webp"},"offers":{"normal":{"fn":29657,"mw":27964,"ft":25501,"ww":26394,"bs":25632},"stattrak":{"fn":33036,"mw":29654,"ft":27251,"ww":31500,"bs":30899}}},"talon-knife-stained":{"id":"Stained","name":"Патина","source":"","grade":"red","image":"/img/skins/knives/talon-stained.webp","market":"Talon Knife | Stained","group":"","colors":["gray"],"tone":{"signature":"1b37f78e358fe34a","h":50,"c":20,"l":150},"images":{"fn":"/img/skins/knives/talon-stained-factory-new.webp","mw":"/img/skins/knives/talon-stained-factory-new.webp","ft":"/img/skins/knives/talon-stained-field-tested.webp","ww":"/img/skins/knives/talon-stained-field-tested.webp","bs":"/img/skins/knives/talon-stained-battle-scarred.webp"},"offers":{"normal":{"fn":36797,"mw":28001,"ft":24526,"ww":24449,"bs":23188},"stattrak":{"fn":44218,"mw":28872,"ft":26685,"ww":26499,"bs":24790}}},"talon-knife-urban-masked":{"id":"Urban Masked","name":"Городская маскировка","source":"","grade":"red","image":"/img/skins/knives/talon-urban-masked.webp","market":"Talon Knife | Urban Masked","group":"","colors":["gray"],"tone":{"signature":"dcfe220fcdd4fd94","h":195,"c":2,"l":142},"images":{"fn":"/img/skins/knives/talon-urban-masked-factory-new.webp","mw":"/img/skins/knives/talon-urban-masked-factory-new.webp","ft":"/img/skins/knives/talon-urban-masked-field-tested.webp","ww":"/img/skins/knives/talon-urban-masked-field-tested.webp","bs":"/img/skins/knives/talon-urban-masked-battle-scarred.webp"},"offers":{"normal":{"fn":42166,"mw":24081,"ft":19431,"ww":19436,"bs":19197},"stattrak":{"fn":null,"mw":25293,"ft":21766,"ww":22546,"bs":21805}}},"talon-knife-scorched":{"id":"Scorched","name":"Сажа","source":"","grade":"red","image":"/img/skins/knives/talon-scorched.webp","market":"Talon Knife | Scorched","group":"","colors":["black","gray"],"tone":{"signature":"3a185078dce86669","h":40,"c":10,"l":115},"images":{"fn":"/img/skins/knives/talon-scorched-factory-new.webp","mw":"/img/skins/knives/talon-scorched-factory-new.webp","ft":"/img/skins/knives/talon-scorched-field-tested.webp","ww":"/img/skins/knives/talon-scorched-field-tested.webp","bs":"/img/skins/knives/talon-scorched-battle-scarred.webp"},"offers":{"normal":{"fn":32834,"mw":20612,"ft":18424,"ww":18128,"bs":18411},"stattrak":{"fn":null,"mw":21921,"ft":19396,"ww":25964,"bs":21100}}},"talon-knife-safari-mesh":{"id":"Safari Mesh","name":"Африканская сетка","source":"","grade":"red","image":"/img/skins/knives/talon-safari-mesh.webp","market":"Talon Knife | Safari Mesh","group":"","colors":["gray"],"tone":{"signature":"0a22001db5e1d021","h":65,"c":13,"l":100},"images":{"fn":"/img/skins/knives/talon-safari-mesh-factory-new.webp","mw":"/img/skins/knives/talon-safari-mesh-factory-new.webp","ft":"/img/skins/knives/talon-safari-mesh-field-tested.webp","ww":"/img/skins/knives/talon-safari-mesh-field-tested.webp","bs":"/img/skins/knives/talon-safari-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":37895,"mw":18147,"ft":17051,"ww":18134,"bs":17710},"stattrak":{"fn":76531,"mw":23384,"ft":19074,"ww":20300,"bs":17497}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

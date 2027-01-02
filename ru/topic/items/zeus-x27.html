@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/zeus-x27">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/zeus-x27">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на Zeus x27. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="1f93365082e571ba69a7b607ca3fd0978f0e444b">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="7aad6ca63d996e6a5ca47ee779dc832e61193494">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Zeus x27" draggable="false" src="/img/skins/zeus-x27/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue notexist">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red notexist">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/zeus-x27/vanilla.webp" alt="Zeus x27" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Pistols">
+                <strong data-en="Zeus x27"><span>Zeus x27</span></strong>
+                <span class="wc-type">Электрошокер</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">7</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,39 +525,128 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="Dragon Snore" weapon="zeus-x27">
-              <img src="/img/skins/zeus-x27/dragon-snore.webp" draggable="false" alt="Zeus x27 | Dragon Snore">
-              <div class="skin-desc-name">Zeus x27 | Dragon Snore</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Pistols" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Zeus x27</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="Tosai" weapon="zeus-x27">
-              <img src="/img/skins/zeus-x27/tosai.webp" draggable="false" alt="Zeus x27 | Tosai">
-              <div class="skin-desc-name">Zeus x27 | Tosai</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Charged Up" weapon="zeus-x27">
-              <img src="/img/skins/zeus-x27/charged-up.webp" draggable="false" alt="Zeus x27 | Charged Up">
-              <div class="skin-desc-name">Zeus x27 | Charged Up</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option></select>
             </div>
-            <div class="skin white" skin-id="Swamp DDPAT" weapon="zeus-x27">
-              <img src="/img/skins/zeus-x27/swamp-ddpat.webp" draggable="false" alt="Zeus x27 | Swamp DDPAT">
-              <div class="skin-desc-name">Zeus x27 | Swamp DDPAT</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin pink" skin-id="Olympus" weapon="zeus-x27">
-              <img src="/img/skins/zeus-x27/olympus.webp" draggable="false" alt="Zeus x27 | Olympus">
-              <div class="skin-desc-name">Zeus x27 | Olympus</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin lblue" skin-id="Electric Blue" weapon="zeus-x27">
-              <img src="/img/skins/zeus-x27/electric-blue.webp" draggable="false" alt="Zeus x27 | Electric Blue">
-              <div class="skin-desc-name">Zeus x27 | Electric Blue</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="black" data-tint="#424248">Чёрные</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="zeus-x27-charged-up" data-rarity="purple" style="--grade:#8847ff" weapon="zeus-x27" skin-id="Charged Up">
+                <div class="kc-art"><img alt="Zeus x27 | Charged Up" src="/img/skins/zeus-x27/charged-up.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Charged Up" title="Zeus x27 | Charged Up" href="/ru/topic/skin/zeus-x27-charged-up"><strong>Полный заряд</strong></a>
+                <span class="kc-price"><small>от</small> $1,18</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полный заряд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="zeus-x27-swamp-ddpat" data-rarity="white" style="--grade:#b0c3d9" weapon="zeus-x27" skin-id="Swamp DDPAT">
+                <div class="kc-art"><img alt="Zeus x27 | Swamp DDPAT" src="/img/skins/zeus-x27/swamp-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Swamp DDPAT" title="Zeus x27 | Swamp DDPAT" href="/ru/topic/skin/zeus-x27-swamp-ddpat"><strong>Пиксельный камуфляж «Болото»</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Болото»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="zeus-x27-olympus" data-rarity="pink" style="--grade:#d32ce6" weapon="zeus-x27" skin-id="Olympus">
+                <div class="kc-art"><img alt="Zeus x27 | Olympus" src="/img/skins/zeus-x27/olympus.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Olympus" title="Zeus x27 | Olympus" href="/ru/topic/skin/zeus-x27-olympus"><strong>Олимп</strong></a>
+                <span class="kc-price"><small>от</small> $2,49</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Олимп"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="zeus-x27-electric-blue" data-rarity="lblue" style="--grade:#5e98d9" weapon="zeus-x27" skin-id="Electric Blue">
+                <div class="kc-art"><img alt="Zeus x27 | Electric Blue" src="/img/skins/zeus-x27/electric-blue.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Electric Blue" title="Zeus x27 | Electric Blue" href="/ru/topic/skin/zeus-x27-electric-blue"><strong>Электрическая синь</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Электрическая синь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="zeus-x27-earth-mandala" data-rarity="blue" style="--grade:#4b69ff" weapon="zeus-x27" skin-id="Earth Mandala">
+                <div class="kc-art"><img alt="Zeus x27 | Earth Mandala" src="/img/skins/zeus-x27/earth-mandala.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Earth Mandala" title="Zeus x27 | Earth Mandala" href="/ru/topic/skin/zeus-x27-earth-mandala"><strong>Земная мандала</strong></a>
+                <span class="kc-price"><small>от</small> $0,12</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Земная мандала"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="zeus-x27-dragon-snore" data-rarity="pink" style="--grade:#d32ce6" weapon="zeus-x27" skin-id="Dragon Snore">
+                <div class="kc-art"><img alt="Zeus x27 | Dragon Snore" src="/img/skins/zeus-x27/dragon-snore.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dragon Snore" title="Zeus x27 | Dragon Snore" href="/ru/topic/skin/zeus-x27-dragon-snore"><strong>Сон дракона</strong></a>
+                <span class="kc-price"><small>от</small> $6,83</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сон дракона"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="zeus-x27-tosai" data-rarity="purple" style="--grade:#8847ff" weapon="zeus-x27" skin-id="Tosai">
+                <div class="kc-art"><img alt="Zeus x27 | Tosai" src="/img/skins/zeus-x27/tosai.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tosai" title="Zeus x27 | Tosai" href="/ru/topic/skin/zeus-x27-tosai"><strong>Тосаи</strong></a>
+                <span class="kc-price"><small>от</small> $0,32</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тосаи"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"zeus-x27-charged-up":{"id":"Charged Up","name":"Полный заряд","source":"The Train 2025 Collection","grade":"purple","image":"/img/skins/zeus-x27/charged-up.webp","market":"Zeus x27 | Charged Up","group":"The Train 2025 Collection","colors":["yellow"],"tone":{"signature":"7cd68b3b1066f8ef","h":55,"c":120,"l":156},"images":{"fn":"/img/skins/zeus-x27/charged-up-factory-new.webp","mw":"/img/skins/zeus-x27/charged-up-factory-new.webp","ft":"/img/skins/zeus-x27/charged-up-field-tested.webp","ww":"/img/skins/zeus-x27/charged-up-field-tested.webp","bs":"/img/skins/zeus-x27/charged-up-battle-scarred.webp"},"offers":{"normal":{"fn":1622,"mw":579,"ft":165,"ww":148,"bs":118}}},"zeus-x27-swamp-ddpat":{"id":"Swamp DDPAT","name":"Пиксельный камуфляж «Болото»","source":"The Boreal Collection","grade":"white","image":"/img/skins/zeus-x27/swamp-ddpat.webp","market":"Zeus x27 | Swamp DDPAT","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"3a212b694e6d3c65","h":55,"c":30,"l":89},"images":{"fn":"/img/skins/zeus-x27/swamp-ddpat-factory-new.webp","mw":"/img/skins/zeus-x27/swamp-ddpat-factory-new.webp","ft":"/img/skins/zeus-x27/swamp-ddpat-field-tested.webp","ww":"/img/skins/zeus-x27/swamp-ddpat-field-tested.webp","bs":"/img/skins/zeus-x27/swamp-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"zeus-x27-olympus":{"id":"Olympus","name":"Олимп","source":"Kilowatt Case","grade":"pink","image":"/img/skins/zeus-x27/olympus.webp","market":"Zeus x27 | Olympus","group":"Kilowatt Case","colors":["blue"],"tone":{"signature":"70fefc2f4db192c1","h":210,"c":52,"l":104},"images":{"fn":"/img/skins/zeus-x27/olympus-factory-new.webp","mw":"/img/skins/zeus-x27/olympus-factory-new.webp","ft":"/img/skins/zeus-x27/olympus-field-tested.webp","ww":"/img/skins/zeus-x27/olympus-field-tested.webp","bs":"/img/skins/zeus-x27/olympus-battle-scarred.webp"},"offers":{"normal":{"fn":705,"mw":357,"ft":266,"ww":287,"bs":249},"stattrak":{"fn":1414,"mw":730,"ft":439,"ww":430,"bs":367}}},"zeus-x27-electric-blue":{"id":"Electric Blue","name":"Электрическая синь","source":"The Ascent Collection","grade":"lblue","image":"/img/skins/zeus-x27/electric-blue.webp","market":"Zeus x27 | Electric Blue","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"7dedb375b47b58c3","h":220,"c":99,"l":70},"images":{"fn":"/img/skins/zeus-x27/electric-blue-factory-new.webp","mw":"/img/skins/zeus-x27/electric-blue-factory-new.webp","ft":"/img/skins/zeus-x27/electric-blue-field-tested.webp","ww":"/img/skins/zeus-x27/electric-blue-field-tested.webp","bs":"/img/skins/zeus-x27/electric-blue-battle-scarred.webp"},"offers":{"normal":{"fn":25,"mw":4,"ft":1,"ww":3,"bs":1}}},"zeus-x27-earth-mandala":{"id":"Earth Mandala","name":"Земная мандала","source":"The Harlequin Collection","grade":"blue","image":"/img/skins/zeus-x27/earth-mandala.webp","market":"Zeus x27 | Earth Mandala","group":"The Harlequin Collection","colors":["pink","purple"],"tone":{"signature":"d35b70d7e0703533","h":20,"c":51,"l":105},"images":{"fn":"/img/skins/zeus-x27/earth-mandala-factory-new.webp","mw":"/img/skins/zeus-x27/earth-mandala-factory-new.webp","ft":"/img/skins/zeus-x27/earth-mandala-field-tested.webp","ww":"/img/skins/zeus-x27/earth-mandala-field-tested.webp","bs":"/img/skins/zeus-x27/earth-mandala-battle-scarred.webp"},"offers":{"normal":{"fn":71,"mw":33,"ft":12,"ww":14,"bs":13}}},"zeus-x27-dragon-snore":{"id":"Dragon Snore","name":"Сон дракона","source":"The Overpass 2024 Collection","grade":"pink","image":"/img/skins/zeus-x27/dragon-snore.webp","market":"Zeus x27 | Dragon Snore","group":"The Overpass 2024 Collection","colors":["white"],"tone":{"signature":"8799c8748b4e2ba3","h":25,"c":44,"l":172},"images":{"fn":"/img/skins/zeus-x27/dragon-snore-factory-new.webp","mw":"/img/skins/zeus-x27/dragon-snore-factory-new.webp","ft":"/img/skins/zeus-x27/dragon-snore-field-tested.webp","ww":"/img/skins/zeus-x27/dragon-snore-field-tested.webp","bs":"/img/skins/zeus-x27/dragon-snore-battle-scarred.webp"},"offers":{"normal":{"fn":4167,"mw":1910,"ft":837,"ww":769,"bs":683}}},"zeus-x27-tosai":{"id":"Tosai","name":"Тосаи","source":"Fever Case","grade":"purple","image":"/img/skins/zeus-x27/tosai.webp","market":"Zeus x27 | Tosai","group":"Fever Case","colors":["black"],"tone":{"signature":"44d6e8d875055e13","h":15,"c":64,"l":108},"images":{"fn":"/img/skins/zeus-x27/tosai-factory-new.webp","mw":"/img/skins/zeus-x27/tosai-factory-new.webp","ft":"/img/skins/zeus-x27/tosai-field-tested.webp","ww":"/img/skins/zeus-x27/tosai-field-tested.webp","bs":"/img/skins/zeus-x27/tosai-battle-scarred.webp"},"offers":{"normal":{"fn":178,"mw":56,"ft":33,"ww":41,"bs":32},"stattrak":{"fn":271,"mw":116,"ft":51,"ww":55,"bs":50}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

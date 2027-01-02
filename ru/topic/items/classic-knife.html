@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/classic-knife">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/classic-knife">
     <meta name="description" content="Исследуйте полную коллекцию Скинов для CS2, доступных на Classic Knife. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="6ceb7bf08e186f398614bfa045562f2414d6fc24">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="60b665ac6dec13f77d995225d2d770fcfa498fe7">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/knives/classic-vanilla.webp" draggable="false" alt="Classic Knife | Vanilla">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue notexist">Армейское</div>
-              <div class="navigation-weapon-type purple notexist">Запрещенное</div>
-              <div class="navigation-weapon-type pink notexist">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled solo-category">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/knives/classic-vanilla.webp" alt="Classic Knife" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Knives">
+                <strong data-en="Classic Knife"><span>Классический нож</span></strong>
+                <span class="wc-type">Нож</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">13</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,74 +525,163 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Vanilla" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-vanilla.webp" draggable="false" alt="Classic Knife">
-              <div class="skin-desc-name">Classic Knife</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Knives" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Classic Knife</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Stained" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-knife-stained.webp" draggable="false" alt="Classic Knife | Stained">
-              <div class="skin-desc-name">Classic Knife | Stained</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="50">До $50</option><option value="100">До $100</option><option value="150">До $150</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option><option value="2500">До $2500</option><option value="5000">До $5000</option></select>
             </div>
-            <div class="skin red" skin-id="Urban Masked" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-urban-masked.webp" draggable="false" alt="Classic Knife | Urban Masked">
-              <div class="skin-desc-name">Classic Knife | Urban Masked</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin red" skin-id="Scorched" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-knife-scorched.webp" draggable="false" alt="Classic Knife | Scorched">
-              <div class="skin-desc-name">Classic Knife | Scorched</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin red" skin-id="Night Stripe" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-night-stripe.webp" draggable="false" alt="Classic Knife | Night Stripe">
-              <div class="skin-desc-name">Classic Knife | Night Stripe</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="blue" data-tint="#4080ff">Синие</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin red" skin-id="Blue Steel" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-blue-steel.webp" draggable="false" alt="Classic Knife | Blue Steel">
-              <div class="skin-desc-name">Classic Knife | Blue Steel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Safari Mesh" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-safari-mesh.webp" draggable="false" alt="Classic Knife | Safari Mesh">
-              <div class="skin-desc-name">Classic Knife | Safari Mesh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Boreal Forest" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-knife-boreal-forest.webp" draggable="false" alt="Classic Knife | Boreal Forest">
-              <div class="skin-desc-name">Classic Knife | Boreal Forest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Forest DDPAT" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-knife-forest-ddpat.webp" draggable="false" alt="Classic Knife | Forest DDPAT">
-              <div class="skin-desc-name">Classic Knife | Forest DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Crimson Web" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-knife-crimson-web.webp" draggable="false" alt="Classic Knife | Crimson Web">
-              <div class="skin-desc-name">Classic Knife | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Slaughter" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-knife-slaughter.webp" draggable="false" alt="Classic Knife | Slaughter">
-              <div class="skin-desc-name">Classic Knife | Slaughter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-fade.webp" draggable="false" alt="Classic Knife | Fade">
-              <div class="skin-desc-name">Classic Knife | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Case Hardened" weapon="classic-knife">
-              <img src="/img/skins/knives/classic-case-hardened.webp" draggable="false" alt="Classic Knife | Case Hardened">
-              <div class="skin-desc-name">Classic Knife | Case Hardened</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="classic-knife-slaughter" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Slaughter">
+                <div class="kc-art"><img alt="Classic Knife | Slaughter" src="/img/skins/knives/classic-knife-slaughter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slaughter" title="Classic Knife | Slaughter" href="/ru/topic/skin/classic-knife-slaughter"><strong>Убийство</strong></a>
+                <span class="kc-price"><small>от</small> $132,75</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Убийство"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-crimson-web" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="Classic Knife | Crimson Web" src="/img/skins/knives/classic-knife-crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="Classic Knife | Crimson Web" href="/ru/topic/skin/classic-knife-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $111,30</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Fade">
+                <div class="kc-art"><img alt="Classic Knife | Fade" src="/img/skins/knives/classic-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="Classic Knife | Fade" href="/ru/topic/skin/classic-knife-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $221,55</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="Classic Knife | Safari Mesh" src="/img/skins/knives/classic-safari-mesh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="Classic Knife | Safari Mesh" href="/ru/topic/skin/classic-knife-safari-mesh"><strong>Африканская сетка</strong></a>
+                <span class="kc-price"><small>от</small> $50,86</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Африканская сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-forest-ddpat" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="Classic Knife | Forest DDPAT" src="/img/skins/knives/classic-knife-forest-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="Classic Knife | Forest DDPAT" href="/ru/topic/skin/classic-knife-forest-ddpat"><strong>Пиксельный камуфляж «Лес»</strong></a>
+                <span class="kc-price"><small>от</small> $50,99</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Лес»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-boreal-forest" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="Classic Knife | Boreal Forest" src="/img/skins/knives/classic-knife-boreal-forest.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="Classic Knife | Boreal Forest" href="/ru/topic/skin/classic-knife-boreal-forest"><strong>Северный лес</strong></a>
+                <span class="kc-price"><small>от</small> $52,22</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Северный лес"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-night-stripe" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Night Stripe">
+                <div class="kc-art"><img alt="Classic Knife | Night Stripe" src="/img/skins/knives/classic-night-stripe.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night Stripe" title="Classic Knife | Night Stripe" href="/ru/topic/skin/classic-knife-night-stripe"><strong>Ночная полоса</strong></a>
+                <span class="kc-price"><small>от</small> $73,00</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночная полоса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-case-hardened" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="Classic Knife | Case Hardened" src="/img/skins/knives/classic-case-hardened.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Case Hardened" title="Classic Knife | Case Hardened" href="/ru/topic/skin/classic-knife-case-hardened"><strong>Поверхностная закалка</strong></a>
+                <span class="kc-price"><small>от</small> $93,89</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поверхностная закалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Blue Steel">
+                <div class="kc-art"><img alt="Classic Knife | Blue Steel" src="/img/skins/knives/classic-blue-steel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blue Steel" title="Classic Knife | Blue Steel" href="/ru/topic/skin/classic-knife-blue-steel"><strong>Вороненая сталь</strong></a>
+                <span class="kc-price"><small>от</small> $81,98</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вороненая сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-urban-masked" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Urban Masked">
+                <div class="kc-art"><img alt="Classic Knife | Urban Masked" src="/img/skins/knives/classic-urban-masked.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Urban Masked" title="Classic Knife | Urban Masked" href="/ru/topic/skin/classic-knife-urban-masked"><strong>Городская маскировка</strong></a>
+                <span class="kc-price"><small>от</small> $59,60</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городская маскировка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-stained" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Stained">
+                <div class="kc-art"><img alt="Classic Knife | Stained" src="/img/skins/knives/classic-knife-stained.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Stained" title="Classic Knife | Stained" href="/ru/topic/skin/classic-knife-stained"><strong>Патина</strong></a>
+                <span class="kc-price"><small>от</small> $63,94</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Патина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-scorched" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Scorched">
+                <div class="kc-art"><img alt="Classic Knife | Scorched" src="/img/skins/knives/classic-knife-scorched.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Scorched" title="Classic Knife | Scorched" href="/ru/topic/skin/classic-knife-scorched"><strong>Сажа</strong></a>
+                <span class="kc-price"><small>от</small> $56,98</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сажа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="classic-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="classic-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="Classic Knife" src="/img/skins/knives/classic-vanilla.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vanilla" title="Classic Knife" href="/ru/topic/skin/classic-knife-vanilla"><strong>Ванилла</strong></a>
+                <span class="kc-price"><small>от</small> $154,03</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ванилла"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"classic-knife-slaughter":{"id":"Slaughter","name":"Убийство","source":"","grade":"red","image":"/img/skins/knives/classic-knife-slaughter.webp","market":"Classic Knife | Slaughter","group":"","colors":["red"],"tone":{"signature":"abf00fe937db9eef","h":0,"c":81,"l":105},"images":{"fn":"/img/skins/knives/classic-knife-slaughter-factory-new.webp","mw":"/img/skins/knives/classic-knife-slaughter-factory-new.webp","ft":"/img/skins/knives/classic-knife-slaughter-field-tested.webp"},"offers":{"normal":{"fn":14930,"mw":13569,"ft":13275},"stattrak":{"fn":18030,"mw":16308,"ft":18714}}},"classic-knife-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"","grade":"red","image":"/img/skins/knives/classic-knife-crimson-web.webp","market":"Classic Knife | Crimson Web","group":"","colors":["red"],"tone":{"signature":"6fd13abe8d7d9029","h":5,"c":72,"l":95},"images":{"fn":"/img/skins/knives/classic-knife-crimson-web-factory-new.webp","mw":"/img/skins/knives/classic-knife-crimson-web-factory-new.webp","ft":"/img/skins/knives/classic-knife-crimson-web-field-tested.webp","ww":"/img/skins/knives/classic-knife-crimson-web-field-tested.webp","bs":"/img/skins/knives/classic-knife-crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":78700,"mw":13635,"ft":11863,"ww":14197,"bs":11130},"stattrak":{"fn":null,"mw":17242,"ft":12928,"ww":22495,"bs":15009}}},"classic-knife-fade":{"id":"Fade","name":"Градиент","source":"","grade":"red","image":"/img/skins/knives/classic-fade.webp","market":"Classic Knife | Fade","group":"","colors":["orange"],"tone":{"signature":"763922e3724b28f4","h":30,"c":69,"l":99},"images":{"fn":"/img/skins/knives/classic-fade-factory-new.webp","mw":"/img/skins/knives/classic-fade-factory-new.webp"},"offers":{"normal":{"fn":22155,"mw":23866},"stattrak":{"fn":24958,"mw":44100}}},"classic-knife-safari-mesh":{"id":"Safari Mesh","name":"Африканская сетка","source":"","grade":"red","image":"/img/skins/knives/classic-safari-mesh.webp","market":"Classic Knife | Safari Mesh","group":"","colors":["yellow"],"tone":{"signature":"5027f9018a1f32a7","h":55,"c":24,"l":131},"images":{"fn":"/img/skins/knives/classic-safari-mesh-factory-new.webp","mw":"/img/skins/knives/classic-safari-mesh-factory-new.webp","ft":"/img/skins/knives/classic-safari-mesh-field-tested.webp","ww":"/img/skins/knives/classic-safari-mesh-field-tested.webp","bs":"/img/skins/knives/classic-safari-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":15065,"mw":6017,"ft":5139,"ww":5086,"bs":5093},"stattrak":{"fn":null,"mw":8458,"ft":5299,"ww":7500,"bs":6411}}},"classic-knife-forest-ddpat":{"id":"Forest DDPAT","name":"Пиксельный камуфляж «Лес»","source":"","grade":"red","image":"/img/skins/knives/classic-knife-forest-ddpat.webp","market":"Classic Knife | Forest DDPAT","group":"","colors":["green"],"tone":{"signature":"d9b09f7b2706c370","h":45,"c":33,"l":131},"images":{"fn":"/img/skins/knives/classic-knife-forest-ddpat-factory-new.webp","mw":"/img/skins/knives/classic-knife-forest-ddpat-factory-new.webp","ft":"/img/skins/knives/classic-knife-forest-ddpat-field-tested.webp","ww":"/img/skins/knives/classic-knife-forest-ddpat-field-tested.webp","bs":"/img/skins/knives/classic-knife-forest-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":11974,"mw":6222,"ft":5099,"ww":5280,"bs":5127},"stattrak":{"fn":null,"mw":7530,"ft":5717,"ww":9160,"bs":6816}}},"classic-knife-boreal-forest":{"id":"Boreal Forest","name":"Северный лес","source":"","grade":"red","image":"/img/skins/knives/classic-knife-boreal-forest.webp","market":"Classic Knife | Boreal Forest","group":"","colors":["green"],"tone":{"signature":"67e136714a1a6394","h":65,"c":32,"l":130},"images":{"fn":"/img/skins/knives/classic-knife-boreal-forest-factory-new.webp","mw":"/img/skins/knives/classic-knife-boreal-forest-factory-new.webp","ft":"/img/skins/knives/classic-knife-boreal-forest-field-tested.webp","ww":"/img/skins/knives/classic-knife-boreal-forest-field-tested.webp","bs":"/img/skins/knives/classic-knife-boreal-forest-battle-scarred.webp"},"offers":{"normal":{"fn":18547,"mw":6719,"ft":5331,"ww":5536,"bs":5222},"stattrak":{"fn":61170,"mw":9506,"ft":6198,"ww":6019,"bs":7059}}},"classic-knife-night-stripe":{"id":"Night Stripe","name":"Ночная полоса","source":"","grade":"red","image":"/img/skins/knives/classic-night-stripe.webp","market":"Classic Knife | Night Stripe","group":"","colors":["blue"],"tone":{"signature":"dad95cd05b12c7d0","h":205,"c":18,"l":90},"images":{"fn":"/img/skins/knives/classic-night-stripe-factory-new.webp","mw":"/img/skins/knives/classic-night-stripe-factory-new.webp","ft":"/img/skins/knives/classic-night-stripe-field-tested.webp","ww":"/img/skins/knives/classic-night-stripe-field-tested.webp","bs":"/img/skins/knives/classic-night-stripe-battle-scarred.webp"},"offers":{"normal":{"fn":34458,"mw":8218,"ft":7360,"ww":7613,"bs":7300},"stattrak":{"fn":50090,"mw":9404,"ft":9820,"ww":10888,"bs":10404}}},"classic-knife-case-hardened":{"id":"Case Hardened","name":"Поверхностная закалка","source":"","grade":"red","image":"/img/skins/knives/classic-case-hardened.webp","market":"Classic Knife | Case Hardened","group":"","colors":["blue"],"tone":{"signature":"88cabad04b8c8a0f","h":210,"c":49,"l":140},"images":{"fn":"/img/skins/knives/classic-case-hardened-factory-new.webp","mw":"/img/skins/knives/classic-case-hardened-factory-new.webp","ft":"/img/skins/knives/classic-case-hardened-field-tested.webp","ww":"/img/skins/knives/classic-case-hardened-field-tested.webp","bs":"/img/skins/knives/classic-case-hardened-battle-scarred.webp"},"offers":{"normal":{"fn":28104,"mw":13246,"ft":10009,"ww":9389,"bs":10247},"stattrak":{"fn":53488,"mw":21632,"ft":13894,"ww":15795,"bs":14140}}},"classic-knife-blue-steel":{"id":"Blue Steel","name":"Вороненая сталь","source":"","grade":"red","image":"/img/skins/knives/classic-blue-steel.webp","market":"Classic Knife | Blue Steel","group":"","colors":["blue"],"tone":{"signature":"ea62456d911c53ff","h":210,"c":16,"l":76},"images":{"fn":"/img/skins/knives/classic-blue-steel-factory-new.webp","mw":"/img/skins/knives/classic-blue-steel-factory-new.webp","ft":"/img/skins/knives/classic-blue-steel-field-tested.webp","ww":"/img/skins/knives/classic-blue-steel-field-tested.webp","bs":"/img/skins/knives/classic-blue-steel-battle-scarred.webp"},"offers":{"normal":{"fn":16933,"mw":9759,"ft":8817,"ww":8574,"bs":8198},"stattrak":{"fn":27619,"mw":12484,"ft":10309,"ww":10760,"bs":10353}}},"classic-knife-urban-masked":{"id":"Urban Masked","name":"Городская маскировка","source":"","grade":"red","image":"/img/skins/knives/classic-urban-masked.webp","market":"Classic Knife | Urban Masked","group":"","colors":["gray"],"tone":{"signature":"f101c6ef351d9041","h":195,"c":2,"l":191},"images":{"fn":"/img/skins/knives/classic-urban-masked.webp","mw":"/img/skins/knives/classic-urban-masked-minimal-wear.webp","ft":"/img/skins/knives/classic-urban-masked-field-tested.webp","ww":"/img/skins/knives/classic-urban-masked-field-tested.webp","bs":"/img/skins/knives/classic-urban-masked-battle-scarred.webp"},"offers":{"normal":{"fn":null,"mw":7721,"ft":6454,"ww":6675,"bs":5960},"stattrak":{"fn":null,"mw":10300,"ft":7668,"ww":11267,"bs":7926}}},"classic-knife-stained":{"id":"Stained","name":"Патина","source":"","grade":"red","image":"/img/skins/knives/classic-knife-stained.webp","market":"Classic Knife | Stained","group":"","colors":["gray","white"],"tone":{"signature":"f6e2a79c55767325","h":205,"c":12,"l":116},"images":{"fn":"/img/skins/knives/classic-knife-stained-factory-new.webp","mw":"/img/skins/knives/classic-knife-stained-factory-new.webp","ft":"/img/skins/knives/classic-knife-stained-field-tested.webp","ww":"/img/skins/knives/classic-knife-stained-field-tested.webp","bs":"/img/skins/knives/classic-knife-stained-battle-scarred.webp"},"offers":{"normal":{"fn":12699,"mw":7897,"ft":7253,"ww":6803,"bs":6394},"stattrak":{"fn":24941,"mw":10667,"ft":8056,"ww":8788,"bs":8678}}},"classic-knife-scorched":{"id":"Scorched","name":"Сажа","source":"","grade":"red","image":"/img/skins/knives/classic-knife-scorched.webp","market":"Classic Knife | Scorched","group":"","colors":["black","gray"],"tone":{"signature":"6bf8bfb5ff8ab5a7","h":35,"c":7,"l":108},"images":{"fn":"/img/skins/knives/classic-knife-scorched-factory-new.webp","mw":"/img/skins/knives/classic-knife-scorched-factory-new.webp","ft":"/img/skins/knives/classic-knife-scorched-field-tested.webp","ww":"/img/skins/knives/classic-knife-scorched-field-tested.webp","bs":"/img/skins/knives/classic-knife-scorched-battle-scarred.webp"},"offers":{"normal":{"fn":30057,"mw":6793,"ft":6237,"ww":6330,"bs":5698},"stattrak":{"fn":57132,"mw":8833,"ft":7239,"ww":8073,"bs":8293}}},"classic-knife-vanilla":{"id":"Vanilla","name":"Ванилла","source":"","grade":"red","image":"/img/skins/knives/classic-vanilla.webp","market":"Classic Knife","group":"","colors":["gray"],"tone":{"signature":"be6aeaa62a14b691","h":40,"c":8,"l":107},"images":{},"offers":{"normal":{"":15403},"stattrak":{"":19417}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

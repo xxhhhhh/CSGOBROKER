@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/battlefield-2042-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/battlefield-2042-sticker-capsule">
     <meta content="Капсула содержит 17 стикеров, вдохновлённых игрой Battlefield 2042, включая логотипы, персонажей и тематические изображения. Выпущена 17 Ноября 2021 года вместе с обновлением «On The Battlefield»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="134184e977fc9691a38a584fefa7b4f15de58e65">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="d4d59dda06def50067eb5c1945743b99f384fd30">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Battlefield 2042 Stickers" draggable="false" src="/img/skins/sticker-capsules/battlefield-2042-sticker-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/battlefield-2042-sticker-capsule.webp" alt="Battlefield 2042" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Battlefield 2042"><span>Battlefield 2042</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/battlefield-2042-sticker-capsule.html" title="Цена капсулы · Battlefield 2042 Sticker Capsule" aria-label="Цена капсулы от $0,58">
+                <small>от</small> $0,58<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">17</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,95 +525,184 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="Mr. Chompy (Foil)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/mr-chompy-foil.png" draggable="false" alt="Sticker | Mr. Chompy (Foil)">
-              <div class="skin-desc-name">Mr. Chompy (Foil)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Battlefield 2042</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="PAC AI (Foil)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/pac-ai-foil.png" draggable="false" alt="Sticker | PAC AI (Foil)">
-              <div class="skin-desc-name">PAC AI (Foil)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin pink" skin-id="Tornado Chaos (Foil)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/tornado-chaos-foil.png" draggable="false" alt="Sticker | Tornado Chaos (Foil)">
-              <div class="skin-desc-name">Tornado Chaos (Foil)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option></select>
             </div>
-            <div class="skin purple" skin-id="No Pats (Holo)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/no-pats-holo.png" draggable="false" alt="Sticker | No Pats (Holo)">
-              <div class="skin-desc-name">No Pats (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option></select>
             </div>
-            <div class="skin purple" skin-id="PTFO (Holo)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/ptfo-holo.png" draggable="false" alt="Sticker | PTFO (Holo)">
-              <div class="skin-desc-name">PTFO (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ready For Battle (Holo)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/ready-for-battle-holo.png" draggable="false" alt="Sticker | Ready For Battle (Holo)">
-              <div class="skin-desc-name">Ready For Battle (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Wingsuit (Holo)" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/wingsuit-holo.png" draggable="false" alt="Sticker | Wingsuit (Holo)">
-              <div class="skin-desc-name">Wingsuit (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Battlefield Portal" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/battlefield-portal.png" draggable="false" alt="Sticker | Battlefield Portal">
-              <div class="skin-desc-name">Battlefield Portal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="BF 2042" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/bf-2042.png" draggable="false" alt="Sticker | BF 2042">
-              <div class="skin-desc-name">BF 2042</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Come Here Boy" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/come-here-boy.png" draggable="false" alt="Sticker | Come Here Boy">
-              <div class="skin-desc-name">Come Here Boy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Forty Two" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/forty-two.png" draggable="false" alt="Sticker | Forty Two">
-              <div class="skin-desc-name">Forty Two</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Knives Out" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/knives-out.png" draggable="false" alt="Sticker | Knives Out">
-              <div class="skin-desc-name">Knives Out</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Mr. Chompy" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/mr-chompy.png" draggable="false" alt="Sticker | Mr. Chompy">
-              <div class="skin-desc-name">Mr. Chompy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="No Pats" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/no-pats.png" draggable="false" alt="Sticker | No Pats">
-              <div class="skin-desc-name">No Pats</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="PAC AI" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/pac-ai.png" draggable="false" alt="Sticker | PAC AI">
-              <div class="skin-desc-name">PAC AI</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="PTFO" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/ptfo.png" draggable="false" alt="Sticker | PTFO">
-              <div class="skin-desc-name">PTFO</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ready For Battle" weapon="battlefield-2042-sticker-capsule">
-              <img src="/img/skins/stickers/battlefield-2042/ready-for-battle.png" draggable="false" alt="Sticker | Ready For Battle">
-              <div class="skin-desc-name">Ready For Battle</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-mr-chompy-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="battlefield-2042-sticker-capsule" skin-id="Mr. Chompy (Foil)">
+                <div class="kc-art"><img alt="Sticker | Mr. Chompy (Foil)" src="/img/skins/stickers/battlefield-2042/mr-chompy-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mr. Chompy" title="Sticker | Mr. Chompy (Foil)" href="/ru/topic/skin/sticker-mr-chompy-foil.html"><strong>Мистер Кусака</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $1,23</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мистер Кусака"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pac-ai-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="battlefield-2042-sticker-capsule" skin-id="PAC AI (Foil)">
+                <div class="kc-art"><img alt="Sticker | PAC AI (Foil)" src="/img/skins/stickers/battlefield-2042/pac-ai-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="PAC AI" title="Sticker | PAC AI (Foil)" href="/ru/topic/skin/sticker-pac-ai-foil.html"><strong>ИИ ПАК</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $1,92</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ИИ ПАК"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-tornado-chaos-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="battlefield-2042-sticker-capsule" skin-id="Tornado Chaos (Foil)">
+                <div class="kc-art"><img alt="Sticker | Tornado Chaos (Foil)" src="/img/skins/stickers/battlefield-2042/tornado-chaos-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tornado Chaos" title="Sticker | Tornado Chaos (Foil)" href="/ru/topic/skin/sticker-tornado-chaos-foil.html"><strong>Торнадо хаоса</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $5,70</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Торнадо хаоса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-no-pats-holo" data-rarity="purple" style="--grade:#8847ff" weapon="battlefield-2042-sticker-capsule" skin-id="No Pats (Holo)">
+                <div class="kc-art"><img alt="Sticker | No Pats (Holo)" src="/img/skins/stickers/battlefield-2042/no-pats-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="No Pats" title="Sticker | No Pats (Holo)" href="/ru/topic/skin/sticker-no-pats-holo.html"><strong>Неприкаянные</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,94</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неприкаянные"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ptfo-holo" data-rarity="purple" style="--grade:#8847ff" weapon="battlefield-2042-sticker-capsule" skin-id="PTFO (Holo)">
+                <div class="kc-art"><img alt="Sticker | PTFO (Holo)" src="/img/skins/stickers/battlefield-2042/ptfo-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="PTFO" title="Sticker | PTFO (Holo)" href="/ru/topic/skin/sticker-ptfo-holo.html"><strong>PTFO</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,15</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть PTFO"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ready-for-battle-holo" data-rarity="purple" style="--grade:#8847ff" weapon="battlefield-2042-sticker-capsule" skin-id="Ready For Battle (Holo)">
+                <div class="kc-art"><img alt="Sticker | Ready For Battle (Holo)" src="/img/skins/stickers/battlefield-2042/ready-for-battle-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ready For Battle" title="Sticker | Ready For Battle (Holo)" href="/ru/topic/skin/sticker-ready-for-battle-holo.html"><strong>Боевая готовность</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Боевая готовность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-wingsuit-holo" data-rarity="purple" style="--grade:#8847ff" weapon="battlefield-2042-sticker-capsule" skin-id="Wingsuit (Holo)">
+                <div class="kc-art"><img alt="Sticker | Wingsuit (Holo)" src="/img/skins/stickers/battlefield-2042/wingsuit-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wingsuit" title="Sticker | Wingsuit (Holo)" href="/ru/topic/skin/sticker-wingsuit-holo.html"><strong>Вингсьют</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,20</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вингсьют"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-battlefield-portal" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="Battlefield Portal">
+                <div class="kc-art"><img alt="Sticker | Battlefield Portal" src="/img/skins/stickers/battlefield-2042/battlefield-portal.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Battlefield Portal" title="Sticker | Battlefield Portal" href="/ru/topic/skin/sticker-battlefield-portal.html"><strong>Battlefield Portal</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,06</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Battlefield Portal"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bf-2042" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="BF 2042">
+                <div class="kc-art"><img alt="Sticker | BF 2042" src="/img/skins/stickers/battlefield-2042/bf-2042.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BF 2042" title="Sticker | BF 2042" href="/ru/topic/skin/sticker-bf-2042.html"><strong>BF 2042</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,17</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BF 2042"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-come-here-boy" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="Come Here Boy">
+                <div class="kc-art"><img alt="Sticker | Come Here Boy" src="/img/skins/stickers/battlefield-2042/come-here-boy.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Come Here Boy" title="Sticker | Come Here Boy" href="/ru/topic/skin/sticker-come-here-boy.html"><strong>Ко мне, дружок</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ко мне, дружок"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-forty-two" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="Forty Two">
+                <div class="kc-art"><img alt="Sticker | Forty Two" src="/img/skins/stickers/battlefield-2042/forty-two.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forty Two" title="Sticker | Forty Two" href="/ru/topic/skin/sticker-forty-two.html"><strong>Сорок два</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сорок два"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-knives-out" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="Knives Out">
+                <div class="kc-art"><img alt="Sticker | Knives Out" src="/img/skins/stickers/battlefield-2042/knives-out.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Knives Out" title="Sticker | Knives Out" href="/ru/topic/skin/sticker-knives-out.html"><strong>Достать ножи</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,26</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Достать ножи"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mr-chompy" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="Mr. Chompy">
+                <div class="kc-art"><img alt="Sticker | Mr. Chompy" src="/img/skins/stickers/battlefield-2042/mr-chompy.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mr. Chompy" title="Sticker | Mr. Chompy" href="/ru/topic/skin/sticker-mr-chompy.html"><strong>Мистер Кусака</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мистер Кусака"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-no-pats" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="No Pats">
+                <div class="kc-art"><img alt="Sticker | No Pats" src="/img/skins/stickers/battlefield-2042/no-pats.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="No Pats" title="Sticker | No Pats" href="/ru/topic/skin/sticker-no-pats.html"><strong>Неприкаянные</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,59</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неприкаянные"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pac-ai" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="PAC AI">
+                <div class="kc-art"><img alt="Sticker | PAC AI" src="/img/skins/stickers/battlefield-2042/pac-ai.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="PAC AI" title="Sticker | PAC AI" href="/ru/topic/skin/sticker-pac-ai.html"><strong>ИИ ПАК</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,16</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ИИ ПАК"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ptfo" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="PTFO">
+                <div class="kc-art"><img alt="Sticker | PTFO" src="/img/skins/stickers/battlefield-2042/ptfo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="PTFO" title="Sticker | PTFO" href="/ru/topic/skin/sticker-ptfo.html"><strong>PTFO</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,09</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть PTFO"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ready-for-battle" data-rarity="blue" style="--grade:#4b69ff" weapon="battlefield-2042-sticker-capsule" skin-id="Ready For Battle">
+                <div class="kc-art"><img alt="Sticker | Ready For Battle" src="/img/skins/stickers/battlefield-2042/ready-for-battle.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ready For Battle" title="Sticker | Ready For Battle" href="/ru/topic/skin/sticker-ready-for-battle.html"><strong>Боевая готовность</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,06</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Боевая готовность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-mr-chompy-foil":{"id":"Mr. Chompy (Foil)","weapon":"battlefield-2042-sticker-capsule","grade":"pink","market":"Sticker | Mr. Chompy (Foil)","image":"/img/skins/stickers/battlefield-2042/mr-chompy-foil.png","name":"Мистер Кусака","en":"Mr. Chompy","sub":"Металлическая","subEn":"Foil","effect":"foil","min":123},"sticker-pac-ai-foil":{"id":"PAC AI (Foil)","weapon":"battlefield-2042-sticker-capsule","grade":"pink","market":"Sticker | PAC AI (Foil)","image":"/img/skins/stickers/battlefield-2042/pac-ai-foil.png","name":"ИИ ПАК","en":"PAC AI","sub":"Металлическая","subEn":"Foil","effect":"foil","min":192},"sticker-tornado-chaos-foil":{"id":"Tornado Chaos (Foil)","weapon":"battlefield-2042-sticker-capsule","grade":"pink","market":"Sticker | Tornado Chaos (Foil)","image":"/img/skins/stickers/battlefield-2042/tornado-chaos-foil.png","name":"Торнадо хаоса","en":"Tornado Chaos","sub":"Металлическая","subEn":"Foil","effect":"foil","min":570},"sticker-no-pats-holo":{"id":"No Pats (Holo)","weapon":"battlefield-2042-sticker-capsule","grade":"purple","market":"Sticker | No Pats (Holo)","image":"/img/skins/stickers/battlefield-2042/no-pats-holo.png","name":"Неприкаянные","en":"No Pats","sub":"Голографическая","subEn":"Holo","effect":"holo","min":294},"sticker-ptfo-holo":{"id":"PTFO (Holo)","weapon":"battlefield-2042-sticker-capsule","grade":"purple","market":"Sticker | PTFO (Holo)","image":"/img/skins/stickers/battlefield-2042/ptfo-holo.png","name":"PTFO","en":"PTFO","sub":"Голографическая","subEn":"Holo","effect":"holo","min":15},"sticker-ready-for-battle-holo":{"id":"Ready For Battle (Holo)","weapon":"battlefield-2042-sticker-capsule","grade":"purple","market":"Sticker | Ready For Battle (Holo)","image":"/img/skins/stickers/battlefield-2042/ready-for-battle-holo.png","name":"Боевая готовность","en":"Ready For Battle","sub":"Голографическая","subEn":"Holo","effect":"holo","min":18},"sticker-wingsuit-holo":{"id":"Wingsuit (Holo)","weapon":"battlefield-2042-sticker-capsule","grade":"purple","market":"Sticker | Wingsuit (Holo)","image":"/img/skins/stickers/battlefield-2042/wingsuit-holo.png","name":"Вингсьют","en":"Wingsuit","sub":"Голографическая","subEn":"Holo","effect":"holo","min":20},"sticker-battlefield-portal":{"id":"Battlefield Portal","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | Battlefield Portal","image":"/img/skins/stickers/battlefield-2042/battlefield-portal.png","name":"Battlefield Portal","en":"Battlefield Portal","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6},"sticker-bf-2042":{"id":"BF 2042","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | BF 2042","image":"/img/skins/stickers/battlefield-2042/bf-2042.png","name":"BF 2042","en":"BF 2042","sub":"Бумажная","subEn":"Paper","effect":"paper","min":17},"sticker-come-here-boy":{"id":"Come Here Boy","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | Come Here Boy","image":"/img/skins/stickers/battlefield-2042/come-here-boy.png","name":"Ко мне, дружок","en":"Come Here Boy","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-forty-two":{"id":"Forty Two","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | Forty Two","image":"/img/skins/stickers/battlefield-2042/forty-two.png","name":"Сорок два","en":"Forty Two","sub":"Бумажная","subEn":"Paper","effect":"paper","min":24},"sticker-knives-out":{"id":"Knives Out","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | Knives Out","image":"/img/skins/stickers/battlefield-2042/knives-out.png","name":"Достать ножи","en":"Knives Out","sub":"Бумажная","subEn":"Paper","effect":"paper","min":26},"sticker-mr-chompy":{"id":"Mr. Chompy","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | Mr. Chompy","image":"/img/skins/stickers/battlefield-2042/mr-chompy.png","name":"Мистер Кусака","en":"Mr. Chompy","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-no-pats":{"id":"No Pats","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | No Pats","image":"/img/skins/stickers/battlefield-2042/no-pats.png","name":"Неприкаянные","en":"No Pats","sub":"Бумажная","subEn":"Paper","effect":"paper","min":59},"sticker-pac-ai":{"id":"PAC AI","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | PAC AI","image":"/img/skins/stickers/battlefield-2042/pac-ai.png","name":"ИИ ПАК","en":"PAC AI","sub":"Бумажная","subEn":"Paper","effect":"paper","min":16},"sticker-ptfo":{"id":"PTFO","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | PTFO","image":"/img/skins/stickers/battlefield-2042/ptfo.png","name":"PTFO","en":"PTFO","sub":"Бумажная","subEn":"Paper","effect":"paper","min":9},"sticker-ready-for-battle":{"id":"Ready For Battle","weapon":"battlefield-2042-sticker-capsule","grade":"blue","market":"Sticker | Ready For Battle","image":"/img/skins/stickers/battlefield-2042/ready-for-battle.png","name":"Боевая готовность","en":"Ready For Battle","sub":"Бумажная","subEn":"Paper","effect":"paper","min":6}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

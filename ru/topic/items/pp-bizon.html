@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/pp-bizon">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/pp-bizon">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на PP-Bizon. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="9486df26d7e1f41369998c7afb16f44c09d306af">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="343ca75dd68a7fde6d00f0c7806944db637f2add">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="PP-Bizon" draggable="false" src="/img/skins/pp-bizon/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/pp-bizon/vanilla.webp" alt="PP-Bizon" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="SMGs">
+                <strong data-en="PP-Bizon"><span>ПП-19 «Бизон»</span></strong>
+                <span class="wc-type">Пистолет-пулемёт</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">39</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,204 +525,352 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin white" skin-id="Bamboo Print" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/bamboo-print.webp" draggable="false" alt="PP-Bizon | Bamboo Print">
-              <div class="skin-desc-name">PP-Bizon | Bamboo Print</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="SMGs" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины PP-Bizon</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin white" skin-id="Facility Sketch" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/facility-sketch.webp" draggable="false" alt="PP-Bizon | Facility Sketch">
-              <div class="skin-desc-name">PP-Bizon | Facility Sketch</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Modern Hunter" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/modern-hunter.webp" draggable="false" alt="PP-Bizon | Modern Hunter">
-              <div class="skin-desc-name">PP-Bizon | Modern Hunter</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin white" skin-id="Urban Dashed" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/urban-dashed.webp" draggable="false" alt="PP-Bizon | Urban Dashed">
-              <div class="skin-desc-name">PP-Bizon | Urban Dashed</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin white" skin-id="Bizoom" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/bizoom.webp" draggable="false" alt="PP-Bizon | Bizoom">
-              <div class="skin-desc-name">PP-Bizon | Bizoom</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="Lumen" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/lumen.webp" draggable="false" alt="PP-Bizon | Lumen">
-              <div class="skin-desc-name">PP-Bizon | Lumen</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin lblue" skin-id="Carbon Fiber" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/carbon-fiber.webp" draggable="false" alt="PP-Bizon | Carbon Fiber">
-              <div class="skin-desc-name">PP-Bizon | Carbon Fiber</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Harvester" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/harvester.webp" draggable="false" alt="PP-Bizon | Harvester">
-              <div class="skin-desc-name">PP-Bizon | Harvester</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Runic" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/runic.webp" draggable="false" alt="PP-Bizon | Runic">
-              <div class="skin-desc-name">PP-Bizon | Runic</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Antique" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/antique.webp" draggable="false" alt="PP-Bizon | Antique">
-              <div class="skin-desc-name">PP-Bizon | Antique</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Traitor" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/traitor.webp" draggable="false" alt="PP-Bizon | Traitor">
-              <div class="skin-desc-name">PP-Bizon | Traitor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Death Rattle" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/death-rattle.webp" draggable="false" alt="PP-Bizon | Death Rattle">
-              <div class="skin-desc-name">PP-Bizon | Death Rattle</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Sand Dashed" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/sand-dashed.webp" draggable="false" alt="PP-Bizon | Sand Dashed">
-              <div class="skin-desc-name">PP-Bizon | Sand Dashed</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Thermal Currents" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/thermal-currents.webp" draggable="false" alt="PP-Bizon | Thermal Currents">
-              <div class="skin-desc-name">PP-Bizon | Thermal Currents</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Candy Apple" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/candy-apple.webp" draggable="false" alt="PP-Bizon | Candy Apple">
-              <div class="skin-desc-name">PP-Bizon | Candy Apple</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="High Roller" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/high-roller.webp" draggable="false" alt="PP-Bizon | High Roller">
-              <div class="skin-desc-name">PP-Bizon | High Roller</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Wood Block Camo" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/wood-block-camo.webp" draggable="false" alt="PP-Bizon | Wood Block Camo">
-              <div class="skin-desc-name">PP-Bizon | Wood Block Camo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Breaker Box" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/breaker-box.webp" draggable="false" alt="PP-Bizon | Breaker Box">
-              <div class="skin-desc-name">PP-Bizon | Breaker Box</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Irradiated Alert" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/irradiated-alert.webp" draggable="false" alt="PP-Bizon | Irradiated Alert">
-              <div class="skin-desc-name">PP-Bizon | Irradiated Alert</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Osiris" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/osiris.webp" draggable="false" alt="PP-Bizon | Osiris">
-              <div class="skin-desc-name">PP-Bizon | Osiris</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Judgement of Anubis" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/judgement-of-anubis.webp" draggable="false" alt="PP-Bizon | Judgement of Anubis">
-              <div class="skin-desc-name">PP-Bizon | Judgement of Anubis</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Brass" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/brass.webp" draggable="false" alt="PP-Bizon | Brass">
-              <div class="skin-desc-name">PP-Bizon | Brass</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Jungle Slipstream" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/jungle-slipstream.webp" draggable="false" alt="PP-Bizon | Jungle Slipstream">
-              <div class="skin-desc-name">PP-Bizon | Jungle Slipstream</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Chemical Green" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/chemical-green.webp" draggable="false" alt="PP-Bizon | Chemical Green">
-              <div class="skin-desc-name">PP-Bizon | Chemical Green</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Fuel Rod" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/fuel-rod.webp" draggable="false" alt="PP-Bizon | Fuel Rod">
-              <div class="skin-desc-name">PP-Bizon | Fuel Rod</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Forest Leaves" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/forest-leaves.webp" draggable="false" alt="PP-Bizon | Forest Leaves">
-              <div class="skin-desc-name">PP-Bizon | Forest Leaves</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Anolis" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/anolis.webp" draggable="false" alt="PP-Bizon | Anolis">
-              <div class="skin-desc-name">PP-Bizon | Anolis</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Photic Zone" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/photic-zone.webp" draggable="false" alt="PP-Bizon | Photic Zone">
-              <div class="skin-desc-name">PP-Bizon | Photic Zone</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Embargo" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/embargo.webp" draggable="false" alt="PP-Bizon | Embargo">
-              <div class="skin-desc-name">PP-Bizon | Embargo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Cold Cell" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/cold-cell.webp" draggable="false" alt="PP-Bizon | Cold Cell">
-              <div class="skin-desc-name">PP-Bizon | Cold Cell</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Seabird" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/seabird.webp" draggable="false" alt="PP-Bizon | Seabird">
-              <div class="skin-desc-name">PP-Bizon | Seabird</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cobalt Halftone" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/cobalt-halftone.webp" draggable="false" alt="PP-Bizon | Cobalt Halftone">
-              <div class="skin-desc-name">PP-Bizon | Cobalt Halftone</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Night Riot" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/night-riot.webp" draggable="false" alt="PP-Bizon | Night Riot">
-              <div class="skin-desc-name">PP-Bizon | Night Riot</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Blue Streak" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/blue-streak.webp" draggable="false" alt="PP-Bizon | Blue Streak">
-              <div class="skin-desc-name">PP-Bizon | Blue Streak</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Rust Coat" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/rust-coat.webp" draggable="false" alt="PP-Bizon | Rust Coat">
-              <div class="skin-desc-name">PP-Bizon | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Night Ops" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/night-ops.webp" draggable="false" alt="PP-Bizon | Night Ops">
-              <div class="skin-desc-name">PP-Bizon | Night Ops</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Water Sigil" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/water-sigil.webp" draggable="false" alt="PP-Bizon | Water Sigil">
-              <div class="skin-desc-name">PP-Bizon | Water Sigil</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="RMX" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/rmx.webp" draggable="false" alt="PP-Bizon | RMX">
-              <div class="skin-desc-name">PP-Bizon | RMX</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Space Cat" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/space-cat.webp" draggable="false" alt="PP-Bizon | Space Cat">
-              <div class="skin-desc-name">PP-Bizon | Space Cat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="pp-bizon-candy-apple" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Candy Apple">
+                <div class="kc-art"><img alt="PP-Bizon | Candy Apple" src="/img/skins/pp-bizon/candy-apple.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Candy Apple" title="PP-Bizon | Candy Apple" href="/ru/topic/skin/pp-bizon-candy-apple"><strong>Карамельное яблоко</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Карамельное яблоко"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-high-roller" data-rarity="pink" style="--grade:#d32ce6" weapon="pp-bizon" skin-id="High Roller">
+                <div class="kc-art"><img alt="PP-Bizon | High Roller" src="/img/skins/pp-bizon/high-roller.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="High Roller" title="PP-Bizon | High Roller" href="/ru/topic/skin/pp-bizon-high-roller"><strong>Азарт</strong></a>
+                <span class="kc-price"><small>от</small> $8,36</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Азарт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-wood-block-camo" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Wood Block Camo">
+                <div class="kc-art"><img alt="PP-Bizon | Wood Block Camo" src="/img/skins/pp-bizon/wood-block-camo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wood Block Camo" title="PP-Bizon | Wood Block Camo" href="/ru/topic/skin/pp-bizon-wood-block-camo"><strong>Дощатый камуфляж</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дощатый камуфляж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-thermal-currents" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Thermal Currents">
+                <div class="kc-art"><img alt="PP-Bizon | Thermal Currents" src="/img/skins/pp-bizon/thermal-currents.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Thermal Currents" title="PP-Bizon | Thermal Currents" href="/ru/topic/skin/pp-bizon-thermal-currents"><strong>Тепловые потоки</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тепловые потоки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-runic" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Runic">
+                <div class="kc-art"><img alt="PP-Bizon | Runic" src="/img/skins/pp-bizon/runic.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Runic" title="PP-Bizon | Runic" href="/ru/topic/skin/pp-bizon-runic"><strong>Рунопись</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рунопись"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-osiris" data-rarity="purple" style="--grade:#8847ff" weapon="pp-bizon" skin-id="Osiris">
+                <div class="kc-art"><img alt="PP-Bizon | Osiris" src="/img/skins/pp-bizon/osiris.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Osiris" title="PP-Bizon | Osiris" href="/ru/topic/skin/pp-bizon-osiris"><strong>Осирис</strong></a>
+                <span class="kc-price"><small>от</small> $1,87</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Осирис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-judgement-of-anubis" data-rarity="red" style="--grade:#eb4b4b" weapon="pp-bizon" skin-id="Judgement of Anubis">
+                <div class="kc-art"><img alt="PP-Bizon | Judgement of Anubis" src="/img/skins/pp-bizon/judgement-of-anubis.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Judgement of Anubis" title="PP-Bizon | Judgement of Anubis" href="/ru/topic/skin/pp-bizon-judgement-of-anubis"><strong>Суд Анубиса</strong></a>
+                <span class="kc-price"><small>от</small> $92,24</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Суд Анубиса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-jungle-slipstream" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Jungle Slipstream">
+                <div class="kc-art"><img alt="PP-Bizon | Jungle Slipstream" src="/img/skins/pp-bizon/jungle-slipstream.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jungle Slipstream" title="PP-Bizon | Jungle Slipstream" href="/ru/topic/skin/pp-bizon-jungle-slipstream"><strong>Шквал джунглей</strong></a>
+                <span class="kc-price"><small>от</small> $0,40</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Шквал джунглей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-brass" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Brass">
+                <div class="kc-art"><img alt="PP-Bizon | Brass" src="/img/skins/pp-bizon/brass.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Brass" title="PP-Bizon | Brass" href="/ru/topic/skin/pp-bizon-brass"><strong>Латунь</strong></a>
+                <span class="kc-price"><small>от</small> $0,07</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Латунь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-chemical-green" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Chemical Green">
+                <div class="kc-art"><img alt="PP-Bizon | Chemical Green" src="/img/skins/pp-bizon/chemical-green.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chemical Green" title="PP-Bizon | Chemical Green" href="/ru/topic/skin/pp-bizon-chemical-green"><strong>Химический зелёный</strong></a>
+                <span class="kc-price"><small>от</small> $1,49</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Химический зелёный"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-forest-leaves" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Forest Leaves">
+                <div class="kc-art"><img alt="PP-Bizon | Forest Leaves" src="/img/skins/pp-bizon/forest-leaves.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest Leaves" title="PP-Bizon | Forest Leaves" href="/ru/topic/skin/pp-bizon-forest-leaves"><strong>Лесные листья</strong></a>
+                <span class="kc-price"><small>от</small> $1,36</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лесные листья"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-anolis" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Anolis">
+                <div class="kc-art"><img alt="PP-Bizon | Anolis" src="/img/skins/pp-bizon/anolis.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Anolis" title="PP-Bizon | Anolis" href="/ru/topic/skin/pp-bizon-anolis"><strong>Анолис</strong></a>
+                <span class="kc-price"><small>от</small> $0,05</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Анолис"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-fuel-rod" data-rarity="purple" style="--grade:#8847ff" weapon="pp-bizon" skin-id="Fuel Rod">
+                <div class="kc-art"><img alt="PP-Bizon | Fuel Rod" src="/img/skins/pp-bizon/fuel-rod.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fuel Rod" title="PP-Bizon | Fuel Rod" href="/ru/topic/skin/pp-bizon-fuel-rod"><strong>Топливный стержень</strong></a>
+                <span class="kc-price"><small>от</small> $0,78</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Топливный стержень"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-photic-zone" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Photic Zone">
+                <div class="kc-art"><img alt="PP-Bizon | Photic Zone" src="/img/skins/pp-bizon/photic-zone.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Photic Zone" title="PP-Bizon | Photic Zone" href="/ru/topic/skin/pp-bizon-photic-zone"><strong>Океанская глубина</strong></a>
+                <span class="kc-price"><small>от</small> $0,45</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Океанская глубина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-seabird" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Seabird">
+                <div class="kc-art"><img alt="PP-Bizon | Seabird" src="/img/skins/pp-bizon/seabird.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Seabird" title="PP-Bizon | Seabird" href="/ru/topic/skin/pp-bizon-seabird"><strong>Чайка</strong></a>
+                <span class="kc-price"><small>от</small> $2,21</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чайка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-night-riot" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Night Riot">
+                <div class="kc-art"><img alt="PP-Bizon | Night Riot" src="/img/skins/pp-bizon/night-riot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night Riot" title="PP-Bizon | Night Riot" href="/ru/topic/skin/pp-bizon-night-riot"><strong>Ночной бунт</strong></a>
+                <span class="kc-price"><small>от</small> $0,19</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночной бунт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-embargo" data-rarity="purple" style="--grade:#8847ff" weapon="pp-bizon" skin-id="Embargo">
+                <div class="kc-art"><img alt="PP-Bizon | Embargo" src="/img/skins/pp-bizon/embargo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Embargo" title="PP-Bizon | Embargo" href="/ru/topic/skin/pp-bizon-embargo"><strong>Эмбарго</strong></a>
+                <span class="kc-price"><small>от</small> $1,19</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эмбарго"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-cobalt-halftone" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Cobalt Halftone">
+                <div class="kc-art"><img alt="PP-Bizon | Cobalt Halftone" src="/img/skins/pp-bizon/cobalt-halftone.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cobalt Halftone" title="PP-Bizon | Cobalt Halftone" href="/ru/topic/skin/pp-bizon-cobalt-halftone"><strong>Синие полутона</strong></a>
+                <span class="kc-price"><small>от</small> $1,05</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Синие полутона"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-cold-cell" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Cold Cell">
+                <div class="kc-art"><img alt="PP-Bizon | Cold Cell" src="/img/skins/pp-bizon/cold-cell.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cold Cell" title="PP-Bizon | Cold Cell" href="/ru/topic/skin/pp-bizon-cold-cell"><strong>Морозные соты</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Морозные соты"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-blue-streak" data-rarity="purple" style="--grade:#8847ff" weapon="pp-bizon" skin-id="Blue Streak">
+                <div class="kc-art"><img alt="PP-Bizon | Blue Streak" src="/img/skins/pp-bizon/blue-streak.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blue Streak" title="PP-Bizon | Blue Streak" href="/ru/topic/skin/pp-bizon-blue-streak"><strong>Синяя струя</strong></a>
+                <span class="kc-price"><small>от</small> $2,33</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Синяя струя"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-rust-coat" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="PP-Bizon | Rust Coat" src="/img/skins/pp-bizon/rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="PP-Bizon | Rust Coat" href="/ru/topic/skin/pp-bizon-rust-coat"><strong>Пыльник</strong></a>
+                <span class="kc-price"><small>от</small> $9,76</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-water-sigil" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Water Sigil">
+                <div class="kc-art"><img alt="PP-Bizon | Water Sigil" src="/img/skins/pp-bizon/water-sigil.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Water Sigil" title="PP-Bizon | Water Sigil" href="/ru/topic/skin/pp-bizon-water-sigil"><strong>Знак воды</strong></a>
+                <span class="kc-price"><small>от</small> $1,27</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Знак воды"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-night-ops" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Night Ops">
+                <div class="kc-art"><img alt="PP-Bizon | Night Ops" src="/img/skins/pp-bizon/night-ops.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Night Ops" title="PP-Bizon | Night Ops" href="/ru/topic/skin/pp-bizon-night-ops"><strong>Ночные операции</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночные операции"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-space-cat" data-rarity="purple" style="--grade:#8847ff" weapon="pp-bizon" skin-id="Space Cat">
+                <div class="kc-art"><img alt="PP-Bizon | Space Cat" src="/img/skins/pp-bizon/space-cat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Space Cat" title="PP-Bizon | Space Cat" href="/ru/topic/skin/pp-bizon-space-cat"><strong>Космокот</strong></a>
+                <span class="kc-price"><small>от</small> $0,45</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Космокот"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-rmx" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="RMX">
+                <div class="kc-art"><img alt="PP-Bizon | RMX" src="/img/skins/pp-bizon/rmx.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="RMX" title="PP-Bizon | RMX" href="/ru/topic/skin/pp-bizon-rmx"><strong>RMX</strong></a>
+                <span class="kc-price"><small>от</small> $0,05</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть RMX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-sand-dashed" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Sand Dashed">
+                <div class="kc-art"><img alt="PP-Bizon | Sand Dashed" src="/img/skins/pp-bizon/sand-dashed.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sand Dashed" title="PP-Bizon | Sand Dashed" href="/ru/topic/skin/pp-bizon-sand-dashed"><strong>Песчаная штриховка</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Песчаная штриховка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-death-rattle" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Death Rattle">
+                <div class="kc-art"><img alt="PP-Bizon | Death Rattle" src="/img/skins/pp-bizon/death-rattle.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Death Rattle" title="PP-Bizon | Death Rattle" href="/ru/topic/skin/pp-bizon-death-rattle"><strong>Гремучая смерть</strong></a>
+                <span class="kc-price"><small>от</small> $0,46</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гремучая смерть"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-irradiated-alert" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Irradiated Alert">
+                <div class="kc-art"><img alt="PP-Bizon | Irradiated Alert" src="/img/skins/pp-bizon/irradiated-alert.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Irradiated Alert" title="PP-Bizon | Irradiated Alert" href="/ru/topic/skin/pp-bizon-irradiated-alert"><strong>Радиоактивная опасность</strong></a>
+                <span class="kc-price"><small>от</small> $1,65</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Радиоактивная опасность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-traitor" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Traitor">
+                <div class="kc-art"><img alt="PP-Bizon | Traitor" src="/img/skins/pp-bizon/traitor.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Traitor" title="PP-Bizon | Traitor" href="/ru/topic/skin/pp-bizon-traitor"><strong>Предатель</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Предатель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-antique" data-rarity="purple" style="--grade:#8847ff" weapon="pp-bizon" skin-id="Antique">
+                <div class="kc-art"><img alt="PP-Bizon | Antique" src="/img/skins/pp-bizon/antique.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Antique" title="PP-Bizon | Antique" href="/ru/topic/skin/pp-bizon-antique"><strong>Антиквариат</strong></a>
+                <span class="kc-price"><small>от</small> $4,84</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Антиквариат"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-bamboo-print" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Bamboo Print">
+                <div class="kc-art"><img alt="PP-Bizon | Bamboo Print" src="/img/skins/pp-bizon/bamboo-print.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bamboo Print" title="PP-Bizon | Bamboo Print" href="/ru/topic/skin/pp-bizon-bamboo-print"><strong>Бамбук</strong></a>
+                <span class="kc-price"><small>от</small> $2,99</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бамбук"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-facility-sketch" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Facility Sketch">
+                <div class="kc-art"><img alt="PP-Bizon | Facility Sketch" src="/img/skins/pp-bizon/facility-sketch.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Facility Sketch" title="PP-Bizon | Facility Sketch" href="/ru/topic/skin/pp-bizon-facility-sketch"><strong>Чертёж объекта</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чертёж объекта"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-modern-hunter" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Modern Hunter">
+                <div class="kc-art"><img alt="PP-Bizon | Modern Hunter" src="/img/skins/pp-bizon/modern-hunter.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Modern Hunter" title="PP-Bizon | Modern Hunter" href="/ru/topic/skin/pp-bizon-modern-hunter"><strong>Современный охотник</strong></a>
+                <span class="kc-price"><small>от</small> $13,74</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Современный охотник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-urban-dashed" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Urban Dashed">
+                <div class="kc-art"><img alt="PP-Bizon | Urban Dashed" src="/img/skins/pp-bizon/urban-dashed.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Dashed" title="PP-Bizon | Urban Dashed" href="/ru/topic/skin/pp-bizon-urban-dashed"><strong>Городская штриховка</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городская штриховка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-bizoom" data-rarity="white" style="--grade:#b0c3d9" weapon="pp-bizon" skin-id="Bizoom">
+                <div class="kc-art"><img alt="PP-Bizon | Bizoom" src="/img/skins/pp-bizon/bizoom.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bizoom" title="PP-Bizon | Bizoom" href="/ru/topic/skin/pp-bizon-bizoom"><strong>Бизоногон</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бизоногон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-breaker-box" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Breaker Box">
+                <div class="kc-art"><img alt="PP-Bizon | Breaker Box" src="/img/skins/pp-bizon/breaker-box.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Breaker Box" title="PP-Bizon | Breaker Box" href="/ru/topic/skin/pp-bizon-breaker-box"><strong>Электрощиток</strong></a>
+                <span class="kc-price"><small>от</small> $1,06</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Электрощиток"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-carbon-fiber" data-rarity="lblue" style="--grade:#5e98d9" weapon="pp-bizon" skin-id="Carbon Fiber">
+                <div class="kc-art"><img alt="PP-Bizon | Carbon Fiber" src="/img/skins/pp-bizon/carbon-fiber.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Carbon Fiber" title="PP-Bizon | Carbon Fiber" href="/ru/topic/skin/pp-bizon-carbon-fiber"><strong>Углепластик</strong></a>
+                <span class="kc-price"><small>от</small> $2,92</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Углепластик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-lumen" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Lumen">
+                <div class="kc-art"><img alt="PP-Bizon | Lumen" src="/img/skins/pp-bizon/lumen.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Lumen" title="PP-Bizon | Lumen" href="/ru/topic/skin/pp-bizon-lumen"><strong>Люмен</strong></a>
+                <span class="kc-price"><small>от</small> $0,40</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Люмен"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="pp-bizon-harvester" data-rarity="blue" style="--grade:#4b69ff" weapon="pp-bizon" skin-id="Harvester">
+                <div class="kc-art"><img alt="PP-Bizon | Harvester" src="/img/skins/pp-bizon/harvester.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Harvester" title="PP-Bizon | Harvester" href="/ru/topic/skin/pp-bizon-harvester"><strong>Жнец</strong></a>
+                <span class="kc-price"><small>от</small> $0,32</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Жнец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"pp-bizon-candy-apple":{"id":"Candy Apple","name":"Карамельное яблоко","source":"The 2018 Inferno Collection","grade":"lblue","image":"/img/skins/pp-bizon/candy-apple.webp","market":"PP-Bizon | Candy Apple","group":"The 2018 Inferno Collection","colors":["red"],"tone":{"signature":"313b08b4bb5532b8","h":0,"c":107,"l":79},"images":{"fn":"/img/skins/pp-bizon/candy-apple-factory-new.webp","mw":"/img/skins/pp-bizon/candy-apple-factory-new.webp","ft":"/img/skins/pp-bizon/candy-apple-field-tested.webp"},"offers":{"normal":{"fn":12,"mw":4,"ft":4},"souvenir":{"fn":87,"mw":43,"ft":34}}},"pp-bizon-high-roller":{"id":"High Roller","name":"Азарт","source":"Spectrum 2 Case","grade":"pink","image":"/img/skins/pp-bizon/high-roller.webp","market":"PP-Bizon | High Roller","group":"Spectrum 2 Case","colors":["red"],"tone":{"signature":"aeb66fd789daa37c","h":5,"c":45,"l":98},"images":{"fn":"/img/skins/pp-bizon/high-roller-factory-new.webp","mw":"/img/skins/pp-bizon/high-roller-factory-new.webp","ft":"/img/skins/pp-bizon/high-roller-field-tested.webp","ww":"/img/skins/pp-bizon/high-roller-field-tested.webp","bs":"/img/skins/pp-bizon/high-roller-battle-scarred.webp"},"offers":{"normal":{"fn":2050,"mw":947,"ft":897,"ww":836,"bs":846},"stattrak":{"fn":3227,"mw":1331,"ft":832,"ww":811,"bs":714}}},"pp-bizon-wood-block-camo":{"id":"Wood Block Camo","name":"Дощатый камуфляж","source":"The Radiant Collection","grade":"white","image":"/img/skins/pp-bizon/wood-block-camo.webp","market":"PP-Bizon | Wood Block Camo","group":"The Radiant Collection","colors":["gray","red"],"tone":{"signature":"ad713eea55921351","h":5,"c":17,"l":72},"images":{"fn":"/img/skins/pp-bizon/wood-block-camo-factory-new.webp","mw":"/img/skins/pp-bizon/wood-block-camo-factory-new.webp","ft":"/img/skins/pp-bizon/wood-block-camo-field-tested.webp","ww":"/img/skins/pp-bizon/wood-block-camo-field-tested.webp","bs":"/img/skins/pp-bizon/wood-block-camo-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"pp-bizon-thermal-currents":{"id":"Thermal Currents","name":"Тепловые потоки","source":"The Harlequin Collection","grade":"white","image":"/img/skins/pp-bizon/thermal-currents.webp","market":"PP-Bizon | Thermal Currents","group":"The Harlequin Collection","colors":["red"],"tone":{"signature":"2db3d2784bebf0c9","h":10,"c":63,"l":76},"images":{"fn":"/img/skins/pp-bizon/thermal-currents-factory-new.webp","mw":"/img/skins/pp-bizon/thermal-currents-factory-new.webp","ft":"/img/skins/pp-bizon/thermal-currents-field-tested.webp","ww":"/img/skins/pp-bizon/thermal-currents-field-tested.webp","bs":"/img/skins/pp-bizon/thermal-currents-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"pp-bizon-runic":{"id":"Runic","name":"Рунопись","source":"Fracture Case","grade":"blue","image":"/img/skins/pp-bizon/runic.webp","market":"PP-Bizon | Runic","group":"Fracture Case","colors":["orange"],"tone":{"signature":"da580aa471193455","h":20,"c":21,"l":47},"images":{"fn":"/img/skins/pp-bizon/runic-factory-new.webp","mw":"/img/skins/pp-bizon/runic-factory-new.webp","ft":"/img/skins/pp-bizon/runic-field-tested.webp","ww":"/img/skins/pp-bizon/runic-field-tested.webp","bs":"/img/skins/pp-bizon/runic-battle-scarred.webp"},"offers":{"normal":{"fn":63,"mw":12,"ft":6,"ww":3,"bs":5},"stattrak":{"fn":82,"mw":14,"ft":6,"ww":5,"bs":5}}},"pp-bizon-osiris":{"id":"Osiris","name":"Осирис","source":"Operation Breakout Weapon Case","grade":"purple","image":"/img/skins/pp-bizon/osiris.webp","market":"PP-Bizon | Osiris","group":"Operation Breakout Weapon Case","colors":["black","yellow"],"tone":{"signature":"b9a528fb95b303eb","h":35,"c":59,"l":79},"images":{"fn":"/img/skins/pp-bizon/osiris-factory-new.webp","mw":"/img/skins/pp-bizon/osiris-factory-new.webp","ft":"/img/skins/pp-bizon/osiris-field-tested.webp","ww":"/img/skins/pp-bizon/osiris-field-tested.webp","bs":"/img/skins/pp-bizon/osiris-battle-scarred.webp"},"offers":{"normal":{"fn":337,"mw":199,"ft":187,"ww":217,"bs":201},"stattrak":{"fn":395,"mw":219,"ft":175,"ww":162,"bs":204}}},"pp-bizon-judgement-of-anubis":{"id":"Judgement of Anubis","name":"Суд Анубиса","source":"Chroma 3 Case","grade":"red","image":"/img/skins/pp-bizon/judgement-of-anubis.webp","market":"PP-Bizon | Judgement of Anubis","group":"Chroma 3 Case","colors":["yellow"],"tone":{"signature":"2118871c7d9c492f","h":40,"c":57,"l":74},"images":{"fn":"/img/skins/pp-bizon/judgement-of-anubis-factory-new.webp","mw":"/img/skins/pp-bizon/judgement-of-anubis-factory-new.webp","ft":"/img/skins/pp-bizon/judgement-of-anubis-field-tested.webp","ww":"/img/skins/pp-bizon/judgement-of-anubis-field-tested.webp","bs":"/img/skins/pp-bizon/judgement-of-anubis-battle-scarred.webp"},"offers":{"normal":{"fn":10412,"mw":9406,"ft":9583,"ww":9744,"bs":9224},"stattrak":{"fn":10256,"mw":9375,"ft":8323,"ww":9052,"bs":11448}}},"pp-bizon-jungle-slipstream":{"id":"Jungle Slipstream","name":"Шквал джунглей","source":"Spectrum Case","grade":"blue","image":"/img/skins/pp-bizon/jungle-slipstream.webp","market":"PP-Bizon | Jungle Slipstream","group":"Spectrum Case","colors":["green","yellow"],"tone":{"signature":"e51cf4e29720b41b","h":55,"c":51,"l":89},"images":{"fn":"/img/skins/pp-bizon/jungle-slipstream-factory-new.webp","mw":"/img/skins/pp-bizon/jungle-slipstream-factory-new.webp","ft":"/img/skins/pp-bizon/jungle-slipstream-field-tested.webp","ww":"/img/skins/pp-bizon/jungle-slipstream-field-tested.webp","bs":"/img/skins/pp-bizon/jungle-slipstream-battle-scarred.webp"},"offers":{"normal":{"fn":45,"mw":55,"ft":50,"ww":40,"bs":46},"stattrak":{"fn":50,"mw":36,"ft":25,"ww":29,"bs":29}}},"pp-bizon-brass":{"id":"Brass","name":"Латунь","source":"The Dust 2 Collection","grade":"blue","image":"/img/skins/pp-bizon/brass.webp","market":"PP-Bizon | Brass","group":"The Dust 2 Collection","colors":["yellow"],"tone":{"signature":"0887772424c3c5c8","h":55,"c":28,"l":72},"images":{"fn":"/img/skins/pp-bizon/brass-factory-new.webp","mw":"/img/skins/pp-bizon/brass-factory-new.webp","ft":"/img/skins/pp-bizon/brass-field-tested.webp","ww":"/img/skins/pp-bizon/brass-field-tested.webp","bs":"/img/skins/pp-bizon/brass-battle-scarred.webp"},"offers":{"normal":{"fn":196,"mw":40,"ft":12,"ww":7,"bs":8},"souvenir":{"fn":1565,"mw":815,"ft":543,"ww":329,"bs":357}}},"pp-bizon-chemical-green":{"id":"Chemical Green","name":"Химический зелёный","source":"The Cache Collection","grade":"lblue","image":"/img/skins/pp-bizon/chemical-green.webp","market":"PP-Bizon | Chemical Green","group":"The Cache Collection","colors":["green"],"tone":{"signature":"0b2d5d269df060c5","h":65,"c":90,"l":122},"images":{"fn":"/img/skins/pp-bizon/chemical-green-factory-new.webp","mw":"/img/skins/pp-bizon/chemical-green-factory-new.webp","ft":"/img/skins/pp-bizon/chemical-green-field-tested.webp","ww":"/img/skins/pp-bizon/chemical-green-field-tested.webp","bs":"/img/skins/pp-bizon/chemical-green-battle-scarred.webp"},"offers":{"normal":{"fn":1247,"mw":363,"ft":203,"ww":160,"bs":149},"souvenir":{"fn":1229,"mw":402,"ft":170,"ww":160,"bs":159}}},"pp-bizon-forest-leaves":{"id":"Forest Leaves","name":"Лесные листья","source":"The Militia Collection","grade":"white","image":"/img/skins/pp-bizon/forest-leaves.webp","market":"PP-Bizon | Forest Leaves","group":"The Militia Collection","colors":["green"],"tone":{"signature":"d3c03f0e3d17d477","h":45,"c":39,"l":76},"images":{"fn":"/img/skins/pp-bizon/forest-leaves-factory-new.webp","mw":"/img/skins/pp-bizon/forest-leaves-factory-new.webp","ft":"/img/skins/pp-bizon/forest-leaves-field-tested.webp","ww":"/img/skins/pp-bizon/forest-leaves-field-tested.webp","bs":"/img/skins/pp-bizon/forest-leaves-battle-scarred.webp"},"offers":{"normal":{"fn":8917,"mw":353,"ft":171,"ww":243,"bs":136}}},"pp-bizon-anolis":{"id":"Anolis","name":"Анолис","source":"The 2021 Mirage Collection","grade":"white","image":"/img/skins/pp-bizon/anolis.webp","market":"PP-Bizon | Anolis","group":"The 2021 Mirage Collection","colors":["green"],"tone":{"signature":"8a4a0d9f5c5a45a8","h":70,"c":18,"l":67},"images":{"fn":"/img/skins/pp-bizon/anolis-factory-new.webp","mw":"/img/skins/pp-bizon/anolis-factory-new.webp","ft":"/img/skins/pp-bizon/anolis-field-tested.webp","ww":"/img/skins/pp-bizon/anolis-field-tested.webp","bs":"/img/skins/pp-bizon/anolis-battle-scarred.webp"},"offers":{"normal":{"fn":21,"mw":13,"ft":5,"ww":13,"bs":20},"souvenir":{"fn":10,"mw":5,"ft":3,"ww":5,"bs":4}}},"pp-bizon-fuel-rod":{"id":"Fuel Rod","name":"Топливный стержень","source":"Revolver Case","grade":"purple","image":"/img/skins/pp-bizon/fuel-rod.webp","market":"PP-Bizon | Fuel Rod","group":"Revolver Case","colors":["green"],"tone":{"signature":"3416c1d35f996e14","h":105,"c":41,"l":68},"images":{"fn":"/img/skins/pp-bizon/fuel-rod-factory-new.webp","mw":"/img/skins/pp-bizon/fuel-rod-factory-new.webp","ft":"/img/skins/pp-bizon/fuel-rod-field-tested.webp","ww":"/img/skins/pp-bizon/fuel-rod-field-tested.webp","bs":"/img/skins/pp-bizon/fuel-rod-battle-scarred.webp"},"offers":{"normal":{"fn":876,"mw":201,"ft":103,"ww":83,"bs":78},"stattrak":{"fn":714,"mw":303,"ft":141,"ww":111,"bs":106}}},"pp-bizon-photic-zone":{"id":"Photic Zone","name":"Океанская глубина","source":"Operation Wildfire Case","grade":"blue","image":"/img/skins/pp-bizon/photic-zone.webp","market":"PP-Bizon | Photic Zone","group":"Operation Wildfire Case","colors":["cyan"],"tone":{"signature":"cd0d94891af6a522","h":65,"c":57,"l":97},"images":{"fn":"/img/skins/pp-bizon/photic-zone-factory-new.webp","mw":"/img/skins/pp-bizon/photic-zone-factory-new.webp","ft":"/img/skins/pp-bizon/photic-zone-field-tested.webp","ww":"/img/skins/pp-bizon/photic-zone-field-tested.webp","bs":"/img/skins/pp-bizon/photic-zone-battle-scarred.webp"},"offers":{"normal":{"fn":331,"mw":107,"ft":58,"ww":45,"bs":161},"stattrak":{"fn":402,"mw":104,"ft":51,"ww":34,"bs":30}}},"pp-bizon-seabird":{"id":"Seabird","name":"Чайка","source":"The St. Marc Collection","grade":"white","image":"/img/skins/pp-bizon/seabird.webp","market":"PP-Bizon | Seabird","group":"The St. Marc Collection","colors":["cyan"],"tone":{"signature":"4d755ad87e31e369","h":165,"c":36,"l":142},"images":{"fn":"/img/skins/pp-bizon/seabird-factory-new.webp","mw":"/img/skins/pp-bizon/seabird-factory-new.webp","ft":"/img/skins/pp-bizon/seabird-field-tested.webp","ww":"/img/skins/pp-bizon/seabird-field-tested.webp","bs":"/img/skins/pp-bizon/seabird-battle-scarred.webp"},"offers":{"normal":{"fn":535,"mw":336,"ft":223,"ww":221,"bs":266}}},"pp-bizon-night-riot":{"id":"Night Riot","name":"Ночной бунт","source":"Clutch Case","grade":"blue","image":"/img/skins/pp-bizon/night-riot.webp","market":"PP-Bizon | Night Riot","group":"Clutch Case","colors":["cyan"],"tone":{"signature":"12a5e550501313f8","h":165,"c":9,"l":62},"images":{"fn":"/img/skins/pp-bizon/night-riot-factory-new.webp","mw":"/img/skins/pp-bizon/night-riot-factory-new.webp","ft":"/img/skins/pp-bizon/night-riot-field-tested.webp","ww":"/img/skins/pp-bizon/night-riot-field-tested.webp","bs":"/img/skins/pp-bizon/night-riot-battle-scarred.webp"},"offers":{"normal":{"fn":41,"mw":25,"ft":22,"ww":31,"bs":19},"stattrak":{"fn":57,"mw":15,"ft":7,"ww":7,"bs":7}}},"pp-bizon-embargo":{"id":"Embargo","name":"Эмбарго","source":"Shattered Web Case","grade":"purple","image":"/img/skins/pp-bizon/embargo.webp","market":"PP-Bizon | Embargo","group":"Shattered Web Case","colors":["brown","cyan"],"tone":{"signature":"d658f31c2c600a70","h":170,"c":59,"l":93},"images":{"fn":"/img/skins/pp-bizon/embargo-factory-new.webp","mw":"/img/skins/pp-bizon/embargo-factory-new.webp","ft":"/img/skins/pp-bizon/embargo-field-tested.webp","ww":"/img/skins/pp-bizon/embargo-field-tested.webp","bs":"/img/skins/pp-bizon/embargo-battle-scarred.webp"},"offers":{"normal":{"fn":879,"mw":370,"ft":136,"ww":139,"bs":119},"stattrak":{"fn":1672,"mw":789,"ft":350,"ww":228,"bs":224}}},"pp-bizon-cobalt-halftone":{"id":"Cobalt Halftone","name":"Синие полутона","source":"Winter Offensive Weapon Case","grade":"blue","image":"/img/skins/pp-bizon/cobalt-halftone.webp","market":"PP-Bizon | Cobalt Halftone","group":"Winter Offensive Weapon Case","colors":["cyan"],"tone":{"signature":"137f4946ff6ba237","h":175,"c":21,"l":84},"images":{"fn":"/img/skins/pp-bizon/cobalt-halftone-factory-new.webp","mw":"/img/skins/pp-bizon/cobalt-halftone-factory-new.webp","ft":"/img/skins/pp-bizon/cobalt-halftone-field-tested.webp","ww":"/img/skins/pp-bizon/cobalt-halftone-field-tested.webp"},"offers":{"normal":{"fn":537,"mw":168,"ft":118,"ww":105},"stattrak":{"fn":357,"mw":106,"ft":78,"ww":110}}},"pp-bizon-cold-cell":{"id":"Cold Cell","name":"Морозные соты","source":"The Sport & Field Collection","grade":"lblue","image":"/img/skins/pp-bizon/cold-cell.webp","market":"PP-Bizon | Cold Cell","group":"The Sport & Field Collection","colors":["cyan"],"tone":{"signature":"29fafb3583ad07fc","h":180,"c":25,"l":94},"images":{"fn":"/img/skins/pp-bizon/cold-cell-factory-new.webp","mw":"/img/skins/pp-bizon/cold-cell-factory-new.webp","ft":"/img/skins/pp-bizon/cold-cell-field-tested.webp","ww":"/img/skins/pp-bizon/cold-cell-field-tested.webp"},"offers":{"normal":{"fn":10,"mw":3,"ft":2,"ww":7}}},"pp-bizon-blue-streak":{"id":"Blue Streak","name":"Синяя струя","source":"eSports 2014 Summer Case","grade":"purple","image":"/img/skins/pp-bizon/blue-streak.webp","market":"PP-Bizon | Blue Streak","group":"eSports 2014 Summer Case","colors":["blue"],"tone":{"signature":"eb91792794b59055","h":195,"c":75,"l":81},"images":{"fn":"/img/skins/pp-bizon/blue-streak-factory-new.webp","mw":"/img/skins/pp-bizon/blue-streak-factory-new.webp","ft":"/img/skins/pp-bizon/blue-streak-field-tested.webp","ww":"/img/skins/pp-bizon/blue-streak-field-tested.webp","bs":"/img/skins/pp-bizon/blue-streak-battle-scarred.webp"},"offers":{"normal":{"fn":1087,"mw":349,"ft":233,"ww":260,"bs":256},"stattrak":{"fn":3321,"mw":579,"ft":277,"ww":332,"bs":345}}},"pp-bizon-rust-coat":{"id":"Rust Coat","name":"Пыльник","source":"The Alpha Collection","grade":"blue","image":"/img/skins/pp-bizon/rust-coat.webp","market":"PP-Bizon | Rust Coat","group":"The Alpha Collection","colors":["blue"],"tone":{"signature":"c29158f31172439a","h":205,"c":5,"l":73},"images":{"fn":"/img/skins/pp-bizon/rust-coat-factory-new.webp","mw":"/img/skins/pp-bizon/rust-coat-factory-new.webp","ft":"/img/skins/pp-bizon/rust-coat-field-tested.webp","ww":"/img/skins/pp-bizon/rust-coat-field-tested.webp","bs":"/img/skins/pp-bizon/rust-coat-bs.webp"},"offers":{"normal":{"fn":3038,"mw":2088,"ft":984,"ww":976,"bs":1738}},"wearColors":{"bs":["brown"]}},"pp-bizon-water-sigil":{"id":"Water Sigil","name":"Знак воды","source":"eSports 2013 Winter Case","grade":"blue","image":"/img/skins/pp-bizon/water-sigil.webp","market":"PP-Bizon | Water Sigil","group":"eSports 2013 Winter Case","colors":["blue","purple"],"tone":{"signature":"243ed0397ba11e31","h":215,"c":23,"l":71},"images":{"fn":"/img/skins/pp-bizon/water-sigil-factory-new.webp","mw":"/img/skins/pp-bizon/water-sigil-factory-new.webp","ft":"/img/skins/pp-bizon/water-sigil-field-tested.webp","ww":"/img/skins/pp-bizon/water-sigil-field-tested.webp","bs":"/img/skins/pp-bizon/water-sigil-battle-scarred.webp"},"offers":{"normal":{"fn":391,"mw":140,"ft":127,"ww":188,"bs":194},"stattrak":{"fn":331,"mw":260,"ft":221,"ww":364,"bs":426}}},"pp-bizon-night-ops":{"id":"Night Ops","name":"Ночные операции","source":"The Lake Collection","grade":"lblue","image":"/img/skins/pp-bizon/night-ops.webp","market":"PP-Bizon | Night Ops","group":"The Lake Collection","colors":["blue"],"tone":{"signature":"4b1dcabcc7e38f12","h":220,"c":7,"l":74},"images":{"fn":"/img/skins/pp-bizon/night-ops-factory-new.webp","mw":"/img/skins/pp-bizon/night-ops-factory-new.webp","ft":"/img/skins/pp-bizon/night-ops-field-tested.webp","ww":"/img/skins/pp-bizon/night-ops-field-tested.webp","bs":"/img/skins/pp-bizon/night-ops-battle-scarred.webp"},"offers":{"normal":{"fn":19,"mw":2,"ft":2,"ww":5,"bs":5},"souvenir":{"fn":446,"mw":417,"ft":340,"ww":285,"bs":null}}},"pp-bizon-space-cat":{"id":"Space Cat","name":"Космокот","source":"Dreams & Nightmares Case","grade":"purple","image":"/img/skins/pp-bizon/space-cat.webp","market":"PP-Bizon | Space Cat","group":"Dreams & Nightmares Case","colors":["purple","white"],"tone":{"signature":"f21286dd2b4c834c","h":270,"c":35,"l":91},"images":{"fn":"/img/skins/pp-bizon/space-cat-factory-new.webp","mw":"/img/skins/pp-bizon/space-cat-factory-new.webp","ft":"/img/skins/pp-bizon/space-cat-field-tested.webp","ww":"/img/skins/pp-bizon/space-cat-field-tested.webp","bs":"/img/skins/pp-bizon/space-cat-battle-scarred.webp"},"offers":{"normal":{"fn":171,"mw":56,"ft":48,"ww":49,"bs":45},"stattrak":{"fn":119,"mw":66,"ft":40,"ww":50,"bs":44}}},"pp-bizon-rmx":{"id":"RMX","name":"RMX","source":"Sealed Dead Hand Terminal","grade":"blue","image":"/img/skins/pp-bizon/rmx.webp","market":"PP-Bizon | RMX","group":"Sealed Dead Hand Terminal","colors":["purple"],"tone":{"signature":"175b0543db2c0d78","h":0,"c":29,"l":75},"images":{"fn":"/img/skins/pp-bizon/rmx-factory-new.webp","mw":"/img/skins/pp-bizon/rmx-factory-new.webp","ft":"/img/skins/pp-bizon/rmx-field-tested.webp","ww":"/img/skins/pp-bizon/rmx-field-tested.webp","bs":"/img/skins/pp-bizon/rmx-battle-scarred.webp"},"offers":{"normal":{"fn":99,"mw":23,"ft":8,"ww":6,"bs":5},"stattrak":{"fn":185,"mw":56,"ft":27,"ww":17,"bs":14}}},"pp-bizon-sand-dashed":{"id":"Sand Dashed","name":"Песчаная штриховка","source":"The Italy Collection","grade":"white","image":"/img/skins/pp-bizon/sand-dashed.webp","market":"PP-Bizon | Sand Dashed","group":"The Italy Collection","colors":["brown"],"tone":{"signature":"5e2d6134148e6479","h":40,"c":39,"l":90},"images":{"fn":"/img/skins/pp-bizon/sand-dashed-factory-new.webp","mw":"/img/skins/pp-bizon/sand-dashed-factory-new.webp","ft":"/img/skins/pp-bizon/sand-dashed-field-tested.webp","ww":"/img/skins/pp-bizon/sand-dashed-field-tested.webp","bs":"/img/skins/pp-bizon/sand-dashed-battle-scarred.webp"},"offers":{"normal":{"fn":66,"mw":3,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":594,"mw":371,"ft":284,"ww":277,"bs":315}}},"pp-bizon-death-rattle":{"id":"Death Rattle","name":"Гремучая смерть","source":"The Havoc Collection","grade":"white","image":"/img/skins/pp-bizon/death-rattle.webp","market":"PP-Bizon | Death Rattle","group":"The Havoc Collection","colors":["brown"],"tone":{"signature":"ff029fb37a51b90e","h":40,"c":31,"l":89},"images":{"mw":"/img/skins/pp-bizon/death-rattle-minimal-wear.webp","ft":"/img/skins/pp-bizon/death-rattle-field-tested.webp","ww":"/img/skins/pp-bizon/death-rattle-field-tested.webp","bs":"/img/skins/pp-bizon/death-rattle-battle-scarred.webp"},"offers":{"normal":{"mw":88,"ft":46,"ww":48,"bs":67}}},"pp-bizon-irradiated-alert":{"id":"Irradiated Alert","name":"Радиоактивная опасность","source":"The Nuke Collection","grade":"white","image":"/img/skins/pp-bizon/irradiated-alert.webp","market":"PP-Bizon | Irradiated Alert","group":"The Nuke Collection","colors":["brown"],"tone":{"signature":"3ac2a0cd87bd392a","h":30,"c":39,"l":72},"images":{"fn":"/img/skins/pp-bizon/irradiated-alert-factory-new.webp","mw":"/img/skins/pp-bizon/irradiated-alert-factory-new.webp","ft":"/img/skins/pp-bizon/irradiated-alert-field-tested.webp","ww":"/img/skins/pp-bizon/irradiated-alert-field-tested.webp","bs":"/img/skins/pp-bizon/irradiated-alert-battle-scarred.webp"},"offers":{"normal":{"fn":1908,"mw":427,"ft":180,"ww":201,"bs":165},"souvenir":{"fn":2295,"mw":328,"ft":157,"ww":168,"bs":144}}},"pp-bizon-traitor":{"id":"Traitor","name":"Предатель","source":"The Arabesque Collection","grade":"lblue","image":"/img/skins/pp-bizon/traitor.webp","market":"PP-Bizon | Traitor","group":"The Arabesque Collection","colors":["brown"],"tone":{"signature":"50abaf641410a951","h":25,"c":33,"l":69},"images":{"fn":"/img/skins/pp-bizon/traitor.webp","mw":"/img/skins/pp-bizon/traitor.webp","ft":"/img/skins/pp-bizon/traitor.webp","ww":"/img/skins/pp-bizon/traitor.webp","bs":"/img/skins/pp-bizon/traitor.webp"},"offers":{"normal":{"fn":116,"mw":21,"ft":8,"ww":4,"bs":1}}},"pp-bizon-antique":{"id":"Antique","name":"Антиквариат","source":"Huntsman Weapon Case","grade":"purple","image":"/img/skins/pp-bizon/antique.webp","market":"PP-Bizon | Antique","group":"Huntsman Weapon Case","colors":["brown"],"tone":{"signature":"1d5e466e1ae4423c","h":20,"c":48,"l":68},"images":{"fn":"/img/skins/pp-bizon/antique-factory-new.webp","mw":"/img/skins/pp-bizon/antique-factory-new.webp","ft":"/img/skins/pp-bizon/antique-field-tested.webp","ww":"/img/skins/pp-bizon/antique-field-tested.webp","bs":"/img/skins/pp-bizon/antique-battle-scarred.webp"},"offers":{"normal":{"fn":800,"mw":562,"ft":573,"ww":484,"bs":519},"stattrak":{"fn":1036,"mw":607,"ft":534,"ww":519,"bs":824}}},"pp-bizon-bamboo-print":{"id":"Bamboo Print","name":"Бамбук","source":"The Rising Sun Collection","grade":"white","image":"/img/skins/pp-bizon/bamboo-print.webp","market":"PP-Bizon | Bamboo Print","group":"The Rising Sun Collection","colors":["white"],"tone":{"signature":"b8fd5703dcdf3099","h":50,"c":30,"l":156},"images":{"fn":"/img/skins/pp-bizon/bamboo-print-factory-new.webp","mw":"/img/skins/pp-bizon/bamboo-print-factory-new.webp","ft":"/img/skins/pp-bizon/bamboo-print-field-tested.webp","ww":"/img/skins/pp-bizon/bamboo-print-field-tested.webp","bs":"/img/skins/pp-bizon/bamboo-print-battle-scarred.webp"},"offers":{"normal":{"fn":894,"mw":541,"ft":473,"ww":389,"bs":299}}},"pp-bizon-facility-sketch":{"id":"Facility Sketch","name":"Чертёж объекта","source":"The 2018 Nuke Collection","grade":"white","image":"/img/skins/pp-bizon/facility-sketch.webp","market":"PP-Bizon | Facility Sketch","group":"The 2018 Nuke Collection","colors":["white"],"tone":{"signature":"fffdbc3978a1f492","h":40,"c":32,"l":146},"images":{"fn":"/img/skins/pp-bizon/facility-sketch-factory-new.webp","mw":"/img/skins/pp-bizon/facility-sketch-factory-new.webp","ft":"/img/skins/pp-bizon/facility-sketch-field-tested.webp","ww":"/img/skins/pp-bizon/facility-sketch-field-tested.webp","bs":"/img/skins/pp-bizon/facility-sketch-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":2,"bs":1},"souvenir":{"fn":50,"mw":23,"ft":4,"ww":12,"bs":8}}},"pp-bizon-modern-hunter":{"id":"Modern Hunter","name":"Современный охотник","source":"The Militia Collection","grade":"blue","image":"/img/skins/pp-bizon/modern-hunter.webp","market":"PP-Bizon | Modern Hunter","group":"The Militia Collection","colors":["gray"],"tone":{"signature":"1e5c113a755d2f80","h":40,"c":34,"l":114},"images":{"fn":"/img/skins/pp-bizon/modern-hunter-factory-new.webp","mw":"/img/skins/pp-bizon/modern-hunter-factory-new.webp","ft":"/img/skins/pp-bizon/modern-hunter-field-tested.webp","ww":"/img/skins/pp-bizon/modern-hunter-field-tested.webp","bs":"/img/skins/pp-bizon/modern-hunter-battle-scarred.webp"},"offers":{"normal":{"fn":17422,"mw":5500,"ft":1935,"ww":2399,"bs":1374}}},"pp-bizon-urban-dashed":{"id":"Urban Dashed","name":"Городская штриховка","source":"The Train Collection","grade":"white","image":"/img/skins/pp-bizon/urban-dashed.webp","market":"PP-Bizon | Urban Dashed","group":"The Train Collection","colors":["gray"],"tone":{"signature":"80c0f28973ccfe66","h":55,"c":4,"l":107},"images":{"fn":"/img/skins/pp-bizon/urban-dashed-factory-new.webp","mw":"/img/skins/pp-bizon/urban-dashed-factory-new.webp","ft":"/img/skins/pp-bizon/urban-dashed-field-tested.webp","ww":"/img/skins/pp-bizon/urban-dashed-field-tested.webp","bs":"/img/skins/pp-bizon/urban-dashed-battle-scarred.webp"},"offers":{"normal":{"fn":85,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":491,"mw":67,"ft":31,"ww":50,"bs":38}}},"pp-bizon-bizoom":{"id":"Bizoom","name":"Бизоногон","source":"The Achroma Collection","grade":"white","image":"/img/skins/pp-bizon/bizoom.webp","market":"PP-Bizon | Bizoom","group":"The Achroma Collection","colors":["gray"],"tone":{"signature":"76220edfc68a5afc","h":205,"c":1,"l":89},"images":{"fn":"/img/skins/pp-bizon/bizoom-factory-new.webp","mw":"/img/skins/pp-bizon/bizoom-factory-new.webp","ft":"/img/skins/pp-bizon/bizoom-field-tested.webp","ww":"/img/skins/pp-bizon/bizoom-field-tested.webp","bs":"/img/skins/pp-bizon/bizoom-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"pp-bizon-breaker-box":{"id":"Breaker Box","name":"Электрощиток","source":"The 2021 Vertigo Collection","grade":"lblue","image":"/img/skins/pp-bizon/breaker-box.webp","market":"PP-Bizon | Breaker Box","group":"The 2021 Vertigo Collection","colors":["gray"],"tone":{"signature":"9c84673a18d7ad2a","h":5,"c":11,"l":68},"images":{"fn":"/img/skins/pp-bizon/breaker-box-factory-new.webp","mw":"/img/skins/pp-bizon/breaker-box-factory-new.webp","ft":"/img/skins/pp-bizon/breaker-box-field-tested.webp","ww":"/img/skins/pp-bizon/breaker-box-field-tested.webp"},"offers":{"normal":{"fn":173,"mw":138,"ft":106,"ww":271},"souvenir":{"fn":154,"mw":125,"ft":77,"ww":108}}},"pp-bizon-carbon-fiber":{"id":"Carbon Fiber","name":"Углепластик","source":"The Vertigo Collection","grade":"lblue","image":"/img/skins/pp-bizon/carbon-fiber.webp","market":"PP-Bizon | Carbon Fiber","group":"The Vertigo Collection","colors":["black","gray"],"tone":{"signature":"1686cfa9f053dbed","h":200,"c":4,"l":63},"images":{"fn":"/img/skins/pp-bizon/carbon-fiber-factory-new.webp","mw":"/img/skins/pp-bizon/carbon-fiber-factory-new.webp"},"offers":{"normal":{"fn":418,"mw":292},"souvenir":{"fn":209,"mw":179}}},"pp-bizon-lumen":{"id":"Lumen","name":"Люмен","source":"Operation Riptide Case","grade":"blue","image":"/img/skins/pp-bizon/lumen.webp","market":"PP-Bizon | Lumen","group":"Operation Riptide Case","colors":["black"],"tone":{"signature":"f3026a991cb44c03","h":5,"c":12,"l":62},"images":{"fn":"/img/skins/pp-bizon/lumen-factory-new.webp","mw":"/img/skins/pp-bizon/lumen-factory-new.webp","ft":"/img/skins/pp-bizon/lumen-field-tested.webp","ww":"/img/skins/pp-bizon/lumen-field-tested.webp","bs":"/img/skins/pp-bizon/lumen-battle-scarred.webp"},"offers":{"normal":{"fn":278,"mw":119,"ft":51,"ww":58,"bs":40},"stattrak":{"fn":453,"mw":203,"ft":83,"ww":92,"bs":71}}},"pp-bizon-harvester":{"id":"Harvester","name":"Жнец","source":"Gamma Case","grade":"blue","image":"/img/skins/pp-bizon/harvester.webp","market":"PP-Bizon | Harvester","group":"Gamma Case","colors":["gray"],"tone":{"signature":"dda52d98cd15d064","h":40,"c":6,"l":46},"images":{"fn":"/img/skins/pp-bizon/harvester-factory-new.webp","mw":"/img/skins/pp-bizon/harvester-factory-new.webp","ft":"/img/skins/pp-bizon/harvester-field-tested.webp","ww":"/img/skins/pp-bizon/harvester-field-tested.webp","bs":"/img/skins/pp-bizon/harvester-battle-scarred.webp"},"offers":{"normal":{"fn":270,"mw":39,"ft":44,"ww":32,"bs":33},"stattrak":{"fn":191,"mw":35,"ft":19,"ww":19,"bs":21}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/poorly-drawn-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/poorly-drawn-sticker-capsule">
     <meta content="Капсула включает 20 стикеров с юмористическими, нарочито небрежными рисунками, созданными художником HH110011HH. Выпущена 18 Марта 2021 года в рамках обновления «Strike Now!»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="e352042784913e642bbe96d41451bb9625390bfd">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f66d8bc8704387b7d3d6a40aae73da2ea9320486">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Poorly Drawn Stickers" draggable="false" src="/img/skins/sticker-capsules/poorly-drawn-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/poorly-drawn-capsule.webp" alt="Poorly Drawn" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Poorly Drawn"><span>Poorly Drawn</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/poorly-drawn-sticker-capsule.html" title="Цена капсулы · Poorly Drawn Capsule" aria-label="Цена капсулы от $0,78">
+                <small>от</small> $0,78<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">20</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,110 +525,205 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin purple" skin-id="Poorly Drawn Ava (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-ava-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Ava (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Ava (Holo)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Poorly Drawn</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="Poorly Drawn Balkan (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-balkan-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Balkan (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Balkan (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin purple" skin-id="Poorly Drawn Bloody Darryl (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-bloody-darryl-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Bloody Darryl (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Bloody Darryl (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option></select>
             </div>
-            <div class="skin purple" skin-id="Poorly Drawn Chicken (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-chicken-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Chicken (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Chicken (Holo)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option></select>
             </div>
-            <div class="skin purple" skin-id="Poorly Drawn FBI (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-fbi-holo.webp" draggable="false" alt="Sticker | Poorly Drawn FBI (Holo)">
-              <div class="skin-desc-name">Poorly Drawn FBI (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Poorly Drawn IDF (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-idf-holo.webp" draggable="false" alt="Sticker | Poorly Drawn IDF (Holo)">
-              <div class="skin-desc-name">Poorly Drawn IDF (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Poorly Drawn Leet Crew (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-leet-crew-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Leet Crew (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Leet Crew (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Poorly Drawn Number K (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-number-k-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Number K (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Number K (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Poorly Drawn SAS (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-sas-holo.webp" draggable="false" alt="Sticker | Poorly Drawn SAS (Holo)">
-              <div class="skin-desc-name">Poorly Drawn SAS (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Poorly Drawn Terrorist (Holo)" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-terrorist-holo.webp" draggable="false" alt="Sticker | Poorly Drawn Terrorist (Holo)">
-              <div class="skin-desc-name">Poorly Drawn Terrorist (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Ava" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-ava.webp" draggable="false" alt="Sticker | Poorly Drawn Ava">
-              <div class="skin-desc-name">Poorly Drawn Ava</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Balkan" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-balkan.webp" draggable="false" alt="Sticker | Poorly Drawn Balkan">
-              <div class="skin-desc-name">Poorly Drawn Balkan</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Bloody Darryl" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-bloody-darryl.webp" draggable="false" alt="Sticker | Poorly Drawn Bloody Darryl">
-              <div class="skin-desc-name">Poorly Drawn Bloody Darryl</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Chicken" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-chicken.webp" draggable="false" alt="Sticker | Poorly Drawn Chicken">
-              <div class="skin-desc-name">Poorly Drawn Chicken</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn FBI" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-fbi.webp" draggable="false" alt="Sticker | Poorly Drawn FBI">
-              <div class="skin-desc-name">Poorly Drawn FBI</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn IDF" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-idf.webp" draggable="false" alt="Sticker | Poorly Drawn IDF">
-              <div class="skin-desc-name">Poorly Drawn IDF</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Leet Crew" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-leet-crew.webp" draggable="false" alt="Sticker | Poorly Drawn Leet Crew">
-              <div class="skin-desc-name">Poorly Drawn Leet Crew</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Number K" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-number-k.webp" draggable="false" alt="Sticker | Poorly Drawn Number K">
-              <div class="skin-desc-name">Poorly Drawn Number K</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn SAS" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-sas.webp" draggable="false" alt="Sticker | Poorly Drawn SAS">
-              <div class="skin-desc-name">Poorly Drawn SAS</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poorly Drawn Terrorist" weapon="poorly-drawn-sticker-capsule">
-              <img src="/img/skins/stickers/poorly-drawn/poorly-drawn-terrorist.webp" draggable="false" alt="Sticker | Poorly Drawn Terrorist">
-              <div class="skin-desc-name">Poorly Drawn Terrorist</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-ava-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Ava (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Ava (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-ava-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Ava" title="Sticker | Poorly Drawn Ava (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-ava-holo.html"><strong>Плохо нарисованная Ава</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,76</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованная Ава"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-balkan-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Balkan (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Balkan (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-balkan-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Balkan" title="Sticker | Poorly Drawn Balkan (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-balkan-holo.html"><strong>Плохо нарисованный балканец</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,84</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный балканец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-bloody-darryl-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Bloody Darryl (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Bloody Darryl (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-bloody-darryl-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Bloody Darryl" title="Sticker | Poorly Drawn Bloody Darryl (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-bloody-darryl-holo.html"><strong>Плохо нарисованный «Чёртов» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,07</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный «Чёртов» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-chicken-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Chicken (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Chicken (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-chicken-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Chicken" title="Sticker | Poorly Drawn Chicken (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-chicken-holo.html"><strong>Плохо нарисованная курица</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,81</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованная курица"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-fbi-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn FBI (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn FBI (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-fbi-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn FBI" title="Sticker | Poorly Drawn FBI (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-fbi-holo.html"><strong>Плохо нарисованный агент ФБР</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,93</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный агент ФБР"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-idf-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn IDF (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn IDF (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-idf-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn IDF" title="Sticker | Poorly Drawn IDF (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-idf-holo.html"><strong>Плохо нарисованный боец IDF</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,76</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный боец IDF"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-leet-crew-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Leet Crew (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Leet Crew (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-leet-crew-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Leet Crew" title="Sticker | Poorly Drawn Leet Crew (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-leet-crew-holo.html"><strong>Плохо нарисованный боец «Элитного подразделения»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,65</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный боец «Элитного подразделения»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-number-k-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Number K (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Number K (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-number-k-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Number K" title="Sticker | Poorly Drawn Number K (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-number-k-holo.html"><strong>Плохо нарисованный Номер К</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,12</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный Номер К"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-sas-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn SAS (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn SAS (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-sas-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn SAS" title="Sticker | Poorly Drawn SAS (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-sas-holo.html"><strong>Плохо нарисованный боец SAS</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,13</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный боец SAS"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-terrorist-holo" data-rarity="purple" style="--grade:#8847ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Terrorist (Holo)">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Terrorist (Holo)" src="/img/skins/stickers/poorly-drawn/poorly-drawn-terrorist-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Terrorist" title="Sticker | Poorly Drawn Terrorist (Holo)" href="/ru/topic/skin/sticker-poorly-drawn-terrorist-holo.html"><strong>Плохо нарисованный террорист</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,25</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный террорист"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-ava" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Ava">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Ava" src="/img/skins/stickers/poorly-drawn/poorly-drawn-ava.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Ava" title="Sticker | Poorly Drawn Ava" href="/ru/topic/skin/sticker-poorly-drawn-ava.html"><strong>Плохо нарисованная Ава</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованная Ава"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-balkan" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Balkan">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Balkan" src="/img/skins/stickers/poorly-drawn/poorly-drawn-balkan.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Balkan" title="Sticker | Poorly Drawn Balkan" href="/ru/topic/skin/sticker-poorly-drawn-balkan.html"><strong>Плохо нарисованный балканец</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный балканец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-bloody-darryl" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Bloody Darryl">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Bloody Darryl" src="/img/skins/stickers/poorly-drawn/poorly-drawn-bloody-darryl.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Bloody Darryl" title="Sticker | Poorly Drawn Bloody Darryl" href="/ru/topic/skin/sticker-poorly-drawn-bloody-darryl.html"><strong>Плохо нарисованный «Чёртов» Дэррил</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,15</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный «Чёртов» Дэррил"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-chicken" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Chicken">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Chicken" src="/img/skins/stickers/poorly-drawn/poorly-drawn-chicken.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Chicken" title="Sticker | Poorly Drawn Chicken" href="/ru/topic/skin/sticker-poorly-drawn-chicken.html"><strong>Плохо нарисованная курица</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,39</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованная курица"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-fbi" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn FBI">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn FBI" src="/img/skins/stickers/poorly-drawn/poorly-drawn-fbi.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn FBI" title="Sticker | Poorly Drawn FBI" href="/ru/topic/skin/sticker-poorly-drawn-fbi.html"><strong>Плохо нарисованный агент ФБР</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный агент ФБР"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-idf" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn IDF">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn IDF" src="/img/skins/stickers/poorly-drawn/poorly-drawn-idf.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn IDF" title="Sticker | Poorly Drawn IDF" href="/ru/topic/skin/sticker-poorly-drawn-idf.html"><strong>Плохо нарисованный боец IDF</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный боец IDF"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-leet-crew" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Leet Crew">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Leet Crew" src="/img/skins/stickers/poorly-drawn/poorly-drawn-leet-crew.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Leet Crew" title="Sticker | Poorly Drawn Leet Crew" href="/ru/topic/skin/sticker-poorly-drawn-leet-crew.html"><strong>Плохо нарисованный боец «Элитного подразделения»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный боец «Элитного подразделения»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-number-k" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Number K">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Number K" src="/img/skins/stickers/poorly-drawn/poorly-drawn-number-k.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Poorly Drawn Number K" title="Sticker | Poorly Drawn Number K" href="/ru/topic/skin/sticker-poorly-drawn-number-k.html"><strong>Плохо нарисованный Номер К</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный Номер К"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-sas" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn SAS">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn SAS" src="/img/skins/stickers/poorly-drawn/poorly-drawn-sas.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Poorly Drawn SAS" title="Sticker | Poorly Drawn SAS" href="/ru/topic/skin/sticker-poorly-drawn-sas.html"><strong>Плохо нарисованный боец SAS</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,25</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный боец SAS"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-poorly-drawn-terrorist" data-rarity="blue" style="--grade:#4b69ff" weapon="poorly-drawn-sticker-capsule" skin-id="Poorly Drawn Terrorist">
+                <div class="kc-art"><img alt="Sticker | Poorly Drawn Terrorist" src="/img/skins/stickers/poorly-drawn/poorly-drawn-terrorist.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Poorly Drawn Terrorist" title="Sticker | Poorly Drawn Terrorist" href="/ru/topic/skin/sticker-poorly-drawn-terrorist.html"><strong>Плохо нарисованный террорист</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,42</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Плохо нарисованный террорист"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-poorly-drawn-ava-holo":{"id":"Poorly Drawn Ava (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Ava (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-ava-holo.webp","name":"Плохо нарисованная Ава","en":"Poorly Drawn Ava","sub":"Голографическая","subEn":"Holo","effect":"holo","min":76},"sticker-poorly-drawn-balkan-holo":{"id":"Poorly Drawn Balkan (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Balkan (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-balkan-holo.webp","name":"Плохо нарисованный балканец","en":"Poorly Drawn Balkan","sub":"Голографическая","subEn":"Holo","effect":"holo","min":84},"sticker-poorly-drawn-bloody-darryl-holo":{"id":"Poorly Drawn Bloody Darryl (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Bloody Darryl (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-bloody-darryl-holo.webp","name":"Плохо нарисованный «Чёртов» Дэррил","en":"Poorly Drawn Bloody Darryl","sub":"Голографическая","subEn":"Holo","effect":"holo","min":107},"sticker-poorly-drawn-chicken-holo":{"id":"Poorly Drawn Chicken (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Chicken (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-chicken-holo.webp","name":"Плохо нарисованная курица","en":"Poorly Drawn Chicken","sub":"Голографическая","subEn":"Holo","effect":"holo","min":181},"sticker-poorly-drawn-fbi-holo":{"id":"Poorly Drawn FBI (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn FBI (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-fbi-holo.webp","name":"Плохо нарисованный агент ФБР","en":"Poorly Drawn FBI","sub":"Голографическая","subEn":"Holo","effect":"holo","min":93},"sticker-poorly-drawn-idf-holo":{"id":"Poorly Drawn IDF (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn IDF (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-idf-holo.webp","name":"Плохо нарисованный боец IDF","en":"Poorly Drawn IDF","sub":"Голографическая","subEn":"Holo","effect":"holo","min":76},"sticker-poorly-drawn-leet-crew-holo":{"id":"Poorly Drawn Leet Crew (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Leet Crew (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-leet-crew-holo.webp","name":"Плохо нарисованный боец «Элитного подразделения»","en":"Poorly Drawn Leet Crew","sub":"Голографическая","subEn":"Holo","effect":"holo","min":65},"sticker-poorly-drawn-number-k-holo":{"id":"Poorly Drawn Number K (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Number K (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-number-k-holo.webp","name":"Плохо нарисованный Номер К","en":"Poorly Drawn Number K","sub":"Голографическая","subEn":"Holo","effect":"holo","min":112},"sticker-poorly-drawn-sas-holo":{"id":"Poorly Drawn SAS (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn SAS (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-sas-holo.webp","name":"Плохо нарисованный боец SAS","en":"Poorly Drawn SAS","sub":"Голографическая","subEn":"Holo","effect":"holo","min":113},"sticker-poorly-drawn-terrorist-holo":{"id":"Poorly Drawn Terrorist (Holo)","weapon":"poorly-drawn-sticker-capsule","grade":"purple","market":"Sticker | Poorly Drawn Terrorist (Holo)","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-terrorist-holo.webp","name":"Плохо нарисованный террорист","en":"Poorly Drawn Terrorist","sub":"Голографическая","subEn":"Holo","effect":"holo","min":225},"sticker-poorly-drawn-ava":{"id":"Poorly Drawn Ava","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Ava","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-ava.webp","name":"Плохо нарисованная Ава","en":"Poorly Drawn Ava","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-poorly-drawn-balkan":{"id":"Poorly Drawn Balkan","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Balkan","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-balkan.webp","name":"Плохо нарисованный балканец","en":"Poorly Drawn Balkan","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-poorly-drawn-bloody-darryl":{"id":"Poorly Drawn Bloody Darryl","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Bloody Darryl","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-bloody-darryl.webp","name":"Плохо нарисованный «Чёртов» Дэррил","en":"Poorly Drawn Bloody Darryl","sub":"Бумажная","subEn":"Paper","effect":"paper","min":15},"sticker-poorly-drawn-chicken":{"id":"Poorly Drawn Chicken","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Chicken","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-chicken.webp","name":"Плохо нарисованная курица","en":"Poorly Drawn Chicken","sub":"Бумажная","subEn":"Paper","effect":"paper","min":39},"sticker-poorly-drawn-fbi":{"id":"Poorly Drawn FBI","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn FBI","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-fbi.webp","name":"Плохо нарисованный агент ФБР","en":"Poorly Drawn FBI","sub":"Бумажная","subEn":"Paper","effect":"paper","min":18},"sticker-poorly-drawn-idf":{"id":"Poorly Drawn IDF","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn IDF","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-idf.webp","name":"Плохо нарисованный боец IDF","en":"Poorly Drawn IDF","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-poorly-drawn-leet-crew":{"id":"Poorly Drawn Leet Crew","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Leet Crew","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-leet-crew.webp","name":"Плохо нарисованный боец «Элитного подразделения»","en":"Poorly Drawn Leet Crew","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-poorly-drawn-number-k":{"id":"Poorly Drawn Number K","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Number K","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-number-k.webp","name":"Плохо нарисованный Номер К","en":"Poorly Drawn Number K","sub":"Бумажная","subEn":"Paper","effect":"paper","min":18},"sticker-poorly-drawn-sas":{"id":"Poorly Drawn SAS","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn SAS","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-sas.webp","name":"Плохо нарисованный боец SAS","en":"Poorly Drawn SAS","sub":"Бумажная","subEn":"Paper","effect":"paper","min":25},"sticker-poorly-drawn-terrorist":{"id":"Poorly Drawn Terrorist","weapon":"poorly-drawn-sticker-capsule","grade":"blue","market":"Sticker | Poorly Drawn Terrorist","image":"/img/skins/stickers/poorly-drawn/poorly-drawn-terrorist.webp","name":"Плохо нарисованный террорист","en":"Poorly Drawn Terrorist","sub":"Бумажная","subEn":"Paper","effect":"paper","min":42}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

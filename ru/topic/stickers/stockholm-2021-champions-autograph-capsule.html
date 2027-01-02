@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/stockholm-2021-champions-autograph-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/stockholm-2021-champions-autograph-capsule">
     <meta content="Содержит автографы чемпионов мейджора PGL Stockholm 2021, прошедших путь до финала и завоевавших титул. Капсула вышла 9 Ноября 2021 года в честь победителей турнира." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="8e3505e54770c2d33612d633dd9583d191ac38ac">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="ae625b01249104ae82a83e52e7f6a28c46331f55">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Stockholm 2021 Champions Autograph Capsule" draggable="false" src="/img/skins/sticker-capsules/stockholm-2021-champions-autograph-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/stockholm-2021-champions-autograph-capsule.webp" alt="Stockholm 2021 Champions" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Stockholm 2021 Champions"><span>Stockholm 2021 Champions</span></strong>
+                <span class="wc-type">Капсула с автографами</span><a class="wc-quote" href="/ru/topic/skin/stockholm-2021-champions-autograph-capsule.html" title="Цена капсулы · Stockholm 2021 Champions Autograph Capsule" aria-label="Цена капсулы от $0,58">
+                <small>от</small> $0,58<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">15</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,85 +525,170 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="b1t (Gold)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/b1t-gold-stockholm-2021.webp" draggable="false" alt="b1t (Gold) | Stockholm 2021">
-              <div class="skin-desc-name">b1t (Gold) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Stockholm 2021 Champions</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Boombl4 (Gold)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/boombl4-gold-stockholm-2021.webp" draggable="false" alt="Boombl4 (Gold) | Stockholm 2021">
-              <div class="skin-desc-name">Boombl4 (Gold) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin red" skin-id="electroNic (Gold)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/electronic-gold-stockholm-2021.webp" draggable="false" alt="electroNic (Gold) | Stockholm 2021">
-              <div class="skin-desc-name">electroNic (Gold) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
             </div>
-            <div class="skin red" skin-id="Perfecto (Gold)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/perfecto-gold-stockholm-2021.webp" draggable="false" alt="Perfecto (Gold) | Stockholm 2021">
-              <div class="skin-desc-name">Perfecto (Gold) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin red" skin-id="s1mple (Gold)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/s1mple-gold-stockholm-2021.webp" draggable="false" alt="s1mple (Gold) | Stockholm 2021">
-              <div class="skin-desc-name">s1mple (Gold) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="b1t (Holo)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/b1t-holo-stockholm-2021.webp" draggable="false" alt="b1t (Holo) | Stockholm 2021">
-              <div class="skin-desc-name">b1t (Holo) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Boombl4 (Holo)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/boombl4-holo-stockholm-2021.webp" draggable="false" alt="Boombl4 (Holo) | Stockholm 2021">
-              <div class="skin-desc-name">Boombl4 (Holo) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="electroNic (Holo)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/electronic-holo-stockholm-2021.webp" draggable="false" alt="electroNic (Holo) | Stockholm 2021">
-              <div class="skin-desc-name">electroNic (Holo) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Perfecto (Holo)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/perfecto-holo-stockholm-2021.webp" draggable="false" alt="Perfecto (Holo) | Stockholm 2021">
-              <div class="skin-desc-name">Perfecto (Holo) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="s1mple (Holo)" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/s1mple-holo-stockholm-2021.webp" draggable="false" alt="s1mple (Holo) | Stockholm 2021">
-              <div class="skin-desc-name">s1mple (Holo) | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="b1t" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/b1t-stockholm-2021.webp" draggable="false" alt="b1t | Stockholm 2021">
-              <div class="skin-desc-name">b1t | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Boombl4" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/boombl4-stockholm-2021.webp" draggable="false" alt="Boombl4 | Stockholm 2021">
-              <div class="skin-desc-name">Boombl4 | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="electroNic" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/electronic-stockholm-2021.webp" draggable="false" alt="electroNic | Stockholm 2021">
-              <div class="skin-desc-name">electroNic | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Perfecto" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/perfecto-stockholm-2021.webp" draggable="false" alt="Perfecto | Stockholm 2021">
-              <div class="skin-desc-name">Perfecto | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="s1mple" weapon="stockholm-2021-champions-autograph-capsule">
-              <img src="/img/skins/stickers/stockholm-2021/s1mple-stockholm-2021.webp" draggable="false" alt="s1mple | Stockholm 2021">
-              <div class="skin-desc-name">s1mple | Stockholm 2021</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-b1t-gold-stockholm-2021" data-rarity="red" style="--grade:#eb4b4b" weapon="stockholm-2021-champions-autograph-capsule" skin-id="b1t (Gold)">
+                <div class="kc-art"><img alt="Sticker | b1t (Gold) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/b1t-gold-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t" title="Sticker | b1t (Gold) | Stockholm 2021" href="/ru/topic/skin/sticker-b1t-gold-stockholm-2021.html"><strong>b1t</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $3,66</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-boombl4-gold-stockholm-2021" data-rarity="red" style="--grade:#eb4b4b" weapon="stockholm-2021-champions-autograph-capsule" skin-id="Boombl4 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Boombl4 (Gold) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/boombl4-gold-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boombl4" title="Sticker | Boombl4 (Gold) | Stockholm 2021" href="/ru/topic/skin/sticker-boombl4-gold-stockholm-2021.html"><strong>Boombl4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,36</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Boombl4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-electronic-gold-stockholm-2021" data-rarity="red" style="--grade:#eb4b4b" weapon="stockholm-2021-champions-autograph-capsule" skin-id="electroNic (Gold)">
+                <div class="kc-art"><img alt="Sticker | electroNic (Gold) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/electronic-gold-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="electroNic" title="Sticker | electroNic (Gold) | Stockholm 2021" href="/ru/topic/skin/sticker-electronic-gold-stockholm-2021.html"><strong>electroNic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $2,45</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть electroNic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfecto-gold-stockholm-2021" data-rarity="red" style="--grade:#eb4b4b" weapon="stockholm-2021-champions-autograph-capsule" skin-id="Perfecto (Gold)">
+                <div class="kc-art"><img alt="Sticker | Perfecto (Gold) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/perfecto-gold-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perfecto" title="Sticker | Perfecto (Gold) | Stockholm 2021" href="/ru/topic/skin/sticker-perfecto-gold-stockholm-2021.html"><strong>Perfecto</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,66</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfecto"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-s1mple-gold-stockholm-2021" data-rarity="red" style="--grade:#eb4b4b" weapon="stockholm-2021-champions-autograph-capsule" skin-id="s1mple (Gold)">
+                <div class="kc-art"><img alt="Sticker | s1mple (Gold) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/s1mple-gold-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="s1mple" title="Sticker | s1mple (Gold) | Stockholm 2021" href="/ru/topic/skin/sticker-s1mple-gold-stockholm-2021.html"><strong>s1mple</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $21,42</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть s1mple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b1t-holo-stockholm-2021" data-rarity="purple" style="--grade:#8847ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="b1t (Holo)">
+                <div class="kc-art"><img alt="Sticker | b1t (Holo) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/b1t-holo-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t" title="Sticker | b1t (Holo) | Stockholm 2021" href="/ru/topic/skin/sticker-b1t-holo-stockholm-2021.html"><strong>b1t</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-boombl4-holo-stockholm-2021" data-rarity="purple" style="--grade:#8847ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="Boombl4 (Holo)">
+                <div class="kc-art"><img alt="Sticker | Boombl4 (Holo) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/boombl4-holo-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boombl4" title="Sticker | Boombl4 (Holo) | Stockholm 2021" href="/ru/topic/skin/sticker-boombl4-holo-stockholm-2021.html"><strong>Boombl4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,09</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Boombl4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-electronic-holo-stockholm-2021" data-rarity="purple" style="--grade:#8847ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="electroNic (Holo)">
+                <div class="kc-art"><img alt="Sticker | electroNic (Holo) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/electronic-holo-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="electroNic" title="Sticker | electroNic (Holo) | Stockholm 2021" href="/ru/topic/skin/sticker-electronic-holo-stockholm-2021.html"><strong>electroNic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть electroNic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfecto-holo-stockholm-2021" data-rarity="purple" style="--grade:#8847ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="Perfecto (Holo)">
+                <div class="kc-art"><img alt="Sticker | Perfecto (Holo) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/perfecto-holo-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perfecto" title="Sticker | Perfecto (Holo) | Stockholm 2021" href="/ru/topic/skin/sticker-perfecto-holo-stockholm-2021.html"><strong>Perfecto</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,12</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfecto"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-s1mple-holo-stockholm-2021" data-rarity="purple" style="--grade:#8847ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="s1mple (Holo)">
+                <div class="kc-art"><img alt="Sticker | s1mple (Holo) | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/s1mple-holo-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="s1mple" title="Sticker | s1mple (Holo) | Stockholm 2021" href="/ru/topic/skin/sticker-s1mple-holo-stockholm-2021.html"><strong>s1mple</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,29</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть s1mple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b1t-stockholm-2021" data-rarity="blue" style="--grade:#4b69ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="b1t">
+                <div class="kc-art"><img alt="Sticker | b1t | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/b1t-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="b1t" title="Sticker | b1t | Stockholm 2021" href="/ru/topic/skin/sticker-b1t-stockholm-2021.html"><strong>b1t</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть b1t"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-boombl4-stockholm-2021" data-rarity="blue" style="--grade:#4b69ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="Boombl4">
+                <div class="kc-art"><img alt="Sticker | Boombl4 | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/boombl4-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boombl4" title="Sticker | Boombl4 | Stockholm 2021" href="/ru/topic/skin/sticker-boombl4-stockholm-2021.html"><strong>Boombl4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Boombl4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-electronic-stockholm-2021" data-rarity="blue" style="--grade:#4b69ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="electroNic">
+                <div class="kc-art"><img alt="Sticker | electroNic | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/electronic-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="electroNic" title="Sticker | electroNic | Stockholm 2021" href="/ru/topic/skin/sticker-electronic-stockholm-2021.html"><strong>electroNic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть electroNic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfecto-stockholm-2021" data-rarity="blue" style="--grade:#4b69ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="Perfecto">
+                <div class="kc-art"><img alt="Sticker | Perfecto | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/perfecto-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perfecto" title="Sticker | Perfecto | Stockholm 2021" href="/ru/topic/skin/sticker-perfecto-stockholm-2021.html"><strong>Perfecto</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfecto"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-s1mple-stockholm-2021" data-rarity="blue" style="--grade:#4b69ff" weapon="stockholm-2021-champions-autograph-capsule" skin-id="s1mple">
+                <div class="kc-art"><img alt="Sticker | s1mple | Stockholm 2021" src="/img/skins/stickers/stockholm-2021/s1mple-stockholm-2021.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="s1mple" title="Sticker | s1mple | Stockholm 2021" href="/ru/topic/skin/sticker-s1mple-stockholm-2021.html"><strong>s1mple</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,07</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть s1mple"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-b1t-gold-stockholm-2021":{"id":"b1t (Gold)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"red","market":"Sticker | b1t (Gold) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/b1t-gold-stockholm-2021.webp","name":"b1t","en":"b1t","sub":"Золотая","subEn":"Gold","effect":"gold","min":366},"sticker-boombl4-gold-stockholm-2021":{"id":"Boombl4 (Gold)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"red","market":"Sticker | Boombl4 (Gold) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/boombl4-gold-stockholm-2021.webp","name":"Boombl4","en":"Boombl4","sub":"Золотая","subEn":"Gold","effect":"gold","min":136},"sticker-electronic-gold-stockholm-2021":{"id":"electroNic (Gold)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"red","market":"Sticker | electroNic (Gold) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/electronic-gold-stockholm-2021.webp","name":"electroNic","en":"electroNic","sub":"Золотая","subEn":"Gold","effect":"gold","min":245},"sticker-perfecto-gold-stockholm-2021":{"id":"Perfecto (Gold)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"red","market":"Sticker | Perfecto (Gold) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/perfecto-gold-stockholm-2021.webp","name":"Perfecto","en":"Perfecto","sub":"Золотая","subEn":"Gold","effect":"gold","min":166},"sticker-s1mple-gold-stockholm-2021":{"id":"s1mple (Gold)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"red","market":"Sticker | s1mple (Gold) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/s1mple-gold-stockholm-2021.webp","name":"s1mple","en":"s1mple","sub":"Золотая","subEn":"Gold","effect":"gold","min":2142},"sticker-b1t-holo-stockholm-2021":{"id":"b1t (Holo)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"purple","market":"Sticker | b1t (Holo) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/b1t-holo-stockholm-2021.webp","name":"b1t","en":"b1t","sub":"Голографическая","subEn":"Holo","effect":"holo","min":18},"sticker-boombl4-holo-stockholm-2021":{"id":"Boombl4 (Holo)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"purple","market":"Sticker | Boombl4 (Holo) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/boombl4-holo-stockholm-2021.webp","name":"Boombl4","en":"Boombl4","sub":"Голографическая","subEn":"Holo","effect":"holo","min":9},"sticker-electronic-holo-stockholm-2021":{"id":"electroNic (Holo)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"purple","market":"Sticker | electroNic (Holo) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/electronic-holo-stockholm-2021.webp","name":"electroNic","en":"electroNic","sub":"Голографическая","subEn":"Holo","effect":"holo","min":11},"sticker-perfecto-holo-stockholm-2021":{"id":"Perfecto (Holo)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"purple","market":"Sticker | Perfecto (Holo) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/perfecto-holo-stockholm-2021.webp","name":"Perfecto","en":"Perfecto","sub":"Голографическая","subEn":"Holo","effect":"holo","min":12},"sticker-s1mple-holo-stockholm-2021":{"id":"s1mple (Holo)","weapon":"stockholm-2021-champions-autograph-capsule","grade":"purple","market":"Sticker | s1mple (Holo) | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/s1mple-holo-stockholm-2021.webp","name":"s1mple","en":"s1mple","sub":"Голографическая","subEn":"Holo","effect":"holo","min":129},"sticker-b1t-stockholm-2021":{"id":"b1t","weapon":"stockholm-2021-champions-autograph-capsule","grade":"blue","market":"Sticker | b1t | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/b1t-stockholm-2021.webp","name":"b1t","en":"b1t","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-boombl4-stockholm-2021":{"id":"Boombl4","weapon":"stockholm-2021-champions-autograph-capsule","grade":"blue","market":"Sticker | Boombl4 | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/boombl4-stockholm-2021.webp","name":"Boombl4","en":"Boombl4","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-electronic-stockholm-2021":{"id":"electroNic","weapon":"stockholm-2021-champions-autograph-capsule","grade":"blue","market":"Sticker | electroNic | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/electronic-stockholm-2021.webp","name":"electroNic","en":"electroNic","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-perfecto-stockholm-2021":{"id":"Perfecto","weapon":"stockholm-2021-champions-autograph-capsule","grade":"blue","market":"Sticker | Perfecto | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/perfecto-stockholm-2021.webp","name":"Perfecto","en":"Perfecto","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-s1mple-stockholm-2021":{"id":"s1mple","weapon":"stockholm-2021-champions-autograph-capsule","grade":"blue","market":"Sticker | s1mple | Stockholm 2021","image":"/img/skins/stickers/stockholm-2021/s1mple-stockholm-2021.webp","name":"s1mple","en":"s1mple","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

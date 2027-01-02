@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/p90">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/p90">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на P90. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="1c8efd864571a17d6c74b2e9ecb58802847a920c">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="932059fb72cca4b976f4c86a8029e3eb2b246404">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="P90" draggable="false" src="/img/skins/p90/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/p90/vanilla.webp" alt="P90" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="SMGs">
+                <strong data-en="P90"><span>P90</span></strong>
+                <span class="wc-type">Пистолет-пулемёт</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">52</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,264 +525,443 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Asiimov" weapon="p90">
-              <img src="/img/skins/p90/asiimov.webp" draggable="false" alt="P90 | Asiimov">
-              <div class="skin-desc-name">P90 | Asiimov</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="SMGs" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины P90</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin pink" skin-id="Deathgaze" weapon="p90">
-              <img src="/img/skins/p90/deathgaze.webp" draggable="false" alt="P90 | Deathgaze">
-              <div class="skin-desc-name">P90 | Deathgaze</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Glacier Mesh" weapon="p90">
-              <img src="/img/skins/p90/glacier-mesh.webp" draggable="false" alt="P90 | Glacier Mesh">
-              <div class="skin-desc-name">P90 | Glacier Mesh</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin purple" skin-id="Death Grip" weapon="p90">
-              <img src="/img/skins/p90/death-grip.webp" draggable="false" alt="P90 | Death Grip">
-              <div class="skin-desc-name">P90 | Death Grip</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin blue" skin-id="Schematic" weapon="p90">
-              <img src="/img/skins/p90/schematic.webp" draggable="false" alt="P90 | Schematic">
-              <div class="skin-desc-name">P90 | Schematic</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin lblue" skin-id="Ash Wood" weapon="p90">
-              <img src="/img/skins/p90/ash-wood.webp" draggable="false" alt="P90 | Ash Wood">
-              <div class="skin-desc-name">P90 | Ash Wood</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin white" skin-id="Blue Tac" weapon="p90">
-              <img src="/img/skins/p90/blue-tac.webp" draggable="false" alt="P90 | Blue Tac">
-              <div class="skin-desc-name">P90 | Blue Tac</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Elite Build" weapon="p90">
-              <img src="/img/skins/p90/elite-build.webp" draggable="false" alt="P90 | Elite Build">
-              <div class="skin-desc-name">P90 | Elite Build</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Scorched" weapon="p90">
-              <img src="/img/skins/p90/scorched.webp" draggable="false" alt="P90 | Scorched">
-              <div class="skin-desc-name">P90 | Scorched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Straight Dimes" weapon="p90">
-              <img src="/img/skins/p90/straight-dimes.webp" draggable="false" alt="P90 | Straight Dimes">
-              <div class="skin-desc-name">P90 | Straight Dimes</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Wash me" weapon="p90">
-              <img src="/img/skins/p90/wash-me.webp" draggable="false" alt="P90 | Wash me">
-              <div class="skin-desc-name">P90 | Wash me</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Freight" weapon="p90">
-              <img src="/img/skins/p90/freight.webp" draggable="false" alt="P90 | Freight">
-              <div class="skin-desc-name">P90 | Freight</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Baroque Red" weapon="p90">
-              <img src="/img/skins/p90/baroque-red.webp" draggable="false" alt="P90 | Baroque Red">
-              <div class="skin-desc-name">P90 | Baroque Red</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Sunset Lily" weapon="p90">
-              <img src="/img/skins/p90/sunset-lily.webp" draggable="false" alt="P90 | Sunset Lily">
-              <div class="skin-desc-name">P90 | Sunset Lily</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Randy Rush" weapon="p90">
-              <img src="/img/skins/p90/randy-rush.webp" draggable="false" alt="P90 | Randy Rush">
-              <div class="skin-desc-name">P90 | Randy Rush</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Desert DDPAT" weapon="p90">
-              <img src="/img/skins/p90/desert-ddpat.webp" draggable="false" alt="P90 | Desert DDPAT">
-              <div class="skin-desc-name">P90 | Desert DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Sand Spray" weapon="p90">
-              <img src="/img/skins/p90/sand-spray.webp" draggable="false" alt="P90 | Sand Spray">
-              <div class="skin-desc-name">P90 | Sand Spray</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Ancient Earth" weapon="p90">
-              <img src="/img/skins/p90/ancient-earth.webp" draggable="false" alt="P90 | Ancient Earth">
-              <div class="skin-desc-name">P90 | Ancient Earth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cocoa Rampage" weapon="p90">
-              <img src="/img/skins/p90/cocoa-rampage.webp" draggable="false" alt="P90 | Cocoa Rampage">
-              <div class="skin-desc-name">P90 | Cocoa Rampage</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Desert Halftone" weapon="p90">
-              <img src="/img/skins/p90/desert-halftone.webp" draggable="false" alt="P90 | Desert Halftone">
-              <div class="skin-desc-name">P90 | Desert Halftone</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Run and Hide" weapon="p90">
-              <img src="/img/skins/p90/run-and-hide.webp" draggable="false" alt="P90 | Run and Hide">
-              <div class="skin-desc-name">P90 | Run and Hide</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Leather" weapon="p90">
-              <img src="/img/skins/p90/leather.webp" draggable="false" alt="P90 | Leather">
-              <div class="skin-desc-name">P90 | Leather</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Cold Blooded" weapon="p90">
-              <img src="/img/skins/p90/cold-blooded.webp" draggable="false" alt="P90 | Cold Blooded">
-              <div class="skin-desc-name">P90 | Cold Blooded</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Fallout Warning" weapon="p90">
-              <img src="/img/skins/p90/fallout-warning.webp" draggable="false" alt="P90 | Fallout Warning">
-              <div class="skin-desc-name">P90 | Fallout Warning</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Shallow Grave" weapon="p90">
-              <img src="/img/skins/p90/shallow-grave.webp" draggable="false" alt="P90 | Shallow Grave">
-              <div class="skin-desc-name">P90 | Shallow Grave</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Vent Rush" weapon="p90">
-              <img src="/img/skins/p90/vent-rush.webp" draggable="false" alt="P90 | Vent Rush">
-              <div class="skin-desc-name">P90 | Vent Rush</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Trigon" weapon="p90">
-              <img src="/img/skins/p90/trigon.webp" draggable="false" alt="P90 | Trigon">
-              <div class="skin-desc-name">P90 | Trigon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Chopper" weapon="p90">
-              <img src="/img/skins/p90/chopper.webp" draggable="false" alt="P90 | Chopper">
-              <div class="skin-desc-name">P90 | Chopper</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Nostalgia" weapon="p90">
-              <img src="/img/skins/p90/nostalgia.webp" draggable="false" alt="P90 | Nostalgia">
-              <div class="skin-desc-name">P90 | Nostalgia</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Tiger Pit" weapon="p90">
-              <img src="/img/skins/p90/tiger-pit.webp" draggable="false" alt="P90 | Tiger Pit">
-              <div class="skin-desc-name">P90 | Tiger Pit</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ScaraB Rush" weapon="p90">
-              <img src="/img/skins/p90/scarab-rush.webp" draggable="false" alt="P90 | ScaraB Rush">
-              <div class="skin-desc-name">P90 | ScaraB Rush</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Shapewood" weapon="p90">
-              <img src="/img/skins/p90/shapewood.webp" draggable="false" alt="P90 | Shapewood">
-              <div class="skin-desc-name">P90 | Shapewood</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Desert Warfare" weapon="p90">
-              <img src="/img/skins/p90/desert-warfare.webp" draggable="false" alt="P90 | Desert Warfare">
-              <div class="skin-desc-name">P90 | Desert Warfare</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Virus" weapon="p90">
-              <img src="/img/skins/p90/virus.webp" draggable="false" alt="P90 | Virus">
-              <div class="skin-desc-name">P90 | Virus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Verdant Growth" weapon="p90">
-              <img src="/img/skins/p90/verdant-growth.webp" draggable="false" alt="P90 | Verdant Growth">
-              <div class="skin-desc-name">P90 | Verdant Growth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Mustard Gas" weapon="p90">
-              <img src="/img/skins/p90/mustard-gas.webp" draggable="false" alt="P90 | Mustard Gas">
-              <div class="skin-desc-name">P90 | Mustard Gas</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Emerald Dragon" weapon="p90">
-              <img src="/img/skins/p90/emerald-dragon.webp" draggable="false" alt="P90 | Emerald Dragon">
-              <div class="skin-desc-name">P90 | Emerald Dragon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Grim" weapon="p90">
-              <img src="/img/skins/p90/grim.webp" draggable="false" alt="P90 | Grim">
-              <div class="skin-desc-name">P90 | Grim</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Wave Breaker" weapon="p90">
-              <img src="/img/skins/p90/wave-breaker.webp" draggable="false" alt="P90 | Wave Breaker">
-              <div class="skin-desc-name">P90 | Wave Breaker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Storm" weapon="p90">
-              <img src="/img/skins/p90/storm.webp" draggable="false" alt="P90 | Storm">
-              <div class="skin-desc-name">P90 | Storm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Facility Negative" weapon="p90">
-              <img src="/img/skins/p90/facility-negative.webp" draggable="false" alt="P90 | Facility Negative">
-              <div class="skin-desc-name">P90 | Facility Negative</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Traction" weapon="p90">
-              <img src="/img/skins/p90/traction.webp" draggable="false" alt="P90 | Traction">
-              <div class="skin-desc-name">P90 | Traction</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Astral Jörmungandr" weapon="p90">
-              <img src="/img/skins/p90/astral-jormungandr.webp" draggable="false" alt="P90 | Astral Jörmungandr">
-              <div class="skin-desc-name">P90 | Astral Jörmungandr</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Module" weapon="p90">
-              <img src="/img/skins/p90/module.webp" draggable="false" alt="P90 | Module">
-              <div class="skin-desc-name">P90 | Module</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="p90">
-              <img src="/img/skins/p90/off-world.webp" draggable="false" alt="P90 | Off World">
-              <div class="skin-desc-name">P90 | Off World</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Blind Spot" weapon="p90">
-              <img src="/img/skins/p90/blind-spot.webp" draggable="false" alt="P90 | Blind Spot">
-              <div class="skin-desc-name">P90 | Blind Spot</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Reef Grief" weapon="p90">
-              <img src="/img/skins/p90/reef-grief.webp" draggable="false" alt="P90 | Reef Grief">
-              <div class="skin-desc-name">P90 | Reef Grief</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Teardown" weapon="p90">
-              <img src="/img/skins/p90/teardown.webp" draggable="false" alt="P90 | Teardown">
-              <div class="skin-desc-name">P90 | Teardown</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Neoqueen" weapon="p90">
-              <img src="/img/skins/p90/neoqueen.webp" draggable="false" alt="P90 | Neoqueen">
-              <div class="skin-desc-name">P90 | Neoqueen</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Death by Kitty" weapon="p90">
-              <img src="/img/skins/p90/death-by-kitty.webp" draggable="false" alt="P90 | Death by Kitty">
-              <div class="skin-desc-name">P90 | Death by Kitty</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Attack Vector" weapon="p90">
-              <img src="/img/skins/p90/attack-vector.webp" draggable="false" alt="P90 | Attack Vector">
-              <div class="skin-desc-name">P90 | Attack Vector</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="p90-shallow-grave" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Shallow Grave">
+                <div class="kc-art"><img alt="P90 | Shallow Grave" src="/img/skins/p90/shallow-grave.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Shallow Grave" title="P90 | Shallow Grave" href="/ru/topic/skin/p90-shallow-grave"><strong>Неглубокая могила</strong></a>
+                <span class="kc-price"><small>от</small> $23,89</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неглубокая могила"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-fallout-warning" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Fallout Warning">
+                <div class="kc-art"><img alt="P90 | Fallout Warning" src="/img/skins/p90/fallout-warning.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fallout Warning" title="P90 | Fallout Warning" href="/ru/topic/skin/p90-fallout-warning"><strong>Радиоактивные осадки</strong></a>
+                <span class="kc-price"><small>от</small> $6,59</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Радиоактивные осадки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-cold-blooded" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Cold Blooded">
+                <div class="kc-art"><img alt="P90 | Cold Blooded" src="/img/skins/p90/cold-blooded.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cold Blooded" title="P90 | Cold Blooded" href="/ru/topic/skin/p90-cold-blooded"><strong>Холоднокровное</strong></a>
+                <span class="kc-price"><small>от</small> $36,50</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Холоднокровное"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-vent-rush" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Vent Rush">
+                <div class="kc-art"><img alt="P90 | Vent Rush" src="/img/skins/p90/vent-rush.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vent Rush" title="P90 | Vent Rush" href="/ru/topic/skin/p90-vent-rush"><strong>Прорыв в вентиляцию</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Прорыв в вентиляцию"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-baroque-red" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Baroque Red">
+                <div class="kc-art"><img alt="P90 | Baroque Red" src="/img/skins/p90/baroque-red.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Baroque Red" title="P90 | Baroque Red" href="/ru/topic/skin/p90-baroque-red"><strong>Красное барокко</strong></a>
+                <span class="kc-price"><small>от</small> $17,26</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Красное барокко"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-nostalgia" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Nostalgia">
+                <div class="kc-art"><img alt="P90 | Nostalgia" src="/img/skins/p90/nostalgia.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nostalgia" title="P90 | Nostalgia" href="/ru/topic/skin/p90-nostalgia"><strong>Ностальгия</strong></a>
+                <span class="kc-price"><small>от</small> $3,20</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ностальгия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-asiimov" data-rarity="red" style="--grade:#eb4b4b" weapon="p90" skin-id="Asiimov">
+                <div class="kc-art"><img alt="P90 | Asiimov" src="/img/skins/p90/asiimov.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Asiimov" title="P90 | Asiimov" href="/ru/topic/skin/p90-asiimov"><strong>Азимов</strong></a>
+                <span class="kc-price"><small>от</small> $140,98</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Азимов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-trigon" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Trigon">
+                <div class="kc-art"><img alt="P90 | Trigon" src="/img/skins/p90/trigon.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Trigon" title="P90 | Trigon" href="/ru/topic/skin/p90-trigon"><strong>Треугольник</strong></a>
+                <span class="kc-price"><small>от</small> $8,12</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Треугольник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-chopper" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Chopper">
+                <div class="kc-art"><img alt="P90 | Chopper" src="/img/skins/p90/chopper.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chopper" title="P90 | Chopper" href="/ru/topic/skin/p90-chopper"><strong>Воин дорог</strong></a>
+                <span class="kc-price"><small>от</small> $0,89</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Воин дорог"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-shapewood" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Shapewood">
+                <div class="kc-art"><img alt="P90 | Shapewood" src="/img/skins/p90/shapewood.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Shapewood" title="P90 | Shapewood" href="/ru/topic/skin/p90-shapewood"><strong>Резной приклад</strong></a>
+                <span class="kc-price"><small>от</small> $6,50</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Резной приклад"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-desert-warfare" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Desert Warfare">
+                <div class="kc-art"><img alt="P90 | Desert Warfare" src="/img/skins/p90/desert-warfare.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Desert Warfare" title="P90 | Desert Warfare" href="/ru/topic/skin/p90-desert-warfare"><strong>Война в пустыне</strong></a>
+                <span class="kc-price"><small>от</small> $2,15</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Война в пустыне"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-mustard-gas" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Mustard Gas">
+                <div class="kc-art"><img alt="P90 | Mustard Gas" src="/img/skins/p90/mustard-gas.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Mustard Gas" title="P90 | Mustard Gas" href="/ru/topic/skin/p90-mustard-gas"><strong>Горчичный газ</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Горчичный газ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-emerald-dragon" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Emerald Dragon">
+                <div class="kc-art"><img alt="P90 | Emerald Dragon" src="/img/skins/p90/emerald-dragon.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Emerald Dragon" title="P90 | Emerald Dragon" href="/ru/topic/skin/p90-emerald-dragon"><strong>Изумрудный дракон</strong></a>
+                <span class="kc-price"><small>от</small> $83,42</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Изумрудный дракон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-virus" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Virus">
+                <div class="kc-art"><img alt="P90 | Virus" src="/img/skins/p90/virus.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Virus" title="P90 | Virus" href="/ru/topic/skin/p90-virus"><strong>Вирус</strong></a>
+                <span class="kc-price"><small>от</small> $2,02</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вирус"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-verdant-growth" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Verdant Growth">
+                <div class="kc-art"><img alt="P90 | Verdant Growth" src="/img/skins/p90/verdant-growth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Verdant Growth" title="P90 | Verdant Growth" href="/ru/topic/skin/p90-verdant-growth"><strong>Буйная растительность</strong></a>
+                <span class="kc-price"><small>от</small> $0,27</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Буйная растительность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-grim" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Grim">
+                <div class="kc-art"><img alt="P90 | Grim" src="/img/skins/p90/grim.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Grim" title="P90 | Grim" href="/ru/topic/skin/p90-grim"><strong>Мрак</strong></a>
+                <span class="kc-price"><small>от</small> $0,24</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мрак"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-wave-breaker" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Wave Breaker">
+                <div class="kc-art"><img alt="P90 | Wave Breaker" src="/img/skins/p90/wave-breaker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wave Breaker" title="P90 | Wave Breaker" href="/ru/topic/skin/p90-wave-breaker"><strong>Волнорез</strong></a>
+                <span class="kc-price"><small>от</small> $0,32</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волнорез"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-storm" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Storm">
+                <div class="kc-art"><img alt="P90 | Storm" src="/img/skins/p90/storm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Storm" title="P90 | Storm" href="/ru/topic/skin/p90-storm"><strong>Гроза</strong></a>
+                <span class="kc-price"><small>от</small> $1,30</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гроза"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-astral-jormungandr" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Astral Jörmungandr">
+                <div class="kc-art"><img alt="P90 | Astral Jörmungandr" src="/img/skins/p90/astral-jormungandr.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Astral Jörmungandr" title="P90 | Astral Jörmungandr" href="/ru/topic/skin/p90-astral-jormungandr"><strong>Астральный Ёрмунганд</strong></a>
+                <span class="kc-price"><small>от</small> $242,24</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Астральный Ёрмунганд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-module" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Module">
+                <div class="kc-art"><img alt="P90 | Module" src="/img/skins/p90/module.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Module" title="P90 | Module" href="/ru/topic/skin/p90-module"><strong>Модуль</strong></a>
+                <span class="kc-price"><small>от</small> $0,73</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Модуль"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-traction" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Traction">
+                <div class="kc-art"><img alt="P90 | Traction" src="/img/skins/p90/traction.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Traction" title="P90 | Traction" href="/ru/topic/skin/p90-traction"><strong>Сцепление</strong></a>
+                <span class="kc-price"><small>от</small> $0,32</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сцепление"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-facility-negative" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Facility Negative">
+                <div class="kc-art"><img alt="P90 | Facility Negative" src="/img/skins/p90/facility-negative.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Facility Negative" title="P90 | Facility Negative" href="/ru/topic/skin/p90-facility-negative"><strong>Чертёж-негатив</strong></a>
+                <span class="kc-price"><small>от</small> $0,08</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чертёж-негатив"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-off-world" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Off World">
+                <div class="kc-art"><img alt="P90 | Off World" src="/img/skins/p90/off-world.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Off World" title="P90 | Off World" href="/ru/topic/skin/p90-off-world"><strong>Пришелец</strong></a>
+                <span class="kc-price"><small>от</small> $0,25</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пришелец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-blind-spot" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Blind Spot">
+                <div class="kc-art"><img alt="P90 | Blind Spot" src="/img/skins/p90/blind-spot.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blind Spot" title="P90 | Blind Spot" href="/ru/topic/skin/p90-blind-spot"><strong>Слепое пятно</strong></a>
+                <span class="kc-price"><small>от</small> $4,60</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Слепое пятно"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-deathgaze" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Deathgaze">
+                <div class="kc-art"><img alt="P90 | Deathgaze" src="/img/skins/p90/deathgaze.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Deathgaze" title="P90 | Deathgaze" href="/ru/topic/skin/p90-deathgaze"><strong>Взор смерти</strong></a>
+                <span class="kc-price"><small>от</small> $3,93</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Взор смерти"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-reef-grief" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Reef Grief">
+                <div class="kc-art"><img alt="P90 | Reef Grief" src="/img/skins/p90/reef-grief.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Reef Grief" title="P90 | Reef Grief" href="/ru/topic/skin/p90-reef-grief"><strong>Рифовое горе</strong></a>
+                <span class="kc-price"><small>от</small> $0,11</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рифовое горе"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-teardown" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Teardown">
+                <div class="kc-art"><img alt="P90 | Teardown" src="/img/skins/p90/teardown.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Teardown" title="P90 | Teardown" href="/ru/topic/skin/p90-teardown"><strong>Демонтаж</strong></a>
+                <span class="kc-price"><small>от</small> $0,08</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Демонтаж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-attack-vector" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Attack Vector">
+                <div class="kc-art"><img alt="P90 | Attack Vector" src="/img/skins/p90/attack-vector.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Attack Vector" title="P90 | Attack Vector" href="/ru/topic/skin/p90-attack-vector"><strong>Вектор атаки</strong></a>
+                <span class="kc-price"><small>от</small> $3,20</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вектор атаки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-neoqueen" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Neoqueen">
+                <div class="kc-art"><img alt="P90 | Neoqueen" src="/img/skins/p90/neoqueen.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Neoqueen" title="P90 | Neoqueen" href="/ru/topic/skin/p90-neoqueen"><strong>Неокоролева</strong></a>
+                <span class="kc-price"><small>от</small> $0,28</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неокоролева"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-tiger-pit" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Tiger Pit">
+                <div class="kc-art"><img alt="P90 | Tiger Pit" src="/img/skins/p90/tiger-pit.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Tiger Pit" title="P90 | Tiger Pit" href="/ru/topic/skin/p90-tiger-pit"><strong>Тигриная яма</strong></a>
+                <span class="kc-price"><small>от</small> $9,51</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тигриная яма"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-desert-ddpat" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Desert DDPAT">
+                <div class="kc-art"><img alt="P90 | Desert DDPAT" src="/img/skins/p90/desert-ddpat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Desert DDPAT" title="P90 | Desert DDPAT" href="/ru/topic/skin/p90-desert-ddpat"><strong>Пиксельный камуфляж «Пустыня»</strong></a>
+                <span class="kc-price"><small>от</small> $0,10</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Пустыня»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-randy-rush" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Randy Rush">
+                <div class="kc-art"><img alt="P90 | Randy Rush" src="/img/skins/p90/randy-rush.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Randy Rush" title="P90 | Randy Rush" href="/ru/topic/skin/p90-randy-rush"><strong>Резвый Рэнди</strong></a>
+                <span class="kc-price"><small>от</small> $0,42</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Резвый Рэнди"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-scarab-rush" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="ScaraB Rush">
+                <div class="kc-art"><img alt="P90 | ScaraB Rush" src="/img/skins/p90/scarab-rush.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="ScaraB Rush" title="P90 | ScaraB Rush" href="/ru/topic/skin/p90-scarab-rush"><strong>Спешный скараБей</strong></a>
+                <span class="kc-price"><small>от</small> $3,39</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Спешный скараБей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-desert-halftone" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Desert Halftone">
+                <div class="kc-art"><img alt="P90 | Desert Halftone" src="/img/skins/p90/desert-halftone.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Desert Halftone" title="P90 | Desert Halftone" href="/ru/topic/skin/p90-desert-halftone"><strong>Пустынные полутона</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пустынные полутона"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-sand-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Sand Spray">
+                <div class="kc-art"><img alt="P90 | Sand Spray" src="/img/skins/p90/sand-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sand Spray" title="P90 | Sand Spray" href="/ru/topic/skin/p90-sand-spray"><strong>Песчаное напыление</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Песчаное напыление"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-cocoa-rampage" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Cocoa Rampage">
+                <div class="kc-art"><img alt="P90 | Cocoa Rampage" src="/img/skins/p90/cocoa-rampage.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cocoa Rampage" title="P90 | Cocoa Rampage" href="/ru/topic/skin/p90-cocoa-rampage"><strong>Какао-буйство</strong></a>
+                <span class="kc-price"><small>от</small> $0,62</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Какао-буйство"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-leather" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Leather">
+                <div class="kc-art"><img alt="P90 | Leather" src="/img/skins/p90/leather.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Leather" title="P90 | Leather" href="/ru/topic/skin/p90-leather"><strong>Кожа</strong></a>
+                <span class="kc-price"><small>от</small> $3,89</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кожа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-run-and-hide" data-rarity="pink" style="--grade:#d32ce6" weapon="p90" skin-id="Run and Hide">
+                <div class="kc-art"><img alt="P90 | Run and Hide" src="/img/skins/p90/run-and-hide.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Run and Hide" title="P90 | Run and Hide" href="/ru/topic/skin/p90-run-and-hide"><strong>Беги и прячься</strong></a>
+                <span class="kc-price"><small>от</small> $81,73</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Беги и прячься"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-freight" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Freight">
+                <div class="kc-art"><img alt="P90 | Freight" src="/img/skins/p90/freight.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Freight" title="P90 | Freight" href="/ru/topic/skin/p90-freight"><strong>Грузовой</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Грузовой"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-ancient-earth" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Ancient Earth">
+                <div class="kc-art"><img alt="P90 | Ancient Earth" src="/img/skins/p90/ancient-earth.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ancient Earth" title="P90 | Ancient Earth" href="/ru/topic/skin/p90-ancient-earth"><strong>Древняя земля</strong></a>
+                <span class="kc-price"><small>от</small> $0,27</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Древняя земля"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-sunset-lily" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Sunset Lily">
+                <div class="kc-art"><img alt="P90 | Sunset Lily" src="/img/skins/p90/sunset-lily.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sunset Lily" title="P90 | Sunset Lily" href="/ru/topic/skin/p90-sunset-lily"><strong>Закатная лилия</strong></a>
+                <span class="kc-price"><small>от</small> $6,45</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Закатная лилия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-glacier-mesh" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Glacier Mesh">
+                <div class="kc-art"><img alt="P90 | Glacier Mesh" src="/img/skins/p90/glacier-mesh.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Glacier Mesh" title="P90 | Glacier Mesh" href="/ru/topic/skin/p90-glacier-mesh"><strong>Арктическая сетка</strong></a>
+                <span class="kc-price"><small>от</small> $1,80</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Арктическая сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-aeolian-light" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Aeolian Light">
+                <div class="kc-art"><img alt="P90 | Aeolian Light" src="/img/skins/p90/aeolian-light.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Aeolian Light" title="P90 | Aeolian Light" href="/ru/topic/skin/p90-aeolian-light"><strong>Эолов свет</strong></a>
+                <span class="kc-price"><small>от</small> $0,10</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эолов свет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-schematic" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Schematic">
+                <div class="kc-art"><img alt="P90 | Schematic" src="/img/skins/p90/schematic.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Schematic" title="P90 | Schematic" href="/ru/topic/skin/p90-schematic"><strong>Схематика</strong></a>
+                <span class="kc-price"><small>от</small> $3,86</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Схематика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-death-by-kitty" data-rarity="red" style="--grade:#eb4b4b" weapon="p90" skin-id="Death by Kitty">
+                <div class="kc-art"><img alt="P90 | Death by Kitty" src="/img/skins/p90/death-by-kitty.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Death by Kitty" title="P90 | Death by Kitty" href="/ru/topic/skin/p90-death-by-kitty"><strong>Смертоносные кошечки</strong></a>
+                <span class="kc-price"><small>от</small> $78,64</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Смертоносные кошечки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-death-grip" data-rarity="purple" style="--grade:#8847ff" weapon="p90" skin-id="Death Grip">
+                <div class="kc-art"><img alt="P90 | Death Grip" src="/img/skins/p90/death-grip.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Death Grip" title="P90 | Death Grip" href="/ru/topic/skin/p90-death-grip"><strong>Мёртвая хватка</strong></a>
+                <span class="kc-price"><small>от</small> $11,07</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мёртвая хватка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-ash-wood" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Ash Wood">
+                <div class="kc-art"><img alt="P90 | Ash Wood" src="/img/skins/p90/ash-wood.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ash Wood" title="P90 | Ash Wood" href="/ru/topic/skin/p90-ash-wood"><strong>Ясень</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ясень"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-wash-me" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Wash me">
+                <div class="kc-art"><img alt="P90 | Wash me" src="/img/skins/p90/wash-me.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Wash me" title="P90 | Wash me" href="/ru/topic/skin/p90-wash-me"><strong>Помой меня</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Помой меня"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-blue-tac" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Blue Tac">
+                <div class="kc-art"><img alt="P90 | Blue Tac" src="/img/skins/p90/blue-tac.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blue Tac" title="P90 | Blue Tac" href="/ru/topic/skin/p90-blue-tac"><strong>Тактический синий</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тактический синий"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-elite-build" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Elite Build">
+                <div class="kc-art"><img alt="P90 | Elite Build" src="/img/skins/p90/elite-build.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Elite Build" title="P90 | Elite Build" href="/ru/topic/skin/p90-elite-build"><strong>Элитное снаряжение</strong></a>
+                <span class="kc-price"><small>от</small> $0,47</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Элитное снаряжение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-straight-dimes" data-rarity="lblue" style="--grade:#5e98d9" weapon="p90" skin-id="Straight Dimes">
+                <div class="kc-art"><img alt="P90 | Straight Dimes" src="/img/skins/p90/straight-dimes.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Straight Dimes" title="P90 | Straight Dimes" href="/ru/topic/skin/p90-straight-dimes"><strong>Сплошные швы</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сплошные швы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-scorched" data-rarity="white" style="--grade:#b0c3d9" weapon="p90" skin-id="Scorched">
+                <div class="kc-art"><img alt="P90 | Scorched" src="/img/skins/p90/scorched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scorched" title="P90 | Scorched" href="/ru/topic/skin/p90-scorched"><strong>Сажа</strong></a>
+                <span class="kc-price"><small>от</small> $1,48</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сажа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"p90-shallow-grave":{"id":"Shallow Grave","name":"Неглубокая могила","source":"Glove Case","grade":"pink","image":"/img/skins/p90/shallow-grave.webp","market":"P90 | Shallow Grave","group":"Glove Case","colors":["pink","red"],"tone":{"signature":"cef8894ac15c411c","h":355,"c":6,"l":38},"images":{"fn":"/img/skins/p90/shallow-grave-factory-new.webp","mw":"/img/skins/p90/shallow-grave-factory-new.webp","ft":"/img/skins/p90/shallow-grave-field-tested.webp","ww":"/img/skins/p90/shallow-grave-field-tested.webp","bs":"/img/skins/p90/shallow-grave-battle-scarred.webp"},"offers":{"normal":{"fn":4700,"mw":3229,"ft":2569,"ww":2389,"bs":2451},"stattrak":{"fn":1977,"mw":1123,"ft":722,"ww":731,"bs":757}}},"p90-fallout-warning":{"id":"Fallout Warning","name":"Радиоактивные осадки","source":"The Nuke Collection","grade":"lblue","image":"/img/skins/p90/fallout-warning.webp","market":"P90 | Fallout Warning","group":"The Nuke Collection","colors":["red"],"tone":{"signature":"16e50853465e4e64","h":0,"c":38,"l":71},"images":{"fn":"/img/skins/p90/fallout-warning-factory-new.webp","mw":"/img/skins/p90/fallout-warning-factory-new.webp","ft":"/img/skins/p90/fallout-warning-field-tested.webp","ww":"/img/skins/p90/fallout-warning-field-tested.webp","bs":"/img/skins/p90/fallout-warning-battle-scarred.webp"},"offers":{"normal":{"fn":8161,"mw":1674,"ft":659,"ww":831,"bs":692},"souvenir":{"fn":19999,"mw":1760,"ft":610,"ww":757,"bs":583}}},"p90-cold-blooded":{"id":"Cold Blooded","name":"Холоднокровное","source":"CS:GO Weapon Case 2","grade":"pink","image":"/img/skins/p90/cold-blooded.webp","market":"P90 | Cold Blooded","group":"CS:GO Weapon Case 2","colors":["red"],"tone":{"signature":"bf0ec4802533b434","h":0,"c":45,"l":58},"images":{"fn":"/img/skins/p90/cold-blooded-factory-new.webp","mw":"/img/skins/p90/cold-blooded-factory-new.webp"},"offers":{"normal":{"fn":3650,"mw":3939},"stattrak":{"fn":6596,"mw":9500}}},"p90-vent-rush":{"id":"Vent Rush","name":"Прорыв в вентиляцию","source":"Recoil Case","grade":"purple","image":"/img/skins/p90/vent-rush.webp","market":"P90 | Vent Rush","group":"Recoil Case","colors":["black","orange","red"],"tone":{"signature":"23369892664e4fb6","h":10,"c":18,"l":50},"images":{"fn":"/img/skins/p90/vent-rush-factory-new.webp","mw":"/img/skins/p90/vent-rush-factory-new.webp","ft":"/img/skins/p90/vent-rush-field-tested.webp","ww":"/img/skins/p90/vent-rush-field-tested.webp","bs":"/img/skins/p90/vent-rush-battle-scarred.webp"},"offers":{"normal":{"fn":181,"mw":49,"ft":29,"ww":32,"bs":29},"stattrak":{"fn":164,"mw":85,"ft":46,"ww":49,"bs":45}}},"p90-baroque-red":{"id":"Baroque Red","name":"Красное барокко","source":"The Canals Collection","grade":"blue","image":"/img/skins/p90/baroque-red.webp","market":"P90 | Baroque Red","group":"The Canals Collection","colors":["red"],"tone":{"signature":"614a2e4db745ca09","h":25,"c":13,"l":71},"images":{"fn":"/img/skins/p90/baroque-red-factory-new.webp","mw":"/img/skins/p90/baroque-red-factory-new.webp","ft":"/img/skins/p90/baroque-red-field-tested.webp","ww":"/img/skins/p90/baroque-red-field-tested.webp","bs":"/img/skins/p90/baroque-red-battle-scarred.webp"},"offers":{"normal":{"fn":2317,"mw":1922,"ft":1726,"ww":3582,"bs":1935}}},"p90-nostalgia":{"id":"Nostalgia","name":"Ностальгия","source":"CS20 Case","grade":"pink","image":"/img/skins/p90/nostalgia.webp","market":"P90 | Nostalgia","group":"CS20 Case","colors":["orange"],"tone":{"signature":"5f9846aff96a182f","h":15,"c":39,"l":96},"images":{"fn":"/img/skins/p90/nostalgia-factory-new.webp","mw":"/img/skins/p90/nostalgia-factory-new.webp","ft":"/img/skins/p90/nostalgia-field-tested.webp","ww":"/img/skins/p90/nostalgia-field-tested.webp","bs":"/img/skins/p90/nostalgia-battle-scarred.webp"},"offers":{"normal":{"fn":964,"mw":452,"ft":320,"ww":341,"bs":346},"stattrak":{"fn":1483,"mw":1017,"ft":545,"ww":686,"bs":650}}},"p90-asiimov":{"id":"Asiimov","name":"Азимов","source":"Operation Breakout Weapon Case","grade":"red","image":"/img/skins/p90/asiimov.webp","market":"P90 | Asiimov","group":"Operation Breakout Weapon Case","colors":["orange","white"],"tone":{"signature":"2a01349825880c08","h":20,"c":92,"l":148},"images":{"fn":"/img/skins/p90/asiimov-factory-new.webp","mw":"/img/skins/p90/asiimov-factory-new.webp","ft":"/img/skins/p90/asiimov-field-tested.webp","ww":"/img/skins/p90/asiimov-field-tested.webp","bs":"/img/skins/p90/asiimov-battle-scarred.webp"},"offers":{"normal":{"fn":20926,"mw":15692,"ft":14542,"ww":14098,"bs":14272},"stattrak":{"fn":23095,"mw":14977,"ft":13314,"ww":13352,"bs":13950}}},"p90-trigon":{"id":"Trigon","name":"Треугольник","source":"Operation Phoenix Weapon Case","grade":"pink","image":"/img/skins/p90/trigon.webp","market":"P90 | Trigon","group":"Operation Phoenix Weapon Case","colors":["gray","orange"],"tone":{"signature":"bdb85d6759faac1c","h":20,"c":41,"l":77},"images":{"mw":"/img/skins/p90/trigon-minimal-wear.webp","ft":"/img/skins/p90/trigon-field-tested.webp","ww":"/img/skins/p90/trigon-field-tested.webp","bs":"/img/skins/p90/trigon-battle-scarred.webp"},"offers":{"normal":{"mw":1115,"ft":812,"ww":861,"bs":928},"stattrak":{"mw":1634,"ft":1012,"ww":998,"bs":990}}},"p90-chopper":{"id":"Chopper","name":"Воин дорог","source":"Gamma Case","grade":"purple","image":"/img/skins/p90/chopper.webp","market":"P90 | Chopper","group":"Gamma Case","colors":["orange"],"tone":{"signature":"e24ebf5cecd47cab","h":25,"c":39,"l":45},"images":{"fn":"/img/skins/p90/chopper-factory-new.webp","mw":"/img/skins/p90/chopper-factory-new.webp","ft":"/img/skins/p90/chopper-field-tested.webp","ww":"/img/skins/p90/chopper-field-tested.webp","bs":"/img/skins/p90/chopper-battle-scarred.webp"},"offers":{"normal":{"fn":279,"mw":124,"ft":95,"ww":101,"bs":89},"stattrak":{"fn":464,"mw":202,"ft":120,"ww":146,"bs":124}}},"p90-shapewood":{"id":"Shapewood","name":"Резной приклад","source":"Revolver Case","grade":"pink","image":"/img/skins/p90/shapewood.webp","market":"P90 | Shapewood","group":"Revolver Case","colors":["yellow"],"tone":{"signature":"94ef4b1c87971fed","h":40,"c":70,"l":126},"images":{"fn":"/img/skins/p90/shapewood-factory-new.webp","mw":"/img/skins/p90/shapewood-factory-new.webp","ft":"/img/skins/p90/shapewood-field-tested.webp","ww":"/img/skins/p90/shapewood-field-tested.webp","bs":"/img/skins/p90/shapewood-battle-scarred.webp"},"offers":{"normal":{"fn":2055,"mw":931,"ft":762,"ww":664,"bs":650},"stattrak":{"fn":3610,"mw":1054,"ft":674,"ww":704,"bs":677}}},"p90-desert-warfare":{"id":"Desert Warfare","name":"Война в пустыне","source":"The Huntsman Collection","grade":"blue","image":"/img/skins/p90/desert-warfare.webp","market":"P90 | Desert Warfare","group":"The Huntsman Collection","colors":["yellow"],"tone":{"signature":"4c11d5838bb9c965","h":50,"c":30,"l":83},"images":{"fn":"/img/skins/p90/desert-warfare-factory-new.webp","mw":"/img/skins/p90/desert-warfare-factory-new.webp","ft":"/img/skins/p90/desert-warfare-factory-new.webp","ww":"/img/skins/p90/desert-warfare-factory-new.webp","bs":"/img/skins/p90/desert-warfare-factory-new.webp"},"offers":{"normal":{"fn":421,"mw":265,"ft":215,"ww":543,"bs":839},"stattrak":{"fn":825,"mw":379,"ft":205,"ww":533,"bs":839}}},"p90-mustard-gas":{"id":"Mustard Gas","name":"Горчичный газ","source":"The Boreal Collection","grade":"lblue","image":"/img/skins/p90/mustard-gas.webp","market":"P90 | Mustard Gas","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"4b1c4dff4199c0d6","h":45,"c":52,"l":105},"images":{"fn":"/img/skins/p90/mustard-gas-factory-new.webp","mw":"/img/skins/p90/mustard-gas-factory-new.webp","ft":"/img/skins/p90/mustard-gas-field-tested.webp","ww":"/img/skins/p90/mustard-gas-field-tested.webp","bs":"/img/skins/p90/mustard-gas-battle-scarred.webp"},"offers":{"normal":{"fn":10,"mw":2,"ft":1,"ww":3,"bs":1}}},"p90-emerald-dragon":{"id":"Emerald Dragon","name":"Изумрудный дракон","source":"Operation Bravo Case","grade":"pink","image":"/img/skins/p90/emerald-dragon.webp","market":"P90 | Emerald Dragon","group":"Operation Bravo Case","colors":["green"],"tone":{"signature":"c276e0ce85f1b86d","h":45,"c":33,"l":94},"images":{"fn":"/img/skins/p90/emerald-dragon-factory-new.webp","mw":"/img/skins/p90/emerald-dragon-factory-new.webp","ft":"/img/skins/p90/emerald-dragon-field-tested.webp","ww":"/img/skins/p90/emerald-dragon-field-tested.webp","bs":"/img/skins/p90/emerald-dragon-battle-scarred.webp"},"offers":{"normal":{"fn":38447,"mw":8575,"ft":8342,"ww":15000,"bs":8632},"stattrak":{"fn":64233,"mw":22243,"ft":15063,"ww":17568,"bs":12809}}},"p90-virus":{"id":"Virus","name":"Вирус","source":"eSports 2014 Summer Case","grade":"purple","image":"/img/skins/p90/virus.webp","market":"P90 | Virus","group":"eSports 2014 Summer Case","colors":["green"],"tone":{"signature":"c4272013ab688f93","h":85,"c":32,"l":78},"images":{"fn":"/img/skins/p90/virus-factory-new.webp","mw":"/img/skins/p90/virus-factory-new.webp","ft":"/img/skins/p90/virus-field-tested.webp","ww":"/img/skins/p90/virus-field-tested.webp","bs":"/img/skins/p90/virus-battle-scarred.webp"},"offers":{"normal":{"fn":1490,"mw":335,"ft":202,"ww":226,"bs":232},"stattrak":{"fn":2948,"mw":515,"ft":264,"ww":273,"bs":239}}},"p90-verdant-growth":{"id":"Verdant Growth","name":"Буйная растительность","source":"The 2021 Mirage Collection","grade":"lblue","image":"/img/skins/p90/verdant-growth.webp","market":"P90 | Verdant Growth","group":"The 2021 Mirage Collection","colors":["green"],"tone":{"signature":"6bb790145eeb27f6","h":90,"c":27,"l":79},"images":{"fn":"/img/skins/p90/verdant-growth-factory-new.webp","mw":"/img/skins/p90/verdant-growth-factory-new.webp","ft":"/img/skins/p90/verdant-growth-field-tested.webp","ww":"/img/skins/p90/verdant-growth-field-tested.webp","bs":"/img/skins/p90/verdant-growth-battle-scarred.webp"},"offers":{"normal":{"fn":86,"mw":56,"ft":27,"ww":29,"bs":77},"souvenir":{"fn":86,"mw":49,"ft":20,"ww":15,"bs":29}}},"p90-grim":{"id":"Grim","name":"Мрак","source":"Gamma 2 Case","grade":"blue","image":"/img/skins/p90/grim.webp","market":"P90 | Grim","group":"Gamma 2 Case","colors":["green"],"tone":{"signature":"1a57d9708ab6e1c9","h":125,"c":31,"l":93},"images":{"fn":"/img/skins/p90/grim-factory-new.webp","mw":"/img/skins/p90/grim-factory-new.webp","ft":"/img/skins/p90/grim-field-tested.webp","ww":"/img/skins/p90/grim-field-tested.webp","bs":"/img/skins/p90/grim-battle-scarred.webp"},"offers":{"normal":{"fn":98,"mw":28,"ft":29,"ww":28,"bs":24},"stattrak":{"fn":177,"mw":38,"ft":23,"ww":30,"bs":22}}},"p90-wave-breaker":{"id":"Wave Breaker","name":"Волнорез","source":"Fever Case","grade":"purple","image":"/img/skins/p90/wave-breaker.webp","market":"P90 | Wave Breaker","group":"Fever Case","colors":["green","blue"],"tone":{"signature":"1c42a240711b4683","h":155,"c":46,"l":63},"images":{"fn":"/img/skins/p90/wave-breaker-factory-new.webp","mw":"/img/skins/p90/wave-breaker-factory-new.webp","ft":"/img/skins/p90/wave-breaker-field-tested.webp","ww":"/img/skins/p90/wave-breaker-field-tested.webp","bs":"/img/skins/p90/wave-breaker-battle-scarred.webp"},"offers":{"normal":{"fn":365,"mw":86,"ft":36,"ww":32,"bs":34},"stattrak":{"fn":439,"mw":116,"ft":58,"ww":43,"bs":45}}},"p90-storm":{"id":"Storm","name":"Гроза","source":"The Cobblestone Collection","grade":"white","image":"/img/skins/p90/storm.webp","market":"P90 | Storm","group":"The Cobblestone Collection","colors":["cyan"],"tone":{"signature":"986dcca696dcc1c2","h":120,"c":17,"l":153},"images":{"fn":"/img/skins/p90/storm-factory-new.webp","mw":"/img/skins/p90/storm-factory-new.webp","ft":"/img/skins/p90/storm-field-tested.webp","ww":"/img/skins/p90/storm-field-tested.webp","bs":"/img/skins/p90/storm-battle-scarred.webp"},"offers":{"normal":{"fn":1394,"mw":279,"ft":133,"ww":146,"bs":130},"souvenir":{"fn":3823,"mw":215,"ft":128,"ww":160,"bs":136}}},"p90-astral-jormungandr":{"id":"Astral Jörmungandr","name":"Астральный Ёрмунганд","source":"The Norse Collection","grade":"purple","image":"/img/skins/p90/astral-jormungandr.webp","market":"P90 | Astral Jörmungandr","group":"The Norse Collection","colors":["cyan"],"tone":{"signature":"295e840042c0a1ae","h":180,"c":41,"l":79},"images":{"fn":"/img/skins/p90/astral-jormungandr-factory-new.webp","mw":"/img/skins/p90/astral-jormungandr-factory-new.webp","ft":"/img/skins/p90/astral-jormungandr-field-tested.webp","ww":"/img/skins/p90/astral-jormungandr-field-tested.webp","bs":"/img/skins/p90/astral-jormungandr.webp"},"offers":{"normal":{"fn":27721,"mw":24224,"ft":25046,"ww":26408,"bs":null}}},"p90-module":{"id":"Module","name":"Модуль","source":"Huntsman Weapon Case","grade":"blue","image":"/img/skins/p90/module.webp","market":"P90 | Module","group":"Huntsman Weapon Case","colors":["blue","cyan"],"tone":{"signature":"40ace6ed45b3dd93","h":180,"c":59,"l":71},"images":{"fn":"/img/skins/p90/module-factory-new.webp","mw":"/img/skins/p90/module-factory-new.webp","ft":"/img/skins/p90/module-field-tested.webp"},"offers":{"normal":{"fn":106,"mw":73,"ft":84},"stattrak":{"fn":190,"mw":108,"ft":103}}},"p90-traction":{"id":"Traction","name":"Сцепление","source":"Horizon Case","grade":"blue","image":"/img/skins/p90/traction.webp","market":"P90 | Traction","group":"Horizon Case","colors":["cyan"],"tone":{"signature":"e17b8cad183f775d","h":180,"c":16,"l":55},"images":{"fn":"/img/skins/p90/traction-factory-new.webp","mw":"/img/skins/p90/traction-factory-new.webp","ft":"/img/skins/p90/traction-field-tested.webp","ww":"/img/skins/p90/traction-field-tested.webp","bs":"/img/skins/p90/traction-battle-scarred.webp"},"offers":{"normal":{"fn":147,"mw":44,"ft":44,"ww":32,"bs":32},"stattrak":{"fn":338,"mw":64,"ft":35,"ww":30,"bs":33}}},"p90-facility-negative":{"id":"Facility Negative","name":"Чертёж-негатив","source":"The 2018 Nuke Collection","grade":"blue","image":"/img/skins/p90/facility-negative.webp","market":"P90 | Facility Negative","group":"The 2018 Nuke Collection","colors":["brown","cyan"],"tone":{"signature":"8a186b2a4c100a98","h":185,"c":32,"l":95},"images":{"fn":"/img/skins/p90/facility-negative-factory-new.webp","mw":"/img/skins/p90/facility-negative-factory-new.webp","ft":"/img/skins/p90/facility-negative-field-tested.webp","ww":"/img/skins/p90/facility-negative-field-tested.webp","bs":"/img/skins/p90/facility-negative-battle-scarred.webp"},"offers":{"normal":{"fn":144,"mw":38,"ft":12,"ww":11,"bs":8},"souvenir":{"fn":182,"mw":85,"ft":28,"ww":127,"bs":157}}},"p90-off-world":{"id":"Off World","name":"Пришелец","source":"Prisma Case","grade":"blue","image":"/img/skins/p90/off-world.webp","market":"P90 | Off World","group":"Prisma Case","colors":["blue"],"tone":{"signature":"3a5c62f16d348e04","h":195,"c":38,"l":80},"images":{"fn":"/img/skins/p90/off-world-factory-new.webp","mw":"/img/skins/p90/off-world-factory-new.webp","ft":"/img/skins/p90/off-world-field-tested.webp","ww":"/img/skins/p90/off-world-field-tested.webp","bs":"/img/skins/p90/off-world-battle-scarred.webp"},"offers":{"normal":{"fn":86,"mw":33,"ft":26,"ww":26,"bs":25},"stattrak":{"fn":109,"mw":50,"ft":24,"ww":24,"bs":22}}},"p90-blind-spot":{"id":"Blind Spot","name":"Слепое пятно","source":"eSports 2013 Winter Case","grade":"purple","image":"/img/skins/p90/blind-spot.webp","market":"P90 | Blind Spot","group":"eSports 2013 Winter Case","colors":["blue"],"tone":{"signature":"cfe7789093f9d92b","h":195,"c":62,"l":68},"images":{"fn":"/img/skins/p90/blind-spot-factory-new.webp","mw":"/img/skins/p90/blind-spot-factory-new.webp","ft":"/img/skins/p90/blind-spot-field-tested.webp","ww":"/img/skins/p90/blind-spot-field-tested.webp","bs":"/img/skins/p90/blind-spot-battle-scarred.webp"},"offers":{"normal":{"fn":735,"mw":530,"ft":460,"ww":618,"bs":536},"stattrak":{"fn":1066,"mw":1104,"ft":809,"ww":764,"bs":921}}},"p90-deathgaze":{"id":"Deathgaze","name":"Взор смерти","source":"Sealed Dead Hand Terminal","grade":"pink","image":"/img/skins/p90/deathgaze.webp","market":"P90 | Deathgaze","group":"Sealed Dead Hand Terminal","colors":["blue","white"],"tone":{"signature":"3d16e97020ecd3da","h":215,"c":36,"l":127},"images":{"fn":"/img/skins/p90/deathgaze-factory-new.webp","mw":"/img/skins/p90/deathgaze-factory-new.webp","ft":"/img/skins/p90/deathgaze-field-tested.webp","ww":"/img/skins/p90/deathgaze-field-tested.webp","bs":"/img/skins/p90/deathgaze-battle-scarred.webp"},"offers":{"normal":{"fn":2033,"mw":927,"ft":532,"ww":496,"bs":393},"stattrak":{"fn":3392,"mw":1327,"ft":632,"ww":549,"bs":393}}},"p90-reef-grief":{"id":"Reef Grief","name":"Рифовое горе","source":"The Ascent Collection","grade":"blue","image":"/img/skins/p90/reef-grief.webp","market":"P90 | Reef Grief","group":"The Ascent Collection","colors":["blue"],"tone":{"signature":"0debf36f5a7f58e5","h":215,"c":43,"l":86},"images":{"fn":"/img/skins/p90/reef-grief-factory-new.webp","mw":"/img/skins/p90/reef-grief-factory-new.webp","ft":"/img/skins/p90/reef-grief-field-tested.webp","ww":"/img/skins/p90/reef-grief-field-tested.webp","bs":"/img/skins/p90/reef-grief-battle-scarred.webp"},"offers":{"normal":{"fn":71,"mw":31,"ft":12,"ww":13,"bs":11}}},"p90-teardown":{"id":"Teardown","name":"Демонтаж","source":"The Lake Collection","grade":"blue","image":"/img/skins/p90/teardown.webp","market":"P90 | Teardown","group":"The Lake Collection","colors":["blue","red"],"tone":{"signature":"fa51b43b552104b1","h":225,"c":29,"l":57},"images":{"fn":"/img/skins/p90/teardown-factory-new.webp","mw":"/img/skins/p90/teardown-factory-new.webp","ft":"/img/skins/p90/teardown-field-tested.webp","ww":"/img/skins/p90/teardown-field-tested.webp","bs":"/img/skins/p90/teardown-battle-scarred.webp"},"offers":{"normal":{"fn":45,"mw":18,"ft":8,"ww":13,"bs":13},"souvenir":{"fn":669,"mw":1092,"ft":1032,"ww":2301,"bs":3051}}},"p90-attack-vector":{"id":"Attack Vector","name":"Вектор атаки","source":"The Graphic Design Collection","grade":"purple","image":"/img/skins/p90/attack-vector.webp","market":"P90 | Attack Vector","group":"The Graphic Design Collection","colors":["pink","purple"],"tone":{"signature":"7d7c689ec12d5a03","h":315,"c":45,"l":118},"images":{"fn":"/img/skins/p90/attack-vector-factory-new.webp","mw":"/img/skins/p90/attack-vector-factory-new.webp","ft":"/img/skins/p90/attack-vector-field-tested.webp","ww":"/img/skins/p90/attack-vector-field-tested.webp","bs":"/img/skins/p90/attack-vector-battle-scarred.webp"},"offers":{"normal":{"fn":1370,"mw":747,"ft":487,"ww":365,"bs":320}}},"p90-neoqueen":{"id":"Neoqueen","name":"Неокоролева","source":"Revolution Case","grade":"purple","image":"/img/skins/p90/neoqueen.webp","market":"P90 | Neoqueen","group":"Revolution Case","colors":["pink"],"tone":{"signature":"d393148bbf3b12e4","h":75,"c":29,"l":78},"images":{"fn":"/img/skins/p90/neoqueen-factory-new.webp","mw":"/img/skins/p90/neoqueen-factory-new.webp","ft":"/img/skins/p90/neoqueen-field-tested.webp","ww":"/img/skins/p90/neoqueen-field-tested.webp","bs":"/img/skins/p90/neoqueen-battle-scarred.webp"},"offers":{"normal":{"fn":145,"mw":47,"ft":29,"ww":31,"bs":28},"stattrak":{"fn":139,"mw":62,"ft":32,"ww":36,"bs":47}}},"p90-tiger-pit":{"id":"Tiger Pit","name":"Тигриная яма","source":"The Havoc Collection","grade":"blue","image":"/img/skins/p90/tiger-pit.webp","market":"P90 | Tiger Pit","group":"The Havoc Collection","colors":["brown"],"tone":{"signature":"0b5c68844aa63047","h":20,"c":41,"l":124},"images":{"fn":"/img/skins/p90/tiger-pit-factory-new.webp","mw":"/img/skins/p90/tiger-pit-factory-new.webp","ft":"/img/skins/p90/tiger-pit-field-tested.webp","ww":"/img/skins/p90/tiger-pit-field-tested.webp","bs":"/img/skins/p90/tiger-pit-battle-scarred.webp"},"offers":{"normal":{"fn":1488,"mw":1263,"ft":951,"ww":2430,"bs":2663}}},"p90-desert-ddpat":{"id":"Desert DDPAT","name":"Пиксельный камуфляж «Пустыня»","source":"The 2021 Dust 2 Collection","grade":"white","image":"/img/skins/p90/desert-ddpat.webp","market":"P90 | Desert DDPAT","group":"The 2021 Dust 2 Collection","colors":["brown"],"tone":{"signature":"87371a5d9faf7ff2","h":35,"c":47,"l":115},"images":{"fn":"/img/skins/p90/desert-ddpat-factory-new.webp","mw":"/img/skins/p90/desert-ddpat-factory-new.webp","ft":"/img/skins/p90/desert-ddpat-field-tested.webp","ww":"/img/skins/p90/desert-ddpat-field-tested.webp","bs":"/img/skins/p90/desert-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":43,"mw":15,"ft":10,"ww":11,"bs":11},"souvenir":{"fn":11,"mw":7,"ft":6,"ww":6,"bs":5}}},"p90-randy-rush":{"id":"Randy Rush","name":"Резвый Рэнди","source":"Gallery Case","grade":"purple","image":"/img/skins/p90/randy-rush.webp","market":"P90 | Randy Rush","group":"Gallery Case","colors":["brown"],"tone":{"signature":"72405834d569c8af","h":35,"c":49,"l":103},"images":{"fn":"/img/skins/p90/randy-rush-factory-new.webp","mw":"/img/skins/p90/randy-rush-factory-new.webp","ft":"/img/skins/p90/randy-rush-field-tested.webp","ww":"/img/skins/p90/randy-rush-field-tested.webp","bs":"/img/skins/p90/randy-rush-battle-scarred.webp"},"offers":{"normal":{"fn":278,"mw":94,"ft":42,"ww":57,"bs":44},"stattrak":{"fn":431,"mw":196,"ft":85,"ww":145,"bs":75}}},"p90-scarab-rush":{"id":"ScaraB Rush","name":"Спешный скараБей","source":"The Anubis Collection","grade":"purple","image":"/img/skins/p90/scarab-rush.webp","market":"P90 | ScaraB Rush","group":"The Anubis Collection","colors":["brown"],"tone":{"signature":"d3255b3e44546536","h":35,"c":47,"l":94},"images":{"fn":"/img/skins/p90/scarab-rush-factory-new.webp","mw":"/img/skins/p90/scarab-rush-factory-new.webp","ft":"/img/skins/p90/scarab-rush-field-tested.webp","ww":"/img/skins/p90/scarab-rush-field-tested.webp","bs":"/img/skins/p90/scarab-rush-battle-scarred.webp"},"offers":{"normal":{"fn":1527,"mw":1078,"ft":551,"ww":414,"bs":339},"souvenir":{"fn":2867,"mw":942,"ft":570,"ww":434,"bs":307}}},"p90-desert-halftone":{"id":"Desert Halftone","name":"Пустынные полутона","source":"The Radiant Collection","grade":"white","image":"/img/skins/p90/desert-halftone.webp","market":"P90 | Desert Halftone","group":"The Radiant Collection","colors":["brown"],"tone":{"signature":"37ff2b5c4564612c","h":35,"c":51,"l":91},"images":{"fn":"/img/skins/p90/desert-halftone-factory-new.webp","mw":"/img/skins/p90/desert-halftone-factory-new.webp","ft":"/img/skins/p90/desert-halftone-field-tested.webp","ww":"/img/skins/p90/desert-halftone-field-tested.webp","bs":"/img/skins/p90/desert-halftone-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"p90-sand-spray":{"id":"Sand Spray","name":"Песчаное напыление","source":"The Dust 2 Collection","grade":"white","image":"/img/skins/p90/sand-spray.webp","market":"P90 | Sand Spray","group":"The Dust 2 Collection","colors":["brown"],"tone":{"signature":"471d693bd5eb2bd4","h":40,"c":40,"l":88},"images":{"fn":"/img/skins/p90/sand-spray-factory-new.webp","mw":"/img/skins/p90/sand-spray-factory-new.webp","ft":"/img/skins/p90/sand-spray-field-tested.webp","ww":"/img/skins/p90/sand-spray-field-tested.webp","bs":"/img/skins/p90/sand-spray-battle-scarred.webp"},"offers":{"normal":{"fn":201,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":356,"mw":69,"ft":27,"ww":59,"bs":46}}},"p90-cocoa-rampage":{"id":"Cocoa Rampage","name":"Какао-буйство","source":"Operation Broken Fang Case","grade":"blue","image":"/img/skins/p90/cocoa-rampage.webp","market":"P90 | Cocoa Rampage","group":"Operation Broken Fang Case","colors":["brown"],"tone":{"signature":"6892361e00aae076","h":25,"c":36,"l":80},"images":{"fn":"/img/skins/p90/cocoa-rampage-factory-new.webp","mw":"/img/skins/p90/cocoa-rampage-factory-new.webp","ft":"/img/skins/p90/cocoa-rampage-field-tested.webp","ww":"/img/skins/p90/cocoa-rampage-field-tested.webp","bs":"/img/skins/p90/cocoa-rampage-battle-scarred.webp"},"offers":{"normal":{"fn":183,"mw":68,"ft":66,"ww":71,"bs":62},"stattrak":{"fn":158,"mw":79,"ft":47,"ww":61,"bs":52}}},"p90-leather":{"id":"Leather","name":"Кожа","source":"The Baggage Collection","grade":"lblue","image":"/img/skins/p90/leather.webp","market":"P90 | Leather","group":"The Baggage Collection","colors":["brown"],"tone":{"signature":"b92ac4f9e929a46c","h":20,"c":51,"l":78},"images":{"fn":"/img/skins/p90/leather-factory-new.webp","mw":"/img/skins/p90/leather-factory-new.webp","ft":"/img/skins/p90/leather-field-tested.webp","ww":"/img/skins/p90/leather-field-tested.webp","bs":"/img/skins/p90/leather-battle-scarred.webp"},"offers":{"normal":{"fn":1292,"mw":581,"ft":418,"ww":389,"bs":413}}},"p90-run-and-hide":{"id":"Run and Hide","name":"Беги и прячься","source":"The Ancient Collection","grade":"pink","image":"/img/skins/p90/run-and-hide.webp","market":"P90 | Run and Hide","group":"The Ancient Collection","colors":["brown"],"tone":{"signature":"af6e6ffa528adb36","h":35,"c":53,"l":76},"images":{"fn":"/img/skins/p90/run-and-hide-factory-new.webp","mw":"/img/skins/p90/run-and-hide-factory-new.webp","ft":"/img/skins/p90/run-and-hide-field-tested.webp","ww":"/img/skins/p90/run-and-hide-field-tested.webp","bs":"/img/skins/p90/run-and-hide-battle-scarred.webp"},"offers":{"normal":{"fn":16106,"mw":13202,"ft":8413,"ww":8297,"bs":8173},"souvenir":{"fn":18132,"mw":12670,"ft":9132,"ww":6939,"bs":6462}}},"p90-freight":{"id":"Freight","name":"Грузовой","source":"Fracture Case","grade":"blue","image":"/img/skins/p90/freight.webp","market":"P90 | Freight","group":"Fracture Case","colors":["brown"],"tone":{"signature":"f037ce7fe3088a00","h":30,"c":27,"l":68},"images":{"fn":"/img/skins/p90/freight-factory-new.webp","mw":"/img/skins/p90/freight-factory-new.webp","ft":"/img/skins/p90/freight-field-tested.webp","ww":"/img/skins/p90/freight-field-tested.webp","bs":"/img/skins/p90/freight-battle-scarred.webp"},"offers":{"normal":{"fn":75,"mw":14,"ft":6,"ww":4,"bs":4},"stattrak":{"fn":66,"mw":14,"ft":9,"ww":7,"bs":6}}},"p90-ancient-earth":{"id":"Ancient Earth","name":"Древняя земля","source":"The Ancient Collection","grade":"white","image":"/img/skins/p90/ancient-earth.webp","market":"P90 | Ancient Earth","group":"The Ancient Collection","colors":["brown"],"tone":{"signature":"fc3a69ff928d792f","h":25,"c":25,"l":60},"images":{"fn":"/img/skins/p90/ancient-earth-factory-new.webp","mw":"/img/skins/p90/ancient-earth-factory-new.webp","ft":"/img/skins/p90/ancient-earth-field-tested.webp","ww":"/img/skins/p90/ancient-earth-field-tested.webp","bs":"/img/skins/p90/ancient-earth-battle-scarred.webp"},"offers":{"normal":{"fn":74,"mw":36,"ft":27,"ww":40,"bs":137},"souvenir":{"fn":36,"mw":22,"ft":20,"ww":31,"bs":24}}},"p90-sunset-lily":{"id":"Sunset Lily","name":"Закатная лилия","source":"The St. Marc Collection","grade":"lblue","image":"/img/skins/p90/sunset-lily.webp","market":"P90 | Sunset Lily","group":"The St. Marc Collection","colors":["brown"],"tone":{"signature":"17f5cb32eafb4f1f","h":20,"c":27,"l":60},"images":{"fn":"/img/skins/p90/sunset-lily-factory-new.webp","mw":"/img/skins/p90/sunset-lily-factory-new.webp","ft":"/img/skins/p90/sunset-lily-field-tested.webp","ww":"/img/skins/p90/sunset-lily-field-tested.webp","bs":"/img/skins/p90/sunset-lily-battle-scarred.webp"},"offers":{"normal":{"fn":1151,"mw":864,"ft":645,"ww":856,"bs":1059}}},"p90-glacier-mesh":{"id":"Glacier Mesh","name":"Арктическая сетка","source":"The Vertigo Collection","grade":"blue","image":"/img/skins/p90/glacier-mesh.webp","market":"P90 | Glacier Mesh","group":"The Vertigo Collection","colors":["white"],"tone":{"signature":"b62e8692a88c1b22","h":185,"c":17,"l":151},"images":{"fn":"/img/skins/p90/glacier-mesh-factory-new.webp","mw":"/img/skins/p90/glacier-mesh-factory-new.webp","ft":"/img/skins/p90/glacier-mesh-field-tested.webp","ww":"/img/skins/p90/glacier-mesh-field-tested.webp","bs":"/img/skins/p90/glacier-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":2349,"mw":310,"ft":180,"ww":703,"bs":685},"souvenir":{"fn":18920,"mw":544,"ft":147,"ww":1067,"bs":176}}},"p90-aeolian-light":{"id":"Aeolian Light","name":"Эолов свет","source":"The Achroma Collection","grade":"blue","image":"/img/skins/p90/aeolian-light.webp","market":"P90 | Aeolian Light","group":"The Achroma Collection","colors":["white"],"tone":{"signature":"37264f8580633cbc","h":45,"c":8,"l":136},"images":{"fn":"/img/skins/p90/aeolian-light-factory-new.webp","mw":"/img/skins/p90/aeolian-light-factory-new.webp","ft":"/img/skins/p90/aeolian-light-field-tested.webp","ww":"/img/skins/p90/aeolian-light-field-tested.webp","bs":"/img/skins/p90/aeolian-light-battle-scarred.webp"},"offers":{"normal":{"fn":54,"mw":22,"ft":10,"ww":12,"bs":10}}},"p90-schematic":{"id":"Schematic","name":"Схематика","source":"The 2021 Vertigo Collection","grade":"blue","image":"/img/skins/p90/schematic.webp","market":"P90 | Schematic","group":"The 2021 Vertigo Collection","colors":["white"],"tone":{"signature":"aff2b60146363083","h":30,"c":16,"l":124},"images":{"fn":"/img/skins/p90/schematic-factory-new.webp","mw":"/img/skins/p90/schematic-factory-new.webp","ft":"/img/skins/p90/schematic-field-tested.webp","ww":"/img/skins/p90/schematic-field-tested.webp","bs":"/img/skins/p90/schematic-battle-scarred.webp"},"offers":{"normal":{"fn":526,"mw":386,"ft":389,"ww":1250,"bs":1478},"souvenir":{"fn":491,"mw":362,"ft":314,"ww":414,"bs":666}}},"p90-death-by-kitty":{"id":"Death by Kitty","name":"Смертоносные кошечки","source":"eSports 2013 Case","grade":"red","image":"/img/skins/p90/death-by-kitty.webp","market":"P90 | Death by Kitty","group":"eSports 2013 Case","colors":["white"],"tone":{"signature":"ad22bc8096f79df7","h":35,"c":55,"l":119},"images":{"mw":"/img/skins/p90/death-by-kitty-minimal-wear.webp","ft":"/img/skins/p90/death-by-kitty-field-tested.webp"},"offers":{"normal":{"mw":8600,"ft":7864},"stattrak":{"mw":24150,"ft":13535}}},"p90-death-grip":{"id":"Death Grip","name":"Мёртвая хватка","source":"Operation Hydra Case","grade":"purple","image":"/img/skins/p90/death-grip.webp","market":"P90 | Death Grip","group":"Operation Hydra Case","colors":["white"],"tone":{"signature":"c2d5d04b5ecb9144","h":25,"c":12,"l":116},"images":{"fn":"/img/skins/p90/death-grip-factory-new.webp","mw":"/img/skins/p90/death-grip-factory-new.webp","ft":"/img/skins/p90/death-grip-field-tested.webp","ww":"/img/skins/p90/death-grip-field-tested.webp","bs":"/img/skins/p90/death-grip-battle-scarred.webp"},"offers":{"normal":{"fn":3000,"mw":2269,"ft":1657,"ww":1165,"bs":1107},"stattrak":{"fn":3475,"mw":1673,"ft":1111,"ww":904,"bs":862}}},"p90-ash-wood":{"id":"Ash Wood","name":"Ясень","source":"The Train Collection","grade":"lblue","image":"/img/skins/p90/ash-wood.webp","market":"P90 | Ash Wood","group":"The Train Collection","colors":["gray"],"tone":{"signature":"d075b89493fde38c","h":50,"c":15,"l":111},"images":{"fn":"/img/skins/p90/ash-wood-factory-new.webp","mw":"/img/skins/p90/ash-wood-factory-new.webp","ft":"/img/skins/p90/ash-wood-field-tested.webp","ww":"/img/skins/p90/ash-wood-field-tested.webp"},"offers":{"normal":{"fn":11,"mw":4,"ft":3,"ww":4},"souvenir":{"fn":246,"mw":144,"ft":72,"ww":182}}},"p90-wash-me":{"id":"Wash me","name":"Помой меня","source":"The Overpass 2024 Collection","grade":"lblue","image":"/img/skins/p90/wash-me.webp","market":"P90 | Wash me","group":"The Overpass 2024 Collection","colors":["gray"],"tone":{"signature":"60cfb0ba3d774959","h":15,"c":15,"l":107},"images":{"fn":"/img/skins/p90/wash-me-factory-new.webp","mw":"/img/skins/p90/wash-me-factory-new.webp","ft":"/img/skins/p90/wash-me-field-tested.webp","ww":"/img/skins/p90/wash-me-field-tested.webp","bs":"/img/skins/p90/wash-me-battle-scarred.webp"},"offers":{"normal":{"fn":10,"mw":3,"ft":1,"ww":2,"bs":3}}},"p90-blue-tac":{"id":"Blue Tac","name":"Тактический синий","source":"The Ascent Collection","grade":"white","image":"/img/skins/p90/blue-tac.webp","market":"P90 | Blue Tac","group":"The Ascent Collection","colors":["gray"],"tone":{"signature":"d8a3ecac6bc2f9eb","h":210,"c":11,"l":100},"images":{"fn":"/img/skins/p90/blue-tac-factory-new.webp","mw":"/img/skins/p90/blue-tac-factory-new.webp","ft":"/img/skins/p90/blue-tac-field-tested.webp","ww":"/img/skins/p90/blue-tac-field-tested.webp","bs":"/img/skins/p90/blue-tac-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"p90-elite-build":{"id":"Elite Build","name":"Элитное снаряжение","source":"Falchion Case","grade":"blue","image":"/img/skins/p90/elite-build.webp","market":"P90 | Elite Build","group":"Falchion Case","colors":["black"],"tone":{"signature":"633f71097167771b","h":25,"c":11,"l":68},"images":{"fn":"/img/skins/p90/elite-build-factory-new.webp","mw":"/img/skins/p90/elite-build-factory-new.webp","ft":"/img/skins/p90/elite-build-field-tested.webp","ww":"/img/skins/p90/elite-build-field-tested.webp","bs":"/img/skins/p90/elite-build-battle-scarred.webp"},"offers":{"normal":{"fn":173,"mw":51,"ft":53,"ww":47,"bs":50},"stattrak":{"fn":363,"mw":61,"ft":35,"ww":28,"bs":24}}},"p90-straight-dimes":{"id":"Straight Dimes","name":"Сплошные швы","source":"The Train 2025 Collection","grade":"lblue","image":"/img/skins/p90/straight-dimes.webp","market":"P90 | Straight Dimes","group":"The Train 2025 Collection","colors":["gray"],"tone":{"signature":"677a76a1fbecb61a","h":25,"c":1,"l":61},"images":{"fn":"/img/skins/p90/straight-dimes-factory-new.webp","mw":"/img/skins/p90/straight-dimes-factory-new.webp","ft":"/img/skins/p90/straight-dimes-field-tested.webp","ww":"/img/skins/p90/straight-dimes-field-tested.webp","bs":"/img/skins/p90/straight-dimes-battle-scarred.webp"},"offers":{"normal":{"fn":82,"mw":8,"ft":2,"ww":2,"bs":2}}},"p90-scorched":{"id":"Scorched","name":"Сажа","source":"The Mirage Collection","grade":"white","image":"/img/skins/p90/scorched.webp","market":"P90 | Scorched","group":"The Mirage Collection","colors":["gray"],"tone":{"signature":"ceccc6be78a04f39","h":35,"c":6,"l":54},"images":{"fn":"/img/skins/p90/scorched-factory-new.webp","mw":"/img/skins/p90/scorched-factory-new.webp","ft":"/img/skins/p90/scorched-field-tested.webp","ww":"/img/skins/p90/scorched-field-tested.webp","bs":"/img/skins/p90/scorched-battle-scarred.webp"},"offers":{"normal":{"fn":3750,"mw":201,"ft":148,"ww":187,"bs":173},"souvenir":{"fn":969,"mw":163,"ft":132,"ww":136,"bs":129}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

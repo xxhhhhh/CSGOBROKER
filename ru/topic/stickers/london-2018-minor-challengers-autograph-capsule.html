@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/london-2018-minor-challengers-autograph-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/london-2018-minor-challengers-autograph-capsule">
     <meta content="Капсула включает автографы игроков команд, прошедших через стадии региональных Minor-турниров, чтобы участвовать в London 2018. Выпущена 29 Августа 2018 года вместе с обновлением «London 2018 - Tournament Items»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="169f23eb73e9603b2a1dc8690aaf7936aca3b291">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="7570a8270ac3bb6bdca76934a757b7ae80956410">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="London 2018 Minor Challengers Autograph Capsule" draggable="false" src="/img/skins/sticker-capsules/london-2018-minor-challengers-autograph-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/london-2018-minor-challengers-autograph-capsule.webp" alt="London 2018 Minor Challengers" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="London 2018 Minor Challengers"><span>London 2018 Minor Challengers</span></strong>
+                <span class="wc-type">Капсула с автографами</span><a class="wc-quote" href="/ru/topic/skin/london-2018-minor-challengers-autograph-capsule.html" title="Цена капсулы · London 2018 Minor Challengers Autograph Capsule" aria-label="Цена капсулы от $7,15">
+                <small>от</small> $7,15<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">120</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,420 +525,318 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Nifty (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/nifty-gold-london-2018.webp" draggable="false" alt="Sticker | Nifty (Gold) | London 2018">
-              <div class="skin-desc-name">Nifty (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="dephh (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dephh-gold-london-2018.webp" draggable="false" alt="Sticker | dephh (Gold) | London 2018">
-              <div class="skin-desc-name">dephh (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="f0rest (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/f0rest-gold-london-2018.webp" draggable="false" alt="Sticker | f0rest (Gold) | London 2018">
-              <div class="skin-desc-name">f0rest (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="xccurate (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/xccurate-gold-london-2018.webp" draggable="false" alt="Sticker | xccurate (Gold) | London 2018">
-              <div class="skin-desc-name">xccurate (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="DD (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dd-gold-london-2018.webp" draggable="false" alt="Sticker | DD (Gold) | London 2018">
-              <div class="skin-desc-name">DD (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="BnTeT (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/bntet-gold-london-2018.webp" draggable="false" alt="Sticker | BnTeT (Gold) | London 2018">
-              <div class="skin-desc-name">BnTeT (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="captainMo (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/captainmo-gold-london-2018.webp" draggable="false" alt="Sticker | captainMo (Gold) | London 2018">
-              <div class="skin-desc-name">captainMo (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="somebody (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/somebody-gold-london-2018.webp" draggable="false" alt="Sticker | somebody (Gold) | London 2018">
-              <div class="skin-desc-name">somebody (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="DavCost (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/davcost-gold-london-2018.webp" draggable="false" alt="Sticker | DavCost (Gold) | London 2018">
-              <div class="skin-desc-name">DavCost (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="S0tF1k (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/s0tf1k-gold-london-2018.webp" draggable="false" alt="Sticker | S0tF1k (Gold) | London 2018">
-              <div class="skin-desc-name">S0tF1k (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="sdy (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/sdy-gold-london-2018.webp" draggable="false" alt="Sticker | sdy (Gold) | London 2018">
-              <div class="skin-desc-name">sdy (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Dima (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dima-gold-london-2018.webp" draggable="false" alt="Sticker | Dima (Gold) | London 2018">
-              <div class="skin-desc-name">Dima (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="COLDYY1 (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/coldyy1-gold-london-2018.webp" draggable="false" alt="Sticker | COLDYY1 (Gold) | London 2018">
-              <div class="skin-desc-name">COLDYY1 (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="vice (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/vice-gold-london-2018.webp" draggable="false" alt="Sticker | vice (Gold) | London 2018">
-              <div class="skin-desc-name">vice (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="cadiaN (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/cadian-gold-london-2018.webp" draggable="false" alt="Sticker | cadiaN (Gold) | London 2018">
-              <div class="skin-desc-name">cadiaN (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Rickeh (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/rickeh-gold-london-2018.webp" draggable="false" alt="Sticker | Rickeh (Gold) | London 2018">
-              <div class="skin-desc-name">Rickeh (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Hiko (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/hiko-gold-london-2018.webp" draggable="false" alt="Sticker | Hiko (Gold) | London 2018">
-              <div class="skin-desc-name">Hiko (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="SicK (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/sick-gold-london-2018.webp" draggable="false" alt="Sticker | SicK (Gold) | London 2018">
-              <div class="skin-desc-name">SicK (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="JUGi (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/jugi-gold-london-2018.webp" draggable="false" alt="Sticker | JUGi (Gold) | London 2018">
-              <div class="skin-desc-name">JUGi (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Snappi (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/snappi-gold-london-2018.webp" draggable="false" alt="Sticker | Snappi (Gold) | London 2018">
-              <div class="skin-desc-name">Snappi (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="gade (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/gade-gold-london-2018.webp" draggable="false" alt="Sticker | gade (Gold) | London 2018">
-              <div class="skin-desc-name">gade (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="k0nfig (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/k0nfig-gold-london-2018.webp" draggable="false" alt="Sticker | k0nfig (Gold) | London 2018">
-              <div class="skin-desc-name">k0nfig (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="cajunb (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/cajunb-gold-london-2018.webp" draggable="false" alt="Sticker | cajunb (Gold) | London 2018">
-              <div class="skin-desc-name">cajunb (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="AZR (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/azr-gold-london-2018.webp" draggable="false" alt="Sticker | AZR (Gold) | London 2018">
-              <div class="skin-desc-name">AZR (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="USTILO (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/ustilo-gold-london-2018.webp" draggable="false" alt="Sticker | USTILO (Gold) | London 2018">
-              <div class="skin-desc-name">USTILO (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="jks (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/jks-gold-london-2018.webp" draggable="false" alt="Sticker | jks (Gold) | London 2018">
-              <div class="skin-desc-name">jks (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="jkaem (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/jkaem-gold-london-2018.webp" draggable="false" alt="Sticker | jkaem (Gold) | London 2018">
-              <div class="skin-desc-name">jkaem (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="DeadFox (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/deadfox-gold-london-2018.webp" draggable="false" alt="Sticker | DeadFox (Gold) | London 2018">
-              <div class="skin-desc-name">DeadFox (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="ANGE1 (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/ange1-gold-london-2018.webp" draggable="false" alt="Sticker | ANGE1 (Gold) | London 2018">
-              <div class="skin-desc-name">ANGE1 (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="bondik (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/bondik-gold-london-2018.webp" draggable="false" alt="Sticker | bondik (Gold) | London 2018">
-              <div class="skin-desc-name">bondik (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="ISSAA (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/issaa-gold-london-2018.webp" draggable="false" alt="Sticker | ISSAA (Gold) | London 2018">
-              <div class="skin-desc-name">ISSAA (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="woxic (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/woxic-gold-london-2018.webp" draggable="false" alt="Sticker | woxic (Gold) | London 2018">
-              <div class="skin-desc-name">woxic (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="ShahZaM (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/shahzam-gold-london-2018.webp" draggable="false" alt="Sticker | ShahZaM (Gold) | London 2018">
-              <div class="skin-desc-name">ShahZaM (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="yay (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/yay-gold-london-2018.webp" draggable="false" alt="Sticker | yay (Gold) | London 2018">
-              <div class="skin-desc-name">yay (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="stanislaw (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/stanislaw-gold-london-2018.webp" draggable="false" alt="Sticker | stanislaw (Gold) | London 2018">
-              <div class="skin-desc-name">stanislaw (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="ANDROID (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/android-gold-london-2018.webp" draggable="false" alt="Sticker | ANDROID (Gold) | London 2018">
-              <div class="skin-desc-name">ANDROID (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="dennis (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dennis-gold-london-2018.webp" draggable="false" alt="Sticker | dennis (Gold) | London 2018">
-              <div class="skin-desc-name">dennis (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="REZ (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/rez-gold-london-2018.webp" draggable="false" alt="Sticker | REZ (Gold) | London 2018">
-              <div class="skin-desc-name">REZ (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Lekr0 (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/lekr0-gold-london-2018.webp" draggable="false" alt="Sticker | Lekr0 (Gold) | London 2018">
-              <div class="skin-desc-name">Lekr0 (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="GeT_RiGhT (Gold)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/get-right-gold-london-2018.webp" draggable="false" alt="Sticker | GeT_RiGhT (Gold) | London 2018">
-              <div class="skin-desc-name">GeT_RiGhT (Gold) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="cadiaN (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/cadian-foil-london-2018.webp" draggable="false" alt="Sticker | cadiaN (Foil) | London 2018">
-              <div class="skin-desc-name">cadiaN (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ShahZaM (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/shahzam-foil-london-2018.webp" draggable="false" alt="Sticker | ShahZaM (Foil) | London 2018">
-              <div class="skin-desc-name">ShahZaM (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Lekr0 (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/lekr0-foil-london-2018.webp" draggable="false" alt="Sticker | Lekr0 (Foil) | London 2018">
-              <div class="skin-desc-name">Lekr0 (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Nifty (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/nifty-foil-london-2018.webp" draggable="false" alt="Sticker | Nifty (Foil) | London 2018">
-              <div class="skin-desc-name">Nifty (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="xccurate (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/xccurate-foil-london-2018.webp" draggable="false" alt="Sticker | xccurate (Foil) | London 2018">
-              <div class="skin-desc-name">xccurate (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="DavCost (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/davcost-foil-london-2018.webp" draggable="false" alt="Sticker | DavCost (Foil) | London 2018">
-              <div class="skin-desc-name">DavCost (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="sdy (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/sdy-foil-london-2018.webp" draggable="false" alt="Sticker | sdy (Foil) | London 2018">
-              <div class="skin-desc-name">sdy (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Dima (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dima-foil-london-2018.webp" draggable="false" alt="Sticker | Dima (Foil) | London 2018">
-              <div class="skin-desc-name">Dima (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="SicK (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/sick-foil-london-2018.webp" draggable="false" alt="Sticker | SicK (Foil) | London 2018">
-              <div class="skin-desc-name">SicK (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Snappi (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/snappi-foil-london-2018.webp" draggable="false" alt="Sticker | Snappi (Foil) | London 2018">
-              <div class="skin-desc-name">Snappi (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="DeadFox (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/deadfox-foil-london-2018.webp" draggable="false" alt="Sticker | DeadFox (Foil) | London 2018">
-              <div class="skin-desc-name">DeadFox (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="bondik (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/bondik-foil-london-2018.webp" draggable="false" alt="Sticker | bondik (Foil) | London 2018">
-              <div class="skin-desc-name">bondik (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="dephh (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dephh-foil-london-2018.webp" draggable="false" alt="Sticker | dephh (Foil) | London 2018">
-              <div class="skin-desc-name">dephh (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="dennis (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dennis-foil-london-2018.webp" draggable="false" alt="Sticker | dennis (Foil) | London 2018">
-              <div class="skin-desc-name">dennis (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="GeT_RiGhT (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/get-right-foil-london-2018.webp" draggable="false" alt="Sticker | GeT_RiGhT (Foil) | London 2018">
-              <div class="skin-desc-name">GeT_RiGhT (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="DD (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/dd-foil-london-2018.webp" draggable="false" alt="Sticker | DD (Foil) | London 2018">
-              <div class="skin-desc-name">DD (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="BnTeT (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/bntet-foil-london-2018.webp" draggable="false" alt="Sticker | BnTeT (Foil) | London 2018">
-              <div class="skin-desc-name">BnTeT (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="captainMo (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/captainmo-foil-london-2018.webp" draggable="false" alt="Sticker | captainMo (Foil) | London 2018">
-              <div class="skin-desc-name">captainMo (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="somebody (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/somebody-foil-london-2018.webp" draggable="false" alt="Sticker | somebody (Foil) | London 2018">
-              <div class="skin-desc-name">somebody (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="S0tF1k (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/s0tf1k-foil-london-2018.webp" draggable="false" alt="Sticker | S0tF1k (Foil) | London 2018">
-              <div class="skin-desc-name">S0tF1k (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="COLDYY1 (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/coldyy1-foil-london-2018.webp" draggable="false" alt="Sticker | COLDYY1 (Foil) | London 2018">
-              <div class="skin-desc-name">COLDYY1 (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="vice (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/vice-foil-london-2018.webp" draggable="false" alt="Sticker | vice (Foil) | London 2018">
-              <div class="skin-desc-name">vice (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Rickeh (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/rickeh-foil-london-2018.webp" draggable="false" alt="Sticker | Rickeh (Foil) | London 2018">
-              <div class="skin-desc-name">Rickeh (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hiko (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/hiko-foil-london-2018.webp" draggable="false" alt="Sticker | Hiko (Foil) | London 2018">
-              <div class="skin-desc-name">Hiko (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="JUGi (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/jugi-foil-london-2018.webp" draggable="false" alt="Sticker | JUGi (Foil) | London 2018">
-              <div class="skin-desc-name">JUGi (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="gade (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/gade-foil-london-2018.webp" draggable="false" alt="Sticker | gade (Foil) | London 2018">
-              <div class="skin-desc-name">gade (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="k0nfig (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/k0nfig-foil-london-2018.webp" draggable="false" alt="Sticker | k0nfig (Foil) | London 2018">
-              <div class="skin-desc-name">k0nfig (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="cajunb (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/cajunb-foil-london-2018.webp" draggable="false" alt="Sticker | cajunb (Foil) | London 2018">
-              <div class="skin-desc-name">cajunb (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="AZR (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/azr-foil-london-2018.webp" draggable="false" alt="Sticker | AZR (Foil) | London 2018">
-              <div class="skin-desc-name">AZR (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="USTILO (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/ustilo-foil-london-2018.webp" draggable="false" alt="Sticker | USTILO (Foil) | London 2018">
-              <div class="skin-desc-name">USTILO (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="jks (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/jks-foil-london-2018.webp" draggable="false" alt="Sticker | jks (Foil) | London 2018">
-              <div class="skin-desc-name">jks (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="jkaem (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/jkaem-foil-london-2018.webp" draggable="false" alt="Sticker | jkaem (Foil) | London 2018">
-              <div class="skin-desc-name">jkaem (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ANGE1 (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/ange1-foil-london-2018.webp" draggable="false" alt="Sticker | ANGE1 (Foil) | London 2018">
-              <div class="skin-desc-name">ANGE1 (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ISSAA (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/issaa-foil-london-2018.webp" draggable="false" alt="Sticker | ISSAA (Foil) | London 2018">
-              <div class="skin-desc-name">ISSAA (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="woxic (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/woxic-foil-london-2018.webp" draggable="false" alt="Sticker | woxic (Foil) | London 2018">
-              <div class="skin-desc-name">woxic (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="yay (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/yay-foil-london-2018.webp" draggable="false" alt="Sticker | yay (Foil) | London 2018">
-              <div class="skin-desc-name">yay (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="stanislaw (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/stanislaw-foil-london-2018.webp" draggable="false" alt="Sticker | stanislaw (Foil) | London 2018">
-              <div class="skin-desc-name">stanislaw (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ANDROID (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/android-foil-london-2018.webp" draggable="false" alt="Sticker | ANDROID (Foil) | London 2018">
-              <div class="skin-desc-name">ANDROID (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="REZ (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/rez-foil-london-2018.webp" draggable="false" alt="Sticker | REZ (Foil) | London 2018">
-              <div class="skin-desc-name">REZ (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="f0rest (Foil)" weapon="london-2018">
-              <img src="/img/skins/stickers/london-2018/f0rest-foil-london-2018.webp" draggable="false" alt="Sticker | f0rest (Foil) | London 2018">
-              <div class="skin-desc-name">f0rest (Foil) | London 2018</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin expander topic-static-expander" data-no-preview="1" data-topic-static-list="stickers-london-2018-minor-challengers-autograph-capsule-0">
-              <i class="officon click"></i>
-              <div class="skin-expander-text">
-                <span>40 items</span>
-                <span>show more</span>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">London 2018 Minor Challengers</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="foil">Металлическая</option><option value="gold">Золотая</option></select>
+            </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
               </div>
-            </div>
-            <script type="application/json" class="topic-static-deferred-items" data-topic-static-list="stickers-london-2018-minor-challengers-autograph-capsule-0">
-            ["            \u003cdiv class=\"skin blue\" skin-id=\"Nifty\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/nifty-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | Nifty | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eNifty | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Dima\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/dima-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | Dima | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eDima | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"USTILO\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/ustilo-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | USTILO | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eUSTILO | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"SicK\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/sick-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | SicK | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eSicK | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"BnTeT\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/bntet-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | BnTeT | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eBnTeT | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"jks\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/jks-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | jks | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ejks | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"vice\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/vice-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | vice | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003evice | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Lekr0\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/lekr0-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | Lekr0 | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eLekr0 | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"woxic\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/woxic-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | woxic | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ewoxic | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"JUGi\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/jugi-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | JUGi | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eJUGi | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"f0rest\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/f0rest-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | f0rest | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ef0rest | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Snappi\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/snappi-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | Snappi | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eSnappi | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"k0nfig\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/k0nfig-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | k0nfig | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ek0nfig | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"captainMo\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/captainmo-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | captainMo | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ecaptainMo | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"somebody\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/somebody-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | somebody | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003esomebody | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"DavCost\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/davcost-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | DavCost | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eDavCost | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"sdy\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/sdy-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | sdy | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003esdy | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Hiko\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/hiko-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | Hiko | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eHiko | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"AZR\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/azr-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | AZR | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eAZR | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"ANGE1\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/ange1-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | ANGE1 | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eANGE1 | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"bondik\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/bondik-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | bondik | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ebondik | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"dephh\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/dephh-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | dephh | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003edephh | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"stanislaw\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/stanislaw-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | stanislaw | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003estanislaw | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"xccurate\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/xccurate-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | xccurate | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003exccurate | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"DD\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/dd-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | DD | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eDD | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"S0tF1k\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/s0tf1k-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | S0tF1k | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eS0tF1k | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"COLDYY1\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/coldyy1-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | COLDYY1 | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eCOLDYY1 | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"cadiaN\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/cadian-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | cadiaN | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ecadiaN | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"Rickeh\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/rickeh-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | Rickeh | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eRickeh | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"gade\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/gade-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | gade | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003egade | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"cajunb\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/cajunb-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | cajunb | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ecajunb | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"jkaem\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/jkaem-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | jkaem | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003ejkaem | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"DeadFox\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/deadfox-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | DeadFox | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eDeadFox | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"ISSAA\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/issaa-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | ISSAA | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eISSAA | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"ShahZaM\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/shahzam-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | ShahZaM | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eShahZaM | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"yay\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/yay-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | yay | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eyay | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"ANDROID\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/android-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | ANDROID | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eANDROID | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"dennis\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/dennis-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | dennis | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003edennis | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"REZ\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/rez-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | REZ | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eREZ | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e\r\n            \u003cdiv class=\"skin blue\" skin-id=\"GeT_RiGhT\" weapon=\"london-2018\"\u003e\r\n              \u003cimg src=\"/img/skins/stickers/london-2018/get-right-london-2018.webp\" loading=\"lazy\" draggable=\"false\" alt=\"Sticker | GeT_RiGhT | London 2018\"\u003e\r\n              \u003cdiv class=\"skin-desc-name\"\u003eGeT_RiGhT | London 2018\u003c/div\u003e\r\n              \u003cdiv class=\"skin-price-info loading\"\u003e\u003c/div\u003e\r\n            \u003c/div\u003e"]
-            </script>
-</div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-nifty-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="Nifty (Gold)">
+                <div class="kc-art"><img alt="Sticker | Nifty (Gold) | London 2018" src="/img/skins/stickers/london-2018/nifty-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nifty" title="Sticker | Nifty (Gold) | London 2018" href="/ru/topic/skin/sticker-nifty-gold-london-2018.html"><strong>Nifty</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $142,74</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Nifty"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dephh-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="dephh (Gold)">
+                <div class="kc-art"><img alt="Sticker | dephh (Gold) | London 2018" src="/img/skins/stickers/london-2018/dephh-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="dephh" title="Sticker | dephh (Gold) | London 2018" href="/ru/topic/skin/sticker-dephh-gold-london-2018.html"><strong>dephh</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $102,04</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть dephh"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-f0rest-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="f0rest (Gold)">
+                <div class="kc-art"><img alt="Sticker | f0rest (Gold) | London 2018" src="/img/skins/stickers/london-2018/f0rest-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="f0rest" title="Sticker | f0rest (Gold) | London 2018" href="/ru/topic/skin/sticker-f0rest-gold-london-2018.html"><strong>f0rest</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $197,84</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть f0rest"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-xccurate-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="xccurate (Gold)">
+                <div class="kc-art"><img alt="Sticker | xccurate (Gold) | London 2018" src="/img/skins/stickers/london-2018/xccurate-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="xccurate" title="Sticker | xccurate (Gold) | London 2018" href="/ru/topic/skin/sticker-xccurate-gold-london-2018.html"><strong>xccurate</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $202,23</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть xccurate"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dd-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="DD (Gold)">
+                <div class="kc-art"><img alt="Sticker | DD (Gold) | London 2018" src="/img/skins/stickers/london-2018/dd-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="DD" title="Sticker | DD (Gold) | London 2018" href="/ru/topic/skin/sticker-dd-gold-london-2018.html"><strong>DD</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $173,25</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть DD"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bntet-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="BnTeT (Gold)">
+                <div class="kc-art"><img alt="Sticker | BnTeT (Gold) | London 2018" src="/img/skins/stickers/london-2018/bntet-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BnTeT" title="Sticker | BnTeT (Gold) | London 2018" href="/ru/topic/skin/sticker-bntet-gold-london-2018.html"><strong>BnTeT</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $137,23</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть BnTeT"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-captainmo-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="captainMo (Gold)">
+                <div class="kc-art"><img alt="Sticker | captainMo (Gold) | London 2018" src="/img/skins/stickers/london-2018/captainmo-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="captainMo" title="Sticker | captainMo (Gold) | London 2018" href="/ru/topic/skin/sticker-captainmo-gold-london-2018.html"><strong>captainMo</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $319,27</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть captainMo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-somebody-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="somebody (Gold)">
+                <div class="kc-art"><img alt="Sticker | somebody (Gold) | London 2018" src="/img/skins/stickers/london-2018/somebody-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="somebody" title="Sticker | somebody (Gold) | London 2018" href="/ru/topic/skin/sticker-somebody-gold-london-2018.html"><strong>somebody</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $252,29</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть somebody"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-davcost-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="DavCost (Gold)">
+                <div class="kc-art"><img alt="Sticker | DavCost (Gold) | London 2018" src="/img/skins/stickers/london-2018/davcost-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="DavCost" title="Sticker | DavCost (Gold) | London 2018" href="/ru/topic/skin/sticker-davcost-gold-london-2018.html"><strong>DavCost</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть DavCost"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-s0tf1k-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="S0tF1k (Gold)">
+                <div class="kc-art"><img alt="Sticker | S0tF1k (Gold) | London 2018" src="/img/skins/stickers/london-2018/s0tf1k-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="S0tF1k" title="Sticker | S0tF1k (Gold) | London 2018" href="/ru/topic/skin/sticker-s0tf1k-gold-london-2018.html"><strong>S0tF1k</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $198,17</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть S0tF1k"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-sdy-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="sdy (Gold)">
+                <div class="kc-art"><img alt="Sticker | sdy (Gold) | London 2018" src="/img/skins/stickers/london-2018/sdy-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="sdy" title="Sticker | sdy (Gold) | London 2018" href="/ru/topic/skin/sticker-sdy-gold-london-2018.html"><strong>sdy</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть sdy"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dima-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="Dima (Gold)">
+                <div class="kc-art"><img alt="Sticker | Dima (Gold) | London 2018" src="/img/skins/stickers/london-2018/dima-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dima" title="Sticker | Dima (Gold) | London 2018" href="/ru/topic/skin/sticker-dima-gold-london-2018.html"><strong>Dima</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $310,56</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Dima"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-coldyy1-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="COLDYY1 (Gold)">
+                <div class="kc-art"><img alt="Sticker | COLDYY1 (Gold) | London 2018" src="/img/skins/stickers/london-2018/coldyy1-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="COLDYY1" title="Sticker | COLDYY1 (Gold) | London 2018" href="/ru/topic/skin/sticker-coldyy1-gold-london-2018.html"><strong>COLDYY1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $624,51</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть COLDYY1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vice-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="vice (Gold)">
+                <div class="kc-art"><img alt="Sticker | vice (Gold) | London 2018" src="/img/skins/stickers/london-2018/vice-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="vice" title="Sticker | vice (Gold) | London 2018" href="/ru/topic/skin/sticker-vice-gold-london-2018.html"><strong>vice</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $179,83</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть vice"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cadian-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="cadiaN (Gold)">
+                <div class="kc-art"><img alt="Sticker | cadiaN (Gold) | London 2018" src="/img/skins/stickers/london-2018/cadian-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="cadiaN" title="Sticker | cadiaN (Gold) | London 2018" href="/ru/topic/skin/sticker-cadian-gold-london-2018.html"><strong>cadiaN</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть cadiaN"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-rickeh-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="Rickeh (Gold)">
+                <div class="kc-art"><img alt="Sticker | Rickeh (Gold) | London 2018" src="/img/skins/stickers/london-2018/rickeh-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rickeh" title="Sticker | Rickeh (Gold) | London 2018" href="/ru/topic/skin/sticker-rickeh-gold-london-2018.html"><strong>Rickeh</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Rickeh"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hiko-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="Hiko (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hiko (Gold) | London 2018" src="/img/skins/stickers/london-2018/hiko-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hiko" title="Sticker | Hiko (Gold) | London 2018" href="/ru/topic/skin/sticker-hiko-gold-london-2018.html"><strong>Hiko</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $184,48</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Hiko"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-sick-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="SicK (Gold)">
+                <div class="kc-art"><img alt="Sticker | SicK (Gold) | London 2018" src="/img/skins/stickers/london-2018/sick-gold-london-2018.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="SicK" title="Sticker | SicK (Gold) | London 2018" href="/ru/topic/skin/sticker-sick-gold-london-2018.html"><strong>SicK</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть SicK"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jugi-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="JUGi (Gold)">
+                <div class="kc-art"><img alt="Sticker | JUGi (Gold) | London 2018" src="/img/skins/stickers/london-2018/jugi-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="JUGi" title="Sticker | JUGi (Gold) | London 2018" href="/ru/topic/skin/sticker-jugi-gold-london-2018.html"><strong>JUGi</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $144,66</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть JUGi"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-snappi-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="Snappi (Gold)">
+                <div class="kc-art"><img alt="Sticker | Snappi (Gold) | London 2018" src="/img/skins/stickers/london-2018/snappi-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Snappi" title="Sticker | Snappi (Gold) | London 2018" href="/ru/topic/skin/sticker-snappi-gold-london-2018.html"><strong>Snappi</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $239,33</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Snappi"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-gade-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="gade (Gold)">
+                <div class="kc-art"><img alt="Sticker | gade (Gold) | London 2018" src="/img/skins/stickers/london-2018/gade-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="gade" title="Sticker | gade (Gold) | London 2018" href="/ru/topic/skin/sticker-gade-gold-london-2018.html"><strong>gade</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $137,89</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть gade"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-k0nfig-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="k0nfig (Gold)">
+                <div class="kc-art"><img alt="Sticker | k0nfig (Gold) | London 2018" src="/img/skins/stickers/london-2018/k0nfig-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="k0nfig" title="Sticker | k0nfig (Gold) | London 2018" href="/ru/topic/skin/sticker-k0nfig-gold-london-2018.html"><strong>k0nfig</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $99,55</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть k0nfig"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cajunb-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="cajunb (Gold)">
+                <div class="kc-art"><img alt="Sticker | cajunb (Gold) | London 2018" src="/img/skins/stickers/london-2018/cajunb-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="cajunb" title="Sticker | cajunb (Gold) | London 2018" href="/ru/topic/skin/sticker-cajunb-gold-london-2018.html"><strong>cajunb</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $102,04</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть cajunb"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-azr-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="AZR (Gold)">
+                <div class="kc-art"><img alt="Sticker | AZR (Gold) | London 2018" src="/img/skins/stickers/london-2018/azr-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="AZR" title="Sticker | AZR (Gold) | London 2018" href="/ru/topic/skin/sticker-azr-gold-london-2018.html"><strong>AZR</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $235,64</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть AZR"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ustilo-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="USTILO (Gold)">
+                <div class="kc-art"><img alt="Sticker | USTILO (Gold) | London 2018" src="/img/skins/stickers/london-2018/ustilo-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="USTILO" title="Sticker | USTILO (Gold) | London 2018" href="/ru/topic/skin/sticker-ustilo-gold-london-2018.html"><strong>USTILO</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $155,12</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть USTILO"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jks-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="jks (Gold)">
+                <div class="kc-art"><img alt="Sticker | jks (Gold) | London 2018" src="/img/skins/stickers/london-2018/jks-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="jks" title="Sticker | jks (Gold) | London 2018" href="/ru/topic/skin/sticker-jks-gold-london-2018.html"><strong>jks</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jks"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-jkaem-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="jkaem (Gold)">
+                <div class="kc-art"><img alt="Sticker | jkaem (Gold) | London 2018" src="/img/skins/stickers/london-2018/jkaem-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="jkaem" title="Sticker | jkaem (Gold) | London 2018" href="/ru/topic/skin/sticker-jkaem-gold-london-2018.html"><strong>jkaem</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $137,89</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть jkaem"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-deadfox-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="DeadFox (Gold)">
+                <div class="kc-art"><img alt="Sticker | DeadFox (Gold) | London 2018" src="/img/skins/stickers/london-2018/deadfox-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="DeadFox" title="Sticker | DeadFox (Gold) | London 2018" href="/ru/topic/skin/sticker-deadfox-gold-london-2018.html"><strong>DeadFox</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть DeadFox"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ange1-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="ANGE1 (Gold)">
+                <div class="kc-art"><img alt="Sticker | ANGE1 (Gold) | London 2018" src="/img/skins/stickers/london-2018/ange1-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="ANGE1" title="Sticker | ANGE1 (Gold) | London 2018" href="/ru/topic/skin/sticker-ange1-gold-london-2018.html"><strong>ANGE1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $90,17</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ANGE1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bondik-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="bondik (Gold)">
+                <div class="kc-art"><img alt="Sticker | bondik (Gold) | London 2018" src="/img/skins/stickers/london-2018/bondik-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="bondik" title="Sticker | bondik (Gold) | London 2018" href="/ru/topic/skin/sticker-bondik-gold-london-2018.html"><strong>bondik</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $727,26</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть bondik"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-issaa-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="ISSAA (Gold)">
+                <div class="kc-art"><img alt="Sticker | ISSAA (Gold) | London 2018" src="/img/skins/stickers/london-2018/issaa-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="ISSAA" title="Sticker | ISSAA (Gold) | London 2018" href="/ru/topic/skin/sticker-issaa-gold-london-2018.html"><strong>ISSAA</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $189,89</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ISSAA"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-woxic-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="woxic (Gold)">
+                <div class="kc-art"><img alt="Sticker | woxic (Gold) | London 2018" src="/img/skins/stickers/london-2018/woxic-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="woxic" title="Sticker | woxic (Gold) | London 2018" href="/ru/topic/skin/sticker-woxic-gold-london-2018.html"><strong>woxic</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price">—</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть woxic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-shahzam-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="ShahZaM (Gold)">
+                <div class="kc-art"><img alt="Sticker | ShahZaM (Gold) | London 2018" src="/img/skins/stickers/london-2018/shahzam-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="ShahZaM" title="Sticker | ShahZaM (Gold) | London 2018" href="/ru/topic/skin/sticker-shahzam-gold-london-2018.html"><strong>ShahZaM</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $100,37</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ShahZaM"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-yay-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="yay (Gold)">
+                <div class="kc-art"><img alt="Sticker | yay (Gold) | London 2018" src="/img/skins/stickers/london-2018/yay-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="yay" title="Sticker | yay (Gold) | London 2018" href="/ru/topic/skin/sticker-yay-gold-london-2018.html"><strong>yay</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $130,00</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть yay"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-stanislaw-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="stanislaw (Gold)">
+                <div class="kc-art"><img alt="Sticker | stanislaw (Gold) | London 2018" src="/img/skins/stickers/london-2018/stanislaw-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="stanislaw" title="Sticker | stanislaw (Gold) | London 2018" href="/ru/topic/skin/sticker-stanislaw-gold-london-2018.html"><strong>stanislaw</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $158,15</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть stanislaw"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-android-gold-london-2018" data-rarity="red" style="--grade:#eb4b4b" weapon="london-2018" skin-id="ANDROID (Gold)">
+                <div class="kc-art"><img alt="Sticker | ANDROID (Gold) | London 2018" src="/img/skins/stickers/london-2018/android-gold-london-2018.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="ANDROID" title="Sticker | ANDROID (Gold) | London 2018" href="/ru/topic/skin/sticker-android-gold-london-2018.html"><strong>ANDROID</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $107,05</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ANDROID"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-nifty-gold-london-2018":{"id":"Nifty (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | Nifty (Gold) | London 2018","image":"/img/skins/stickers/london-2018/nifty-gold-london-2018.webp","name":"Nifty","en":"Nifty","sub":"Золотая","subEn":"Gold","effect":"gold","min":14274},"sticker-dephh-gold-london-2018":{"id":"dephh (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | dephh (Gold) | London 2018","image":"/img/skins/stickers/london-2018/dephh-gold-london-2018.webp","name":"dephh","en":"dephh","sub":"Золотая","subEn":"Gold","effect":"gold","min":10204},"sticker-f0rest-gold-london-2018":{"id":"f0rest (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | f0rest (Gold) | London 2018","image":"/img/skins/stickers/london-2018/f0rest-gold-london-2018.webp","name":"f0rest","en":"f0rest","sub":"Золотая","subEn":"Gold","effect":"gold","min":19784},"sticker-xccurate-gold-london-2018":{"id":"xccurate (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | xccurate (Gold) | London 2018","image":"/img/skins/stickers/london-2018/xccurate-gold-london-2018.webp","name":"xccurate","en":"xccurate","sub":"Золотая","subEn":"Gold","effect":"gold","min":20223},"sticker-dd-gold-london-2018":{"id":"DD (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | DD (Gold) | London 2018","image":"/img/skins/stickers/london-2018/dd-gold-london-2018.webp","name":"DD","en":"DD","sub":"Золотая","subEn":"Gold","effect":"gold","min":17325},"sticker-bntet-gold-london-2018":{"id":"BnTeT (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | BnTeT (Gold) | London 2018","image":"/img/skins/stickers/london-2018/bntet-gold-london-2018.webp","name":"BnTeT","en":"BnTeT","sub":"Золотая","subEn":"Gold","effect":"gold","min":13723},"sticker-captainmo-gold-london-2018":{"id":"captainMo (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | captainMo (Gold) | London 2018","image":"/img/skins/stickers/london-2018/captainmo-gold-london-2018.webp","name":"captainMo","en":"captainMo","sub":"Золотая","subEn":"Gold","effect":"gold","min":31927},"sticker-somebody-gold-london-2018":{"id":"somebody (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | somebody (Gold) | London 2018","image":"/img/skins/stickers/london-2018/somebody-gold-london-2018.webp","name":"somebody","en":"somebody","sub":"Золотая","subEn":"Gold","effect":"gold","min":25229},"sticker-davcost-gold-london-2018":{"id":"DavCost (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | DavCost (Gold) | London 2018","image":"/img/skins/stickers/london-2018/davcost-gold-london-2018.webp","name":"DavCost","en":"DavCost","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-s0tf1k-gold-london-2018":{"id":"S0tF1k (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | S0tF1k (Gold) | London 2018","image":"/img/skins/stickers/london-2018/s0tf1k-gold-london-2018.webp","name":"S0tF1k","en":"S0tF1k","sub":"Золотая","subEn":"Gold","effect":"gold","min":19817},"sticker-sdy-gold-london-2018":{"id":"sdy (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | sdy (Gold) | London 2018","image":"/img/skins/stickers/london-2018/sdy-gold-london-2018.webp","name":"sdy","en":"sdy","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-dima-gold-london-2018":{"id":"Dima (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | Dima (Gold) | London 2018","image":"/img/skins/stickers/london-2018/dima-gold-london-2018.webp","name":"Dima","en":"Dima","sub":"Золотая","subEn":"Gold","effect":"gold","min":31056},"sticker-coldyy1-gold-london-2018":{"id":"COLDYY1 (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | COLDYY1 (Gold) | London 2018","image":"/img/skins/stickers/london-2018/coldyy1-gold-london-2018.webp","name":"COLDYY1","en":"COLDYY1","sub":"Золотая","subEn":"Gold","effect":"gold","min":62451},"sticker-vice-gold-london-2018":{"id":"vice (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | vice (Gold) | London 2018","image":"/img/skins/stickers/london-2018/vice-gold-london-2018.webp","name":"vice","en":"vice","sub":"Золотая","subEn":"Gold","effect":"gold","min":17983},"sticker-cadian-gold-london-2018":{"id":"cadiaN (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | cadiaN (Gold) | London 2018","image":"/img/skins/stickers/london-2018/cadian-gold-london-2018.webp","name":"cadiaN","en":"cadiaN","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-rickeh-gold-london-2018":{"id":"Rickeh (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | Rickeh (Gold) | London 2018","image":"/img/skins/stickers/london-2018/rickeh-gold-london-2018.webp","name":"Rickeh","en":"Rickeh","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-hiko-gold-london-2018":{"id":"Hiko (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | Hiko (Gold) | London 2018","image":"/img/skins/stickers/london-2018/hiko-gold-london-2018.webp","name":"Hiko","en":"Hiko","sub":"Золотая","subEn":"Gold","effect":"gold","min":18448},"sticker-sick-gold-london-2018":{"id":"SicK (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | SicK (Gold) | London 2018","image":"/img/skins/stickers/london-2018/sick-gold-london-2018.webp","name":"SicK","en":"SicK","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-jugi-gold-london-2018":{"id":"JUGi (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | JUGi (Gold) | London 2018","image":"/img/skins/stickers/london-2018/jugi-gold-london-2018.webp","name":"JUGi","en":"JUGi","sub":"Золотая","subEn":"Gold","effect":"gold","min":14466},"sticker-snappi-gold-london-2018":{"id":"Snappi (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | Snappi (Gold) | London 2018","image":"/img/skins/stickers/london-2018/snappi-gold-london-2018.webp","name":"Snappi","en":"Snappi","sub":"Золотая","subEn":"Gold","effect":"gold","min":23933},"sticker-gade-gold-london-2018":{"id":"gade (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | gade (Gold) | London 2018","image":"/img/skins/stickers/london-2018/gade-gold-london-2018.webp","name":"gade","en":"gade","sub":"Золотая","subEn":"Gold","effect":"gold","min":13789},"sticker-k0nfig-gold-london-2018":{"id":"k0nfig (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | k0nfig (Gold) | London 2018","image":"/img/skins/stickers/london-2018/k0nfig-gold-london-2018.webp","name":"k0nfig","en":"k0nfig","sub":"Золотая","subEn":"Gold","effect":"gold","min":9955},"sticker-cajunb-gold-london-2018":{"id":"cajunb (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | cajunb (Gold) | London 2018","image":"/img/skins/stickers/london-2018/cajunb-gold-london-2018.webp","name":"cajunb","en":"cajunb","sub":"Золотая","subEn":"Gold","effect":"gold","min":10204},"sticker-azr-gold-london-2018":{"id":"AZR (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | AZR (Gold) | London 2018","image":"/img/skins/stickers/london-2018/azr-gold-london-2018.webp","name":"AZR","en":"AZR","sub":"Золотая","subEn":"Gold","effect":"gold","min":23564},"sticker-ustilo-gold-london-2018":{"id":"USTILO (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | USTILO (Gold) | London 2018","image":"/img/skins/stickers/london-2018/ustilo-gold-london-2018.webp","name":"USTILO","en":"USTILO","sub":"Золотая","subEn":"Gold","effect":"gold","min":15512},"sticker-jks-gold-london-2018":{"id":"jks (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | jks (Gold) | London 2018","image":"/img/skins/stickers/london-2018/jks-gold-london-2018.webp","name":"jks","en":"jks","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-jkaem-gold-london-2018":{"id":"jkaem (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | jkaem (Gold) | London 2018","image":"/img/skins/stickers/london-2018/jkaem-gold-london-2018.webp","name":"jkaem","en":"jkaem","sub":"Золотая","subEn":"Gold","effect":"gold","min":13789},"sticker-deadfox-gold-london-2018":{"id":"DeadFox (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | DeadFox (Gold) | London 2018","image":"/img/skins/stickers/london-2018/deadfox-gold-london-2018.webp","name":"DeadFox","en":"DeadFox","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-ange1-gold-london-2018":{"id":"ANGE1 (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | ANGE1 (Gold) | London 2018","image":"/img/skins/stickers/london-2018/ange1-gold-london-2018.webp","name":"ANGE1","en":"ANGE1","sub":"Золотая","subEn":"Gold","effect":"gold","min":9017},"sticker-bondik-gold-london-2018":{"id":"bondik (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | bondik (Gold) | London 2018","image":"/img/skins/stickers/london-2018/bondik-gold-london-2018.webp","name":"bondik","en":"bondik","sub":"Золотая","subEn":"Gold","effect":"gold","min":72726},"sticker-issaa-gold-london-2018":{"id":"ISSAA (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | ISSAA (Gold) | London 2018","image":"/img/skins/stickers/london-2018/issaa-gold-london-2018.webp","name":"ISSAA","en":"ISSAA","sub":"Золотая","subEn":"Gold","effect":"gold","min":18989},"sticker-woxic-gold-london-2018":{"id":"woxic (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | woxic (Gold) | London 2018","image":"/img/skins/stickers/london-2018/woxic-gold-london-2018.webp","name":"woxic","en":"woxic","sub":"Золотая","subEn":"Gold","effect":"gold","min":null},"sticker-shahzam-gold-london-2018":{"id":"ShahZaM (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | ShahZaM (Gold) | London 2018","image":"/img/skins/stickers/london-2018/shahzam-gold-london-2018.webp","name":"ShahZaM","en":"ShahZaM","sub":"Золотая","subEn":"Gold","effect":"gold","min":10037},"sticker-yay-gold-london-2018":{"id":"yay (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | yay (Gold) | London 2018","image":"/img/skins/stickers/london-2018/yay-gold-london-2018.webp","name":"yay","en":"yay","sub":"Золотая","subEn":"Gold","effect":"gold","min":13000},"sticker-stanislaw-gold-london-2018":{"id":"stanislaw (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | stanislaw (Gold) | London 2018","image":"/img/skins/stickers/london-2018/stanislaw-gold-london-2018.webp","name":"stanislaw","en":"stanislaw","sub":"Золотая","subEn":"Gold","effect":"gold","min":15815},"sticker-android-gold-london-2018":{"id":"ANDROID (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | ANDROID (Gold) | London 2018","image":"/img/skins/stickers/london-2018/android-gold-london-2018.webp","name":"ANDROID","en":"ANDROID","sub":"Золотая","subEn":"Gold","effect":"gold","min":10705},"sticker-dennis-gold-london-2018":{"id":"dennis (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | dennis (Gold) | London 2018","image":"/img/skins/stickers/london-2018/dennis-gold-london-2018.webp","name":"dennis","en":"dennis","sub":"Золотая","subEn":"Gold","effect":"gold","min":10469},"sticker-rez-gold-london-2018":{"id":"REZ (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | REZ (Gold) | London 2018","image":"/img/skins/stickers/london-2018/rez-gold-london-2018.webp","name":"REZ","en":"REZ","sub":"Золотая","subEn":"Gold","effect":"gold","min":16195},"sticker-lekr0-gold-london-2018":{"id":"Lekr0 (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | Lekr0 (Gold) | London 2018","image":"/img/skins/stickers/london-2018/lekr0-gold-london-2018.webp","name":"Lekr0","en":"Lekr0","sub":"Золотая","subEn":"Gold","effect":"gold","min":32093},"sticker-get-right-gold-london-2018":{"id":"GeT_RiGhT (Gold)","weapon":"london-2018","grade":"red","market":"Sticker | GeT_RiGhT (Gold) | London 2018","image":"/img/skins/stickers/london-2018/get-right-gold-london-2018.webp","name":"GeT_RiGhT","en":"GeT_RiGhT","sub":"Золотая","subEn":"Gold","effect":"gold","min":110637},"sticker-cadian-foil-london-2018":{"id":"cadiaN (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | cadiaN (Foil) | London 2018","image":"/img/skins/stickers/london-2018/cadian-foil-london-2018.webp","name":"cadiaN","en":"cadiaN","sub":"Металлическая","subEn":"Foil","effect":"foil","min":2087},"sticker-shahzam-foil-london-2018":{"id":"ShahZaM (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | ShahZaM (Foil) | London 2018","image":"/img/skins/stickers/london-2018/shahzam-foil-london-2018.webp","name":"ShahZaM","en":"ShahZaM","sub":"Металлическая","subEn":"Foil","effect":"foil","min":547},"sticker-lekr0-foil-london-2018":{"id":"Lekr0 (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | Lekr0 (Foil) | London 2018","image":"/img/skins/stickers/london-2018/lekr0-foil-london-2018.webp","name":"Lekr0","en":"Lekr0","sub":"Металлическая","subEn":"Foil","effect":"foil","min":402},"sticker-nifty-foil-london-2018":{"id":"Nifty (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | Nifty (Foil) | London 2018","image":"/img/skins/stickers/london-2018/nifty-foil-london-2018.webp","name":"Nifty","en":"Nifty","sub":"Металлическая","subEn":"Foil","effect":"foil","min":307},"sticker-xccurate-foil-london-2018":{"id":"xccurate (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | xccurate (Foil) | London 2018","image":"/img/skins/stickers/london-2018/xccurate-foil-london-2018.webp","name":"xccurate","en":"xccurate","sub":"Металлическая","subEn":"Foil","effect":"foil","min":564},"sticker-davcost-foil-london-2018":{"id":"DavCost (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | DavCost (Foil) | London 2018","image":"/img/skins/stickers/london-2018/davcost-foil-london-2018.webp","name":"DavCost","en":"DavCost","sub":"Металлическая","subEn":"Foil","effect":"foil","min":981},"sticker-sdy-foil-london-2018":{"id":"sdy (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | sdy (Foil) | London 2018","image":"/img/skins/stickers/london-2018/sdy-foil-london-2018.webp","name":"sdy","en":"sdy","sub":"Металлическая","subEn":"Foil","effect":"foil","min":7010},"sticker-dima-foil-london-2018":{"id":"Dima (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | Dima (Foil) | London 2018","image":"/img/skins/stickers/london-2018/dima-foil-london-2018.webp","name":"Dima","en":"Dima","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1286},"sticker-sick-foil-london-2018":{"id":"SicK (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | SicK (Foil) | London 2018","image":"/img/skins/stickers/london-2018/sick-foil-london-2018.webp","name":"SicK","en":"SicK","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1149},"sticker-snappi-foil-london-2018":{"id":"Snappi (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | Snappi (Foil) | London 2018","image":"/img/skins/stickers/london-2018/snappi-foil-london-2018.webp","name":"Snappi","en":"Snappi","sub":"Металлическая","subEn":"Foil","effect":"foil","min":800},"sticker-deadfox-foil-london-2018":{"id":"DeadFox (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | DeadFox (Foil) | London 2018","image":"/img/skins/stickers/london-2018/deadfox-foil-london-2018.webp","name":"DeadFox","en":"DeadFox","sub":"Металлическая","subEn":"Foil","effect":"foil","min":437},"sticker-bondik-foil-london-2018":{"id":"bondik (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | bondik (Foil) | London 2018","image":"/img/skins/stickers/london-2018/bondik-foil-london-2018.webp","name":"bondik","en":"bondik","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1792},"sticker-dephh-foil-london-2018":{"id":"dephh (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | dephh (Foil) | London 2018","image":"/img/skins/stickers/london-2018/dephh-foil-london-2018.webp","name":"dephh","en":"dephh","sub":"Металлическая","subEn":"Foil","effect":"foil","min":513},"sticker-dennis-foil-london-2018":{"id":"dennis (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | dennis (Foil) | London 2018","image":"/img/skins/stickers/london-2018/dennis-foil-london-2018.webp","name":"dennis","en":"dennis","sub":"Металлическая","subEn":"Foil","effect":"foil","min":369},"sticker-get-right-foil-london-2018":{"id":"GeT_RiGhT (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | GeT_RiGhT (Foil) | London 2018","image":"/img/skins/stickers/london-2018/get-right-foil-london-2018.webp","name":"GeT_RiGhT","en":"GeT_RiGhT","sub":"Металлическая","subEn":"Foil","effect":"foil","min":700},"sticker-dd-foil-london-2018":{"id":"DD (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | DD (Foil) | London 2018","image":"/img/skins/stickers/london-2018/dd-foil-london-2018.webp","name":"DD","en":"DD","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1074},"sticker-bntet-foil-london-2018":{"id":"BnTeT (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | BnTeT (Foil) | London 2018","image":"/img/skins/stickers/london-2018/bntet-foil-london-2018.webp","name":"BnTeT","en":"BnTeT","sub":"Металлическая","subEn":"Foil","effect":"foil","min":470},"sticker-captainmo-foil-london-2018":{"id":"captainMo (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | captainMo (Foil) | London 2018","image":"/img/skins/stickers/london-2018/captainmo-foil-london-2018.webp","name":"captainMo","en":"captainMo","sub":"Металлическая","subEn":"Foil","effect":"foil","min":964},"sticker-somebody-foil-london-2018":{"id":"somebody (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | somebody (Foil) | London 2018","image":"/img/skins/stickers/london-2018/somebody-foil-london-2018.webp","name":"somebody","en":"somebody","sub":"Металлическая","subEn":"Foil","effect":"foil","min":955},"sticker-s0tf1k-foil-london-2018":{"id":"S0tF1k (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | S0tF1k (Foil) | London 2018","image":"/img/skins/stickers/london-2018/s0tf1k-foil-london-2018.webp","name":"S0tF1k","en":"S0tF1k","sub":"Металлическая","subEn":"Foil","effect":"foil","min":973},"sticker-coldyy1-foil-london-2018":{"id":"COLDYY1 (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | COLDYY1 (Foil) | London 2018","image":"/img/skins/stickers/london-2018/coldyy1-foil-london-2018.webp","name":"COLDYY1","en":"COLDYY1","sub":"Металлическая","subEn":"Foil","effect":"foil","min":564},"sticker-vice-foil-london-2018":{"id":"vice (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | vice (Foil) | London 2018","image":"/img/skins/stickers/london-2018/vice-foil-london-2018.webp","name":"vice","en":"vice","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1109},"sticker-rickeh-foil-london-2018":{"id":"Rickeh (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | Rickeh (Foil) | London 2018","image":"/img/skins/stickers/london-2018/rickeh-foil-london-2018.webp","name":"Rickeh","en":"Rickeh","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1459},"sticker-hiko-foil-london-2018":{"id":"Hiko (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | Hiko (Foil) | London 2018","image":"/img/skins/stickers/london-2018/hiko-foil-london-2018.webp","name":"Hiko","en":"Hiko","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1714},"sticker-jugi-foil-london-2018":{"id":"JUGi (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | JUGi (Foil) | London 2018","image":"/img/skins/stickers/london-2018/jugi-foil-london-2018.webp","name":"JUGi","en":"JUGi","sub":"Металлическая","subEn":"Foil","effect":"foil","min":414},"sticker-gade-foil-london-2018":{"id":"gade (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | gade (Foil) | London 2018","image":"/img/skins/stickers/london-2018/gade-foil-london-2018.webp","name":"gade","en":"gade","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1073},"sticker-k0nfig-foil-london-2018":{"id":"k0nfig (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | k0nfig (Foil) | London 2018","image":"/img/skins/stickers/london-2018/k0nfig-foil-london-2018.webp","name":"k0nfig","en":"k0nfig","sub":"Металлическая","subEn":"Foil","effect":"foil","min":695},"sticker-cajunb-foil-london-2018":{"id":"cajunb (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | cajunb (Foil) | London 2018","image":"/img/skins/stickers/london-2018/cajunb-foil-london-2018.webp","name":"cajunb","en":"cajunb","sub":"Металлическая","subEn":"Foil","effect":"foil","min":560},"sticker-azr-foil-london-2018":{"id":"AZR (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | AZR (Foil) | London 2018","image":"/img/skins/stickers/london-2018/azr-foil-london-2018.webp","name":"AZR","en":"AZR","sub":"Металлическая","subEn":"Foil","effect":"foil","min":407},"sticker-ustilo-foil-london-2018":{"id":"USTILO (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | USTILO (Foil) | London 2018","image":"/img/skins/stickers/london-2018/ustilo-foil-london-2018.webp","name":"USTILO","en":"USTILO","sub":"Металлическая","subEn":"Foil","effect":"foil","min":333},"sticker-jks-foil-london-2018":{"id":"jks (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | jks (Foil) | London 2018","image":"/img/skins/stickers/london-2018/jks-foil-london-2018.webp","name":"jks","en":"jks","sub":"Металлическая","subEn":"Foil","effect":"foil","min":1005},"sticker-jkaem-foil-london-2018":{"id":"jkaem (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | jkaem (Foil) | London 2018","image":"/img/skins/stickers/london-2018/jkaem-foil-london-2018.webp","name":"jkaem","en":"jkaem","sub":"Металлическая","subEn":"Foil","effect":"foil","min":350},"sticker-ange1-foil-london-2018":{"id":"ANGE1 (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | ANGE1 (Foil) | London 2018","image":"/img/skins/stickers/london-2018/ange1-foil-london-2018.webp","name":"ANGE1","en":"ANGE1","sub":"Металлическая","subEn":"Foil","effect":"foil","min":336},"sticker-issaa-foil-london-2018":{"id":"ISSAA (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | ISSAA (Foil) | London 2018","image":"/img/skins/stickers/london-2018/issaa-foil-london-2018.webp","name":"ISSAA","en":"ISSAA","sub":"Металлическая","subEn":"Foil","effect":"foil","min":434},"sticker-woxic-foil-london-2018":{"id":"woxic (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | woxic (Foil) | London 2018","image":"/img/skins/stickers/london-2018/woxic-foil-london-2018.webp","name":"woxic","en":"woxic","sub":"Металлическая","subEn":"Foil","effect":"foil","min":643},"sticker-yay-foil-london-2018":{"id":"yay (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | yay (Foil) | London 2018","image":"/img/skins/stickers/london-2018/yay-foil-london-2018.webp","name":"yay","en":"yay","sub":"Металлическая","subEn":"Foil","effect":"foil","min":984},"sticker-stanislaw-foil-london-2018":{"id":"stanislaw (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | stanislaw (Foil) | London 2018","image":"/img/skins/stickers/london-2018/stanislaw-foil-london-2018.webp","name":"stanislaw","en":"stanislaw","sub":"Металлическая","subEn":"Foil","effect":"foil","min":420},"sticker-android-foil-london-2018":{"id":"ANDROID (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | ANDROID (Foil) | London 2018","image":"/img/skins/stickers/london-2018/android-foil-london-2018.webp","name":"ANDROID","en":"ANDROID","sub":"Металлическая","subEn":"Foil","effect":"foil","min":517},"sticker-rez-foil-london-2018":{"id":"REZ (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | REZ (Foil) | London 2018","image":"/img/skins/stickers/london-2018/rez-foil-london-2018.webp","name":"REZ","en":"REZ","sub":"Металлическая","subEn":"Foil","effect":"foil","min":445},"sticker-f0rest-foil-london-2018":{"id":"f0rest (Foil)","weapon":"london-2018","grade":"purple","market":"Sticker | f0rest (Foil) | London 2018","image":"/img/skins/stickers/london-2018/f0rest-foil-london-2018.webp","name":"f0rest","en":"f0rest","sub":"Металлическая","subEn":"Foil","effect":"foil","min":703},"sticker-nifty-london-2018":{"id":"Nifty","weapon":"london-2018","grade":"blue","market":"Sticker | Nifty | London 2018","image":"/img/skins/stickers/london-2018/nifty-london-2018.webp","name":"Nifty","en":"Nifty","sub":"Бумажная","subEn":"Paper","effect":"paper","min":109},"sticker-dima-london-2018":{"id":"Dima","weapon":"london-2018","grade":"blue","market":"Sticker | Dima | London 2018","image":"/img/skins/stickers/london-2018/dima-london-2018.webp","name":"Dima","en":"Dima","sub":"Бумажная","subEn":"Paper","effect":"paper","min":238},"sticker-ustilo-london-2018":{"id":"USTILO","weapon":"london-2018","grade":"blue","market":"Sticker | USTILO | London 2018","image":"/img/skins/stickers/london-2018/ustilo-london-2018.webp","name":"USTILO","en":"USTILO","sub":"Бумажная","subEn":"Paper","effect":"paper","min":111},"sticker-sick-london-2018":{"id":"SicK","weapon":"london-2018","grade":"blue","market":"Sticker | SicK | London 2018","image":"/img/skins/stickers/london-2018/sick-london-2018.webp","name":"SicK","en":"SicK","sub":"Бумажная","subEn":"Paper","effect":"paper","min":74},"sticker-bntet-london-2018":{"id":"BnTeT","weapon":"london-2018","grade":"blue","market":"Sticker | BnTeT | London 2018","image":"/img/skins/stickers/london-2018/bntet-london-2018.webp","name":"BnTeT","en":"BnTeT","sub":"Бумажная","subEn":"Paper","effect":"paper","min":47},"sticker-jks-london-2018":{"id":"jks","weapon":"london-2018","grade":"blue","market":"Sticker | jks | London 2018","image":"/img/skins/stickers/london-2018/jks-london-2018.webp","name":"jks","en":"jks","sub":"Бумажная","subEn":"Paper","effect":"paper","min":71},"sticker-vice-london-2018":{"id":"vice","weapon":"london-2018","grade":"blue","market":"Sticker | vice | London 2018","image":"/img/skins/stickers/london-2018/vice-london-2018.webp","name":"vice","en":"vice","sub":"Бумажная","subEn":"Paper","effect":"paper","min":66},"sticker-lekr0-london-2018":{"id":"Lekr0","weapon":"london-2018","grade":"blue","market":"Sticker | Lekr0 | London 2018","image":"/img/skins/stickers/london-2018/lekr0-london-2018.webp","name":"Lekr0","en":"Lekr0","sub":"Бумажная","subEn":"Paper","effect":"paper","min":42},"sticker-woxic-london-2018":{"id":"woxic","weapon":"london-2018","grade":"blue","market":"Sticker | woxic | London 2018","image":"/img/skins/stickers/london-2018/woxic-london-2018.webp","name":"woxic","en":"woxic","sub":"Бумажная","subEn":"Paper","effect":"paper","min":85},"sticker-jugi-london-2018":{"id":"JUGi","weapon":"london-2018","grade":"blue","market":"Sticker | JUGi | London 2018","image":"/img/skins/stickers/london-2018/jugi-london-2018.webp","name":"JUGi","en":"JUGi","sub":"Бумажная","subEn":"Paper","effect":"paper","min":37},"sticker-f0rest-london-2018":{"id":"f0rest","weapon":"london-2018","grade":"blue","market":"Sticker | f0rest | London 2018","image":"/img/skins/stickers/london-2018/f0rest-london-2018.webp","name":"f0rest","en":"f0rest","sub":"Бумажная","subEn":"Paper","effect":"paper","min":66},"sticker-snappi-london-2018":{"id":"Snappi","weapon":"london-2018","grade":"blue","market":"Sticker | Snappi | London 2018","image":"/img/skins/stickers/london-2018/snappi-london-2018.webp","name":"Snappi","en":"Snappi","sub":"Бумажная","subEn":"Paper","effect":"paper","min":33},"sticker-k0nfig-london-2018":{"id":"k0nfig","weapon":"london-2018","grade":"blue","market":"Sticker | k0nfig | London 2018","image":"/img/skins/stickers/london-2018/k0nfig-london-2018.webp","name":"k0nfig","en":"k0nfig","sub":"Бумажная","subEn":"Paper","effect":"paper","min":74},"sticker-captainmo-london-2018":{"id":"captainMo","weapon":"london-2018","grade":"blue","market":"Sticker | captainMo | London 2018","image":"/img/skins/stickers/london-2018/captainmo-london-2018.webp","name":"captainMo","en":"captainMo","sub":"Бумажная","subEn":"Paper","effect":"paper","min":170},"sticker-somebody-london-2018":{"id":"somebody","weapon":"london-2018","grade":"blue","market":"Sticker | somebody | London 2018","image":"/img/skins/stickers/london-2018/somebody-london-2018.webp","name":"somebody","en":"somebody","sub":"Бумажная","subEn":"Paper","effect":"paper","min":105},"sticker-davcost-london-2018":{"id":"DavCost","weapon":"london-2018","grade":"blue","market":"Sticker | DavCost | London 2018","image":"/img/skins/stickers/london-2018/davcost-london-2018.webp","name":"DavCost","en":"DavCost","sub":"Бумажная","subEn":"Paper","effect":"paper","min":55},"sticker-sdy-london-2018":{"id":"sdy","weapon":"london-2018","grade":"blue","market":"Sticker | sdy | London 2018","image":"/img/skins/stickers/london-2018/sdy-london-2018.webp","name":"sdy","en":"sdy","sub":"Бумажная","subEn":"Paper","effect":"paper","min":503},"sticker-hiko-london-2018":{"id":"Hiko","weapon":"london-2018","grade":"blue","market":"Sticker | Hiko | London 2018","image":"/img/skins/stickers/london-2018/hiko-london-2018.webp","name":"Hiko","en":"Hiko","sub":"Бумажная","subEn":"Paper","effect":"paper","min":73},"sticker-azr-london-2018":{"id":"AZR","weapon":"london-2018","grade":"blue","market":"Sticker | AZR | London 2018","image":"/img/skins/stickers/london-2018/azr-london-2018.webp","name":"AZR","en":"AZR","sub":"Бумажная","subEn":"Paper","effect":"paper","min":44},"sticker-ange1-london-2018":{"id":"ANGE1","weapon":"london-2018","grade":"blue","market":"Sticker | ANGE1 | London 2018","image":"/img/skins/stickers/london-2018/ange1-london-2018.webp","name":"ANGE1","en":"ANGE1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":41},"sticker-bondik-london-2018":{"id":"bondik","weapon":"london-2018","grade":"blue","market":"Sticker | bondik | London 2018","image":"/img/skins/stickers/london-2018/bondik-london-2018.webp","name":"bondik","en":"bondik","sub":"Бумажная","subEn":"Paper","effect":"paper","min":360},"sticker-dephh-london-2018":{"id":"dephh","weapon":"london-2018","grade":"blue","market":"Sticker | dephh | London 2018","image":"/img/skins/stickers/london-2018/dephh-london-2018.webp","name":"dephh","en":"dephh","sub":"Бумажная","subEn":"Paper","effect":"paper","min":42},"sticker-stanislaw-london-2018":{"id":"stanislaw","weapon":"london-2018","grade":"blue","market":"Sticker | stanislaw | London 2018","image":"/img/skins/stickers/london-2018/stanislaw-london-2018.webp","name":"stanislaw","en":"stanislaw","sub":"Бумажная","subEn":"Paper","effect":"paper","min":53},"sticker-xccurate-london-2018":{"id":"xccurate","weapon":"london-2018","grade":"blue","market":"Sticker | xccurate | London 2018","image":"/img/skins/stickers/london-2018/xccurate-london-2018.webp","name":"xccurate","en":"xccurate","sub":"Бумажная","subEn":"Paper","effect":"paper","min":76},"sticker-dd-london-2018":{"id":"DD","weapon":"london-2018","grade":"blue","market":"Sticker | DD | London 2018","image":"/img/skins/stickers/london-2018/dd-london-2018.webp","name":"DD","en":"DD","sub":"Бумажная","subEn":"Paper","effect":"paper","min":137},"sticker-s0tf1k-london-2018":{"id":"S0tF1k","weapon":"london-2018","grade":"blue","market":"Sticker | S0tF1k | London 2018","image":"/img/skins/stickers/london-2018/s0tf1k-london-2018.webp","name":"S0tF1k","en":"S0tF1k","sub":"Бумажная","subEn":"Paper","effect":"paper","min":78},"sticker-coldyy1-london-2018":{"id":"COLDYY1","weapon":"london-2018","grade":"blue","market":"Sticker | COLDYY1 | London 2018","image":"/img/skins/stickers/london-2018/coldyy1-london-2018.webp","name":"COLDYY1","en":"COLDYY1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":45},"sticker-cadian-london-2018":{"id":"cadiaN","weapon":"london-2018","grade":"blue","market":"Sticker | cadiaN | London 2018","image":"/img/skins/stickers/london-2018/cadian-london-2018.webp","name":"cadiaN","en":"cadiaN","sub":"Бумажная","subEn":"Paper","effect":"paper","min":186},"sticker-rickeh-london-2018":{"id":"Rickeh","weapon":"london-2018","grade":"blue","market":"Sticker | Rickeh | London 2018","image":"/img/skins/stickers/london-2018/rickeh-london-2018.webp","name":"Rickeh","en":"Rickeh","sub":"Бумажная","subEn":"Paper","effect":"paper","min":60},"sticker-gade-london-2018":{"id":"gade","weapon":"london-2018","grade":"blue","market":"Sticker | gade | London 2018","image":"/img/skins/stickers/london-2018/gade-london-2018.webp","name":"gade","en":"gade","sub":"Бумажная","subEn":"Paper","effect":"paper","min":47},"sticker-cajunb-london-2018":{"id":"cajunb","weapon":"london-2018","grade":"blue","market":"Sticker | cajunb | London 2018","image":"/img/skins/stickers/london-2018/cajunb-london-2018.webp","name":"cajunb","en":"cajunb","sub":"Бумажная","subEn":"Paper","effect":"paper","min":43},"sticker-jkaem-london-2018":{"id":"jkaem","weapon":"london-2018","grade":"blue","market":"Sticker | jkaem | London 2018","image":"/img/skins/stickers/london-2018/jkaem-london-2018.webp","name":"jkaem","en":"jkaem","sub":"Бумажная","subEn":"Paper","effect":"paper","min":36},"sticker-deadfox-london-2018":{"id":"DeadFox","weapon":"london-2018","grade":"blue","market":"Sticker | DeadFox | London 2018","image":"/img/skins/stickers/london-2018/deadfox-london-2018.webp","name":"DeadFox","en":"DeadFox","sub":"Бумажная","subEn":"Paper","effect":"paper","min":81},"sticker-issaa-london-2018":{"id":"ISSAA","weapon":"london-2018","grade":"blue","market":"Sticker | ISSAA | London 2018","image":"/img/skins/stickers/london-2018/issaa-london-2018.webp","name":"ISSAA","en":"ISSAA","sub":"Бумажная","subEn":"Paper","effect":"paper","min":30},"sticker-shahzam-london-2018":{"id":"ShahZaM","weapon":"london-2018","grade":"blue","market":"Sticker | ShahZaM | London 2018","image":"/img/skins/stickers/london-2018/shahzam-london-2018.webp","name":"ShahZaM","en":"ShahZaM","sub":"Бумажная","subEn":"Paper","effect":"paper","min":42},"sticker-yay-london-2018":{"id":"yay","weapon":"london-2018","grade":"blue","market":"Sticker | yay | London 2018","image":"/img/skins/stickers/london-2018/yay-london-2018.webp","name":"yay","en":"yay","sub":"Бумажная","subEn":"Paper","effect":"paper","min":290},"sticker-android-london-2018":{"id":"ANDROID","weapon":"london-2018","grade":"blue","market":"Sticker | ANDROID | London 2018","image":"/img/skins/stickers/london-2018/android-london-2018.webp","name":"ANDROID","en":"ANDROID","sub":"Бумажная","subEn":"Paper","effect":"paper","min":48},"sticker-dennis-london-2018":{"id":"dennis","weapon":"london-2018","grade":"blue","market":"Sticker | dennis | London 2018","image":"/img/skins/stickers/london-2018/dennis-london-2018.webp","name":"dennis","en":"dennis","sub":"Бумажная","subEn":"Paper","effect":"paper","min":36},"sticker-rez-london-2018":{"id":"REZ","weapon":"london-2018","grade":"blue","market":"Sticker | REZ | London 2018","image":"/img/skins/stickers/london-2018/rez-london-2018.webp","name":"REZ","en":"REZ","sub":"Бумажная","subEn":"Paper","effect":"paper","min":119},"sticker-get-right-london-2018":{"id":"GeT_RiGhT","weapon":"london-2018","grade":"blue","market":"Sticker | GeT_RiGhT | London 2018","image":"/img/skins/stickers/london-2018/get-right-london-2018.webp","name":"GeT_RiGhT","en":"GeT_RiGhT","sub":"Бумажная","subEn":"Paper","effect":"paper","min":60}}</script>
+              <button class="wc-more" type="button" hidden data-step-size="36">Показать ещё <span></span><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><noscript><div class="wc-index"><a href="/ru/topic/skin/sticker-dennis-gold-london-2018.html">Sticker | dennis (Gold) | London 2018</a> <a href="/ru/topic/skin/sticker-rez-gold-london-2018.html">Sticker | REZ (Gold) | London 2018</a> <a href="/ru/topic/skin/sticker-lekr0-gold-london-2018.html">Sticker | Lekr0 (Gold) | London 2018</a> <a href="/ru/topic/skin/sticker-get-right-gold-london-2018.html">Sticker | GeT_RiGhT (Gold) | London 2018</a> <a href="/ru/topic/skin/sticker-cadian-foil-london-2018.html">Sticker | cadiaN (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-shahzam-foil-london-2018.html">Sticker | ShahZaM (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-lekr0-foil-london-2018.html">Sticker | Lekr0 (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-nifty-foil-london-2018.html">Sticker | Nifty (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-xccurate-foil-london-2018.html">Sticker | xccurate (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-davcost-foil-london-2018.html">Sticker | DavCost (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-sdy-foil-london-2018.html">Sticker | sdy (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-dima-foil-london-2018.html">Sticker | Dima (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-sick-foil-london-2018.html">Sticker | SicK (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-snappi-foil-london-2018.html">Sticker | Snappi (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-deadfox-foil-london-2018.html">Sticker | DeadFox (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-bondik-foil-london-2018.html">Sticker | bondik (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-dephh-foil-london-2018.html">Sticker | dephh (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-dennis-foil-london-2018.html">Sticker | dennis (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-get-right-foil-london-2018.html">Sticker | GeT_RiGhT (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-dd-foil-london-2018.html">Sticker | DD (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-bntet-foil-london-2018.html">Sticker | BnTeT (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-captainmo-foil-london-2018.html">Sticker | captainMo (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-somebody-foil-london-2018.html">Sticker | somebody (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-s0tf1k-foil-london-2018.html">Sticker | S0tF1k (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-coldyy1-foil-london-2018.html">Sticker | COLDYY1 (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-vice-foil-london-2018.html">Sticker | vice (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-rickeh-foil-london-2018.html">Sticker | Rickeh (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-hiko-foil-london-2018.html">Sticker | Hiko (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-jugi-foil-london-2018.html">Sticker | JUGi (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-gade-foil-london-2018.html">Sticker | gade (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-k0nfig-foil-london-2018.html">Sticker | k0nfig (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-cajunb-foil-london-2018.html">Sticker | cajunb (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-azr-foil-london-2018.html">Sticker | AZR (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-ustilo-foil-london-2018.html">Sticker | USTILO (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-jks-foil-london-2018.html">Sticker | jks (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-jkaem-foil-london-2018.html">Sticker | jkaem (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-ange1-foil-london-2018.html">Sticker | ANGE1 (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-issaa-foil-london-2018.html">Sticker | ISSAA (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-woxic-foil-london-2018.html">Sticker | woxic (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-yay-foil-london-2018.html">Sticker | yay (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-stanislaw-foil-london-2018.html">Sticker | stanislaw (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-android-foil-london-2018.html">Sticker | ANDROID (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-rez-foil-london-2018.html">Sticker | REZ (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-f0rest-foil-london-2018.html">Sticker | f0rest (Foil) | London 2018</a> <a href="/ru/topic/skin/sticker-nifty-london-2018.html">Sticker | Nifty | London 2018</a> <a href="/ru/topic/skin/sticker-dima-london-2018.html">Sticker | Dima | London 2018</a> <a href="/ru/topic/skin/sticker-ustilo-london-2018.html">Sticker | USTILO | London 2018</a> <a href="/ru/topic/skin/sticker-sick-london-2018.html">Sticker | SicK | London 2018</a> <a href="/ru/topic/skin/sticker-bntet-london-2018.html">Sticker | BnTeT | London 2018</a> <a href="/ru/topic/skin/sticker-jks-london-2018.html">Sticker | jks | London 2018</a> <a href="/ru/topic/skin/sticker-vice-london-2018.html">Sticker | vice | London 2018</a> <a href="/ru/topic/skin/sticker-lekr0-london-2018.html">Sticker | Lekr0 | London 2018</a> <a href="/ru/topic/skin/sticker-woxic-london-2018.html">Sticker | woxic | London 2018</a> <a href="/ru/topic/skin/sticker-jugi-london-2018.html">Sticker | JUGi | London 2018</a> <a href="/ru/topic/skin/sticker-f0rest-london-2018.html">Sticker | f0rest | London 2018</a> <a href="/ru/topic/skin/sticker-snappi-london-2018.html">Sticker | Snappi | London 2018</a> <a href="/ru/topic/skin/sticker-k0nfig-london-2018.html">Sticker | k0nfig | London 2018</a> <a href="/ru/topic/skin/sticker-captainmo-london-2018.html">Sticker | captainMo | London 2018</a> <a href="/ru/topic/skin/sticker-somebody-london-2018.html">Sticker | somebody | London 2018</a> <a href="/ru/topic/skin/sticker-davcost-london-2018.html">Sticker | DavCost | London 2018</a> <a href="/ru/topic/skin/sticker-sdy-london-2018.html">Sticker | sdy | London 2018</a> <a href="/ru/topic/skin/sticker-hiko-london-2018.html">Sticker | Hiko | London 2018</a> <a href="/ru/topic/skin/sticker-azr-london-2018.html">Sticker | AZR | London 2018</a> <a href="/ru/topic/skin/sticker-ange1-london-2018.html">Sticker | ANGE1 | London 2018</a> <a href="/ru/topic/skin/sticker-bondik-london-2018.html">Sticker | bondik | London 2018</a> <a href="/ru/topic/skin/sticker-dephh-london-2018.html">Sticker | dephh | London 2018</a> <a href="/ru/topic/skin/sticker-stanislaw-london-2018.html">Sticker | stanislaw | London 2018</a> <a href="/ru/topic/skin/sticker-xccurate-london-2018.html">Sticker | xccurate | London 2018</a> <a href="/ru/topic/skin/sticker-dd-london-2018.html">Sticker | DD | London 2018</a> <a href="/ru/topic/skin/sticker-s0tf1k-london-2018.html">Sticker | S0tF1k | London 2018</a> <a href="/ru/topic/skin/sticker-coldyy1-london-2018.html">Sticker | COLDYY1 | London 2018</a> <a href="/ru/topic/skin/sticker-cadian-london-2018.html">Sticker | cadiaN | London 2018</a> <a href="/ru/topic/skin/sticker-rickeh-london-2018.html">Sticker | Rickeh | London 2018</a> <a href="/ru/topic/skin/sticker-gade-london-2018.html">Sticker | gade | London 2018</a> <a href="/ru/topic/skin/sticker-cajunb-london-2018.html">Sticker | cajunb | London 2018</a> <a href="/ru/topic/skin/sticker-jkaem-london-2018.html">Sticker | jkaem | London 2018</a> <a href="/ru/topic/skin/sticker-deadfox-london-2018.html">Sticker | DeadFox | London 2018</a> <a href="/ru/topic/skin/sticker-issaa-london-2018.html">Sticker | ISSAA | London 2018</a> <a href="/ru/topic/skin/sticker-shahzam-london-2018.html">Sticker | ShahZaM | London 2018</a> <a href="/ru/topic/skin/sticker-yay-london-2018.html">Sticker | yay | London 2018</a> <a href="/ru/topic/skin/sticker-android-london-2018.html">Sticker | ANDROID | London 2018</a> <a href="/ru/topic/skin/sticker-dennis-london-2018.html">Sticker | dennis | London 2018</a> <a href="/ru/topic/skin/sticker-rez-london-2018.html">Sticker | REZ | London 2018</a> <a href="/ru/topic/skin/sticker-get-right-london-2018.html">Sticker | GeT_RiGhT | London 2018</a></div></noscript>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

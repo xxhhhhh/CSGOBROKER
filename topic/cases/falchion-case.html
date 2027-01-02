@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/cases/falchion-case">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/cases/falchion-case">
     <meta content="Explore the entire collection of skins from the Falchion Case, introduced in May 2015." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3b981cca9c00ec051575773c0acdab8fe231f58d">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="32f24357c2f6a12817b21eeed39e43f176299b44">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -483,36 +484,35 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Falchion Case" draggable="false" src="/img/skins/cases/falchion-case.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue notexist">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red enabled">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/cases/falchion-case.webp" alt="Falchion Case" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="cases">
+                <strong data-en="Falchion Case"><span>Falchion Case</span></strong>
+                <span class="wc-type">Weapon case</span><a class="wc-quote" href="/topic/skin/falchion-case.html" title="Case price · Falchion Case" aria-label="Case price from $1.26">
+                <small>from</small> $1.26<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Item count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Items in catalog">16</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -527,90 +527,356 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Hyper Beast" weapon="awp">
-              <img src="/img/skins/awp/hyper-beast.webp" draggable="false" alt="AWP | Hyper Beast">
-              <div class="skin-desc-name">AWP | Hyper Beast</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="cases" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Falchion Case</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search items by name"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="7">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">Default</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">Default</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin red" skin-id="Aquamarine Revenge" weapon="ak-47">
-              <img src="/img/skins/ak-47/aquamarine-revenge.webp" draggable="false" alt="AK-47 | Aquamarine Revenge">
-              <div class="skin-desc-name">AK-47 | Aquamarine Revenge</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin pink" skin-id="Nemesis" weapon="mp7">
-              <img src="/img/skins/mp7/nemesis.webp" draggable="false" alt="MP7 | Nemesis">
-              <div class="skin-desc-name">MP7 | Nemesis</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option><option value="red" data-tint="#eb4b4b">Covert</option></select>
             </div>
-            <div class="skin pink" skin-id="Cyrex" weapon="sg-553">
-              <img src="/img/skins/sg-553/cyrex.webp" draggable="false" alt="SG 553 | Cyrex">
-              <div class="skin-desc-name">SG 553 | Cyrex</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-weapon" aria-label="Model" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">All models</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Model" id="kc-list-weapon" hidden></div>
+              <select hidden data-kc="weapon" aria-label="Model"><option value="">All models</option><option value="ak-47">AK-47</option><option value="awp">AWP</option><option value="cz75-auto">CZ75-Auto</option><option value="famas">FAMAS</option><option value="galil-ar">Galil AR</option><option value="glock-18">Glock-18</option><option value="m4a4">M4A4</option><option value="mp7">MP7</option><option value="mp9">MP9</option><option value="negev">Negev</option><option value="nova">Nova</option><option value="p2000">P2000</option><option value="p90">P90</option><option value="sg-553">SG 553</option><option value="ump-45">UMP-45</option><option value="usp-s">USP-S</option></select>
             </div>
-            <div class="skin pink" skin-id="Yellow Jacket" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/yellow-jacket.webp" draggable="false" alt="CZ75-Auto | Yellow Jacket">
-              <div class="skin-desc-name">CZ75-Auto | Yellow Jacket</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin purple" skin-id="Evil Daimyo" weapon="m4a4">
-              <img src="/img/skins/m4a4/evildaimyo.webp" draggable="false" alt="M4A4 | Evil Daimyo">
-              <div class="skin-desc-name">M4A4 | Evil Daimyo</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin purple" skin-id="Neural Net" weapon="famas">
-              <img src="/img/skins/famas/neural net.webp" draggable="false" alt="FAMAS | Neural Net">
-              <div class="skin-desc-name">FAMAS | Neural Net</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="black" data-tint="#424248">Black</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin purple" skin-id="Ruby Poison Dart" weapon="mp9">
-              <img src="/img/skins/mp9/ruby-poison-dart.webp" draggable="false" alt="MP9 | Ruby Poison Dart">
-              <div class="skin-desc-name">MP9 | Ruby Poison Dart</div>
-              <div class="skin-price-info loading"></div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <a class="kc-card wc-pool" href="?pool=rare" aria-label="Knives · 13">
+              <span class="wc-four"><img src="/img/skins/knives/falchion-fade.webp" alt="★ Falchion Knife | Fade" draggable="false" decoding="async"><img src="/img/skins/knives/falchion-knife-slaughter.webp" alt="★ Falchion Knife | Slaughter" draggable="false" decoding="async"><img src="/img/skins/knives/falchion-case-hardened.webp" alt="★ Falchion Knife | Case Hardened" draggable="false" decoding="async"><img src="/img/skins/knives/falchion-knife-crimson-web.webp" alt="★ Falchion Knife | Crimson Web" draggable="false" decoding="async"></span>
+              <strong>Knives<svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></strong>
+              <span><svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>13</span>
+            </a><article class="kc-card wc-skin" data-slug="awp-hyper-beast" data-rarity="red" style="--grade:#eb4b4b" weapon="awp" skin-id="Hyper Beast">
+                <div class="kc-art"><img alt="AWP | Hyper Beast" src="/img/skins/awp/hyper-beast.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hyper Beast" title="AWP | Hyper Beast" href="/topic/skin/awp-hyper-beast.html"><strong>Hyper Beast</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AWP">AWP</span><span class="kc-price"><small>from</small> $24.88</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hyper Beast"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ak47-aquamarine-revenge" data-rarity="red" style="--grade:#eb4b4b" weapon="ak-47" skin-id="Aquamarine Revenge">
+                <div class="kc-art"><img alt="AK-47 | Aquamarine Revenge" src="/img/skins/ak-47/aquamarine-revenge.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aquamarine Revenge" title="AK-47 | Aquamarine Revenge" href="/topic/skin/ak47-aquamarine-revenge.html"><strong>Aquamarine Revenge</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AK-47">AK-47</span><span class="kc-price"><small>from</small> $28.42</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Aquamarine Revenge"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp7-nemesis" data-rarity="pink" style="--grade:#d32ce6" weapon="mp7" skin-id="Nemesis">
+                <div class="kc-art"><img alt="MP7 | Nemesis" src="/img/skins/mp7/nemesis.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nemesis" title="MP7 | Nemesis" href="/topic/skin/mp7-nemesis.html"><strong>Nemesis</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP7">MP7</span><span class="kc-price"><small>from</small> $5.51</span></div>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Nemesis"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sg-553-cyrex" data-rarity="pink" style="--grade:#d32ce6" weapon="sg-553" skin-id="Cyrex">
+                <div class="kc-art"><img alt="SG 553 | Cyrex" src="/img/skins/sg-553/cyrex.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cyrex" title="SG 553 | Cyrex" href="/topic/skin/sg-553-cyrex.html"><strong>Cyrex</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="SG 553">SG 553</span><span class="kc-price"><small>from</small> $2.86</span></div>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cyrex"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-yellow-jacket" data-rarity="pink" style="--grade:#d32ce6" weapon="cz75-auto" skin-id="Yellow Jacket">
+                <div class="kc-art"><img alt="CZ75-Auto | Yellow Jacket" src="/img/skins/cz75-auto/yellow-jacket.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Yellow Jacket" title="CZ75-Auto | Yellow Jacket" href="/topic/skin/cz75-auto-yellow-jacket.html"><strong>Yellow Jacket</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="CZ75-Auto">CZ75-Auto</span><span class="kc-price"><small>from</small> $3.22</span></div>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Yellow Jacket"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a4-evil-daimyo" data-rarity="purple" style="--grade:#8847ff" weapon="m4a4" skin-id="Evil Daimyo">
+                <div class="kc-art"><img alt="M4A4 | Evil Daimyo" src="/img/skins/m4a4/evildaimyo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Evil Daimyo" title="M4A4 | Evil Daimyo" href="/topic/skin/m4a4-evil-daimyo.html"><strong>Evil Daimyo</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M4A4">M4A4</span><span class="kc-price"><small>from</small> $2.68</span></div>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Evil Daimyo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-neural-net" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Neural Net">
+                <div class="kc-art"><img alt="FAMAS | Neural Net" src="/img/skins/famas/neural net.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Neural Net" title="FAMAS | Neural Net" href="/topic/skin/famas-neural-net.html"><strong>Neural Net</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="FAMAS">FAMAS</span><span class="kc-price"><small>from</small> $0.67</span></div>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Neural Net"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-ruby-poison-dart" data-rarity="purple" style="--grade:#8847ff" weapon="mp9" skin-id="Ruby Poison Dart">
+                <div class="kc-art"><img alt="MP9 | Ruby Poison Dart" src="/img/skins/mp9/ruby-poison-dart.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ruby Poison Dart" title="MP9 | Ruby Poison Dart" href="/topic/skin/mp9-ruby-poison-dart.html"><strong>Ruby Poison Dart</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP9">MP9</span><span class="kc-price"><small>from</small> $0.97</span></div>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ruby Poison Dart"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p2000-handgun" data-rarity="purple" style="--grade:#8847ff" weapon="p2000" skin-id="Handgun">
+                <div class="kc-art"><img alt="P2000 | Handgun" src="/img/skins/p2000/handgun.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Handgun" title="P2000 | Handgun" href="/topic/skin/p2000-handgun.html"><strong>Handgun</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="P2000">P2000</span><span class="kc-price"><small>from</small> $0.58</span></div>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Handgun"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-loudmouth" data-rarity="purple" style="--grade:#8847ff" weapon="negev" skin-id="Loudmouth">
+                <div class="kc-art"><img alt="Negev | Loudmouth" src="/img/skins/negev/loudmouth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Loudmouth" title="Negev | Loudmouth" href="/topic/skin/negev-loudmouth.html"><strong>Loudmouth</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Negev">Negev</span><span class="kc-price"><small>from</small> $0.58</span></div>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Loudmouth"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="usp-s-torque" data-rarity="blue" style="--grade:#4b69ff" weapon="usp-s" skin-id="Torque">
+                <div class="kc-art"><img alt="USP-S | Torque" src="/img/skins/usp-s/torque.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Torque" title="USP-S | Torque" href="/topic/skin/usp-s-torque.html"><strong>Torque</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="USP-S">USP-S</span><span class="kc-price"><small>from</small> $0.65</span></div>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Torque"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="glock-18-bunsen-burner" data-rarity="blue" style="--grade:#4b69ff" weapon="glock-18" skin-id="Bunsen Burner">
+                <div class="kc-art"><img alt="Glock-18 | Bunsen Burner" src="/img/skins/glock-18/bunsen-burner.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bunsen Burner" title="Glock-18 | Bunsen Burner" href="/topic/skin/glock-18-bunsen-burner.html"><strong>Bunsen Burner</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glock-18">Glock-18</span><span class="kc-price"><small>from</small> $0.85</span></div>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bunsen Burner"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-rocket-pop" data-rarity="blue" style="--grade:#4b69ff" weapon="galil-ar" skin-id="Rocket Pop">
+                <div class="kc-art"><img alt="Galil AR | Rocket Pop" src="/img/skins/galil-ar/rocket-pop.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rocket Pop" title="Galil AR | Rocket Pop" href="/topic/skin/galil-ar-rocket-pop.html"><strong>Rocket Pop</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Galil AR">Galil AR</span><span class="kc-price"><small>from</small> $0.70</span></div>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rocket Pop"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p90-elite-build" data-rarity="blue" style="--grade:#4b69ff" weapon="p90" skin-id="Elite Build">
+                <div class="kc-art"><img alt="P90 | Elite Build" src="/img/skins/p90/elite-build.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Elite Build" title="P90 | Elite Build" href="/topic/skin/p90-elite-build.html"><strong>Elite Build</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="P90">P90</span><span class="kc-price"><small>from</small> $0.47</span></div>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Elite Build"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-riot" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Riot">
+                <div class="kc-art"><img alt="UMP-45 | Riot" src="/img/skins/ump-45/riot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Riot" title="UMP-45 | Riot" href="/topic/skin/ump-45-riot.html"><strong>Riot</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="UMP-45">UMP-45</span><span class="kc-price"><small>from</small> $0.49</span></div>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Riot"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-ranger" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Ranger">
+                <div class="kc-art"><img alt="Nova | Ranger" src="/img/skins/nova/ranger.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ranger" title="Nova | Ranger" href="/topic/skin/nova-ranger.html"><strong>Ranger</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Nova">Nova</span><span class="kc-price"><small>from</small> $0.41</span></div>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ranger"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching items</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"awp-hyper-beast":{"id":"Hyper Beast","weapon":"awp","grade":"red","market":"AWP | Hyper Beast","image":"/img/skins/awp/hyper-beast.webp","name":"Hyper Beast","en":"Hyper Beast","sub":"AWP","subEn":"AWP","offers":{"normal":{"fn":14738,"mw":4460,"ft":2836,"ww":2488,"bs":2512},"stattrak":{"fn":21591,"mw":9949,"ft":5400,"ww":4664,"bs":4361}},"images":{"fn":"/img/skins/awp/hyper-beast-factory-new.webp","mw":"/img/skins/awp/hyper-beast-factory-new.webp","ft":"/img/skins/awp/hyper-beast-field-tested.webp","ww":"/img/skins/awp/hyper-beast-field-tested.webp","bs":"/img/skins/awp/hyper-beast-battle-scarred.webp"},"colors":["pink"],"min":2488},"ak47-aquamarine-revenge":{"id":"Aquamarine Revenge","weapon":"ak-47","grade":"red","market":"AK-47 | Aquamarine Revenge","image":"/img/skins/ak-47/aquamarine-revenge.webp","name":"Aquamarine Revenge","en":"Aquamarine Revenge","sub":"AK-47","subEn":"AK-47","offers":{"normal":{"fn":16250,"mw":5491,"ft":3395,"ww":2842,"bs":2908},"stattrak":{"fn":28333,"mw":12979,"ft":7347,"ww":4922,"bs":4999}},"images":{"fn":"/img/skins/ak-47/aquamarine-revenge-factory-new.webp","mw":"/img/skins/ak-47/aquamarine-revenge-factory-new.webp","ft":"/img/skins/ak-47/aquamarine-revenge-field-tested.webp","ww":"/img/skins/ak-47/aquamarine-revenge-field-tested.webp","bs":"/img/skins/ak-47/aquamarine-revenge-battle-scarred.webp"},"colors":["cyan","orange"],"min":2842},"mp7-nemesis":{"id":"Nemesis","weapon":"mp7","grade":"pink","market":"MP7 | Nemesis","image":"/img/skins/mp7/nemesis.webp","name":"Nemesis","en":"Nemesis","sub":"MP7","subEn":"MP7","offers":{"normal":{"fn":2051,"mw":551,"ft":553},"stattrak":{"fn":2199,"mw":1198,"ft":1107}},"images":{"fn":"/img/skins/mp7/nemesis-factory-new.webp","mw":"/img/skins/mp7/nemesis-factory-new.webp","ft":"/img/skins/mp7/nemesis-field-tested.webp"},"colors":["yellow"],"min":551},"sg-553-cyrex":{"id":"Cyrex","weapon":"sg-553","grade":"pink","market":"SG 553 | Cyrex","image":"/img/skins/sg-553/cyrex.webp","name":"Cyrex","en":"Cyrex","sub":"SG 553","subEn":"SG 553","offers":{"normal":{"fn":2044,"mw":647,"ft":343,"ww":290,"bs":286},"stattrak":{"fn":5041,"mw":1510,"ft":761,"ww":609,"bs":605}},"images":{"fn":"/img/skins/sg-553/cyrex-factory-new.webp","mw":"/img/skins/sg-553/cyrex-factory-new.webp","ft":"/img/skins/sg-553/cyrex-field-tested.webp","ww":"/img/skins/sg-553/cyrex-field-tested.webp","bs":"/img/skins/sg-553/cyrex-battle-scarred.webp"},"colors":["red"],"min":286},"cz75-auto-yellow-jacket":{"id":"Yellow Jacket","weapon":"cz75-auto","grade":"pink","market":"CZ75-Auto | Yellow Jacket","image":"/img/skins/cz75-auto/yellow-jacket.webp","name":"Yellow Jacket","en":"Yellow Jacket","sub":"CZ75-Auto","subEn":"CZ75-Auto","offers":{"normal":{"fn":2018,"mw":578,"ft":348,"ww":323,"bs":322},"stattrak":{"fn":3086,"mw":1308,"ft":813,"ww":623,"bs":459}},"images":{"fn":"/img/skins/cz75-auto/yellow-jacket-factory-new.webp","mw":"/img/skins/cz75-auto/yellow-jacket-factory-new.webp","ft":"/img/skins/cz75-auto/yellow-jacket-field-tested.webp","ww":"/img/skins/cz75-auto/yellow-jacket-field-tested.webp","bs":"/img/skins/cz75-auto/yellow-jacket-battle-scarred.webp"},"colors":["yellow"],"min":322},"m4a4-evil-daimyo":{"id":"Evil Daimyo","weapon":"m4a4","grade":"purple","market":"M4A4 | Evil Daimyo","image":"/img/skins/m4a4/evildaimyo.webp","name":"Evil Daimyo","en":"Evil Daimyo","sub":"M4A4","subEn":"M4A4","offers":{"normal":{"fn":723,"mw":442,"ft":268,"ww":322,"bs":294},"stattrak":{"fn":1785,"mw":1091,"ft":649,"ww":638,"bs":694}},"images":{"fn":"/img/skins/m4a4/evildaimyo-factory-new.webp","mw":"/img/skins/m4a4/evildaimyo-factory-new.webp","ft":"/img/skins/m4a4/evildaimyo-field-tested.webp","ww":"/img/skins/m4a4/evildaimyo-field-tested.webp","bs":"/img/skins/m4a4/evildaimyo-battle-scarred.webp"},"colors":["red"],"min":268},"famas-neural-net":{"id":"Neural Net","weapon":"famas","grade":"purple","market":"FAMAS | Neural Net","image":"/img/skins/famas/neural net.webp","name":"Neural Net","en":"Neural Net","sub":"FAMAS","subEn":"FAMAS","offers":{"normal":{"fn":726,"mw":133,"ft":67,"ww":94,"bs":68},"stattrak":{"fn":509,"mw":284,"ft":134,"ww":188,"bs":126}},"images":{"fn":"/img/skins/famas/neural net-factory-new.webp","mw":"/img/skins/famas/neural net-factory-new.webp","ft":"/img/skins/famas/neural net-field-tested.webp","ww":"/img/skins/famas/neural net-field-tested.webp","bs":"/img/skins/famas/neural net-battle-scarred.webp"},"colors":["yellow"],"min":67},"mp9-ruby-poison-dart":{"id":"Ruby Poison Dart","weapon":"mp9","grade":"purple","market":"MP9 | Ruby Poison Dart","image":"/img/skins/mp9/ruby-poison-dart.webp","name":"Ruby Poison Dart","en":"Ruby Poison Dart","sub":"MP9","subEn":"MP9","offers":{"normal":{"fn":422,"mw":166,"ft":97,"ww":127,"bs":104},"stattrak":{"fn":588,"mw":356,"ft":174,"ww":201,"bs":207}},"images":{"fn":"/img/skins/mp9/ruby-poison-dart-factory-new.webp","mw":"/img/skins/mp9/ruby-poison-dart-factory-new.webp","ft":"/img/skins/mp9/ruby-poison-dart-field-tested.webp","ww":"/img/skins/mp9/ruby-poison-dart-field-tested.webp","bs":"/img/skins/mp9/ruby-poison-dart-battle-scarred.webp"},"colors":["red"],"min":97},"p2000-handgun":{"id":"Handgun","weapon":"p2000","grade":"purple","market":"P2000 | Handgun","image":"/img/skins/p2000/handgun.webp","name":"Handgun","en":"Handgun","sub":"P2000","subEn":"P2000","offers":{"normal":{"fn":1324,"mw":144,"ft":79,"ww":58,"bs":60},"stattrak":{"fn":1169,"mw":290,"ft":113,"ww":87,"bs":76}},"images":{"fn":"/img/skins/p2000/handgun-factory-new.webp","mw":"/img/skins/p2000/handgun-factory-new.webp","ft":"/img/skins/p2000/handgun-field-tested.webp","ww":"/img/skins/p2000/handgun-field-tested.webp","bs":"/img/skins/p2000/handgun-battle-scarred.webp"},"colors":[],"min":58},"negev-loudmouth":{"id":"Loudmouth","weapon":"negev","grade":"purple","market":"Negev | Loudmouth","image":"/img/skins/negev/loudmouth.webp","name":"Loudmouth","en":"Loudmouth","sub":"Negev","subEn":"Negev","offers":{"normal":{"mw":955,"ft":72,"ww":63,"bs":58},"stattrak":{"mw":3384,"ft":130,"ww":135,"bs":117}},"images":{"mw":"/img/skins/negev/loudmouth-minimal-wear.webp","ft":"/img/skins/negev/loudmouth-field-tested.webp","ww":"/img/skins/negev/loudmouth-field-tested.webp","bs":"/img/skins/negev/loudmouth-battle-scarred.webp"},"colors":["orange"],"min":58},"usp-s-torque":{"id":"Torque","weapon":"usp-s","grade":"blue","market":"USP-S | Torque","image":"/img/skins/usp-s/torque.webp","name":"Torque","en":"Torque","sub":"USP-S","subEn":"USP-S","offers":{"normal":{"fn":135,"mw":90,"ft":65,"ww":65,"bs":85},"stattrak":{"fn":363,"mw":254,"ft":133,"ww":148,"bs":325}},"images":{"fn":"/img/skins/usp-s/torque-factory-new.webp","mw":"/img/skins/usp-s/torque-factory-new.webp","ft":"/img/skins/usp-s/torque-field-tested.webp","ww":"/img/skins/usp-s/torque-field-tested.webp","bs":"/img/skins/usp-s/torque-battle-scarred.webp"},"colors":["yellow"],"min":65},"glock-18-bunsen-burner":{"id":"Bunsen Burner","weapon":"glock-18","grade":"blue","market":"Glock-18 | Bunsen Burner","image":"/img/skins/glock-18/bunsen-burner.webp","name":"Bunsen Burner","en":"Bunsen Burner","sub":"Glock-18","subEn":"Glock-18","offers":{"normal":{"fn":479,"mw":104,"ft":85,"ww":91,"bs":87},"stattrak":{"fn":676,"mw":233,"ft":112,"ww":155,"bs":106}},"images":{"fn":"/img/skins/glock-18/bunsen-burner-factory-new.webp","mw":"/img/skins/glock-18/bunsen-burner-factory-new.webp","ft":"/img/skins/glock-18/bunsen-burner-field-tested.webp","ww":"/img/skins/glock-18/bunsen-burner-field-tested.webp","bs":"/img/skins/glock-18/bunsen-burner-battle-scarred.webp"},"colors":["blue","cyan"],"min":85},"galil-ar-rocket-pop":{"id":"Rocket Pop","weapon":"galil-ar","grade":"blue","market":"Galil AR | Rocket Pop","image":"/img/skins/galil-ar/rocket-pop.webp","name":"Rocket Pop","en":"Rocket Pop","sub":"Galil AR","subEn":"Galil AR","offers":{"normal":{"fn":880,"mw":247,"ft":109,"ww":71,"bs":70},"stattrak":{"fn":1658,"mw":483,"ft":170,"ww":112,"bs":73}},"images":{"fn":"/img/skins/galil-ar/rocket-pop-factory-new.webp","mw":"/img/skins/galil-ar/rocket-pop-factory-new.webp","ft":"/img/skins/galil-ar/rocket-pop-field-tested.webp","ww":"/img/skins/galil-ar/rocket-pop-field-tested.webp","bs":"/img/skins/galil-ar/rocket-pop-battle-scarred.webp"},"colors":["blue","white"],"min":70},"p90-elite-build":{"id":"Elite Build","weapon":"p90","grade":"blue","market":"P90 | Elite Build","image":"/img/skins/p90/elite-build.webp","name":"Elite Build","en":"Elite Build","sub":"P90","subEn":"P90","offers":{"normal":{"fn":173,"mw":51,"ft":53,"ww":47,"bs":50},"stattrak":{"fn":363,"mw":61,"ft":35,"ww":28,"bs":24}},"images":{"fn":"/img/skins/p90/elite-build-factory-new.webp","mw":"/img/skins/p90/elite-build-factory-new.webp","ft":"/img/skins/p90/elite-build-field-tested.webp","ww":"/img/skins/p90/elite-build-field-tested.webp","bs":"/img/skins/p90/elite-build-battle-scarred.webp"},"colors":["black"],"min":47},"ump-45-riot":{"id":"Riot","weapon":"ump-45","grade":"blue","market":"UMP-45 | Riot","image":"/img/skins/ump-45/riot.webp","name":"Riot","en":"Riot","sub":"UMP-45","subEn":"UMP-45","offers":{"normal":{"fn":73,"mw":55,"ft":50,"ww":54,"bs":49},"stattrak":{"fn":105,"mw":48,"ft":28,"ww":27,"bs":30}},"images":{"fn":"/img/skins/ump-45/riot-factory-new.webp","mw":"/img/skins/ump-45/riot-factory-new.webp","ft":"/img/skins/ump-45/riot-field-tested.webp","ww":"/img/skins/ump-45/riot-field-tested.webp","bs":"/img/skins/ump-45/riot-battle-scarred.webp"},"colors":["green"],"min":49},"nova-ranger":{"id":"Ranger","weapon":"nova","grade":"blue","market":"Nova | Ranger","image":"/img/skins/nova/ranger.webp","name":"Ranger","en":"Ranger","sub":"Nova","subEn":"Nova","offers":{"normal":{"fn":145,"mw":49,"ft":52,"ww":43,"bs":41},"stattrak":{"fn":197,"mw":56,"ft":39,"ww":27,"bs":28}},"images":{"fn":"/img/skins/nova/ranger-factory-new.webp","mw":"/img/skins/nova/ranger-factory-new.webp","ft":"/img/skins/nova/ranger-field-tested.webp","ww":"/img/skins/nova/ranger-field-tested.webp","bs":"/img/skins/nova/ranger-battle-scarred.webp"},"colors":[],"min":41}}</script>
+              <template id="wc-rare" data-category="Knives">
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">Default</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">Default</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="name">Name</option></select>
             </div>
-            <div class="skin purple" skin-id="Handgun" weapon="p2000">
-              <img src="/img/skins/p2000/handgun.webp" draggable="false" alt="P2000 | Handgun">
-              <div class="skin-desc-name">P2000 | Handgun</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="150">Up to $150</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option><option value="2500">Up to $2500</option><option value="5000">Up to $5000</option></select>
             </div>
-            <div class="skin purple" skin-id="Loudmouth" weapon="negev">
-              <img src="/img/skins/negev/loudmouth.webp" draggable="false" alt="Negev | Loudmouth">
-              <div class="skin-desc-name">Negev | Loudmouth</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin blue" skin-id="Torque" weapon="usp-s">
-              <img src="/img/skins/usp-s/torque.webp" draggable="false" alt="USP-S | Torque">
-              <div class="skin-desc-name">USP-S | Torque</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin blue" skin-id="Bunsen Burner" weapon="glock-18">
-              <img src="/img/skins/glock-18/bunsen-burner.webp" draggable="false" alt="Glock-18 | Bunsen Burner">
-              <div class="skin-desc-name">Glock-18 | Bunsen Burner</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="green" data-tint="#67d765">Green</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin blue" skin-id="Rocket Pop" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/rocket-pop.webp" draggable="false" alt="Galil AR | Rocket Pop">
-              <div class="skin-desc-name">Galil AR | Rocket Pop</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Elite Build" weapon="p90">
-              <img src="/img/skins/p90/elite-build.webp" draggable="false" alt="P90 | Elite Build">
-              <div class="skin-desc-name">P90 | Elite Build</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Riot" weapon="ump-45">
-              <img src="/img/skins/ump-45/riot.webp" draggable="false" alt="UMP-45 | Riot">
-              <div class="skin-desc-name">UMP-45 | Riot</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ranger" weapon="nova">
-              <img src="/img/skins/nova/ranger.webp" draggable="false" alt="Nova | Ranger">
-              <div class="skin-desc-name">Nova | Ranger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <a class="kc-card wc-pool" href="/topic/cases/falchion-case.html" aria-label="Skins · 16">
+              <span class="wc-four"><img src="/img/skins/ak-47/aquamarine-revenge.webp" alt="AK-47 | Aquamarine Revenge" draggable="false" decoding="async"><img src="/img/skins/awp/hyper-beast.webp" alt="AWP | Hyper Beast" draggable="false" decoding="async"><img src="/img/skins/mp7/nemesis.webp" alt="MP7 | Nemesis" draggable="false" decoding="async"><img src="/img/skins/cz75-auto/yellow-jacket.webp" alt="CZ75-Auto | Yellow Jacket" draggable="false" decoding="async"></span>
+              <strong>Skins<svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></strong>
+              <span><svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>16</span>
+            </a>
+                <article class="kc-card wc-skin" data-slug="falchion-knife-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Fade">
+                <div class="kc-art"><img alt="★ Falchion Knife | Fade" src="/img/skins/knives/falchion-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="★ Falchion Knife | Fade" href="/topic/skin/falchion-knife-fade.html"><strong>Fade</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $173.69</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fade"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-slaughter" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Slaughter">
+                <div class="kc-art"><img alt="★ Falchion Knife | Slaughter" src="/img/skins/knives/falchion-knife-slaughter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slaughter" title="★ Falchion Knife | Slaughter" href="/topic/skin/falchion-knife-slaughter.html"><strong>Slaughter</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $159.80</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Slaughter"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-case-hardened" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="★ Falchion Knife | Case Hardened" src="/img/skins/knives/falchion-case-hardened.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Case Hardened" title="★ Falchion Knife | Case Hardened" href="/topic/skin/falchion-knife-case-hardened.html"><strong>Case Hardened</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $102.09</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Case Hardened"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-crimson-web" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="★ Falchion Knife | Crimson Web" src="/img/skins/knives/falchion-knife-crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="★ Falchion Knife | Crimson Web" href="/topic/skin/falchion-knife-crimson-web.html"><strong>Crimson Web</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $89.99</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Crimson Web"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="★ Falchion Knife" src="/img/skins/knives/falchion-classic.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vanilla" title="★ Falchion Knife" href="/topic/skin/falchion-knife-vanilla.html"><strong>Vanilla</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $87.45</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vanilla"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Blue Steel">
+                <div class="kc-art"><img alt="★ Falchion Knife | Blue Steel" src="/img/skins/knives/falchion-blue-steel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blue Steel" title="★ Falchion Knife | Blue Steel" href="/topic/skin/falchion-knife-blue-steel.html"><strong>Blue Steel</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $86.26</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Steel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-stained" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Stained">
+                <div class="kc-art"><img alt="★ Falchion Knife | Stained" src="/img/skins/knives/falchion-stained.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Stained" title="★ Falchion Knife | Stained" href="/topic/skin/falchion-knife-stained.html"><strong>Stained</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $58.49</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Stained"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-night" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Night">
+                <div class="kc-art"><img alt="★ Falchion Knife | Night" src="/img/skins/knives/falchion-night.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night" title="★ Falchion Knife | Night" href="/topic/skin/falchion-knife-night.html"><strong>Night</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $57.45</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Night"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-scorched" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Scorched">
+                <div class="kc-art"><img alt="★ Falchion Knife | Scorched" src="/img/skins/knives/falchion-scorched.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Scorched" title="★ Falchion Knife | Scorched" href="/topic/skin/falchion-knife-scorched.html"><strong>Scorched</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $54.81</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Scorched"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-urban-masked" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Urban Masked">
+                <div class="kc-art"><img alt="★ Falchion Knife | Urban Masked" src="/img/skins/knives/falchion-urban-masked.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Urban Masked" title="★ Falchion Knife | Urban Masked" href="/topic/skin/falchion-knife-urban-masked.html"><strong>Urban Masked</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $53.94</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Urban Masked"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-boreal-forest" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="★ Falchion Knife | Boreal Forest" src="/img/skins/knives/falchion-boreal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="★ Falchion Knife | Boreal Forest" href="/topic/skin/falchion-knife-boreal-forest.html"><strong>Boreal Forest</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $50.88</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Boreal Forest"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-forest-ddpat" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="★ Falchion Knife | Forest DDPAT" src="/img/skins/knives/falchion-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="★ Falchion Knife | Forest DDPAT" href="/topic/skin/falchion-knife-forest-ddpat.html"><strong>Forest DDPAT</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $50.21</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Forest DDPAT"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="falchion-knife-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="falchion-knife" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="★ Falchion Knife | Safari Mesh" src="/img/skins/knives/falchion-safari-mesh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="★ Falchion Knife | Safari Mesh" href="/topic/skin/falchion-knife-safari-mesh.html"><strong>Safari Mesh</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Falchion Knife">Falchion Knife</span><span class="kc-price"><small>from</small> $45.75</span></div>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Safari Mesh"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                <script type="application/json" id="wc-rare-data">{"falchion-knife-fade":{"id":"Fade","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Fade","image":"/img/skins/knives/falchion-fade.webp","name":"Fade","en":"Fade","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":17369,"mw":22899},"stattrak":{"fn":20731,"mw":38041}},"images":{"fn":"/img/skins/knives/falchion-fade-factory-new.webp","mw":"/img/skins/knives/falchion-fade-factory-new.webp"},"colors":[],"min":17369},"falchion-knife-slaughter":{"id":"Slaughter","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Slaughter","image":"/img/skins/knives/falchion-knife-slaughter.webp","name":"Slaughter","en":"Slaughter","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":20300,"mw":15980,"ft":16863},"stattrak":{"fn":23079,"mw":21333,"ft":23477}},"images":{"fn":"/img/skins/knives/falchion-knife-slaughter-factory-new.webp","mw":"/img/skins/knives/falchion-knife-slaughter-factory-new.webp","ft":"/img/skins/knives/falchion-knife-slaughter-field-tested.webp"},"colors":["red"],"min":15980},"falchion-knife-case-hardened":{"id":"Case Hardened","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Case Hardened","image":"/img/skins/knives/falchion-case-hardened.webp","name":"Case Hardened","en":"Case Hardened","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":30195,"mw":14864,"ft":12800,"ww":11463,"bs":10209},"stattrak":{"fn":41160,"mw":22557,"ft":15649,"ww":16919,"bs":15368}},"images":{"fn":"/img/skins/knives/falchion-case-hardened-factory-new.webp","mw":"/img/skins/knives/falchion-case-hardened-factory-new.webp","ft":"/img/skins/knives/falchion-case-hardened-field-tested.webp","ww":"/img/skins/knives/falchion-case-hardened-field-tested.webp","bs":"/img/skins/knives/falchion-case-hardened-battle-scarred.webp"},"colors":[],"min":10209},"falchion-knife-crimson-web":{"id":"Crimson Web","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Crimson Web","image":"/img/skins/knives/falchion-knife-crimson-web.webp","name":"Crimson Web","en":"Crimson Web","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":160607,"mw":15692,"ft":9644,"ww":9099,"bs":8999},"stattrak":{"fn":500000,"mw":27426,"ft":12321,"ww":17334,"bs":13941}},"images":{"fn":"/img/skins/knives/falchion-knife-crimson-web-factory-new.webp","mw":"/img/skins/knives/falchion-knife-crimson-web-factory-new.webp","ft":"/img/skins/knives/falchion-knife-crimson-web-field-tested.webp","ww":"/img/skins/knives/falchion-knife-crimson-web-field-tested.webp","bs":"/img/skins/knives/falchion-knife-crimson-web-battle-scarred.webp"},"colors":["red"],"min":8999},"falchion-knife-vanilla":{"id":"Vanilla","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife","image":"/img/skins/knives/falchion-classic.webp","name":"Vanilla","en":"Vanilla","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"":8745},"stattrak":{"":9690}},"images":{},"colors":[],"min":8745},"falchion-knife-blue-steel":{"id":"Blue Steel","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Blue Steel","image":"/img/skins/knives/falchion-blue-steel.webp","name":"Blue Steel","en":"Blue Steel","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":25338,"mw":12100,"ft":10712,"ww":10031,"bs":8626},"stattrak":{"fn":47565,"mw":19000,"ft":15187,"ww":12411,"bs":11178}},"images":{"fn":"/img/skins/knives/falchion-blue-steel-factory-new.webp","mw":"/img/skins/knives/falchion-blue-steel-factory-new.webp","ft":"/img/skins/knives/falchion-blue-steel-field-tested.webp","ww":"/img/skins/knives/falchion-blue-steel-field-tested.webp","bs":"/img/skins/knives/falchion-blue-steel-battle-scarred.webp"},"colors":[],"min":8626},"falchion-knife-stained":{"id":"Stained","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Stained","image":"/img/skins/knives/falchion-stained.webp","name":"Stained","en":"Stained","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":11452,"mw":7258,"ft":6359,"ww":6276,"bs":5849},"stattrak":{"fn":19468,"mw":9599,"ft":8842,"ww":9147,"bs":8499}},"images":{"fn":"/img/skins/knives/falchion-stained-factory-new.webp","mw":"/img/skins/knives/falchion-stained-factory-new.webp","ft":"/img/skins/knives/falchion-stained-field-tested.webp","ww":"/img/skins/knives/falchion-stained-field-tested.webp","bs":"/img/skins/knives/falchion-stained-battle-scarred.webp"},"colors":["gray","white"],"min":5849},"falchion-knife-night":{"id":"Night","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Night","image":"/img/skins/knives/falchion-night.webp","name":"Night","en":"Night","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":25180,"mw":7405,"ft":5908,"ww":5881,"bs":5745},"stattrak":{"fn":null,"mw":9506,"ft":8327,"ww":10290,"bs":9815}},"images":{"fn":"/img/skins/knives/falchion-night-factory-new.webp","mw":"/img/skins/knives/falchion-night-factory-new.webp","ft":"/img/skins/knives/falchion-night-field-tested.webp","ww":"/img/skins/knives/falchion-night-field-tested.webp","bs":"/img/skins/knives/falchion-night-battle-scarred.webp"},"colors":[],"min":5745},"falchion-knife-scorched":{"id":"Scorched","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Scorched","image":"/img/skins/knives/falchion-scorched.webp","name":"Scorched","en":"Scorched","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":14668,"mw":6842,"ft":5481,"ww":5523,"bs":5500},"stattrak":{"fn":null,"mw":9854,"ft":6573,"ww":7741,"bs":6578}},"images":{"fn":"/img/skins/knives/falchion-scorched.webp","mw":"/img/skins/knives/falchion-scorched-minimal-wear.webp","ft":"/img/skins/knives/falchion-scorched-field-tested.webp","ww":"/img/skins/knives/falchion-scorched-field-tested.webp","bs":"/img/skins/knives/falchion-scorched-battle-scarred.webp"},"colors":["black","gray"],"min":5481},"falchion-knife-urban-masked":{"id":"Urban Masked","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Urban Masked","image":"/img/skins/knives/falchion-urban-masked.webp","name":"Urban Masked","en":"Urban Masked","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":16924,"mw":8417,"ft":5693,"ww":6635,"bs":5394},"stattrak":{"fn":53194,"mw":8998,"ft":7278,"ww":13239,"bs":8619}},"images":{"fn":"/img/skins/knives/falchion-urban-masked.webp","mw":"/img/skins/knives/falchion-urban-masked-minimal-wear.webp","ft":"/img/skins/knives/falchion-urban-masked-field-tested.webp","ww":"/img/skins/knives/falchion-urban-masked-field-tested.webp","bs":"/img/skins/knives/falchion-urban-masked-battle-scarred.webp"},"colors":["gray"],"min":5394},"falchion-knife-boreal-forest":{"id":"Boreal Forest","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Boreal Forest","image":"/img/skins/knives/falchion-boreal.webp","name":"Boreal Forest","en":"Boreal Forest","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":13800,"mw":6131,"ft":5088,"ww":5194,"bs":5119},"stattrak":{"fn":null,"mw":8948,"ft":5622,"ww":8211,"bs":7806}},"images":{"fn":"/img/skins/knives/falchion-boreal-factory-new.webp","mw":"/img/skins/knives/falchion-boreal-factory-new.webp","ft":"/img/skins/knives/falchion-boreal-field-tested.webp","ww":"/img/skins/knives/falchion-boreal-field-tested.webp","bs":"/img/skins/knives/falchion-boreal-battle-scarred.webp"},"colors":["green"],"min":5088},"falchion-knife-forest-ddpat":{"id":"Forest DDPAT","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Forest DDPAT","image":"/img/skins/knives/falchion-ddpat.webp","name":"Forest DDPAT","en":"Forest DDPAT","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":11400,"mw":5827,"ft":5021,"ww":5074,"bs":5067},"stattrak":{"fn":null,"mw":10062,"ft":6217,"ww":9586,"bs":6655}},"images":{"fn":"/img/skins/knives/falchion-ddpat-factory-new.webp","mw":"/img/skins/knives/falchion-ddpat-factory-new.webp","ft":"/img/skins/knives/falchion-ddpat-field-tested.webp","ww":"/img/skins/knives/falchion-ddpat-field-tested.webp","bs":"/img/skins/knives/falchion-ddpat-battle-scarred.webp"},"colors":["green"],"min":5021},"falchion-knife-safari-mesh":{"id":"Safari Mesh","weapon":"falchion-knife","grade":"red","market":"★ Falchion Knife | Safari Mesh","image":"/img/skins/knives/falchion-safari-mesh.webp","name":"Safari Mesh","en":"Safari Mesh","sub":"Falchion Knife","subEn":"Falchion Knife","offers":{"normal":{"fn":13808,"mw":4913,"ft":4575,"ww":4738,"bs":4872},"stattrak":{"fn":null,"mw":7784,"ft":4989,"ww":7385,"bs":6642}},"images":{"fn":"/img/skins/knives/falchion-safari-mesh-factory-new.webp","mw":"/img/skins/knives/falchion-safari-mesh-factory-new.webp","ft":"/img/skins/knives/falchion-safari-mesh-field-tested.webp","ww":"/img/skins/knives/falchion-safari-mesh-field-tested.webp","bs":"/img/skins/knives/falchion-safari-mesh-battle-scarred.webp"},"colors":[],"min":4575}}</script>
+              </template>
+              <script>
+                // Choose the correct pool before the deferred catalog and image handlers run.
+                (() => {
+                  const root = document.currentScript.parentElement;
+                  const alternate = root.querySelector("#wc-rare");
+                  if (new URLSearchParams(location.search).get("pool") === "rare") {
+                    const view = alternate.content;
+                    root.dataset.group = alternate.dataset.category;
+                    root.querySelector(".wc-pickers").replaceWith(view.querySelector(".wc-pickers"));
+                    const payload = view.querySelector("#wc-rare-data");
+                    payload.id = "kc-data";
+                    root.querySelector("#kc-data").replaceWith(payload);
+                    root.querySelector(".kc-grid").replaceChildren(view);
+                    document.querySelector(".wc-count .kc-total").textContent = "13";
+                  }
+                  alternate.remove();
+                })();
+              </script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

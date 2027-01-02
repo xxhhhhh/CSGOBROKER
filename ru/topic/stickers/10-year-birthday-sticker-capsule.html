@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/10-year-birthday-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/10-year-birthday-sticker-capsule">
     <meta content="Познакомьтесь с капсулой стикеров 10 Year Birthday, выпущенной 16 Августа 2022 года в честь десятилетия CS:GO в обновлении «Happy Birthday CS:GO!». Эта капсула включает в себя яркие и ностальгические стикеры, созданные сообществом, отражающие важные моменты истории игры." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="fbde1bd2b50a45c63c2dbcbee91745eb7e14f5f2">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="59738c98133c39fc6954e2e4c18f38225a51170e">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="10 Year Birthday Stickers" draggable="false" src="/img/skins/sticker-capsules/10-year-birthday-sticker-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/10-year-birthday-sticker-capsule.webp" alt="10 Year Birthday" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="10 Year Birthday"><span>10 Year Birthday</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/10-year-birthday-sticker-capsule.html" title="Цена капсулы · 10 Year Birthday Sticker Capsule" aria-label="Цена капсулы от $0,55">
+                <small>от</small> $0,55<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">65</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,335 +525,318 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="DJ Safecracker (Lenticular)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/dj-safecracker-lenticular.png" draggable="false" alt="Sticker | DJ Safecracker (Lenticular)">
-              <div class="skin-desc-name">DJ Safecracker (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Freeze (Lenticular)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/freeze-lenticular.png" draggable="false" alt="Sticker | Freeze (Lenticular)">
-              <div class="skin-desc-name">Freeze (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Global TV (Lenticular)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/global-tv-lenticular.png" draggable="false" alt="Sticker | Global TV (Lenticular)">
-              <div class="skin-desc-name">Global TV (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Magic Rush Ball (Lenticular)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/magic-rush-ball-lenticular.png" draggable="false" alt="Sticker | Magic Rush Ball (Lenticular)">
-              <div class="skin-desc-name">Magic Rush Ball (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Skin Lover (Lenticular)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/skin-lover-lenticular.png" draggable="false" alt="Sticker | Skin Lover (Lenticular)">
-              <div class="skin-desc-name">Skin Lover (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="TV Installation (Lenticular)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/tv-installation-lenticular.png" draggable="false" alt="Sticker | TV Installation (Lenticular)">
-              <div class="skin-desc-name">TV Installation (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Approaching Site (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/approaching-site-foil.png" draggable="false" alt="Sticker | Approaching Site (Foil)">
-              <div class="skin-desc-name">Approaching Site (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Dust FA (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/dust-fa-foil.png" draggable="false" alt="Sticker | Dust FA (Foil)">
-              <div class="skin-desc-name">Dust FA (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="In The Fire (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/in-the-fire-foil.png" draggable="false" alt="Sticker | In The Fire (Foil)">
-              <div class="skin-desc-name">In The Fire (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Overpass Diorama (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/overpass-diorama-foil.png" draggable="false" alt="Sticker | Overpass Diorama (Foil)">
-              <div class="skin-desc-name">Overpass Diorama (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Pure Malt (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/pure-malt-foil.png" draggable="false" alt="Sticker | Pure Malt (Foil)">
-              <div class="skin-desc-name">Pure Malt (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Romanov's Fire (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/romanov-s-fire-foil.png" draggable="false" alt="Sticker | Romanov's Fire (Foil)">
-              <div class="skin-desc-name">Romanov's Fire (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Showdown (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/showdown-foil.png" draggable="false" alt="Sticker | Showdown (Foil)">
-              <div class="skin-desc-name">Showdown (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Ten Years (Foil)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/ten-years-foil.png" draggable="false" alt="Sticker | Ten Years (Foil)">
-              <div class="skin-desc-name">Ten Years (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ace Clutch Co. (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/ace-clutch-co-holo.png" draggable="false" alt="Sticker | Ace Clutch Co. (Holo)">
-              <div class="skin-desc-name">Ace Clutch Co. (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Blue Gem (Glitter)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/blue-gem-glitter.png" draggable="false" alt="Sticker | Blue Gem (Glitter)">
-              <div class="skin-desc-name">Blue Gem (Glitter)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Cbbl (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/cbbl-holo.png" draggable="false" alt="Sticker | Cbbl (Holo)">
-              <div class="skin-desc-name">Cbbl (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Conspiracy Club (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/conspiracy-club-holo.png" draggable="false" alt="Sticker | Conspiracy Club (Holo)">
-              <div class="skin-desc-name">Conspiracy Club (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Defuse It (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/defuse-it-holo.png" draggable="false" alt="Sticker | Defuse It (Holo)">
-              <div class="skin-desc-name">Defuse It (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Get Smoked (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/get-smoked-holo.png" draggable="false" alt="Sticker | Get Smoked (Holo)">
-              <div class="skin-desc-name">Get Smoked (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Go Boom (Glitter)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/go-boom-glitter.png" draggable="false" alt="Sticker | Go Boom (Glitter)">
-              <div class="skin-desc-name">Go Boom (Glitter)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Kawaii CT (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/kawaii-ct-holo.png" draggable="false" alt="Sticker | Kawaii CT (Holo)">
-              <div class="skin-desc-name">Kawaii CT (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Kawaii T (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/kawaii-t-holo.png" draggable="false" alt="Sticker | Kawaii T (Holo)">
-              <div class="skin-desc-name">Kawaii T (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Leaving The Station (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/leaving-the-station-holo.png" draggable="false" alt="Sticker | Leaving The Station (Holo)">
-              <div class="skin-desc-name">Leaving The Station (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Pain Train (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/pain-train-holo.png" draggable="false" alt="Sticker | Pain Train (Holo)">
-              <div class="skin-desc-name">Pain Train (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Vertigo's Hero (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/vertigo-s-hero-holo.png" draggable="false" alt="Sticker | Vertigo's Hero (Holo)">
-              <div class="skin-desc-name">Vertigo's Hero (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Zeusception (Holo)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/zeusception-holo.png" draggable="false" alt="Sticker | Zeusception (Holo)">
-              <div class="skin-desc-name">Zeusception (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Agent Select" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/agent-select.png" draggable="false" alt="Sticker | Agent Select">
-              <div class="skin-desc-name">Agent Select</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Arms Race" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/arms-race.png" draggable="false" alt="Sticker | Arms Race">
-              <div class="skin-desc-name">Arms Race</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="B-Day" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/b-day.png" draggable="false" alt="Sticker | B-Day">
-              <div class="skin-desc-name">B-Day</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Baby Cerberus" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/baby-cerberus.png" draggable="false" alt="Sticker | Baby Cerberus">
-              <div class="skin-desc-name">Baby Cerberus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Baby Fire Serpent" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/baby-fire-serpent.png" draggable="false" alt="Sticker | Baby Fire Serpent">
-              <div class="skin-desc-name">Baby Fire Serpent</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Baby Howl" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/baby-howl.png" draggable="false" alt="Sticker | Baby Howl">
-              <div class="skin-desc-name">Baby Howl</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Baby Lore" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/baby-lore.png" draggable="false" alt="Sticker | Baby Lore">
-              <div class="skin-desc-name">Baby Lore</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Baby Medusa" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/baby-medusa.png" draggable="false" alt="Sticker | Baby Medusa">
-              <div class="skin-desc-name">Baby Medusa</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Beaky Decade" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/beaky-decade.png" draggable="false" alt="Sticker | Beaky Decade">
-              <div class="skin-desc-name">Beaky Decade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Booth" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/booth.png" draggable="false" alt="Sticker | Booth">
-              <div class="skin-desc-name">Booth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="C-S On The Go" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/c-s-on-the-go.png" draggable="false" alt="Sticker | C-S On The Go">
-              <div class="skin-desc-name">C-S On The Go</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Call Your Flashes" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/call-your-flashes.png" draggable="false" alt="Sticker | Call Your Flashes">
-              <div class="skin-desc-name">Call Your Flashes</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Chicken Whisperer" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/chicken-whisperer.png" draggable="false" alt="Sticker | Chicken Whisperer">
-              <div class="skin-desc-name">Chicken Whisperer</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Choose Wisely" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/choose-wisely.png" draggable="false" alt="Sticker | Choose Wisely">
-              <div class="skin-desc-name">Choose Wisely</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Clicking Heads" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/clicking-heads.png" draggable="false" alt="Sticker | Clicking Heads">
-              <div class="skin-desc-name">Clicking Heads</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Co Co Co" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/co-co-co.png" draggable="false" alt="Sticker | Co Co Co">
-              <div class="skin-desc-name">Co Co Co</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cursed Penmanship" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/cursed-penmanship.png" draggable="false" alt="Sticker | Cursed Penmanship">
-              <div class="skin-desc-name">Cursed Penmanship</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dragon Tale" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/dragon-tale.png" draggable="false" alt="Sticker | Dragon Tale">
-              <div class="skin-desc-name">Dragon Tale</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dragon's Keep" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/dragon-s-keep.png" draggable="false" alt="Sticker | Dragon's Keep">
-              <div class="skin-desc-name">Dragon's Keep</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dreams And Mimics" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/dreams-and-mimics.png" draggable="false" alt="Sticker | Dreams And Mimics">
-              <div class="skin-desc-name">Dreams And Mimics</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Endless Cycle" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/endless-cycle.png" draggable="false" alt="Sticker | Endless Cycle">
-              <div class="skin-desc-name">Endless Cycle</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Exo Jumper" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/exo-jumper.png" draggable="false" alt="Sticker | Exo Jumper">
-              <div class="skin-desc-name">Exo Jumper</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Free Range" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/free-range.png" draggable="false" alt="Sticker | Free Range">
-              <div class="skin-desc-name">Free Range</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="GO" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/go.png" draggable="false" alt="Sticker | GO">
-              <div class="skin-desc-name">GO</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Good Sports" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/good-sports.png" draggable="false" alt="Sticker | Good Sports">
-              <div class="skin-desc-name">Good Sports</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Good Versus Evil" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/good-versus-evil.png" draggable="false" alt="Sticker | Good Versus Evil">
-              <div class="skin-desc-name">Good Versus Evil</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Green's Problem" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/green-s-problem.png" draggable="false" alt="Sticker | Green's Problem">
-              <div class="skin-desc-name">Green's Problem</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Laser Beam" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/laser-beam.png" draggable="false" alt="Sticker | Laser Beam">
-              <div class="skin-desc-name">Laser Beam</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Monster" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/monster.png" draggable="false" alt="Sticker | Monster">
-              <div class="skin-desc-name">Monster</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Noble Steed" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/noble-steed.png" draggable="false" alt="Sticker | Noble Steed">
-              <div class="skin-desc-name">Noble Steed</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Not For Resale" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/not-for-resale.png" draggable="false" alt="Sticker | Not For Resale">
-              <div class="skin-desc-name">Not For Resale</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Press Start" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/press-start.png" draggable="false" alt="Sticker | Press Start">
-              <div class="skin-desc-name">Press Start</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Rush More" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/rush-more.png" draggable="false" alt="Sticker | Rush More">
-              <div class="skin-desc-name">Rush More</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Save Me" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/save-me.png" draggable="false" alt="Sticker | Save Me">
-              <div class="skin-desc-name">Save Me</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Shifty Tactics" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/shifty-tactics.png" draggable="false" alt="Sticker | Shifty Tactics">
-              <div class="skin-desc-name">Shifty Tactics</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="This Is Fine (H)" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/this-is-fine-h.png" draggable="false" alt="Sticker | This Is Fine (H)">
-              <div class="skin-desc-name">This Is Fine (H)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="TV On Mirage" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/tv-on-mirage.png" draggable="false" alt="Sticker | TV On Mirage">
-              <div class="skin-desc-name">TV On Mirage</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Zeused" weapon="10-year-birthday-sticker-capsule">
-              <img src="/img/skins/stickers/10-year-birthday/zeused.png" draggable="false" alt="Sticker | Zeused">
-              <div class="skin-desc-name">Zeused</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">10 Year Birthday</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
+            </div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option><option value="glitter">С блёстками</option><option value="lenticular">Лентикулярная</option></select>
+            </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-dj-safecracker-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="10-year-birthday-sticker-capsule" skin-id="DJ Safecracker (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | DJ Safecracker (Lenticular)" src="/img/skins/stickers/10-year-birthday/dj-safecracker-lenticular.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="DJ Safecracker" title="Sticker | DJ Safecracker (Lenticular)" href="/ru/topic/skin/sticker-dj-safecracker-lenticular.html"><strong>Диджей Взломщица</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $1,68</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Диджей Взломщица"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-freeze-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="10-year-birthday-sticker-capsule" skin-id="Freeze (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Freeze (Lenticular)" src="/img/skins/stickers/10-year-birthday/freeze-lenticular.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Freeze" title="Sticker | Freeze (Lenticular)" href="/ru/topic/skin/sticker-freeze-lenticular.html"><strong>Застынь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $0,85</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Застынь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-global-tv-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="10-year-birthday-sticker-capsule" skin-id="Global TV (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Global TV (Lenticular)" src="/img/skins/stickers/10-year-birthday/global-tv-lenticular.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Global TV" title="Sticker | Global TV (Lenticular)" href="/ru/topic/skin/sticker-global-tv-lenticular.html"><strong>GOлубой экран</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $2,37</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть GOлубой экран"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-magic-rush-ball-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="10-year-birthday-sticker-capsule" skin-id="Magic Rush Ball (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Magic Rush Ball (Lenticular)" src="/img/skins/stickers/10-year-birthday/magic-rush-ball-lenticular.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Magic Rush Ball" title="Sticker | Magic Rush Ball (Lenticular)" href="/ru/topic/skin/sticker-magic-rush-ball-lenticular.html"><strong>Шар предсказания раша</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $7,58</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Шар предсказания раша"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-skin-lover-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="10-year-birthday-sticker-capsule" skin-id="Skin Lover (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Skin Lover (Lenticular)" src="/img/skins/stickers/10-year-birthday/skin-lover-lenticular.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Skin Lover" title="Sticker | Skin Lover (Lenticular)" href="/ru/topic/skin/sticker-skin-lover-lenticular.html"><strong>Ценитель раскрасок</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $0,87</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ценитель раскрасок"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-tv-installation-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="10-year-birthday-sticker-capsule" skin-id="TV Installation (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | TV Installation (Lenticular)" src="/img/skins/stickers/10-year-birthday/tv-installation-lenticular.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="TV Installation" title="Sticker | TV Installation (Lenticular)" href="/ru/topic/skin/sticker-tv-installation-lenticular.html"><strong>Телебашня</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $2,43</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Телебашня"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-approaching-site-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Approaching Site (Foil)">
+                <div class="kc-art"><img alt="Sticker | Approaching Site (Foil)" src="/img/skins/stickers/10-year-birthday/approaching-site-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Approaching Site" title="Sticker | Approaching Site (Foil)" href="/ru/topic/skin/sticker-approaching-site-foil.html"><strong>Бизарная встреча</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $1,65</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бизарная встреча"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dust-fa-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Dust FA (Foil)">
+                <div class="kc-art"><img alt="Sticker | Dust FA (Foil)" src="/img/skins/stickers/10-year-birthday/dust-fa-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dust FA" title="Sticker | Dust FA (Foil)" href="/ru/topic/skin/sticker-dust-fa-foil.html"><strong>Футбольная ассоциация Dust</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $2,41</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Футбольная ассоциация Dust"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-in-the-fire-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="In The Fire (Foil)">
+                <div class="kc-art"><img alt="Sticker | In The Fire (Foil)" src="/img/skins/stickers/10-year-birthday/in-the-fire-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="In The Fire" title="Sticker | In The Fire (Foil)" href="/ru/topic/skin/sticker-in-the-fire-foil.html"><strong>В самом пекле</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,41</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть В самом пекле"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-overpass-diorama-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Overpass Diorama (Foil)">
+                <div class="kc-art"><img alt="Sticker | Overpass Diorama (Foil)" src="/img/skins/stickers/10-year-birthday/overpass-diorama-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Overpass Diorama" title="Sticker | Overpass Diorama (Foil)" href="/ru/topic/skin/sticker-overpass-diorama-foil.html"><strong>Диорама Overpass</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,13</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Диорама Overpass"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pure-malt-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Pure Malt (Foil)">
+                <div class="kc-art"><img alt="Sticker | Pure Malt (Foil)" src="/img/skins/stickers/10-year-birthday/pure-malt-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pure Malt" title="Sticker | Pure Malt (Foil)" href="/ru/topic/skin/sticker-pure-malt-foil.html"><strong>Чистый солод</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,33</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чистый солод"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-romanov-s-fire-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Romanov's Fire (Foil)">
+                <div class="kc-art"><img alt="Sticker | Romanov's Fire (Foil)" src="/img/skins/stickers/10-year-birthday/romanov-s-fire-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Romanov's Fire" title="Sticker | Romanov's Fire (Foil)" href="/ru/topic/skin/sticker-romanov-s-fire-foil.html"><strong>Романов в огне</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,54</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Романов в огне"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-showdown-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Showdown (Foil)">
+                <div class="kc-art"><img alt="Sticker | Showdown (Foil)" src="/img/skins/stickers/10-year-birthday/showdown-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Showdown" title="Sticker | Showdown (Foil)" href="/ru/topic/skin/sticker-showdown-foil.html"><strong>Противостояние</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $3,03</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Противостояние"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ten-years-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="10-year-birthday-sticker-capsule" skin-id="Ten Years (Foil)">
+                <div class="kc-art"><img alt="Sticker | Ten Years (Foil)" src="/img/skins/stickers/10-year-birthday/ten-years-foil.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ten Years" title="Sticker | Ten Years (Foil)" href="/ru/topic/skin/sticker-ten-years-foil.html"><strong>Десять лет</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Десять лет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ace-clutch-co-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Ace Clutch Co. (Holo)">
+                <div class="kc-art"><img alt="Sticker | Ace Clutch Co. (Holo)" src="/img/skins/stickers/10-year-birthday/ace-clutch-co-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ace Clutch Co." title="Sticker | Ace Clutch Co. (Holo)" href="/ru/topic/skin/sticker-ace-clutch-co-holo.html"><strong>Компания «Один на пятерых»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,39</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Компания «Один на пятерых»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-blue-gem-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Blue Gem (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Blue Gem (Glitter)" src="/img/skins/stickers/10-year-birthday/blue-gem-glitter.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blue Gem" title="Sticker | Blue Gem (Glitter)" href="/ru/topic/skin/sticker-blue-gem-glitter.html"><strong>Синий самоцвет</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $2,20</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Синий самоцвет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cbbl-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Cbbl (Holo)">
+                <div class="kc-art"><img alt="Sticker | Cbbl (Holo)" src="/img/skins/stickers/10-year-birthday/cbbl-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cbbl" title="Sticker | Cbbl (Holo)" href="/ru/topic/skin/sticker-cbbl-holo.html"><strong>cbble</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,88</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть cbble"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-conspiracy-club-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Conspiracy Club (Holo)">
+                <div class="kc-art"><img alt="Sticker | Conspiracy Club (Holo)" src="/img/skins/stickers/10-year-birthday/conspiracy-club-holo.png" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Conspiracy Club" title="Sticker | Conspiracy Club (Holo)" href="/ru/topic/skin/sticker-conspiracy-club-holo.html"><strong>Клуб конспирологов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,22</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Клуб конспирологов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-defuse-it-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Defuse It (Holo)">
+                <div class="kc-art"><img alt="Sticker | Defuse It (Holo)" src="/img/skins/stickers/10-year-birthday/defuse-it-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Defuse It" title="Sticker | Defuse It (Holo)" href="/ru/topic/skin/sticker-defuse-it-holo.html"><strong>Обезвредь!</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,16</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Обезвредь!"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-get-smoked-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Get Smoked (Holo)">
+                <div class="kc-art"><img alt="Sticker | Get Smoked (Holo)" src="/img/skins/stickers/10-year-birthday/get-smoked-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Get Smoked" title="Sticker | Get Smoked (Holo)" href="/ru/topic/skin/sticker-get-smoked-holo.html"><strong>Дымный угар</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,51</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дымный угар"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-go-boom-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Go Boom (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Go Boom (Glitter)" src="/img/skins/stickers/10-year-birthday/go-boom-glitter.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Go Boom" title="Sticker | Go Boom (Glitter)" href="/ru/topic/skin/sticker-go-boom-glitter.html"><strong>Сделаем бум</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сделаем бум"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-kawaii-ct-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Kawaii CT (Holo)">
+                <div class="kc-art"><img alt="Sticker | Kawaii CT (Holo)" src="/img/skins/stickers/10-year-birthday/kawaii-ct-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Kawaii CT" title="Sticker | Kawaii CT (Holo)" href="/ru/topic/skin/sticker-kawaii-ct-holo.html"><strong>Кавайный спецназовец</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $4,25</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кавайный спецназовец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-kawaii-t-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Kawaii T (Holo)">
+                <div class="kc-art"><img alt="Sticker | Kawaii T (Holo)" src="/img/skins/stickers/10-year-birthday/kawaii-t-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Kawaii T" title="Sticker | Kawaii T (Holo)" href="/ru/topic/skin/sticker-kawaii-t-holo.html"><strong>Кавайный террорист</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $5,45</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кавайный террорист"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-leaving-the-station-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Leaving The Station (Holo)">
+                <div class="kc-art"><img alt="Sticker | Leaving The Station (Holo)" src="/img/skins/stickers/10-year-birthday/leaving-the-station-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Leaving The Station" title="Sticker | Leaving The Station (Holo)" href="/ru/topic/skin/sticker-leaving-the-station-holo.html"><strong>Покидая станцию</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $3,92</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Покидая станцию"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pain-train-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Pain Train (Holo)">
+                <div class="kc-art"><img alt="Sticker | Pain Train (Holo)" src="/img/skins/stickers/10-year-birthday/pain-train-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Pain Train" title="Sticker | Pain Train (Holo)" href="/ru/topic/skin/sticker-pain-train-holo.html"><strong>Спецпоезд</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,15</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Спецпоезд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vertigo-s-hero-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Vertigo's Hero (Holo)">
+                <div class="kc-art"><img alt="Sticker | Vertigo's Hero (Holo)" src="/img/skins/stickers/10-year-birthday/vertigo-s-hero-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vertigo's Hero" title="Sticker | Vertigo's Hero (Holo)" href="/ru/topic/skin/sticker-vertigo-s-hero-holo.html"><strong>Герой Vertigo</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,28</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Герой Vertigo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-zeusception-holo" data-rarity="purple" style="--grade:#8847ff" weapon="10-year-birthday-sticker-capsule" skin-id="Zeusception (Holo)">
+                <div class="kc-art"><img alt="Sticker | Zeusception (Holo)" src="/img/skins/stickers/10-year-birthday/zeusception-holo.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Zeusception" title="Sticker | Zeusception (Holo)" href="/ru/topic/skin/sticker-zeusception-holo.html"><strong>Зевс в квадрате</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,38</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зевс в квадрате"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-agent-select" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Agent Select">
+                <div class="kc-art"><img alt="Sticker | Agent Select" src="/img/skins/stickers/10-year-birthday/agent-select.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Agent Select" title="Sticker | Agent Select" href="/ru/topic/skin/sticker-agent-select.html"><strong>Выбор агента</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Выбор агента"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-arms-race" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Arms Race">
+                <div class="kc-art"><img alt="Sticker | Arms Race" src="/img/skins/stickers/10-year-birthday/arms-race.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Arms Race" title="Sticker | Arms Race" href="/ru/topic/skin/sticker-arms-race.html"><strong>Гонка вооружений</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гонка вооружений"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b-day" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="B-Day">
+                <div class="kc-art"><img alt="Sticker | B-Day" src="/img/skins/stickers/10-year-birthday/b-day.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="B-Day" title="Sticker | B-Day" href="/ru/topic/skin/sticker-b-day.html"><strong>Подарочек</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Подарочек"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-baby-cerberus" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Baby Cerberus">
+                <div class="kc-art"><img alt="Sticker | Baby Cerberus" src="/img/skins/stickers/10-year-birthday/baby-cerberus.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Baby Cerberus" title="Sticker | Baby Cerberus" href="/ru/topic/skin/sticker-baby-cerberus.html"><strong>Кроха Цербер</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кроха Цербер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-baby-fire-serpent" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Baby Fire Serpent">
+                <div class="kc-art"><img alt="Sticker | Baby Fire Serpent" src="/img/skins/stickers/10-year-birthday/baby-fire-serpent.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Baby Fire Serpent" title="Sticker | Baby Fire Serpent" href="/ru/topic/skin/sticker-baby-fire-serpent.html"><strong>Кроха Огненный змей</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,04</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кроха Огненный змей"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-baby-howl" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Baby Howl">
+                <div class="kc-art"><img alt="Sticker | Baby Howl" src="/img/skins/stickers/10-year-birthday/baby-howl.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Baby Howl" title="Sticker | Baby Howl" href="/ru/topic/skin/sticker-baby-howl.html"><strong>Кроха Вой</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,54</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кроха Вой"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-baby-lore" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Baby Lore">
+                <div class="kc-art"><img alt="Sticker | Baby Lore" src="/img/skins/stickers/10-year-birthday/baby-lore.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Baby Lore" title="Sticker | Baby Lore" href="/ru/topic/skin/sticker-baby-lore.html"><strong>Кроха Дракон</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,13</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кроха Дракон"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-baby-medusa" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Baby Medusa">
+                <div class="kc-art"><img alt="Sticker | Baby Medusa" src="/img/skins/stickers/10-year-birthday/baby-medusa.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Baby Medusa" title="Sticker | Baby Medusa" href="/ru/topic/skin/sticker-baby-medusa.html"><strong>Кроха Медуза</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,32</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кроха Медуза"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-beaky-decade" data-rarity="blue" style="--grade:#4b69ff" weapon="10-year-birthday-sticker-capsule" skin-id="Beaky Decade">
+                <div class="kc-art"><img alt="Sticker | Beaky Decade" src="/img/skins/stickers/10-year-birthday/beaky-decade.png" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Beaky Decade" title="Sticker | Beaky Decade" href="/ru/topic/skin/sticker-beaky-decade.html"><strong>Пернатый праздник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пернатый праздник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-dj-safecracker-lenticular":{"id":"DJ Safecracker (Lenticular)","weapon":"10-year-birthday-sticker-capsule","grade":"red","market":"Sticker | DJ Safecracker (Lenticular)","image":"/img/skins/stickers/10-year-birthday/dj-safecracker-lenticular.png","name":"Диджей Взломщица","en":"DJ Safecracker","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":168},"sticker-freeze-lenticular":{"id":"Freeze (Lenticular)","weapon":"10-year-birthday-sticker-capsule","grade":"red","market":"Sticker | Freeze (Lenticular)","image":"/img/skins/stickers/10-year-birthday/freeze-lenticular.png","name":"Застынь","en":"Freeze","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":85},"sticker-global-tv-lenticular":{"id":"Global TV (Lenticular)","weapon":"10-year-birthday-sticker-capsule","grade":"red","market":"Sticker | Global TV (Lenticular)","image":"/img/skins/stickers/10-year-birthday/global-tv-lenticular.png","name":"GOлубой экран","en":"Global TV","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":237},"sticker-magic-rush-ball-lenticular":{"id":"Magic Rush Ball (Lenticular)","weapon":"10-year-birthday-sticker-capsule","grade":"red","market":"Sticker | Magic Rush Ball (Lenticular)","image":"/img/skins/stickers/10-year-birthday/magic-rush-ball-lenticular.png","name":"Шар предсказания раша","en":"Magic Rush Ball","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":758},"sticker-skin-lover-lenticular":{"id":"Skin Lover (Lenticular)","weapon":"10-year-birthday-sticker-capsule","grade":"red","market":"Sticker | Skin Lover (Lenticular)","image":"/img/skins/stickers/10-year-birthday/skin-lover-lenticular.png","name":"Ценитель раскрасок","en":"Skin Lover","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":87},"sticker-tv-installation-lenticular":{"id":"TV Installation (Lenticular)","weapon":"10-year-birthday-sticker-capsule","grade":"red","market":"Sticker | TV Installation (Lenticular)","image":"/img/skins/stickers/10-year-birthday/tv-installation-lenticular.png","name":"Телебашня","en":"TV Installation","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":243},"sticker-approaching-site-foil":{"id":"Approaching Site (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Approaching Site (Foil)","image":"/img/skins/stickers/10-year-birthday/approaching-site-foil.png","name":"Бизарная встреча","en":"Approaching Site","sub":"Металлическая","subEn":"Foil","effect":"foil","min":165},"sticker-dust-fa-foil":{"id":"Dust FA (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Dust FA (Foil)","image":"/img/skins/stickers/10-year-birthday/dust-fa-foil.png","name":"Футбольная ассоциация Dust","en":"Dust FA","sub":"Металлическая","subEn":"Foil","effect":"foil","min":241},"sticker-in-the-fire-foil":{"id":"In The Fire (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | In The Fire (Foil)","image":"/img/skins/stickers/10-year-birthday/in-the-fire-foil.png","name":"В самом пекле","en":"In The Fire","sub":"Металлическая","subEn":"Foil","effect":"foil","min":41},"sticker-overpass-diorama-foil":{"id":"Overpass Diorama (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Overpass Diorama (Foil)","image":"/img/skins/stickers/10-year-birthday/overpass-diorama-foil.png","name":"Диорама Overpass","en":"Overpass Diorama","sub":"Металлическая","subEn":"Foil","effect":"foil","min":13},"sticker-pure-malt-foil":{"id":"Pure Malt (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Pure Malt (Foil)","image":"/img/skins/stickers/10-year-birthday/pure-malt-foil.png","name":"Чистый солод","en":"Pure Malt","sub":"Металлическая","subEn":"Foil","effect":"foil","min":33},"sticker-romanov-s-fire-foil":{"id":"Romanov's Fire (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Romanov's Fire (Foil)","image":"/img/skins/stickers/10-year-birthday/romanov-s-fire-foil.png","name":"Романов в огне","en":"Romanov's Fire","sub":"Металлическая","subEn":"Foil","effect":"foil","min":54},"sticker-showdown-foil":{"id":"Showdown (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Showdown (Foil)","image":"/img/skins/stickers/10-year-birthday/showdown-foil.png","name":"Противостояние","en":"Showdown","sub":"Металлическая","subEn":"Foil","effect":"foil","min":303},"sticker-ten-years-foil":{"id":"Ten Years (Foil)","weapon":"10-year-birthday-sticker-capsule","grade":"pink","market":"Sticker | Ten Years (Foil)","image":"/img/skins/stickers/10-year-birthday/ten-years-foil.png","name":"Десять лет","en":"Ten Years","sub":"Металлическая","subEn":"Foil","effect":"foil","min":24},"sticker-ace-clutch-co-holo":{"id":"Ace Clutch Co. (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Ace Clutch Co. (Holo)","image":"/img/skins/stickers/10-year-birthday/ace-clutch-co-holo.png","name":"Компания «Один на пятерых»","en":"Ace Clutch Co.","sub":"Голографическая","subEn":"Holo","effect":"holo","min":39},"sticker-blue-gem-glitter":{"id":"Blue Gem (Glitter)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Blue Gem (Glitter)","image":"/img/skins/stickers/10-year-birthday/blue-gem-glitter.png","name":"Синий самоцвет","en":"Blue Gem","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":220},"sticker-cbbl-holo":{"id":"Cbbl (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Cbbl (Holo)","image":"/img/skins/stickers/10-year-birthday/cbbl-holo.png","name":"cbble","en":"Cbbl","sub":"Голографическая","subEn":"Holo","effect":"holo","min":88},"sticker-conspiracy-club-holo":{"id":"Conspiracy Club (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Conspiracy Club (Holo)","image":"/img/skins/stickers/10-year-birthday/conspiracy-club-holo.png","name":"Клуб конспирологов","en":"Conspiracy Club","sub":"Голографическая","subEn":"Holo","effect":"holo","min":22},"sticker-defuse-it-holo":{"id":"Defuse It (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Defuse It (Holo)","image":"/img/skins/stickers/10-year-birthday/defuse-it-holo.png","name":"Обезвредь!","en":"Defuse It","sub":"Голографическая","subEn":"Holo","effect":"holo","min":16},"sticker-get-smoked-holo":{"id":"Get Smoked (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Get Smoked (Holo)","image":"/img/skins/stickers/10-year-birthday/get-smoked-holo.png","name":"Дымный угар","en":"Get Smoked","sub":"Голографическая","subEn":"Holo","effect":"holo","min":51},"sticker-go-boom-glitter":{"id":"Go Boom (Glitter)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Go Boom (Glitter)","image":"/img/skins/stickers/10-year-birthday/go-boom-glitter.png","name":"Сделаем бум","en":"Go Boom","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":18},"sticker-kawaii-ct-holo":{"id":"Kawaii CT (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Kawaii CT (Holo)","image":"/img/skins/stickers/10-year-birthday/kawaii-ct-holo.png","name":"Кавайный спецназовец","en":"Kawaii CT","sub":"Голографическая","subEn":"Holo","effect":"holo","min":425},"sticker-kawaii-t-holo":{"id":"Kawaii T (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Kawaii T (Holo)","image":"/img/skins/stickers/10-year-birthday/kawaii-t-holo.png","name":"Кавайный террорист","en":"Kawaii T","sub":"Голографическая","subEn":"Holo","effect":"holo","min":545},"sticker-leaving-the-station-holo":{"id":"Leaving The Station (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Leaving The Station (Holo)","image":"/img/skins/stickers/10-year-birthday/leaving-the-station-holo.png","name":"Покидая станцию","en":"Leaving The Station","sub":"Голографическая","subEn":"Holo","effect":"holo","min":392},"sticker-pain-train-holo":{"id":"Pain Train (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Pain Train (Holo)","image":"/img/skins/stickers/10-year-birthday/pain-train-holo.png","name":"Спецпоезд","en":"Pain Train","sub":"Голографическая","subEn":"Holo","effect":"holo","min":15},"sticker-vertigo-s-hero-holo":{"id":"Vertigo's Hero (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Vertigo's Hero (Holo)","image":"/img/skins/stickers/10-year-birthday/vertigo-s-hero-holo.png","name":"Герой Vertigo","en":"Vertigo's Hero","sub":"Голографическая","subEn":"Holo","effect":"holo","min":28},"sticker-zeusception-holo":{"id":"Zeusception (Holo)","weapon":"10-year-birthday-sticker-capsule","grade":"purple","market":"Sticker | Zeusception (Holo)","image":"/img/skins/stickers/10-year-birthday/zeusception-holo.png","name":"Зевс в квадрате","en":"Zeusception","sub":"Голографическая","subEn":"Holo","effect":"holo","min":38},"sticker-agent-select":{"id":"Agent Select","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Agent Select","image":"/img/skins/stickers/10-year-birthday/agent-select.png","name":"Выбор агента","en":"Agent Select","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-arms-race":{"id":"Arms Race","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Arms Race","image":"/img/skins/stickers/10-year-birthday/arms-race.png","name":"Гонка вооружений","en":"Arms Race","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-b-day":{"id":"B-Day","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | B-Day","image":"/img/skins/stickers/10-year-birthday/b-day.png","name":"Подарочек","en":"B-Day","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-baby-cerberus":{"id":"Baby Cerberus","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Baby Cerberus","image":"/img/skins/stickers/10-year-birthday/baby-cerberus.png","name":"Кроха Цербер","en":"Baby Cerberus","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-baby-fire-serpent":{"id":"Baby Fire Serpent","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Baby Fire Serpent","image":"/img/skins/stickers/10-year-birthday/baby-fire-serpent.png","name":"Кроха Огненный змей","en":"Baby Fire Serpent","sub":"Бумажная","subEn":"Paper","effect":"paper","min":4},"sticker-baby-howl":{"id":"Baby Howl","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Baby Howl","image":"/img/skins/stickers/10-year-birthday/baby-howl.png","name":"Кроха Вой","en":"Baby Howl","sub":"Бумажная","subEn":"Paper","effect":"paper","min":54},"sticker-baby-lore":{"id":"Baby Lore","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Baby Lore","image":"/img/skins/stickers/10-year-birthday/baby-lore.png","name":"Кроха Дракон","en":"Baby Lore","sub":"Бумажная","subEn":"Paper","effect":"paper","min":13},"sticker-baby-medusa":{"id":"Baby Medusa","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Baby Medusa","image":"/img/skins/stickers/10-year-birthday/baby-medusa.png","name":"Кроха Медуза","en":"Baby Medusa","sub":"Бумажная","subEn":"Paper","effect":"paper","min":32},"sticker-beaky-decade":{"id":"Beaky Decade","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Beaky Decade","image":"/img/skins/stickers/10-year-birthday/beaky-decade.png","name":"Пернатый праздник","en":"Beaky Decade","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-booth":{"id":"Booth","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Booth","image":"/img/skins/stickers/10-year-birthday/booth.png","name":"Бут","en":"Booth","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-c-s-on-the-go":{"id":"C-S On The Go","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | C-S On The Go","image":"/img/skins/stickers/10-year-birthday/c-s-on-the-go.png","name":"CS на ходу","en":"C-S On The Go","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-call-your-flashes":{"id":"Call Your Flashes","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Call Your Flashes","image":"/img/skins/stickers/10-year-birthday/call-your-flashes.png","name":"Не забывайте о гранатах","en":"Call Your Flashes","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-chicken-whisperer":{"id":"Chicken Whisperer","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Chicken Whisperer","image":"/img/skins/stickers/10-year-birthday/chicken-whisperer.png","name":"Заклинатель курочек","en":"Chicken Whisperer","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-choose-wisely":{"id":"Choose Wisely","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Choose Wisely","image":"/img/skins/stickers/10-year-birthday/choose-wisely.png","name":"Выбирай с умом","en":"Choose Wisely","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-clicking-heads":{"id":"Clicking Heads","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Clicking Heads","image":"/img/skins/stickers/10-year-birthday/clicking-heads.png","name":"Щёлк в голову","en":"Clicking Heads","sub":"Бумажная","subEn":"Paper","effect":"paper","min":4},"sticker-co-co-co":{"id":"Co Co Co","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Co Co Co","image":"/img/skins/stickers/10-year-birthday/co-co-co.png","name":"Ко-ко-ко","en":"Co Co Co","sub":"Бумажная","subEn":"Paper","effect":"paper","min":25},"sticker-cursed-penmanship":{"id":"Cursed Penmanship","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Cursed Penmanship","image":"/img/skins/stickers/10-year-birthday/cursed-penmanship.png","name":"Проклятая подпись","en":"Cursed Penmanship","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-dragon-tale":{"id":"Dragon Tale","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Dragon Tale","image":"/img/skins/stickers/10-year-birthday/dragon-tale.png","name":"Драконье сердце","en":"Dragon Tale","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-dragon-s-keep":{"id":"Dragon's Keep","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Dragon's Keep","image":"/img/skins/stickers/10-year-birthday/dragon-s-keep.png","name":"Драконья крепость","en":"Dragon's Keep","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-dreams-and-mimics":{"id":"Dreams And Mimics","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Dreams And Mimics","image":"/img/skins/stickers/10-year-birthday/dreams-and-mimics.png","name":"Грёзы и мимики","en":"Dreams And Mimics","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-endless-cycle":{"id":"Endless Cycle","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Endless Cycle","image":"/img/skins/stickers/10-year-birthday/endless-cycle.png","name":"Бесконечный цикл","en":"Endless Cycle","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-exo-jumper":{"id":"Exo Jumper","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Exo Jumper","image":"/img/skins/stickers/10-year-birthday/exo-jumper.png","name":"Экзопрыгун","en":"Exo Jumper","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-free-range":{"id":"Free Range","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Free Range","image":"/img/skins/stickers/10-year-birthday/free-range.png","name":"Свободный выгул","en":"Free Range","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-go":{"id":"GO","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | GO","image":"/img/skins/stickers/10-year-birthday/go.png","name":"GO","en":"GO","sub":"Бумажная","subEn":"Paper","effect":"paper","min":46},"sticker-good-sports":{"id":"Good Sports","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Good Sports","image":"/img/skins/stickers/10-year-birthday/good-sports.png","name":"Спортивное поведение","en":"Good Sports","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-good-versus-evil":{"id":"Good Versus Evil","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Good Versus Evil","image":"/img/skins/stickers/10-year-birthday/good-versus-evil.png","name":"Добро против зла","en":"Good Versus Evil","sub":"Бумажная","subEn":"Paper","effect":"paper","min":16},"sticker-green-s-problem":{"id":"Green's Problem","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Green's Problem","image":"/img/skins/stickers/10-year-birthday/green-s-problem.png","name":"Проблема зелёного","en":"Green's Problem","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-laser-beam":{"id":"Laser Beam","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Laser Beam","image":"/img/skins/stickers/10-year-birthday/laser-beam.png","name":"Лазерный луч","en":"Laser Beam","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-monster":{"id":"Monster","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Monster","image":"/img/skins/stickers/10-year-birthday/monster.png","name":"Монстр","en":"Monster","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-noble-steed":{"id":"Noble Steed","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Noble Steed","image":"/img/skins/stickers/10-year-birthday/noble-steed.png","name":"Благородный летун","en":"Noble Steed","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-not-for-resale":{"id":"Not For Resale","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Not For Resale","image":"/img/skins/stickers/10-year-birthday/not-for-resale.png","name":"Не для перепродажи","en":"Not For Resale","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-press-start":{"id":"Press Start","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Press Start","image":"/img/skins/stickers/10-year-birthday/press-start.png","name":"Нажмите Start","en":"Press Start","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-rush-more":{"id":"Rush More","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Rush More","image":"/img/skins/stickers/10-year-birthday/rush-more.png","name":"Твердолобость","en":"Rush More","sub":"Бумажная","subEn":"Paper","effect":"paper","min":10},"sticker-save-me":{"id":"Save Me","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Save Me","image":"/img/skins/stickers/10-year-birthday/save-me.png","name":"Спасите","en":"Save Me","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-shifty-tactics":{"id":"Shifty Tactics","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Shifty Tactics","image":"/img/skins/stickers/10-year-birthday/shifty-tactics.png","name":"Тактический сдвиг","en":"Shifty Tactics","sub":"Бумажная","subEn":"Paper","effect":"paper","min":12},"sticker-this-is-fine-h":{"id":"This Is Fine (H)","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | This Is Fine (H)","image":"/img/skins/stickers/10-year-birthday/this-is-fine-h.png","name":"Всё нормально (заложник)","en":"This Is Fine (H)","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-tv-on-mirage":{"id":"TV On Mirage","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | TV On Mirage","image":"/img/skins/stickers/10-year-birthday/tv-on-mirage.png","name":"Бедный телевизор","en":"TV On Mirage","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-zeused":{"id":"Zeused","weapon":"10-year-birthday-sticker-capsule","grade":"blue","market":"Sticker | Zeused","image":"/img/skins/stickers/10-year-birthday/zeused.png","name":"Заряжен на победу","en":"Zeused","sub":"Бумажная","subEn":"Paper","effect":"paper","min":17}}</script>
+              <button class="wc-more" type="button" hidden data-step-size="36">Показать ещё <span></span><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><noscript><div class="wc-index"><a href="/ru/topic/skin/sticker-booth.html">Sticker | Booth</a> <a href="/ru/topic/skin/sticker-c-s-on-the-go.html">Sticker | C-S On The Go</a> <a href="/ru/topic/skin/sticker-call-your-flashes.html">Sticker | Call Your Flashes</a> <a href="/ru/topic/skin/sticker-chicken-whisperer.html">Sticker | Chicken Whisperer</a> <a href="/ru/topic/skin/sticker-choose-wisely.html">Sticker | Choose Wisely</a> <a href="/ru/topic/skin/sticker-clicking-heads.html">Sticker | Clicking Heads</a> <a href="/ru/topic/skin/sticker-co-co-co.html">Sticker | Co Co Co</a> <a href="/ru/topic/skin/sticker-cursed-penmanship.html">Sticker | Cursed Penmanship</a> <a href="/ru/topic/skin/sticker-dragon-tale.html">Sticker | Dragon Tale</a> <a href="/ru/topic/skin/sticker-dragon-s-keep.html">Sticker | Dragon's Keep</a> <a href="/ru/topic/skin/sticker-dreams-and-mimics.html">Sticker | Dreams And Mimics</a> <a href="/ru/topic/skin/sticker-endless-cycle.html">Sticker | Endless Cycle</a> <a href="/ru/topic/skin/sticker-exo-jumper.html">Sticker | Exo Jumper</a> <a href="/ru/topic/skin/sticker-free-range.html">Sticker | Free Range</a> <a href="/ru/topic/skin/sticker-go.html">Sticker | GO</a> <a href="/ru/topic/skin/sticker-good-sports.html">Sticker | Good Sports</a> <a href="/ru/topic/skin/sticker-good-versus-evil.html">Sticker | Good Versus Evil</a> <a href="/ru/topic/skin/sticker-green-s-problem.html">Sticker | Green's Problem</a> <a href="/ru/topic/skin/sticker-laser-beam.html">Sticker | Laser Beam</a> <a href="/ru/topic/skin/sticker-monster.html">Sticker | Monster</a> <a href="/ru/topic/skin/sticker-noble-steed.html">Sticker | Noble Steed</a> <a href="/ru/topic/skin/sticker-not-for-resale.html">Sticker | Not For Resale</a> <a href="/ru/topic/skin/sticker-press-start.html">Sticker | Press Start</a> <a href="/ru/topic/skin/sticker-rush-more.html">Sticker | Rush More</a> <a href="/ru/topic/skin/sticker-save-me.html">Sticker | Save Me</a> <a href="/ru/topic/skin/sticker-shifty-tactics.html">Sticker | Shifty Tactics</a> <a href="/ru/topic/skin/sticker-this-is-fine-h.html">Sticker | This Is Fine (H)</a> <a href="/ru/topic/skin/sticker-tv-on-mirage.html">Sticker | TV On Mirage</a> <a href="/ru/topic/skin/sticker-zeused.html">Sticker | Zeused</a></div></noscript>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

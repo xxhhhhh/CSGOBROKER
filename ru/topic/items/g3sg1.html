@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/g3sg1">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/g3sg1">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на G3SG1. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="7a9022cba2fa2d041bc8509eab3bc37ccc8591ee">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="a6eba63bcb1e5554630845e6e22741942256dfee">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="G3SG1" draggable="false" src="/img/skins/g3sg1/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red notexist">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/g3sg1/vanilla.webp" alt="G3SG1" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Sniper Rifles">
+                <strong data-en="G3SG1"><span>G3SG1</span></strong>
+                <span class="wc-type">Снайперская винтовка</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">30</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,159 +525,289 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin white" skin-id="Polar Camo" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/polar-camo.webp" draggable="false" alt="G3SG1 | Polar Camo">
-              <div class="skin-desc-name">G3SG1 | Polar Camo</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Sniper Rifles" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины G3SG1</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin lblue" skin-id="Arctic Camo" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/arctic-camo.webp" draggable="false" alt="G3SG1 | Arctic Camo">
-              <div class="skin-desc-name">G3SG1 | Arctic Camo</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin blue" skin-id="Murky" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/murky.webp" draggable="false" alt="G3SG1 | Murky">
-              <div class="skin-desc-name">G3SG1 | Murky</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option></select>
             </div>
-            <div class="skin blue" skin-id="Ventilator" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/ventilator.webp" draggable="false" alt="G3SG1 | Ventilator">
-              <div class="skin-desc-name">G3SG1 | Ventilator</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin blue" skin-id="Digital Mesh" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/digital-mesh.webp" draggable="false" alt="G3SG1 | Digital Mesh">
-              <div class="skin-desc-name">G3SG1 | Digital Mesh</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="Keeping Tabs" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/keeping-tabs.webp" draggable="false" alt="G3SG1 | Keeping Tabs">
-              <div class="skin-desc-name">G3SG1 | Keeping Tabs</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin purple" skin-id="High Seas" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/high-seas.webp" draggable="false" alt="G3SG1 | High Seas">
-              <div class="skin-desc-name">G3SG1 | High Seas</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Scavenger" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/scavenger.webp" draggable="false" alt="G3SG1 | Scavenger">
-              <div class="skin-desc-name">G3SG1 | Scavenger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hunter" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/hunter.webp" draggable="false" alt="G3SG1 | Hunter">
-              <div class="skin-desc-name">G3SG1 | Hunter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Black Sand" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/black-sand.webp" draggable="false" alt="G3SG1 | Black Sand">
-              <div class="skin-desc-name">G3SG1 | Black Sand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Desert Storm" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/desert-storm.webp" draggable="false" alt="G3SG1 | Desert Storm">
-              <div class="skin-desc-name">G3SG1 | Desert Storm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="VariCamo" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/varicamo.webp" draggable="false" alt="G3SG1 | VariCamo">
-              <div class="skin-desc-name">G3SG1 | VariCamo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Safari Mesh" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/safari-mesh.webp" draggable="false" alt="G3SG1 | Safari Mesh">
-              <div class="skin-desc-name">G3SG1 | Safari Mesh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Contractor" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/contractor.webp" draggable="false" alt="G3SG1 | Contractor">
-              <div class="skin-desc-name">G3SG1 | Contractor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Ancient Ritual" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/ancient-ritual.webp" draggable="false" alt="G3SG1 | Ancient Ritual">
-              <div class="skin-desc-name">G3SG1 | Ancient Ritual</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Red Jasper" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/red-jasper.webp" draggable="false" alt="G3SG1 | Red Jasper">
-              <div class="skin-desc-name">G3SG1 | Red Jasper</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="The Executioner" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/the-executioner.webp" draggable="false" alt="G3SG1 | The Executioner">
-              <div class="skin-desc-name">G3SG1 | The Executioner</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Orange Crash" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/orange-crash.webp" draggable="false" alt="G3SG1 | Orange Crash">
-              <div class="skin-desc-name">G3SG1 | Orange Crash</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Orange Kimono" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/orange-kimono.webp" draggable="false" alt="G3SG1 | Orange Kimono">
-              <div class="skin-desc-name">G3SG1 | Orange Kimono</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Stinger" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/stinger.webp" draggable="false" alt="G3SG1 | Stinger">
-              <div class="skin-desc-name">G3SG1 | Stinger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Green Cell" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/green-cell.webp" draggable="false" alt="G3SG1 | Green Cell">
-              <div class="skin-desc-name">G3SG1 | Green Cell</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="New Roots" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/new-roots.webp" draggable="false" alt="G3SG1 | New Roots">
-              <div class="skin-desc-name">G3SG1 | New Roots</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Jungle Dashed" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/jungle-dashed.webp" draggable="false" alt="G3SG1 | Jungle Dashed">
-              <div class="skin-desc-name">G3SG1 | Jungle Dashed</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Dream Glade" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/dream-glade.webp" draggable="false" alt="G3SG1 | Dream Glade">
-              <div class="skin-desc-name">G3SG1 | Dream Glade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Green Apple" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/green-apple.webp" draggable="false" alt="G3SG1 | Green Apple">
-              <div class="skin-desc-name">G3SG1 | Green Apple</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Demeter" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/demeter.webp" draggable="false" alt="G3SG1 | Demeter">
-              <div class="skin-desc-name">G3SG1 | Demeter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Chronos" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/chronos.webp" draggable="false" alt="G3SG1 | Chronos">
-              <div class="skin-desc-name">G3SG1 | Chronos</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Azure Zebra" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/azure-zebra.webp" draggable="false" alt="G3SG1 | Azure Zebra">
-              <div class="skin-desc-name">G3SG1 | Azure Zebra</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Violet Murano" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/violet-murano.webp" draggable="false" alt="G3SG1 | Violet Murano">
-              <div class="skin-desc-name">G3SG1 | Violet Murano</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Flux" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/flux.webp" draggable="false" alt="G3SG1 | Flux">
-              <div class="skin-desc-name">G3SG1 | Flux</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="g3sg1-keeping-tabs" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Keeping Tabs">
+                <div class="kc-art"><img alt="G3SG1 | Keeping Tabs" src="/img/skins/g3sg1/keeping-tabs.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Keeping Tabs" title="G3SG1 | Keeping Tabs" href="/ru/topic/skin/g3sg1-keeping-tabs"><strong>Наблюдение</strong></a>
+                <span class="kc-price"><small>от</small> $0,43</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Наблюдение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-the-executioner" data-rarity="pink" style="--grade:#d32ce6" weapon="g3sg1" skin-id="The Executioner">
+                <div class="kc-art"><img alt="G3SG1 | The Executioner" src="/img/skins/g3sg1/the-executioner.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="The Executioner" title="G3SG1 | The Executioner" href="/ru/topic/skin/g3sg1-the-executioner"><strong>Палач</strong></a>
+                <span class="kc-price"><small>от</small> $6,11</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Палач"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-red-jasper" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Red Jasper">
+                <div class="kc-art"><img alt="G3SG1 | Red Jasper" src="/img/skins/g3sg1/red-jasper.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Red Jasper" title="G3SG1 | Red Jasper" href="/ru/topic/skin/g3sg1-red-jasper"><strong>Красная яшма</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Красная яшма"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-orange-crash" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Orange Crash">
+                <div class="kc-art"><img alt="G3SG1 | Orange Crash" src="/img/skins/g3sg1/orange-crash.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orange Crash" title="G3SG1 | Orange Crash" href="/ru/topic/skin/g3sg1-orange-crash"><strong>Оранжевые осколки</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оранжевые осколки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-orange-kimono" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Orange Kimono">
+                <div class="kc-art"><img alt="G3SG1 | Orange Kimono" src="/img/skins/g3sg1/orange-kimono.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orange Kimono" title="G3SG1 | Orange Kimono" href="/ru/topic/skin/g3sg1-orange-kimono"><strong>Оранжевое кимоно</strong></a>
+                <span class="kc-price"><small>от</small> $3,63</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оранжевое кимоно"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-high-seas" data-rarity="purple" style="--grade:#8847ff" weapon="g3sg1" skin-id="High Seas">
+                <div class="kc-art"><img alt="G3SG1 | High Seas" src="/img/skins/g3sg1/high-seas.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="High Seas" title="G3SG1 | High Seas" href="/ru/topic/skin/g3sg1-high-seas"><strong>Морские просторы</strong></a>
+                <span class="kc-price"><small>от</small> $0,56</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Морские просторы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-safari-mesh" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="G3SG1 | Safari Mesh" src="/img/skins/g3sg1/safari-mesh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="G3SG1 | Safari Mesh" href="/ru/topic/skin/g3sg1-safari-mesh"><strong>Африканская сетка</strong></a>
+                <span class="kc-price"><small>от</small> $1,66</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Африканская сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-stinger" data-rarity="purple" style="--grade:#8847ff" weapon="g3sg1" skin-id="Stinger">
+                <div class="kc-art"><img alt="G3SG1 | Stinger" src="/img/skins/g3sg1/stinger.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Stinger" title="G3SG1 | Stinger" href="/ru/topic/skin/g3sg1-stinger"><strong>Жало</strong></a>
+                <span class="kc-price"><small>от</small> $2,61</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Жало"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-new-roots" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="New Roots">
+                <div class="kc-art"><img alt="G3SG1 | New Roots" src="/img/skins/g3sg1/new-roots.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="New Roots" title="G3SG1 | New Roots" href="/ru/topic/skin/g3sg1-new-roots"><strong>Новые корни</strong></a>
+                <span class="kc-price"><small>от</small> $4,50</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Новые корни"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-contractor" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Contractor">
+                <div class="kc-art"><img alt="G3SG1 | Contractor" src="/img/skins/g3sg1/contractor.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Contractor" title="G3SG1 | Contractor" href="/ru/topic/skin/g3sg1-contractor"><strong>Наемник</strong></a>
+                <span class="kc-price"><small>от</small> $2,34</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Наемник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-green-cell" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Green Cell">
+                <div class="kc-art"><img alt="G3SG1 | Green Cell" src="/img/skins/g3sg1/green-cell.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Green Cell" title="G3SG1 | Green Cell" href="/ru/topic/skin/g3sg1-green-cell"><strong>Зелёные соты</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зелёные соты"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-black-sand" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Black Sand">
+                <div class="kc-art"><img alt="G3SG1 | Black Sand" src="/img/skins/g3sg1/black-sand.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Black Sand" title="G3SG1 | Black Sand" href="/ru/topic/skin/g3sg1-black-sand"><strong>Чёрный песок</strong></a>
+                <span class="kc-price"><small>от</small> $0,64</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрный песок"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-jungle-dashed" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Jungle Dashed">
+                <div class="kc-art"><img alt="G3SG1 | Jungle Dashed" src="/img/skins/g3sg1/jungle-dashed.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jungle Dashed" title="G3SG1 | Jungle Dashed" href="/ru/topic/skin/g3sg1-jungle-dashed"><strong>Тропическая штриховка</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тропическая штриховка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-green-apple" data-rarity="lblue" style="--grade:#5e98d9" weapon="g3sg1" skin-id="Green Apple">
+                <div class="kc-art"><img alt="G3SG1 | Green Apple" src="/img/skins/g3sg1/green-apple.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Green Apple" title="G3SG1 | Green Apple" href="/ru/topic/skin/g3sg1-green-apple"><strong>Зеленое яблоко</strong></a>
+                <span class="kc-price"><small>от</small> $0,06</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зеленое яблоко"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-dream-glade" data-rarity="purple" style="--grade:#8847ff" weapon="g3sg1" skin-id="Dream Glade">
+                <div class="kc-art"><img alt="G3SG1 | Dream Glade" src="/img/skins/g3sg1/dream-glade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dream Glade" title="G3SG1 | Dream Glade" href="/ru/topic/skin/g3sg1-dream-glade"><strong>Поляна грёз</strong></a>
+                <span class="kc-price"><small>от</small> $0,43</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поляна грёз"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-chronos" data-rarity="purple" style="--grade:#8847ff" weapon="g3sg1" skin-id="Chronos">
+                <div class="kc-art"><img alt="G3SG1 | Chronos" src="/img/skins/g3sg1/chronos.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chronos" title="G3SG1 | Chronos" href="/ru/topic/skin/g3sg1-chronos"><strong>Хронос</strong></a>
+                <span class="kc-price"><small>от</small> $216,12</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хронос"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-azure-zebra" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Azure Zebra">
+                <div class="kc-art"><img alt="G3SG1 | Azure Zebra" src="/img/skins/g3sg1/azure-zebra.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Azure Zebra" title="G3SG1 | Azure Zebra" href="/ru/topic/skin/g3sg1-azure-zebra"><strong>Лазурная зебра</strong></a>
+                <span class="kc-price"><small>от</small> $1,16</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лазурная зебра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-violet-murano" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Violet Murano">
+                <div class="kc-art"><img alt="G3SG1 | Violet Murano" src="/img/skins/g3sg1/violet-murano.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Violet Murano" title="G3SG1 | Violet Murano" href="/ru/topic/skin/g3sg1-violet-murano"><strong>Фиолетовое Мурано</strong></a>
+                <span class="kc-price"><small>от</small> $17,35</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Фиолетовое Мурано"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-demeter" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Demeter">
+                <div class="kc-art"><img alt="G3SG1 | Demeter" src="/img/skins/g3sg1/demeter.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Demeter" title="G3SG1 | Demeter" href="/ru/topic/skin/g3sg1-demeter"><strong>Витраж</strong></a>
+                <span class="kc-price"><small>от</small> $2,58</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Витраж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-flux" data-rarity="pink" style="--grade:#d32ce6" weapon="g3sg1" skin-id="Flux">
+                <div class="kc-art"><img alt="G3SG1 | Flux" src="/img/skins/g3sg1/flux.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Flux" title="G3SG1 | Flux" href="/ru/topic/skin/g3sg1-flux"><strong>Поток</strong></a>
+                <span class="kc-price"><small>от</small> $4,75</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поток"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-desert-storm" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Desert Storm">
+                <div class="kc-art"><img alt="G3SG1 | Desert Storm" src="/img/skins/g3sg1/desert-storm.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Desert Storm" title="G3SG1 | Desert Storm" href="/ru/topic/skin/g3sg1-desert-storm"><strong>Песчаная буря</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Песчаная буря"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-varicamo" data-rarity="lblue" style="--grade:#5e98d9" weapon="g3sg1" skin-id="VariCamo">
+                <div class="kc-art"><img alt="G3SG1 | VariCamo" src="/img/skins/g3sg1/varicamo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="VariCamo" title="G3SG1 | VariCamo" href="/ru/topic/skin/g3sg1-varicamo"><strong>Смешанный камуфляж</strong></a>
+                <span class="kc-price"><small>от</small> $0,02</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Смешанный камуфляж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-ancient-ritual" data-rarity="lblue" style="--grade:#5e98d9" weapon="g3sg1" skin-id="Ancient Ritual">
+                <div class="kc-art"><img alt="G3SG1 | Ancient Ritual" src="/img/skins/g3sg1/ancient-ritual.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ancient Ritual" title="G3SG1 | Ancient Ritual" href="/ru/topic/skin/g3sg1-ancient-ritual"><strong>Древний ритуал</strong></a>
+                <span class="kc-price"><small>от</small> $2,12</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Древний ритуал"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-scavenger" data-rarity="purple" style="--grade:#8847ff" weapon="g3sg1" skin-id="Scavenger">
+                <div class="kc-art"><img alt="G3SG1 | Scavenger" src="/img/skins/g3sg1/scavenger.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scavenger" title="G3SG1 | Scavenger" href="/ru/topic/skin/g3sg1-scavenger"><strong>Падальщик</strong></a>
+                <span class="kc-price"><small>от</small> $0,38</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Падальщик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-hunter" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Hunter">
+                <div class="kc-art"><img alt="G3SG1 | Hunter" src="/img/skins/g3sg1/hunter.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hunter" title="G3SG1 | Hunter" href="/ru/topic/skin/g3sg1-hunter"><strong>Следопыт</strong></a>
+                <span class="kc-price"><small>от</small> $0,17</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Следопыт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-polar-camo" data-rarity="white" style="--grade:#b0c3d9" weapon="g3sg1" skin-id="Polar Camo">
+                <div class="kc-art"><img alt="G3SG1 | Polar Camo" src="/img/skins/g3sg1/polar-camo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Polar Camo" title="G3SG1 | Polar Camo" href="/ru/topic/skin/g3sg1-polar-camo"><strong>Полярный камуфляж</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полярный камуфляж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-arctic-camo" data-rarity="lblue" style="--grade:#5e98d9" weapon="g3sg1" skin-id="Arctic Camo">
+                <div class="kc-art"><img alt="G3SG1 | Arctic Camo" src="/img/skins/g3sg1/arctic-camo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Arctic Camo" title="G3SG1 | Arctic Camo" href="/ru/topic/skin/g3sg1-arctic-camo"><strong>Арктический камуфляж</strong></a>
+                <span class="kc-price"><small>от</small> $8,97</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Арктический камуфляж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-digital-mesh" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Digital Mesh">
+                <div class="kc-art"><img alt="G3SG1 | Digital Mesh" src="/img/skins/g3sg1/digital-mesh.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Digital Mesh" title="G3SG1 | Digital Mesh" href="/ru/topic/skin/g3sg1-digital-mesh"><strong>Цифровая сетка</strong></a>
+                <span class="kc-price"><small>от</small> $0,56</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Цифровая сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-murky" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Murky">
+                <div class="kc-art"><img alt="G3SG1 | Murky" src="/img/skins/g3sg1/murky.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Murky" title="G3SG1 | Murky" href="/ru/topic/skin/g3sg1-murky"><strong>Мрак</strong></a>
+                <span class="kc-price"><small>от</small> $0,49</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мрак"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="g3sg1-ventilator" data-rarity="blue" style="--grade:#4b69ff" weapon="g3sg1" skin-id="Ventilator">
+                <div class="kc-art"><img alt="G3SG1 | Ventilator" src="/img/skins/g3sg1/ventilator.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ventilator" title="G3SG1 | Ventilator" href="/ru/topic/skin/g3sg1-ventilator"><strong>Духовик</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Духовик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"g3sg1-keeping-tabs":{"id":"Keeping Tabs","name":"Наблюдение","source":"Operation Riptide Case","grade":"blue","image":"/img/skins/g3sg1/keeping-tabs.webp","market":"G3SG1 | Keeping Tabs","group":"Operation Riptide Case","colors":["red"],"tone":{"signature":"18ce9d9fee0ef0c2","h":5,"c":20,"l":65},"images":{"fn":"/img/skins/g3sg1/keeping-tabs-factory-new.webp","mw":"/img/skins/g3sg1/keeping-tabs-factory-new.webp","ft":"/img/skins/g3sg1/keeping-tabs-field-tested.webp","ww":"/img/skins/g3sg1/keeping-tabs-field-tested.webp","bs":"/img/skins/g3sg1/keeping-tabs-battle-scarred.webp"},"offers":{"normal":{"fn":216,"mw":98,"ft":48,"ww":51,"bs":43},"stattrak":{"fn":360,"mw":193,"ft":78,"ww":130,"bs":93}}},"g3sg1-the-executioner":{"id":"The Executioner","name":"Палач","source":"Revolver Case","grade":"pink","image":"/img/skins/g3sg1/the-executioner.webp","market":"G3SG1 | The Executioner","group":"Revolver Case","colors":["red"],"tone":{"signature":"8fbcc139aa84bcda","h":10,"c":47,"l":82},"images":{"mw":"/img/skins/g3sg1/the-executioner-minimal-wear.webp","ft":"/img/skins/g3sg1/the-executioner-field-tested.webp","ww":"/img/skins/g3sg1/the-executioner-field-tested.webp","bs":"/img/skins/g3sg1/the-executioner-battle-scarred.webp"},"offers":{"normal":{"mw":6056,"ft":793,"ww":701,"bs":611},"stattrak":{"mw":6615,"ft":688,"ww":643,"bs":646}}},"g3sg1-red-jasper":{"id":"Red Jasper","name":"Красная яшма","source":"The Radiant Collection","grade":"white","image":"/img/skins/g3sg1/red-jasper.webp","market":"G3SG1 | Red Jasper","group":"The Radiant Collection","colors":["red"],"tone":{"signature":"ed0482bf9a16a329","h":10,"c":41,"l":63},"images":{"fn":"/img/skins/g3sg1/red-jasper-factory-new.webp","mw":"/img/skins/g3sg1/red-jasper-factory-new.webp","ft":"/img/skins/g3sg1/red-jasper-field-tested.webp","ww":"/img/skins/g3sg1/red-jasper-field-tested.webp","bs":"/img/skins/g3sg1/red-jasper-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"g3sg1-orange-crash":{"id":"Orange Crash","name":"Оранжевые осколки","source":"Chroma 3 Case","grade":"blue","image":"/img/skins/g3sg1/orange-crash.webp","market":"G3SG1 | Orange Crash","group":"Chroma 3 Case","colors":["orange"],"tone":{"signature":"6010856c1df343a9","h":25,"c":82,"l":88},"images":{"fn":"/img/skins/g3sg1/orange-crash-factory-new.webp","mw":"/img/skins/g3sg1/orange-crash-factory-new.webp","ft":"/img/skins/g3sg1/orange-crash-field-tested.webp","ww":"/img/skins/g3sg1/orange-crash-field-tested.webp","bs":"/img/skins/g3sg1/orange-crash-battle-scarred.webp"},"offers":{"normal":{"fn":48,"mw":32,"ft":29,"ww":29,"bs":38},"stattrak":{"fn":72,"mw":42,"ft":26,"ww":27,"bs":33}}},"g3sg1-orange-kimono":{"id":"Orange Kimono","name":"Оранжевое кимоно","source":"The Rising Sun Collection","grade":"white","image":"/img/skins/g3sg1/orange-kimono.webp","market":"G3SG1 | Orange Kimono","group":"The Rising Sun Collection","colors":["orange"],"tone":{"signature":"5d4dae44182ecac0","h":35,"c":75,"l":80},"images":{"fn":"/img/skins/g3sg1/orange-kimono-factory-new.webp","mw":"/img/skins/g3sg1/orange-kimono-factory-new.webp","ft":"/img/skins/g3sg1/orange-kimono-field-tested.webp","ww":"/img/skins/g3sg1/orange-kimono-field-tested.webp","bs":"/img/skins/g3sg1/orange-kimono-battle-scarred.webp"},"offers":{"normal":{"fn":640,"mw":544,"ft":454,"ww":492,"bs":363}}},"g3sg1-high-seas":{"id":"High Seas","name":"Морские просторы","source":"Horizon Case","grade":"purple","image":"/img/skins/g3sg1/high-seas.webp","market":"G3SG1 | High Seas","group":"Horizon Case","colors":["brown","yellow"],"tone":{"signature":"3a50783a7dd16424","h":40,"c":41,"l":64},"images":{"fn":"/img/skins/g3sg1/high-seas-factory-new.webp","mw":"/img/skins/g3sg1/high-seas-factory-new.webp","ft":"/img/skins/g3sg1/high-seas-field-tested.webp","ww":"/img/skins/g3sg1/high-seas-field-tested.webp","bs":"/img/skins/g3sg1/high-seas-battle-scarred.webp"},"offers":{"normal":{"fn":609,"mw":214,"ft":56,"ww":61,"bs":56},"stattrak":{"fn":666,"mw":304,"ft":103,"ww":123,"bs":100}}},"g3sg1-safari-mesh":{"id":"Safari Mesh","name":"Африканская сетка","source":"The Mirage Collection","grade":"white","image":"/img/skins/g3sg1/safari-mesh.webp","market":"G3SG1 | Safari Mesh","group":"The Mirage Collection","colors":["yellow"],"tone":{"signature":"eec1565e0e018e19","h":50,"c":25,"l":88},"images":{"fn":"/img/skins/g3sg1/safari-mesh-factory-new.webp","mw":"/img/skins/g3sg1/safari-mesh-factory-new.webp","ft":"/img/skins/g3sg1/safari-mesh-field-tested.webp","ww":"/img/skins/g3sg1/safari-mesh-field-tested.webp","bs":"/img/skins/g3sg1/safari-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":3065,"mw":214,"ft":180,"ww":269,"bs":166},"souvenir":{"fn":935,"mw":151,"ft":134,"ww":139,"bs":136}}},"g3sg1-stinger":{"id":"Stinger","name":"Жало","source":"Glove Case","grade":"purple","image":"/img/skins/g3sg1/stinger.webp","market":"G3SG1 | Stinger","group":"Glove Case","colors":["black","yellow"],"tone":{"signature":"b86f799fde545e63","h":60,"c":37,"l":75},"images":{"fn":"/img/skins/g3sg1/stinger-factory-new.webp","mw":"/img/skins/g3sg1/stinger-factory-new.webp","ft":"/img/skins/g3sg1/stinger-field-tested.webp","ww":"/img/skins/g3sg1/stinger-field-tested.webp","bs":"/img/skins/g3sg1/stinger-battle-scarred.webp"},"offers":{"normal":{"fn":748,"mw":575,"ft":274,"ww":286,"bs":261},"stattrak":{"fn":323,"mw":198,"ft":107,"ww":115,"bs":102}}},"g3sg1-new-roots":{"id":"New Roots","name":"Новые корни","source":"The 2021 Dust 2 Collection","grade":"blue","image":"/img/skins/g3sg1/new-roots.webp","market":"G3SG1 | New Roots","group":"The 2021 Dust 2 Collection","colors":["green"],"tone":{"signature":"9c3ddc4fde3c80cf","h":45,"c":30,"l":92},"images":{"fn":"/img/skins/g3sg1/new-roots-factory-new.webp","mw":"/img/skins/g3sg1/new-roots-factory-new.webp","ft":"/img/skins/g3sg1/new-roots-field-tested.webp","ww":"/img/skins/g3sg1/new-roots-field-tested.webp","bs":"/img/skins/g3sg1/new-roots-battle-scarred.webp"},"offers":{"normal":{"fn":851,"mw":747,"ft":453,"ww":601,"bs":450},"souvenir":{"fn":710,"mw":594,"ft":426,"ww":277,"bs":281}}},"g3sg1-contractor":{"id":"Contractor","name":"Наемник","source":"The Baggage Collection","grade":"white","image":"/img/skins/g3sg1/contractor.webp","market":"G3SG1 | Contractor","group":"The Baggage Collection","colors":["green"],"tone":{"signature":"9824ec22c95654b9","h":35,"c":26,"l":90},"images":{"fn":"/img/skins/g3sg1/contractor-factory-new.webp","mw":"/img/skins/g3sg1/contractor-factory-new.webp","ft":"/img/skins/g3sg1/contractor-field-tested.webp","ww":"/img/skins/g3sg1/contractor-field-tested.webp","bs":"/img/skins/g3sg1/contractor-battle-scarred.webp"},"offers":{"normal":{"fn":1907,"mw":822,"ft":266,"ww":250,"bs":234}}},"g3sg1-green-cell":{"id":"Green Cell","name":"Зелёные соты","source":"The Boreal Collection","grade":"white","image":"/img/skins/g3sg1/green-cell.webp","market":"G3SG1 | Green Cell","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"844a6b4e6168b582","h":65,"c":13,"l":85},"images":{"fn":"/img/skins/g3sg1/green-cell-factory-new.webp","mw":"/img/skins/g3sg1/green-cell-factory-new.webp","ft":"/img/skins/g3sg1/green-cell-field-tested.webp","ww":"/img/skins/g3sg1/green-cell-field-tested.webp","bs":"/img/skins/g3sg1/green-cell-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"g3sg1-black-sand":{"id":"Black Sand","name":"Чёрный песок","source":"Shattered Web Case","grade":"blue","image":"/img/skins/g3sg1/black-sand.webp","market":"G3SG1 | Black Sand","group":"Shattered Web Case","colors":["black","green"],"tone":{"signature":"b1f7d02fde40d4ff","h":35,"c":39,"l":81},"images":{"fn":"/img/skins/g3sg1/black-sand-factory-new.webp","mw":"/img/skins/g3sg1/black-sand-factory-new.webp","ft":"/img/skins/g3sg1/black-sand-field-tested.webp","ww":"/img/skins/g3sg1/black-sand-field-tested.webp","bs":"/img/skins/g3sg1/black-sand-battle-scarred.webp"},"offers":{"normal":{"fn":238,"mw":124,"ft":69,"ww":99,"bs":64},"stattrak":{"fn":243,"mw":129,"ft":48,"ww":197,"bs":49}}},"g3sg1-jungle-dashed":{"id":"Jungle Dashed","name":"Тропическая штриховка","source":"The Lake Collection","grade":"white","image":"/img/skins/g3sg1/jungle-dashed.webp","market":"G3SG1 | Jungle Dashed","group":"The Lake Collection","colors":["green"],"tone":{"signature":"267c3f09d66e1d25","h":80,"c":19,"l":71},"images":{"fn":"/img/skins/g3sg1/jungle-dashed-factory-new.webp","mw":"/img/skins/g3sg1/jungle-dashed-factory-new.webp","ft":"/img/skins/g3sg1/jungle-dashed-field-tested.webp","ww":"/img/skins/g3sg1/jungle-dashed-field-tested.webp","bs":"/img/skins/g3sg1/jungle-dashed-battle-scarred.webp"},"offers":{"normal":{"fn":67,"mw":1,"ft":1,"ww":2,"bs":1},"souvenir":{"fn":437,"mw":303,"ft":257,"ww":821,"bs":821}}},"g3sg1-green-apple":{"id":"Green Apple","name":"Зеленое яблоко","source":"The Bank Collection","grade":"lblue","image":"/img/skins/g3sg1/green-apple.webp","market":"G3SG1 | Green Apple","group":"The Bank Collection","colors":["green"],"tone":{"signature":"2161416d748c6ffc","h":105,"c":54,"l":93},"images":{"fn":"/img/skins/g3sg1/green-apple-factory-new.webp","mw":"/img/skins/g3sg1/green-apple-factory-new.webp","ft":"/img/skins/g3sg1/green-apple-field-tested.webp"},"offers":{"normal":{"fn":11,"mw":6,"ft":6}}},"g3sg1-dream-glade":{"id":"Dream Glade","name":"Поляна грёз","source":"Dreams & Nightmares Case","grade":"purple","image":"/img/skins/g3sg1/dream-glade.webp","market":"G3SG1 | Dream Glade","group":"Dreams & Nightmares Case","colors":["cyan","green"],"tone":{"signature":"7ffe31509bb915b8","h":180,"c":40,"l":83},"images":{"fn":"/img/skins/g3sg1/dream-glade-factory-new.webp","mw":"/img/skins/g3sg1/dream-glade-factory-new.webp","ft":"/img/skins/g3sg1/dream-glade-field-tested.webp","ww":"/img/skins/g3sg1/dream-glade-field-tested.webp","bs":"/img/skins/g3sg1/dream-glade-battle-scarred.webp"},"offers":{"normal":{"fn":387,"mw":92,"ft":49,"ww":45,"bs":43},"stattrak":{"fn":263,"mw":69,"ft":45,"ww":40,"bs":43}}},"g3sg1-chronos":{"id":"Chronos","name":"Хронос","source":"The Gods and Monsters Collection","grade":"purple","image":"/img/skins/g3sg1/chronos.webp","market":"G3SG1 | Chronos","group":"The Gods and Monsters Collection","colors":["blue"],"tone":{"signature":"e9e50ff7e1040c3b","h":215,"c":32,"l":70},"images":{"fn":"/img/skins/g3sg1/chronos-factory-new.webp","mw":"/img/skins/g3sg1/chronos-factory-new.webp","ft":"/img/skins/g3sg1/chronos-field-tested.webp","ww":"/img/skins/g3sg1/chronos.webp"},"offers":{"normal":{"fn":27233,"mw":22597,"ft":21612,"ww":null}}},"g3sg1-azure-zebra":{"id":"Azure Zebra","name":"Лазурная зебра","source":"eSports 2013 Winter Case","grade":"blue","image":"/img/skins/g3sg1/azure-zebra.webp","market":"G3SG1 | Azure Zebra","group":"eSports 2013 Winter Case","colors":["blue"],"tone":{"signature":"92038d743b6b3096","h":215,"c":53,"l":60},"images":{"fn":"/img/skins/g3sg1/azure-zebra-factory-new.webp","mw":"/img/skins/g3sg1/azure-zebra-factory-new.webp","ft":"/img/skins/g3sg1/azure-zebra-field-tested.webp"},"offers":{"normal":{"fn":167,"mw":124,"ft":116},"stattrak":{"fn":964,"mw":233,"ft":279}}},"g3sg1-violet-murano":{"id":"Violet Murano","name":"Фиолетовое Мурано","source":"The Canals Collection","grade":"blue","image":"/img/skins/g3sg1/violet-murano.webp","market":"G3SG1 | Violet Murano","group":"The Canals Collection","colors":["blue"],"tone":{"signature":"faff2e36f4047ca3","h":230,"c":18,"l":58},"images":{"fn":"/img/skins/g3sg1/violet-murano-factory-new.webp","mw":"/img/skins/g3sg1/violet-murano-factory-new.webp","ft":"/img/skins/g3sg1/violet-murano-field-tested.webp","ww":"/img/skins/g3sg1/violet-murano-field-tested.webp","bs":"/img/skins/g3sg1/violet-murano-battle-scarred.webp"},"offers":{"normal":{"fn":1995,"mw":1803,"ft":1735,"ww":2128,"bs":2930}}},"g3sg1-demeter":{"id":"Demeter","name":"Витраж","source":"Operation Bravo Case","grade":"blue","image":"/img/skins/g3sg1/demeter.webp","market":"G3SG1 | Demeter","group":"Operation Bravo Case","colors":["blue"],"tone":{"signature":"cafa2d861e4090c5","h":30,"c":22,"l":70},"images":{"fn":"/img/skins/g3sg1/demeter-factory-new.webp","mw":"/img/skins/g3sg1/demeter-factory-new.webp","ft":"/img/skins/g3sg1/demeter-field-tested.webp","ww":"/img/skins/g3sg1/demeter-field-tested.webp","bs":"/img/skins/g3sg1/demeter-battle-scarred.webp"},"offers":{"normal":{"fn":1967,"mw":541,"ft":274,"ww":258,"bs":321},"stattrak":{"fn":7382,"mw":585,"ft":421,"ww":459,"bs":458}}},"g3sg1-flux":{"id":"Flux","name":"Поток","source":"Shadow Case","grade":"pink","image":"/img/skins/g3sg1/flux.webp","market":"G3SG1 | Flux","group":"Shadow Case","colors":["purple"],"tone":{"signature":"c403970462dd25fc","h":255,"c":16,"l":45},"images":{"fn":"/img/skins/g3sg1/flux-factory-new.webp","mw":"/img/skins/g3sg1/flux-factory-new.webp","ft":"/img/skins/g3sg1/flux-field-tested.webp","ww":"/img/skins/g3sg1/flux-field-tested.webp","bs":"/img/skins/g3sg1/flux-battle-scarred.webp"},"offers":{"normal":{"fn":3124,"mw":1034,"ft":539,"ww":519,"bs":475},"stattrak":{"fn":4564,"mw":2901,"ft":1402,"ww":1121,"bs":1063}}},"g3sg1-desert-storm":{"id":"Desert Storm","name":"Песчаная буря","source":"The Dust 2 Collection","grade":"white","image":"/img/skins/g3sg1/desert-storm.webp","market":"G3SG1 | Desert Storm","group":"The Dust 2 Collection","colors":["brown"],"tone":{"signature":"32a4a47f6a527ef9","h":25,"c":34,"l":84},"images":{"fn":"/img/skins/g3sg1/desert-storm-factory-new.webp","mw":"/img/skins/g3sg1/desert-storm-factory-new.webp","ft":"/img/skins/g3sg1/desert-storm-field-tested.webp","ww":"/img/skins/g3sg1/desert-storm-field-tested.webp","bs":"/img/skins/g3sg1/desert-storm-battle-scarred.webp"},"offers":{"normal":{"fn":49,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":360,"mw":50,"ft":24,"ww":50,"bs":24}}},"g3sg1-varicamo":{"id":"VariCamo","name":"Смешанный камуфляж","source":"The Safehouse Collection","grade":"lblue","image":"/img/skins/g3sg1/varicamo.webp","market":"G3SG1 | VariCamo","group":"The Safehouse Collection","colors":["brown"],"tone":{"signature":"4714e2cef66e5816","h":40,"c":23,"l":84},"images":{"fn":"/img/skins/g3sg1/varicamo-factory-new.webp","mw":"/img/skins/g3sg1/varicamo-factory-new.webp","ft":"/img/skins/g3sg1/varicamo-field-tested.webp","ww":"/img/skins/g3sg1/varicamo-field-tested.webp","bs":"/img/skins/g3sg1/varicamo-battle-scarred.webp"},"offers":{"normal":{"fn":13,"mw":3,"ft":2,"ww":4,"bs":3},"souvenir":{"fn":302,"mw":225,"ft":542,"ww":3500,"bs":703}}},"g3sg1-ancient-ritual":{"id":"Ancient Ritual","name":"Древний ритуал","source":"The Ancient Collection","grade":"lblue","image":"/img/skins/g3sg1/ancient-ritual.webp","market":"G3SG1 | Ancient Ritual","group":"The Ancient Collection","colors":["brown"],"tone":{"signature":"d05900e452365194","h":15,"c":30,"l":78},"images":{"fn":"/img/skins/g3sg1/ancient-ritual-factory-new.webp","mw":"/img/skins/g3sg1/ancient-ritual-factory-new.webp","ft":"/img/skins/g3sg1/ancient-ritual-field-tested.webp","ww":"/img/skins/g3sg1/ancient-ritual-field-tested.webp","bs":"/img/skins/g3sg1/ancient-ritual-battle-scarred.webp"},"offers":{"normal":{"fn":410,"mw":313,"ft":237,"ww":302,"bs":212},"souvenir":{"fn":385,"mw":262,"ft":192,"ww":217,"bs":216}}},"g3sg1-scavenger":{"id":"Scavenger","name":"Падальщик","source":"Danger Zone Case","grade":"purple","image":"/img/skins/g3sg1/scavenger.webp","market":"G3SG1 | Scavenger","group":"Danger Zone Case","colors":["brown"],"tone":{"signature":"9662e6ff5ab56d8c","h":35,"c":36,"l":58},"images":{"fn":"/img/skins/g3sg1/scavenger-factory-new.webp","mw":"/img/skins/g3sg1/scavenger-factory-new.webp","ft":"/img/skins/g3sg1/scavenger-field-tested.webp","ww":"/img/skins/g3sg1/scavenger-field-tested.webp","bs":"/img/skins/g3sg1/scavenger-battle-scarred.webp"},"offers":{"normal":{"fn":220,"mw":59,"ft":39,"ww":41,"bs":38},"stattrak":{"fn":187,"mw":99,"ft":67,"ww":74,"bs":55}}},"g3sg1-hunter":{"id":"Hunter","name":"Следопыт","source":"Spectrum 2 Case","grade":"blue","image":"/img/skins/g3sg1/hunter.webp","market":"G3SG1 | Hunter","group":"Spectrum 2 Case","colors":["brown"],"tone":{"signature":"6382d8c82782e93a","h":25,"c":25,"l":57},"images":{"fn":"/img/skins/g3sg1/hunter-factory-new.webp","mw":"/img/skins/g3sg1/hunter-factory-new.webp","ft":"/img/skins/g3sg1/hunter-field-tested.webp","ww":"/img/skins/g3sg1/hunter-field-tested.webp","bs":"/img/skins/g3sg1/hunter-battle-scarred.webp"},"offers":{"normal":{"fn":97,"mw":22,"ft":27,"ww":18,"bs":17},"stattrak":{"fn":160,"mw":30,"ft":17,"ww":13,"bs":15}}},"g3sg1-polar-camo":{"id":"Polar Camo","name":"Полярный камуфляж","source":"The Train Collection","grade":"white","image":"/img/skins/g3sg1/polar-camo.webp","market":"G3SG1 | Polar Camo","group":"The Train Collection","colors":["gray","white"],"tone":{"signature":"992500113d27812f","h":40,"c":5,"l":118},"images":{"fn":"/img/skins/g3sg1/polar-camo-factory-new.webp","mw":"/img/skins/g3sg1/polar-camo-factory-new.webp","ft":"/img/skins/g3sg1/polar-camo-field-tested.webp","ww":"/img/skins/g3sg1/polar-camo-field-tested.webp","bs":"/img/skins/g3sg1/polar-camo-battle-scarred.webp"},"offers":{"normal":{"fn":92,"mw":2,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":744,"mw":140,"ft":48,"ww":87,"bs":72}}},"g3sg1-arctic-camo":{"id":"Arctic Camo","name":"Арктический камуфляж","source":"The Office Collection","grade":"lblue","image":"/img/skins/g3sg1/arctic-camo.webp","market":"G3SG1 | Arctic Camo","group":"The Office Collection","colors":["gray","white"],"tone":{"signature":"8712ae5c56ec2e30","h":165,"c":5,"l":110},"images":{"fn":"/img/skins/g3sg1/arctic-camo-factory-new.webp","mw":"/img/skins/g3sg1/arctic-camo-factory-new.webp","ft":"/img/skins/g3sg1/arctic-camo-field-tested.webp","ww":"/img/skins/g3sg1/arctic-camo-field-tested.webp","bs":"/img/skins/g3sg1/arctic-camo-battle-scarred.webp"},"offers":{"normal":{"fn":9918,"mw":3941,"ft":1026,"ww":1064,"bs":897}}},"g3sg1-digital-mesh":{"id":"Digital Mesh","name":"Цифровая сетка","source":"Operation Broken Fang Case","grade":"blue","image":"/img/skins/g3sg1/digital-mesh.webp","market":"G3SG1 | Digital Mesh","group":"Operation Broken Fang Case","colors":["gray"],"tone":{"signature":"324174bf97059d8d","h":55,"c":7,"l":67},"images":{"fn":"/img/skins/g3sg1/digital-mesh-factory-new.webp","mw":"/img/skins/g3sg1/digital-mesh-factory-new.webp","ft":"/img/skins/g3sg1/digital-mesh-field-tested.webp","ww":"/img/skins/g3sg1/digital-mesh-field-tested.webp","bs":"/img/skins/g3sg1/digital-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":203,"mw":81,"ft":68,"ww":64,"bs":56},"stattrak":{"fn":256,"mw":93,"ft":44,"ww":59,"bs":43}}},"g3sg1-murky":{"id":"Murky","name":"Мрак","source":"Operation Vanguard Weapon Case","grade":"blue","image":"/img/skins/g3sg1/murky.webp","market":"G3SG1 | Murky","group":"Operation Vanguard Weapon Case","colors":["black"],"tone":{"signature":"f5b758ab63bbc963","h":40,"c":1,"l":59},"images":{"fn":"/img/skins/g3sg1/murky-factory-new.webp","mw":"/img/skins/g3sg1/murky-factory-new.webp","ft":"/img/skins/g3sg1/murky-field-tested.webp"},"offers":{"normal":{"fn":147,"mw":49,"ft":49},"stattrak":{"fn":134,"mw":68,"ft":75}}},"g3sg1-ventilator":{"id":"Ventilator","name":"Духовик","source":"Gamma 2 Case","grade":"blue","image":"/img/skins/g3sg1/ventilator.webp","market":"G3SG1 | Ventilator","group":"Gamma 2 Case","colors":["black"],"tone":{"signature":"539fbda3192b3fec","h":35,"c":5,"l":50},"images":{"fn":"/img/skins/g3sg1/ventilator-factory-new.webp","mw":"/img/skins/g3sg1/ventilator-factory-new.webp","ft":"/img/skins/g3sg1/ventilator-field-tested.webp","ww":"/img/skins/g3sg1/ventilator-field-tested.webp"},"offers":{"normal":{"fn":57,"mw":30,"ft":29,"ww":33},"stattrak":{"fn":61,"mw":28,"ft":19,"ww":22}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

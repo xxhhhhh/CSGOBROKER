@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/2025-community-stickers">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/2025-community-stickers">
     <meta content="Капсула включает подборку стикеров, созданных художниками сообщества, с разнообразными стилями - от минимализма до юмора. Представляет лучшие работы года, выбранные для CS2. Выпущена 1 Октября 2025 года вместе с обновлением «Community Maps, Charms, and More»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="882c50a41ecc244aad9853ce851fff57661eef98">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b7eb0ffa0d1dcbd50d6cc5b86d1f4430ce4dd2c2">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="2025 Community Stickers Stickers" draggable="false" src="/img/skins/sticker-capsules/2025-community-stickers.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/2025-community-stickers.webp" alt="2025 Community Stickers" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="2025 Community Stickers"><span>2025 Community Stickers</span></strong>
+                <span class="wc-type">Набор наклеек</span>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">29</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,155 +524,268 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="BullHit (Lenticular)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/bullhit-lenticular.webp" draggable="false" alt="Sticker | BullHit (Lenticular)">
-              <div class="skin-desc-name">BullHit (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">2025 Community Stickers</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Digi-Strike (Lenticular)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/digi-strike-lenticular.webp" draggable="false" alt="Sticker | Digi-Strike (Lenticular)">
-              <div class="skin-desc-name">Digi-Strike (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin red" skin-id="Neon MVP (Lenticular)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/neon-mvp-lenticular.webp" draggable="false" alt="Sticker | Neon MVP (Lenticular)">
-              <div class="skin-desc-name">Neon MVP (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
             </div>
-            <div class="skin pink" skin-id="Ain't A Rental (Foil)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/ain-t-a-rental-foil.webp" draggable="false" alt="Sticker | Ain't A Rental (Foil)">
-              <div class="skin-desc-name">Ain't A Rental (Foil)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="foil">Металлическая</option><option value="glitter">С блёстками</option><option value="lenticular">Лентикулярная</option></select>
             </div>
-            <div class="skin pink" skin-id="Eyes In The Sky (Foil)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/eyes-in-the-sky-foil.webp" draggable="false" alt="Sticker | Eyes In The Sky (Foil)">
-              <div class="skin-desc-name">Eyes In The Sky (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Good As New (Foil)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/good-as-new-foil.webp" draggable="false" alt="Sticker | Good As New (Foil)">
-              <div class="skin-desc-name">Good As New (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Hands Off (Foil)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/hands-off-foil.webp" draggable="false" alt="Sticker | Hands Off (Foil)">
-              <div class="skin-desc-name">Hands Off (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="King Crasswater (Foil)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/king-crasswater-foil.webp" draggable="false" alt="Sticker | King Crasswater (Foil)">
-              <div class="skin-desc-name">King Crasswater (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Queen Ava (Foil)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/queen-ava-foil.webp" draggable="false" alt="Sticker | Queen Ava (Foil)">
-              <div class="skin-desc-name">Queen Ava (Foil)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Bomb Planted (Holo)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/bomb-planted-holo.webp" draggable="false" alt="Sticker | Bomb Planted (Holo)">
-              <div class="skin-desc-name">Bomb Planted (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Chrome Dome (Holo)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/chrome-dome-holo.webp" draggable="false" alt="Sticker | Chrome Dome (Holo)">
-              <div class="skin-desc-name">Chrome Dome (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="CT Tracks (Glitter)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/ct-tracks-glitter.webp" draggable="false" alt="Sticker | CT Tracks (Glitter)">
-              <div class="skin-desc-name">CT Tracks (Glitter)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Cutie (Holo)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/cutie-holo.webp" draggable="false" alt="Sticker | Cutie (Holo)">
-              <div class="skin-desc-name">Cutie (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Evidence (Holo)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/evidence-holo.webp" draggable="false" alt="Sticker | Evidence (Holo)">
-              <div class="skin-desc-name">Evidence (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Froggles (Holo)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/froggles-holo.webp" draggable="false" alt="Sticker | Froggles (Holo)">
-              <div class="skin-desc-name">Froggles (Holo)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Overloaded (Glitter)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/overloaded-glitter.webp" draggable="false" alt="Sticker | Overloaded (Glitter)">
-              <div class="skin-desc-name">Overloaded (Glitter)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="T Tracks (Glitter)" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/t-tracks-glitter.webp" draggable="false" alt="Sticker | T Tracks (Glitter)">
-              <div class="skin-desc-name">T Tracks (Glitter)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Candy Apples" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/candy-apples.webp" draggable="false" alt="Sticker | Candy Apples">
-              <div class="skin-desc-name">Candy Apples</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cubix Connexion" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/cubix-connexion.webp" draggable="false" alt="Sticker | Cubix Connexion">
-              <div class="skin-desc-name">Cubix Connexion</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Eyes of Farlow" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/eyes-of-farlow.webp" draggable="false" alt="Sticker | Eyes of Farlow">
-              <div class="skin-desc-name">Eyes of Farlow</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fade Mangos" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/fade-mangos.webp" draggable="false" alt="Sticker | Fade Mangos">
-              <div class="skin-desc-name">Fade Mangos</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Gloves On" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/gloves-on.webp" draggable="false" alt="Sticker | Gloves On">
-              <div class="skin-desc-name">Gloves On</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lock In" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/lock-in.webp" draggable="false" alt="Sticker | Lock In">
-              <div class="skin-desc-name">Lock In</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Mimicapsule" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/mimicapsule.webp" draggable="false" alt="Sticker | Mimicapsule">
-              <div class="skin-desc-name">Mimicapsule</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Pop Pup" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/pop-pup.webp" draggable="false" alt="Sticker | Pop Pup">
-              <div class="skin-desc-name">Pop Pup</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="POTS" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/pots.webp" draggable="false" alt="Sticker | POTS">
-              <div class="skin-desc-name">POTS</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Sent With Love" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/sent-with-love.webp" draggable="false" alt="Sticker | Sent With Love">
-              <div class="skin-desc-name">Sent With Love</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Skelly Stabby" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/skelly-stabby.webp" draggable="false" alt="Sticker | Skelly Stabby">
-              <div class="skin-desc-name">Skelly Stabby</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Vice Cursor" weapon="2025-community-stickers">
-              <img src="/img/skins/stickers/2025-community/vice-cursor.webp" draggable="false" alt="Sticker | Vice Cursor">
-              <div class="skin-desc-name">Vice Cursor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-bullhit-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="2025-community-stickers" skin-id="BullHit (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | BullHit (Lenticular)" src="/img/skins/stickers/2025-community/bullhit-lenticular.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="BullHit" title="Sticker | BullHit (Lenticular)" href="/ru/topic/skin/sticker-bullhit-lenticular.html"><strong>Пулетай</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $4,13</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пулетай"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-digi-strike-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="2025-community-stickers" skin-id="Digi-Strike (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Digi-Strike (Lenticular)" src="/img/skins/stickers/2025-community/digi-strike-lenticular.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Digi-Strike" title="Sticker | Digi-Strike (Lenticular)" href="/ru/topic/skin/sticker-digi-strike-lenticular.html"><strong>Цифровой бой</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $3,45</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Цифровой бой"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-neon-mvp-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="2025-community-stickers" skin-id="Neon MVP (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Neon MVP (Lenticular)" src="/img/skins/stickers/2025-community/neon-mvp-lenticular.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Neon MVP" title="Sticker | Neon MVP (Lenticular)" href="/ru/topic/skin/sticker-neon-mvp-lenticular.html"><strong>Неоновый СЦИ</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Лентикулярная</span><span class="kc-price"><small>от</small> $4,29</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неоновый СЦИ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ain-t-a-rental-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="2025-community-stickers" skin-id="Ain't A Rental (Foil)">
+                <div class="kc-art"><img alt="Sticker | Ain't A Rental (Foil)" src="/img/skins/stickers/2025-community/ain-t-a-rental-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ain't A Rental" title="Sticker | Ain't A Rental (Foil)" href="/ru/topic/skin/sticker-ain-t-a-rental-foil.html"><strong>Взято не напрокат</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,51</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Взято не напрокат"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-eyes-in-the-sky-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="2025-community-stickers" skin-id="Eyes In The Sky (Foil)">
+                <div class="kc-art"><img alt="Sticker | Eyes In The Sky (Foil)" src="/img/skins/stickers/2025-community/eyes-in-the-sky-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Eyes In The Sky" title="Sticker | Eyes In The Sky (Foil)" href="/ru/topic/skin/sticker-eyes-in-the-sky-foil.html"><strong>Взгляд в небеса</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $1,20</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Взгляд в небеса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-good-as-new-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="2025-community-stickers" skin-id="Good As New (Foil)">
+                <div class="kc-art"><img alt="Sticker | Good As New (Foil)" src="/img/skins/stickers/2025-community/good-as-new-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Good As New" title="Sticker | Good As New (Foil)" href="/ru/topic/skin/sticker-good-as-new-foil.html"><strong>Как новенький</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $3,77</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Как новенький"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hands-off-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="2025-community-stickers" skin-id="Hands Off (Foil)">
+                <div class="kc-art"><img alt="Sticker | Hands Off (Foil)" src="/img/skins/stickers/2025-community/hands-off-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hands Off" title="Sticker | Hands Off (Foil)" href="/ru/topic/skin/sticker-hands-off-foil.html"><strong>Руки прочь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $1,96</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Руки прочь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-king-crasswater-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="2025-community-stickers" skin-id="King Crasswater (Foil)">
+                <div class="kc-art"><img alt="Sticker | King Crasswater (Foil)" src="/img/skins/stickers/2025-community/king-crasswater-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="King Crasswater" title="Sticker | King Crasswater (Foil)" href="/ru/topic/skin/sticker-king-crasswater-foil.html"><strong>Король Крэссуотер</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,69</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Король Крэссуотер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-queen-ava-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="2025-community-stickers" skin-id="Queen Ava (Foil)">
+                <div class="kc-art"><img alt="Sticker | Queen Ava (Foil)" src="/img/skins/stickers/2025-community/queen-ava-foil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Queen Ava" title="Sticker | Queen Ava (Foil)" href="/ru/topic/skin/sticker-queen-ava-foil.html"><strong>Королева Ава</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Металлическая</span><span class="kc-price"><small>от</small> $0,68</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Королева Ава"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bomb-planted-holo" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="Bomb Planted (Holo)">
+                <div class="kc-art"><img alt="Sticker | Bomb Planted (Holo)" src="/img/skins/stickers/2025-community/bomb-planted-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bomb Planted" title="Sticker | Bomb Planted (Holo)" href="/ru/topic/skin/sticker-bomb-planted-holo.html"><strong>Бомба заложена</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,17</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бомба заложена"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-chrome-dome-holo" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="Chrome Dome (Holo)">
+                <div class="kc-art"><img alt="Sticker | Chrome Dome (Holo)" src="/img/skins/stickers/2025-community/chrome-dome-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chrome Dome" title="Sticker | Chrome Dome (Holo)" href="/ru/topic/skin/sticker-chrome-dome-holo.html"><strong>Хромированный кумпол</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,84</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хромированный кумпол"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ct-tracks-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="CT Tracks (Glitter)">
+                <div class="kc-art"><img alt="Sticker | CT Tracks (Glitter)" src="/img/skins/stickers/2025-community/ct-tracks-glitter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="CT Tracks" title="Sticker | CT Tracks (Glitter)" href="/ru/topic/skin/sticker-ct-tracks-glitter.html"><strong>Следы спецназа</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,40</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Следы спецназа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cutie-holo" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="Cutie (Holo)">
+                <div class="kc-art"><img alt="Sticker | Cutie (Holo)" src="/img/skins/stickers/2025-community/cutie-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cutie" title="Sticker | Cutie (Holo)" href="/ru/topic/skin/sticker-cutie-holo.html"><strong>Милашка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,59</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Милашка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-evidence-holo" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="Evidence (Holo)">
+                <div class="kc-art"><img alt="Sticker | Evidence (Holo)" src="/img/skins/stickers/2025-community/evidence-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Evidence" title="Sticker | Evidence (Holo)" href="/ru/topic/skin/sticker-evidence-holo.html"><strong>Улика</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,35</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Улика"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-froggles-holo" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="Froggles (Holo)">
+                <div class="kc-art"><img alt="Sticker | Froggles (Holo)" src="/img/skins/stickers/2025-community/froggles-holo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Froggles" title="Sticker | Froggles (Holo)" href="/ru/topic/skin/sticker-froggles-holo.html"><strong>Водогляды</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $0,45</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Водогляды"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-overloaded-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="Overloaded (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Overloaded (Glitter)" src="/img/skins/stickers/2025-community/overloaded-glitter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Overloaded" title="Sticker | Overloaded (Glitter)" href="/ru/topic/skin/sticker-overloaded-glitter.html"><strong>Перегрузка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Перегрузка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-t-tracks-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="2025-community-stickers" skin-id="T Tracks (Glitter)">
+                <div class="kc-art"><img alt="Sticker | T Tracks (Glitter)" src="/img/skins/stickers/2025-community/t-tracks-glitter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="T Tracks" title="Sticker | T Tracks (Glitter)" href="/ru/topic/skin/sticker-t-tracks-glitter.html"><strong>Следы террора</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,15</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Следы террора"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-candy-apples" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Candy Apples">
+                <div class="kc-art"><img alt="Sticker | Candy Apples" src="/img/skins/stickers/2025-community/candy-apples.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Candy Apples" title="Sticker | Candy Apples" href="/ru/topic/skin/sticker-candy-apples.html"><strong>Карамельные яблоки</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Карамельные яблоки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cubix-connexion" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Cubix Connexion">
+                <div class="kc-art"><img alt="Sticker | Cubix Connexion" src="/img/skins/stickers/2025-community/cubix-connexion.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cubix Connexion" title="Sticker | Cubix Connexion" href="/ru/topic/skin/sticker-cubix-connexion.html"><strong>Подразделение «Кубикс»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Подразделение «Кубикс»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-eyes-of-farlow" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Eyes of Farlow">
+                <div class="kc-art"><img alt="Sticker | Eyes of Farlow" src="/img/skins/stickers/2025-community/eyes-of-farlow.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Eyes of Farlow" title="Sticker | Eyes of Farlow" href="/ru/topic/skin/sticker-eyes-of-farlow.html"><strong>Глаза Фарлоу</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,20</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Глаза Фарлоу"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fade-mangos" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Fade Mangos">
+                <div class="kc-art"><img alt="Sticker | Fade Mangos" src="/img/skins/stickers/2025-community/fade-mangos.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fade Mangos" title="Sticker | Fade Mangos" href="/ru/topic/skin/sticker-fade-mangos.html"><strong>Манго «Градиент»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Манго «Градиент»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-gloves-on" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Gloves On">
+                <div class="kc-art"><img alt="Sticker | Gloves On" src="/img/skins/stickers/2025-community/gloves-on.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Gloves On" title="Sticker | Gloves On" href="/ru/topic/skin/sticker-gloves-on.html"><strong>Надевайте перчатки</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Надевайте перчатки"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-lock-in" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Lock In">
+                <div class="kc-art"><img alt="Sticker | Lock In" src="/img/skins/stickers/2025-community/lock-in.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Lock In" title="Sticker | Lock In" href="/ru/topic/skin/sticker-lock-in.html"><strong>Нервы на замке</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нервы на замке"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mimicapsule" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Mimicapsule">
+                <div class="kc-art"><img alt="Sticker | Mimicapsule" src="/img/skins/stickers/2025-community/mimicapsule.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mimicapsule" title="Sticker | Mimicapsule" href="/ru/topic/skin/sticker-mimicapsule.html"><strong>Мимикапсула</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мимикапсула"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pop-pup" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Pop Pup">
+                <div class="kc-art"><img alt="Sticker | Pop Pup" src="/img/skins/stickers/2025-community/pop-pup.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Pop Pup" title="Sticker | Pop Pup" href="/ru/topic/skin/sticker-pop-pup.html"><strong>Пёсик-младший</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пёсик-младший"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pots" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="POTS">
+                <div class="kc-art"><img alt="Sticker | POTS" src="/img/skins/stickers/2025-community/pots.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="POTS" title="Sticker | POTS" href="/ru/topic/skin/sticker-pots.html"><strong>ПОТС</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ПОТС"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-sent-with-love" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Sent With Love">
+                <div class="kc-art"><img alt="Sticker | Sent With Love" src="/img/skins/stickers/2025-community/sent-with-love.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sent With Love" title="Sticker | Sent With Love" href="/ru/topic/skin/sticker-sent-with-love.html"><strong>Отправлено с любовью</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,07</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Отправлено с любовью"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-skelly-stabby" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Skelly Stabby">
+                <div class="kc-art"><img alt="Sticker | Skelly Stabby" src="/img/skins/stickers/2025-community/skelly-stabby.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Skelly Stabby" title="Sticker | Skelly Stabby" href="/ru/topic/skin/sticker-skelly-stabby.html"><strong>Скелетное скелезвие</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,02</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Скелетное скелезвие"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vice-cursor" data-rarity="blue" style="--grade:#4b69ff" weapon="2025-community-stickers" skin-id="Vice Cursor">
+                <div class="kc-art"><img alt="Sticker | Vice Cursor" src="/img/skins/stickers/2025-community/vice-cursor.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vice Cursor" title="Sticker | Vice Cursor" href="/ru/topic/skin/sticker-vice-cursor.html"><strong>Курсор «Порок»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,08</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Курсор «Порок»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-bullhit-lenticular":{"id":"BullHit (Lenticular)","weapon":"2025-community-stickers","grade":"red","market":"Sticker | BullHit (Lenticular)","image":"/img/skins/stickers/2025-community/bullhit-lenticular.webp","name":"Пулетай","en":"BullHit","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":413},"sticker-digi-strike-lenticular":{"id":"Digi-Strike (Lenticular)","weapon":"2025-community-stickers","grade":"red","market":"Sticker | Digi-Strike (Lenticular)","image":"/img/skins/stickers/2025-community/digi-strike-lenticular.webp","name":"Цифровой бой","en":"Digi-Strike","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":345},"sticker-neon-mvp-lenticular":{"id":"Neon MVP (Lenticular)","weapon":"2025-community-stickers","grade":"red","market":"Sticker | Neon MVP (Lenticular)","image":"/img/skins/stickers/2025-community/neon-mvp-lenticular.webp","name":"Неоновый СЦИ","en":"Neon MVP","sub":"Лентикулярная","subEn":"Lenticular","effect":"lenticular","min":429},"sticker-ain-t-a-rental-foil":{"id":"Ain't A Rental (Foil)","weapon":"2025-community-stickers","grade":"pink","market":"Sticker | Ain't A Rental (Foil)","image":"/img/skins/stickers/2025-community/ain-t-a-rental-foil.webp","name":"Взято не напрокат","en":"Ain't A Rental","sub":"Металлическая","subEn":"Foil","effect":"foil","min":51},"sticker-eyes-in-the-sky-foil":{"id":"Eyes In The Sky (Foil)","weapon":"2025-community-stickers","grade":"pink","market":"Sticker | Eyes In The Sky (Foil)","image":"/img/skins/stickers/2025-community/eyes-in-the-sky-foil.webp","name":"Взгляд в небеса","en":"Eyes In The Sky","sub":"Металлическая","subEn":"Foil","effect":"foil","min":120},"sticker-good-as-new-foil":{"id":"Good As New (Foil)","weapon":"2025-community-stickers","grade":"pink","market":"Sticker | Good As New (Foil)","image":"/img/skins/stickers/2025-community/good-as-new-foil.webp","name":"Как новенький","en":"Good As New","sub":"Металлическая","subEn":"Foil","effect":"foil","min":377},"sticker-hands-off-foil":{"id":"Hands Off (Foil)","weapon":"2025-community-stickers","grade":"pink","market":"Sticker | Hands Off (Foil)","image":"/img/skins/stickers/2025-community/hands-off-foil.webp","name":"Руки прочь","en":"Hands Off","sub":"Металлическая","subEn":"Foil","effect":"foil","min":196},"sticker-king-crasswater-foil":{"id":"King Crasswater (Foil)","weapon":"2025-community-stickers","grade":"pink","market":"Sticker | King Crasswater (Foil)","image":"/img/skins/stickers/2025-community/king-crasswater-foil.webp","name":"Король Крэссуотер","en":"King Crasswater","sub":"Металлическая","subEn":"Foil","effect":"foil","min":69},"sticker-queen-ava-foil":{"id":"Queen Ava (Foil)","weapon":"2025-community-stickers","grade":"pink","market":"Sticker | Queen Ava (Foil)","image":"/img/skins/stickers/2025-community/queen-ava-foil.webp","name":"Королева Ава","en":"Queen Ava","sub":"Металлическая","subEn":"Foil","effect":"foil","min":68},"sticker-bomb-planted-holo":{"id":"Bomb Planted (Holo)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | Bomb Planted (Holo)","image":"/img/skins/stickers/2025-community/bomb-planted-holo.webp","name":"Бомба заложена","en":"Bomb Planted","sub":"Голографическая","subEn":"Holo","effect":"holo","min":17},"sticker-chrome-dome-holo":{"id":"Chrome Dome (Holo)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | Chrome Dome (Holo)","image":"/img/skins/stickers/2025-community/chrome-dome-holo.webp","name":"Хромированный кумпол","en":"Chrome Dome","sub":"Голографическая","subEn":"Holo","effect":"holo","min":284},"sticker-ct-tracks-glitter":{"id":"CT Tracks (Glitter)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | CT Tracks (Glitter)","image":"/img/skins/stickers/2025-community/ct-tracks-glitter.webp","name":"Следы спецназа","en":"CT Tracks","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":40},"sticker-cutie-holo":{"id":"Cutie (Holo)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | Cutie (Holo)","image":"/img/skins/stickers/2025-community/cutie-holo.webp","name":"Милашка","en":"Cutie","sub":"Голографическая","subEn":"Holo","effect":"holo","min":59},"sticker-evidence-holo":{"id":"Evidence (Holo)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | Evidence (Holo)","image":"/img/skins/stickers/2025-community/evidence-holo.webp","name":"Улика","en":"Evidence","sub":"Голографическая","subEn":"Holo","effect":"holo","min":35},"sticker-froggles-holo":{"id":"Froggles (Holo)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | Froggles (Holo)","image":"/img/skins/stickers/2025-community/froggles-holo.webp","name":"Водогляды","en":"Froggles","sub":"Голографическая","subEn":"Holo","effect":"holo","min":45},"sticker-overloaded-glitter":{"id":"Overloaded (Glitter)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | Overloaded (Glitter)","image":"/img/skins/stickers/2025-community/overloaded-glitter.webp","name":"Перегрузка","en":"Overloaded","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":5},"sticker-t-tracks-glitter":{"id":"T Tracks (Glitter)","weapon":"2025-community-stickers","grade":"purple","market":"Sticker | T Tracks (Glitter)","image":"/img/skins/stickers/2025-community/t-tracks-glitter.webp","name":"Следы террора","en":"T Tracks","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":15},"sticker-candy-apples":{"id":"Candy Apples","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Candy Apples","image":"/img/skins/stickers/2025-community/candy-apples.webp","name":"Карамельные яблоки","en":"Candy Apples","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-cubix-connexion":{"id":"Cubix Connexion","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Cubix Connexion","image":"/img/skins/stickers/2025-community/cubix-connexion.webp","name":"Подразделение «Кубикс»","en":"Cubix Connexion","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-eyes-of-farlow":{"id":"Eyes of Farlow","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Eyes of Farlow","image":"/img/skins/stickers/2025-community/eyes-of-farlow.webp","name":"Глаза Фарлоу","en":"Eyes of Farlow","sub":"Бумажная","subEn":"Paper","effect":"paper","min":20},"sticker-fade-mangos":{"id":"Fade Mangos","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Fade Mangos","image":"/img/skins/stickers/2025-community/fade-mangos.webp","name":"Манго «Градиент»","en":"Fade Mangos","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-gloves-on":{"id":"Gloves On","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Gloves On","image":"/img/skins/stickers/2025-community/gloves-on.webp","name":"Надевайте перчатки","en":"Gloves On","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-lock-in":{"id":"Lock In","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Lock In","image":"/img/skins/stickers/2025-community/lock-in.webp","name":"Нервы на замке","en":"Lock In","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-mimicapsule":{"id":"Mimicapsule","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Mimicapsule","image":"/img/skins/stickers/2025-community/mimicapsule.webp","name":"Мимикапсула","en":"Mimicapsule","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-pop-pup":{"id":"Pop Pup","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Pop Pup","image":"/img/skins/stickers/2025-community/pop-pup.webp","name":"Пёсик-младший","en":"Pop Pup","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-pots":{"id":"POTS","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | POTS","image":"/img/skins/stickers/2025-community/pots.webp","name":"ПОТС","en":"POTS","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-sent-with-love":{"id":"Sent With Love","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Sent With Love","image":"/img/skins/stickers/2025-community/sent-with-love.webp","name":"Отправлено с любовью","en":"Sent With Love","sub":"Бумажная","subEn":"Paper","effect":"paper","min":7},"sticker-skelly-stabby":{"id":"Skelly Stabby","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Skelly Stabby","image":"/img/skins/stickers/2025-community/skelly-stabby.webp","name":"Скелетное скелезвие","en":"Skelly Stabby","sub":"Бумажная","subEn":"Paper","effect":"paper","min":2},"sticker-vice-cursor":{"id":"Vice Cursor","weapon":"2025-community-stickers","grade":"blue","market":"Sticker | Vice Cursor","image":"/img/skins/stickers/2025-community/vice-cursor.webp","name":"Курсор «Порок»","en":"Vice Cursor","sub":"Бумажная","subEn":"Paper","effect":"paper","min":8}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

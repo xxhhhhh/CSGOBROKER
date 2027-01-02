@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/shanghai-2024-legends-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/shanghai-2024-legends-sticker-capsule">
     <meta content="Капсула включает в себя стикеры команд, прошедших в стадию Legends на мейджоре Shanghai 2024. Доступна в игре с 27 Ноября 2024 года в рамках официального релиза турнира." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="4fef6ecd106d6f47a7e4c67b5b0fcfb5d62d5337">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="546ca06247de5bcd362e58bf9f2ba248786ab021">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Shanghai 2024 Legends Sticker Capsule" draggable="false" src="/img/skins/sticker-capsules/shanghai-2024-legends-sticker-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink enabled">Экзотичное</div>
-              <div class="navigation-weapon-type red enabled">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/shanghai-2024-legends-sticker-capsule.webp" alt="Shanghai 2024 Legends" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Shanghai 2024 Legends"><span>Shanghai 2024 Legends</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/shanghai-2024-legends-sticker-capsule.html" title="Цена капсулы · Shanghai 2024 Legends Sticker Capsule" aria-label="Цена капсулы от $0,31">
+                <small>от</small> $0,31<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">36</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,190 +525,317 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="3DMAX (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/3dmax-gold-shanghai-2024.webp" draggable="false" alt="3DMAX (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">3DMAX (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Shanghai 2024 Legends</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="FaZe Clan (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/faze-clan-gold-shanghai-2024.webp" draggable="false" alt="FaZe Clan (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">FaZe Clan (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin red" skin-id="G2 Esports (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/g2-esports-gold-shanghai-2024.webp" draggable="false" alt="G2 Esports (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">G2 Esports (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option></select>
             </div>
-            <div class="skin red" skin-id="HEROIC (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/heroic-gold-shanghai-2024.webp" draggable="false" alt="HEROIC (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">HEROIC (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="holo">Голографическая</option><option value="glitter">С блёстками</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin red" skin-id="MOUZ (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/mouz-gold-shanghai-2024.webp" draggable="false" alt="MOUZ (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">MOUZ (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Natus Vincere (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/natus-vincere-gold-shanghai-2024.webp" draggable="false" alt="Natus Vincere (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">Natus Vincere (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Perfect World (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/perfect-world-gold-shanghai-2024.webp" draggable="false" alt="Perfect World (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">Perfect World (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Team Spirit (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/team-spirit-gold-shanghai-2024.webp" draggable="false" alt="Team Spirit (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">Team Spirit (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Vitality (Gold)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/vitality-gold-shanghai-2024.webp" draggable="false" alt="Vitality (Gold) | Shanghai 2024">
-              <div class="skin-desc-name">Vitality (Gold) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="3DMAX (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/3dmax-holo-shanghai-2024.webp" draggable="false" alt="3DMAX (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">3DMAX (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="FaZe Clan (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/faze-clan-holo-shanghai-2024.webp" draggable="false" alt="FaZe Clan (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">FaZe Clan (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="G2 Esports (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/g2-esports-holo-shanghai-2024.webp" draggable="false" alt="G2 Esports (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">G2 Esports (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="HEROIC (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/heroic-holo-shanghai-2024.webp" draggable="false" alt="HEROIC (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">HEROIC (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="MOUZ (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/mouz-holo-shanghai-2024.webp" draggable="false" alt="MOUZ (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">MOUZ (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Natus Vincere (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/natus-vincere-holo-shanghai-2024.webp" draggable="false" alt="Natus Vincere (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">Natus Vincere (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Perfect World (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/perfect-world-holo-shanghai-2024.webp" draggable="false" alt="Perfect World (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">Perfect World (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Team Spirit (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/team-spirit-holo-shanghai-2024.webp" draggable="false" alt="Team Spirit (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">Team Spirit (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Vitality (Holo)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/vitality-holo-shanghai-2024.webp" draggable="false" alt="Vitality (Holo) | Shanghai 2024">
-              <div class="skin-desc-name">Vitality (Holo) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="3DMAX (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/3dmax-glitter-shanghai-2024.webp" draggable="false" alt="3DMAX (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">3DMAX (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="FaZe Clan (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/faze-clan-glitter-shanghai-2024.webp" draggable="false" alt="FaZe Clan (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">FaZe Clan (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="G2 Esports (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/g2-esports-glitter-shanghai-2024.webp" draggable="false" alt="G2 Esports (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">G2 Esports (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="HEROIC (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/heroic-glitter-shanghai-2024.webp" draggable="false" alt="HEROIC (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">HEROIC (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="MOUZ (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/mouz-glitter-shanghai-2024.webp" draggable="false" alt="MOUZ (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">MOUZ (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Natus Vincere (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/natus-vincere-glitter-shanghai-2024.webp" draggable="false" alt="Natus Vincere (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">Natus Vincere (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Perfect World (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/perfect-world-glitter-shanghai-2024.webp" draggable="false" alt="Perfect World (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">Perfect World (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Team Spirit (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/team-spirit-glitter-shanghai-2024.webp" draggable="false" alt="Team Spirit (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">Team Spirit (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Vitality (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/vitality-glitter-shanghai-2024.webp" draggable="false" alt="Vitality (Glitter) | Shanghai 2024">
-              <div class="skin-desc-name">Vitality (Glitter) | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="3DMAX" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/3dmax-shanghai-2024.webp" draggable="false" alt="3DMAX | Shanghai 2024">
-              <div class="skin-desc-name">3DMAX | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="FaZe Clan" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/faze-clan-shanghai-2024.webp" draggable="false" alt="FaZe Clan | Shanghai 2024">
-              <div class="skin-desc-name">FaZe Clan | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="G2 Esports" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/g2-esports-shanghai-2024.webp" draggable="false" alt="G2 Esports | Shanghai 2024">
-              <div class="skin-desc-name">G2 Esports | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="HEROIC" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/heroic-shanghai-2024.webp" draggable="false" alt="HEROIC | Shanghai 2024">
-              <div class="skin-desc-name">HEROIC | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="MOUZ" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/mouz-shanghai-2024.webp" draggable="false" alt="MOUZ | Shanghai 2024">
-              <div class="skin-desc-name">MOUZ | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Natus Vincere" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/natus-vincere-shanghai-2024.webp" draggable="false" alt="Natus Vincere | Shanghai 2024">
-              <div class="skin-desc-name">Natus Vincere | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Perfect World" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/perfect-world-shanghai-2024.webp" draggable="false" alt="Perfect World | Shanghai 2024">
-              <div class="skin-desc-name">Perfect World | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Team Spirit" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/team-spirit-shanghai-2024.webp" draggable="false" alt="Team Spirit | Shanghai 2024">
-              <div class="skin-desc-name">Team Spirit | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Vitality" weapon="shanghai-2024-legends-sticker-capsule">
-              <img src="/img/skins/stickers/shanghai-2024/vitality-shanghai-2024.webp" draggable="false" alt="Vitality | Shanghai 2024">
-              <div class="skin-desc-name">Vitality | Shanghai 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-3dmax-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="3DMAX (Gold)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/3dmax-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-3dmax-gold-shanghai-2024.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,23</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="FaZe Clan (Gold)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/faze-clan-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-faze-clan-gold-shanghai-2024.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $3,56</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-g2-esports-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="G2 Esports (Gold)">
+                <div class="kc-art"><img alt="Sticker | G2 Esports (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/g2-esports-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="G2 Esports" title="Sticker | G2 Esports (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-g2-esports-gold-shanghai-2024.html"><strong>G2 Esports</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,54</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть G2 Esports"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heroic-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="HEROIC (Gold)">
+                <div class="kc-art"><img alt="Sticker | HEROIC (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/heroic-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="HEROIC" title="Sticker | HEROIC (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-heroic-gold-shanghai-2024.html"><strong>HEROIC</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,81</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HEROIC"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mouz-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="MOUZ (Gold)">
+                <div class="kc-art"><img alt="Sticker | MOUZ (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/mouz-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MOUZ" title="Sticker | MOUZ (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-mouz-gold-shanghai-2024.html"><strong>MOUZ</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,47</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MOUZ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Natus Vincere (Gold)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/natus-vincere-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-natus-vincere-gold-shanghai-2024.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $2,50</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfect-world-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Perfect World (Gold)">
+                <div class="kc-art"><img alt="Sticker | Perfect World (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/perfect-world-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perfect World" title="Sticker | Perfect World (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-perfect-world-gold-shanghai-2024.html"><strong>Perfect World</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $4,41</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfect World"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-spirit-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Team Spirit (Gold)">
+                <div class="kc-art"><img alt="Sticker | Team Spirit (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/team-spirit-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Team Spirit" title="Sticker | Team Spirit (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-team-spirit-gold-shanghai-2024.html"><strong>Team Spirit</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $6,35</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Spirit"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vitality-gold-shanghai-2024" data-rarity="red" style="--grade:#eb4b4b" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Vitality (Gold)">
+                <div class="kc-art"><img alt="Sticker | Vitality (Gold) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/vitality-gold-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vitality" title="Sticker | Vitality (Gold) | Shanghai 2024" href="/ru/topic/skin/sticker-vitality-gold-shanghai-2024.html"><strong>Vitality</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,18</span></div>
+                <span class="wc-grade" title="Экстраординарный" aria-label="Экстраординарный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Vitality"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="3DMAX (Holo)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/3dmax-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-3dmax-holo-shanghai-2024.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,96</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="FaZe Clan (Holo)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/faze-clan-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-faze-clan-holo-shanghai-2024.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,98</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-g2-esports-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="G2 Esports (Holo)">
+                <div class="kc-art"><img alt="Sticker | G2 Esports (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/g2-esports-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="G2 Esports" title="Sticker | G2 Esports (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-g2-esports-holo-shanghai-2024.html"><strong>G2 Esports</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $5,61</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть G2 Esports"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heroic-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="HEROIC (Holo)">
+                <div class="kc-art"><img alt="Sticker | HEROIC (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/heroic-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="HEROIC" title="Sticker | HEROIC (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-heroic-holo-shanghai-2024.html"><strong>HEROIC</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,51</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HEROIC"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mouz-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="MOUZ (Holo)">
+                <div class="kc-art"><img alt="Sticker | MOUZ (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/mouz-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MOUZ" title="Sticker | MOUZ (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-mouz-holo-shanghai-2024.html"><strong>MOUZ</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $4,28</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MOUZ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Natus Vincere (Holo)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/natus-vincere-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-natus-vincere-holo-shanghai-2024.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,76</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfect-world-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Perfect World (Holo)">
+                <div class="kc-art"><img alt="Sticker | Perfect World (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/perfect-world-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Perfect World" title="Sticker | Perfect World (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-perfect-world-holo-shanghai-2024.html"><strong>Perfect World</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,78</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfect World"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-spirit-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Team Spirit (Holo)">
+                <div class="kc-art"><img alt="Sticker | Team Spirit (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/team-spirit-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Team Spirit" title="Sticker | Team Spirit (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-team-spirit-holo-shanghai-2024.html"><strong>Team Spirit</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $2,89</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Spirit"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vitality-holo-shanghai-2024" data-rarity="pink" style="--grade:#d32ce6" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Vitality (Holo)">
+                <div class="kc-art"><img alt="Sticker | Vitality (Holo) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/vitality-holo-shanghai-2024.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Vitality" title="Sticker | Vitality (Holo) | Shanghai 2024" href="/ru/topic/skin/sticker-vitality-holo-shanghai-2024.html"><strong>Vitality</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Голографическая</span><span class="kc-price"><small>от</small> $1,41</span></div>
+                <span class="wc-grade" title="Экзотический" aria-label="Экзотический"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Vitality"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="3DMAX (Glitter)">
+                <div class="kc-art"><img alt="Sticker | 3DMAX (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/3dmax-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-3dmax-glitter-shanghai-2024.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="FaZe Clan (Glitter)">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/faze-clan-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-faze-clan-glitter-shanghai-2024.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,23</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-g2-esports-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="G2 Esports (Glitter)">
+                <div class="kc-art"><img alt="Sticker | G2 Esports (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/g2-esports-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="G2 Esports" title="Sticker | G2 Esports (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-g2-esports-glitter-shanghai-2024.html"><strong>G2 Esports</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,07</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть G2 Esports"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heroic-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="HEROIC (Glitter)">
+                <div class="kc-art"><img alt="Sticker | HEROIC (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/heroic-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="HEROIC" title="Sticker | HEROIC (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-heroic-glitter-shanghai-2024.html"><strong>HEROIC</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,06</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HEROIC"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mouz-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="MOUZ (Glitter)">
+                <div class="kc-art"><img alt="Sticker | MOUZ (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/mouz-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="MOUZ" title="Sticker | MOUZ (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-mouz-glitter-shanghai-2024.html"><strong>MOUZ</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MOUZ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Natus Vincere (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/natus-vincere-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-natus-vincere-glitter-shanghai-2024.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,14</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfect-world-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Perfect World (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Perfect World (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/perfect-world-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Perfect World" title="Sticker | Perfect World (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-perfect-world-glitter-shanghai-2024.html"><strong>Perfect World</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,10</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfect World"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-spirit-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Team Spirit (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Team Spirit (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/team-spirit-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Team Spirit" title="Sticker | Team Spirit (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-team-spirit-glitter-shanghai-2024.html"><strong>Team Spirit</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,31</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Spirit"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vitality-glitter-shanghai-2024" data-rarity="purple" style="--grade:#8847ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Vitality (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Vitality (Glitter) | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/vitality-glitter-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vitality" title="Sticker | Vitality (Glitter) | Shanghai 2024" href="/ru/topic/skin/sticker-vitality-glitter-shanghai-2024.html"><strong>Vitality</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">С блёстками</span><span class="kc-price"><small>от</small> $0,06</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Vitality"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-3dmax-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="3DMAX">
+                <div class="kc-art"><img alt="Sticker | 3DMAX | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/3dmax-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3DMAX" title="Sticker | 3DMAX | Shanghai 2024" href="/ru/topic/skin/sticker-3dmax-shanghai-2024.html"><strong>3DMAX</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть 3DMAX"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-faze-clan-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="FaZe Clan">
+                <div class="kc-art"><img alt="Sticker | FaZe Clan | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/faze-clan-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="FaZe Clan" title="Sticker | FaZe Clan | Shanghai 2024" href="/ru/topic/skin/sticker-faze-clan-shanghai-2024.html"><strong>FaZe Clan</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть FaZe Clan"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-g2-esports-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="G2 Esports">
+                <div class="kc-art"><img alt="Sticker | G2 Esports | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/g2-esports-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="G2 Esports" title="Sticker | G2 Esports | Shanghai 2024" href="/ru/topic/skin/sticker-g2-esports-shanghai-2024.html"><strong>G2 Esports</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть G2 Esports"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heroic-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="HEROIC">
+                <div class="kc-art"><img alt="Sticker | HEROIC | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/heroic-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="HEROIC" title="Sticker | HEROIC | Shanghai 2024" href="/ru/topic/skin/sticker-heroic-shanghai-2024.html"><strong>HEROIC</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть HEROIC"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-mouz-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="MOUZ">
+                <div class="kc-art"><img alt="Sticker | MOUZ | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/mouz-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="MOUZ" title="Sticker | MOUZ | Shanghai 2024" href="/ru/topic/skin/sticker-mouz-shanghai-2024.html"><strong>MOUZ</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть MOUZ"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-natus-vincere-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Natus Vincere">
+                <div class="kc-art"><img alt="Sticker | Natus Vincere | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/natus-vincere-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Natus Vincere" title="Sticker | Natus Vincere | Shanghai 2024" href="/ru/topic/skin/sticker-natus-vincere-shanghai-2024.html"><strong>Natus Vincere</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Natus Vincere"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-perfect-world-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Perfect World">
+                <div class="kc-art"><img alt="Sticker | Perfect World | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/perfect-world-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Perfect World" title="Sticker | Perfect World | Shanghai 2024" href="/ru/topic/skin/sticker-perfect-world-shanghai-2024.html"><strong>Perfect World</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Perfect World"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-team-spirit-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Team Spirit">
+                <div class="kc-art"><img alt="Sticker | Team Spirit | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/team-spirit-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Team Spirit" title="Sticker | Team Spirit | Shanghai 2024" href="/ru/topic/skin/sticker-team-spirit-shanghai-2024.html"><strong>Team Spirit</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,03</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Team Spirit"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-vitality-shanghai-2024" data-rarity="blue" style="--grade:#4b69ff" weapon="shanghai-2024-legends-sticker-capsule" skin-id="Vitality">
+                <div class="kc-art"><img alt="Sticker | Vitality | Shanghai 2024" src="/img/skins/stickers/shanghai-2024/vitality-shanghai-2024.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vitality" title="Sticker | Vitality | Shanghai 2024" href="/ru/topic/skin/sticker-vitality-shanghai-2024.html"><strong>Vitality</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,01</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Vitality"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-3dmax-gold-shanghai-2024":{"id":"3DMAX (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | 3DMAX (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/3dmax-gold-shanghai-2024.webp","name":"3DMAX","en":"3DMAX","sub":"Золотая","subEn":"Gold","effect":"gold","min":123},"sticker-faze-clan-gold-shanghai-2024":{"id":"FaZe Clan (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | FaZe Clan (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/faze-clan-gold-shanghai-2024.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Золотая","subEn":"Gold","effect":"gold","min":356},"sticker-g2-esports-gold-shanghai-2024":{"id":"G2 Esports (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | G2 Esports (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/g2-esports-gold-shanghai-2024.webp","name":"G2 Esports","en":"G2 Esports","sub":"Золотая","subEn":"Gold","effect":"gold","min":154},"sticker-heroic-gold-shanghai-2024":{"id":"HEROIC (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | HEROIC (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/heroic-gold-shanghai-2024.webp","name":"HEROIC","en":"HEROIC","sub":"Золотая","subEn":"Gold","effect":"gold","min":81},"sticker-mouz-gold-shanghai-2024":{"id":"MOUZ (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | MOUZ (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/mouz-gold-shanghai-2024.webp","name":"MOUZ","en":"MOUZ","sub":"Золотая","subEn":"Gold","effect":"gold","min":147},"sticker-natus-vincere-gold-shanghai-2024":{"id":"Natus Vincere (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | Natus Vincere (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/natus-vincere-gold-shanghai-2024.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Золотая","subEn":"Gold","effect":"gold","min":250},"sticker-perfect-world-gold-shanghai-2024":{"id":"Perfect World (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | Perfect World (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/perfect-world-gold-shanghai-2024.webp","name":"Perfect World","en":"Perfect World","sub":"Золотая","subEn":"Gold","effect":"gold","min":441},"sticker-team-spirit-gold-shanghai-2024":{"id":"Team Spirit (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | Team Spirit (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/team-spirit-gold-shanghai-2024.webp","name":"Team Spirit","en":"Team Spirit","sub":"Золотая","subEn":"Gold","effect":"gold","min":635},"sticker-vitality-gold-shanghai-2024":{"id":"Vitality (Gold)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"red","market":"Sticker | Vitality (Gold) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/vitality-gold-shanghai-2024.webp","name":"Vitality","en":"Vitality","sub":"Золотая","subEn":"Gold","effect":"gold","min":118},"sticker-3dmax-holo-shanghai-2024":{"id":"3DMAX (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | 3DMAX (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/3dmax-holo-shanghai-2024.webp","name":"3DMAX","en":"3DMAX","sub":"Голографическая","subEn":"Holo","effect":"holo","min":196},"sticker-faze-clan-holo-shanghai-2024":{"id":"FaZe Clan (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | FaZe Clan (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/faze-clan-holo-shanghai-2024.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Голографическая","subEn":"Holo","effect":"holo","min":198},"sticker-g2-esports-holo-shanghai-2024":{"id":"G2 Esports (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | G2 Esports (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/g2-esports-holo-shanghai-2024.webp","name":"G2 Esports","en":"G2 Esports","sub":"Голографическая","subEn":"Holo","effect":"holo","min":561},"sticker-heroic-holo-shanghai-2024":{"id":"HEROIC (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | HEROIC (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/heroic-holo-shanghai-2024.webp","name":"HEROIC","en":"HEROIC","sub":"Голографическая","subEn":"Holo","effect":"holo","min":151},"sticker-mouz-holo-shanghai-2024":{"id":"MOUZ (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | MOUZ (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/mouz-holo-shanghai-2024.webp","name":"MOUZ","en":"MOUZ","sub":"Голографическая","subEn":"Holo","effect":"holo","min":428},"sticker-natus-vincere-holo-shanghai-2024":{"id":"Natus Vincere (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | Natus Vincere (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/natus-vincere-holo-shanghai-2024.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Голографическая","subEn":"Holo","effect":"holo","min":176},"sticker-perfect-world-holo-shanghai-2024":{"id":"Perfect World (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | Perfect World (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/perfect-world-holo-shanghai-2024.webp","name":"Perfect World","en":"Perfect World","sub":"Голографическая","subEn":"Holo","effect":"holo","min":278},"sticker-team-spirit-holo-shanghai-2024":{"id":"Team Spirit (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | Team Spirit (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/team-spirit-holo-shanghai-2024.webp","name":"Team Spirit","en":"Team Spirit","sub":"Голографическая","subEn":"Holo","effect":"holo","min":289},"sticker-vitality-holo-shanghai-2024":{"id":"Vitality (Holo)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"pink","market":"Sticker | Vitality (Holo) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/vitality-holo-shanghai-2024.webp","name":"Vitality","en":"Vitality","sub":"Голографическая","subEn":"Holo","effect":"holo","min":141},"sticker-3dmax-glitter-shanghai-2024":{"id":"3DMAX (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | 3DMAX (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/3dmax-glitter-shanghai-2024.webp","name":"3DMAX","en":"3DMAX","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":21},"sticker-faze-clan-glitter-shanghai-2024":{"id":"FaZe Clan (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | FaZe Clan (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/faze-clan-glitter-shanghai-2024.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":23},"sticker-g2-esports-glitter-shanghai-2024":{"id":"G2 Esports (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | G2 Esports (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/g2-esports-glitter-shanghai-2024.webp","name":"G2 Esports","en":"G2 Esports","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":7},"sticker-heroic-glitter-shanghai-2024":{"id":"HEROIC (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | HEROIC (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/heroic-glitter-shanghai-2024.webp","name":"HEROIC","en":"HEROIC","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":6},"sticker-mouz-glitter-shanghai-2024":{"id":"MOUZ (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | MOUZ (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/mouz-glitter-shanghai-2024.webp","name":"MOUZ","en":"MOUZ","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":11},"sticker-natus-vincere-glitter-shanghai-2024":{"id":"Natus Vincere (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | Natus Vincere (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/natus-vincere-glitter-shanghai-2024.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":14},"sticker-perfect-world-glitter-shanghai-2024":{"id":"Perfect World (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | Perfect World (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/perfect-world-glitter-shanghai-2024.webp","name":"Perfect World","en":"Perfect World","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":10},"sticker-team-spirit-glitter-shanghai-2024":{"id":"Team Spirit (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | Team Spirit (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/team-spirit-glitter-shanghai-2024.webp","name":"Team Spirit","en":"Team Spirit","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":31},"sticker-vitality-glitter-shanghai-2024":{"id":"Vitality (Glitter)","weapon":"shanghai-2024-legends-sticker-capsule","grade":"purple","market":"Sticker | Vitality (Glitter) | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/vitality-glitter-shanghai-2024.webp","name":"Vitality","en":"Vitality","sub":"С блёстками","subEn":"Glitter","effect":"glitter","min":6},"sticker-3dmax-shanghai-2024":{"id":"3DMAX","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | 3DMAX | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/3dmax-shanghai-2024.webp","name":"3DMAX","en":"3DMAX","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-faze-clan-shanghai-2024":{"id":"FaZe Clan","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | FaZe Clan | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/faze-clan-shanghai-2024.webp","name":"FaZe Clan","en":"FaZe Clan","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-g2-esports-shanghai-2024":{"id":"G2 Esports","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | G2 Esports | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/g2-esports-shanghai-2024.webp","name":"G2 Esports","en":"G2 Esports","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-heroic-shanghai-2024":{"id":"HEROIC","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | HEROIC | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/heroic-shanghai-2024.webp","name":"HEROIC","en":"HEROIC","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-mouz-shanghai-2024":{"id":"MOUZ","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | MOUZ | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/mouz-shanghai-2024.webp","name":"MOUZ","en":"MOUZ","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-natus-vincere-shanghai-2024":{"id":"Natus Vincere","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | Natus Vincere | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/natus-vincere-shanghai-2024.webp","name":"Natus Vincere","en":"Natus Vincere","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-perfect-world-shanghai-2024":{"id":"Perfect World","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | Perfect World | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/perfect-world-shanghai-2024.webp","name":"Perfect World","en":"Perfect World","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1},"sticker-team-spirit-shanghai-2024":{"id":"Team Spirit","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | Team Spirit | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/team-spirit-shanghai-2024.webp","name":"Team Spirit","en":"Team Spirit","sub":"Бумажная","subEn":"Paper","effect":"paper","min":3},"sticker-vitality-shanghai-2024":{"id":"Vitality","weapon":"shanghai-2024-legends-sticker-capsule","grade":"blue","market":"Sticker | Vitality | Shanghai 2024","image":"/img/skins/stickers/shanghai-2024/vitality-shanghai-2024.webp","name":"Vitality","en":"Vitality","sub":"Бумажная","subEn":"Paper","effect":"paper","min":1}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

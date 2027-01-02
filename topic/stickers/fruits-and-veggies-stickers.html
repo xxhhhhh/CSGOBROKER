@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/fruits-and-veggies-stickers">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/fruits-and-veggies-stickers">
     <meta content="The Fruits And Veggies Stickers Collection features unique CS2 stickers. It was released on July 8, 2026, as part of the “Season 5, Armory, and More” update." name="description">
@@ -35,7 +36,7 @@
     <meta content="750" property="og:image:height">
     <meta content="All Stickers from the Fruits And Veggies Collection" property="og:image:alt">
     <meta content="image/png" property="og:image:type">
-    <meta content="#0d0d0d" name=«Theme-color">
+    <meta content="#0d0d0d" name="theme-color">
     <meta content="#0d0d0d" name="apple-mobile-web-app-status-bar-style">
     <meta content="#0d0d0d" name="msapplication-navbutton-color">
     <script defer src="/tech-scripts.js"></script>
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="854bf21a4fe0272f7530454136ba9bdc9a9ba2e3">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b3cf240a388d2f578983b142b43cf246999f8e17">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -204,7 +205,7 @@
         <div id="particles-toggle">
           <i class="officon effect-on"></i>
         </div>
-        <div id=«Theme-toggle">
+        <div id="theme-toggle">
           <i class="officon lightbulb-off"></i>
         </div>
         <div class="search-container" id="filter-container">
@@ -476,36 +477,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Fruits And Veggies Stickers" draggable="false" src="/img/skins/sticker-capsules/fruits-and-veggies-stickers.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue notexist">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">High Grade</div>
-              <div class="navigation-weapon-type purple enabled">Remarkable</div>
-              <div class="navigation-weapon-type pink enabled">Exotic</div>
-              <div class="navigation-weapon-type red enabled">Extraordinary</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/fruits-and-veggies-stickers.webp" alt="Fruits And Veggies" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Fruits And Veggies"><span>Fruits And Veggies</span></strong>
+                <span class="wc-type">Sticker set</span>
+                <span class="wc-count" title="Item count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Items in catalog">27</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,145 +519,254 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Pepper Gauge (Lenticular)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/pepper-gauge-lenticular-sticker.webp" draggable="false" alt="Pepper Gauge (Lenticular) | Sticker">
-              <div class="skin-desc-name">Pepper Gauge (Lenticular) | Sticker</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Fruits And Veggies</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search items by name"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">Default</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">Default</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin red" skin-id="Pineapple On Pizza (Lenticular)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/pineapple-on-pizza-lenticular-sticker.webp" draggable="false" alt="Pineapple On Pizza (Lenticular) | Sticker">
-              <div class="skin-desc-name">Pineapple On Pizza (Lenticular) | Sticker</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="0.1">Up to $0.1</option><option value="0.5">Up to $0.5</option><option value="1">Up to $1</option><option value="2">Up to $2</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option></select>
             </div>
-            <div class="skin pink" skin-id="B-A-N-A-N-A-S (Foil)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/b-a-n-a-n-a-s-foil-sticker.webp" draggable="false" alt="B-A-N-A-N-A-S (Foil) | Sticker">
-              <div class="skin-desc-name">B-A-N-A-N-A-S (Foil) | Sticker</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="blue" data-tint="#4b69ff">High Grade</option><option value="purple" data-tint="#8847ff">Remarkable</option><option value="pink" data-tint="#d32ce6">Exotic</option><option value="red" data-tint="#eb4b4b">Extraordinary</option></select>
             </div>
-            <div class="skin pink" skin-id="Bananart (Foil)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/bananart-foil-sticker.webp" draggable="false" alt="Bananart (Foil) | Sticker">
-              <div class="skin-desc-name">Bananart (Foil) | Sticker</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Finish" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">All finishes</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Finish" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Finish"><option value="">All finishes</option><option value="paper">Paper</option><option value="holo">Holo</option><option value="foil">Foil</option><option value="glitter">Glitter</option><option value="lenticular">Lenticular</option></select>
             </div>
-            <div class="skin pink" skin-id="Dragon Fruit (Foil)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/dragon-fruit-foil-sticker.webp" draggable="false" alt="Dragon Fruit (Foil) | Sticker">
-              <div class="skin-desc-name">Dragon Fruit (Foil) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Early Bird (Foil)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/early-bird-foil-sticker.webp" draggable="false" alt="Early Bird (Foil) | Sticker">
-              <div class="skin-desc-name">Early Bird (Foil) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fruit Fly (Foil)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/fruit-fly-foil-sticker.webp" draggable="false" alt="Fruit Fly (Foil) | Sticker">
-              <div class="skin-desc-name">Fruit Fly (Foil) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Aceberry (Glitter)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/aceberry-glitter-sticker.webp" draggable="false" alt="Aceberry (Glitter) | Sticker">
-              <div class="skin-desc-name">Aceberry (Glitter) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Apple A Day (Glitter)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/apple-a-day-glitter-sticker.webp" draggable="false" alt="Apple A Day (Glitter) | Sticker">
-              <div class="skin-desc-name">Apple A Day (Glitter) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="From The Vine (Holo)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/from-the-vine-holo-sticker.webp" draggable="false" alt="From The Vine (Holo) | Sticker">
-              <div class="skin-desc-name">From The Vine (Holo) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hot Pepper (Holo)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/hot-pepper-holo-sticker.webp" draggable="false" alt="Hot Pepper (Holo) | Sticker">
-              <div class="skin-desc-name">Hot Pepper (Holo) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Juice Box (Holo)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/juice-box-holo-sticker.webp" draggable="false" alt="Juice Box (Holo) | Sticker">
-              <div class="skin-desc-name">Juice Box (Holo) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Knife Streak (Holo)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/knife-streak-holo-sticker.webp" draggable="false" alt="Knife Streak (Holo) | Sticker">
-              <div class="skin-desc-name">Knife Streak (Holo) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Quality Control (Holo)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/quality-control-holo-sticker.webp" draggable="false" alt="Quality Control (Holo) | Sticker">
-              <div class="skin-desc-name">Quality Control (Holo) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ultra Fruity (Holo)" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/ultra-fruity-holo-sticker.webp" draggable="false" alt="Ultra Fruity (Holo) | Sticker">
-              <div class="skin-desc-name">Ultra Fruity (Holo) | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Agent Kucumber" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/agent-kucumber-sticker.webp" draggable="false" alt="Agent Kucumber | Sticker">
-              <div class="skin-desc-name">Agent Kucumber | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="B'nana Strike" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/bnana-strike-sticker.webp" draggable="false" alt="B'nana Strike | Sticker">
-              <div class="skin-desc-name">B'nana Strike | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Box Logo" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/box-logo-sticker.webp" draggable="false" alt="Box Logo | Sticker">
-              <div class="skin-desc-name">Box Logo | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cry Baby" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/cry-baby-sticker.webp" draggable="false" alt="Cry Baby | Sticker">
-              <div class="skin-desc-name">Cry Baby | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fresh Cut" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/fresh-cut-sticker.webp" draggable="false" alt="Fresh Cut | Sticker">
-              <div class="skin-desc-name">Fresh Cut | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="From The Source" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/from-the-source-sticker.webp" draggable="false" alt="From The Source | Sticker">
-              <div class="skin-desc-name">From The Source | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Heckler" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/heckler-sticker.webp" draggable="false" alt="Heckler | Sticker">
-              <div class="skin-desc-name">Heckler | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lemin" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/lemin-sticker.webp" draggable="false" alt="Lemin | Sticker">
-              <div class="skin-desc-name">Lemin | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Peekle" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/peekle-sticker.webp" draggable="false" alt="Peekle | Sticker">
-              <div class="skin-desc-name">Peekle | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Pungent Comms" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/pungent-comms-sticker.webp" draggable="false" alt="Pungent Comms | Sticker">
-              <div class="skin-desc-name">Pungent Comms | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Radish K" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/radish-k-sticker.webp" draggable="false" alt="Radish K | Sticker">
-              <div class="skin-desc-name">Radish K | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scratch N' Whiff" weapon="fruits-and-veggies-stickers">
-              <img src="/img/skins/stickers/fruits-and-veggies-stickers/scratch-n-whiff-sticker.webp" draggable="false" alt="Scratch N' Whiff | Sticker">
-              <div class="skin-desc-name">Scratch N' Whiff | Sticker</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-pepper-gauge-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="fruits-and-veggies-stickers" skin-id="Pepper Gauge (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Pepper Gauge (Lenticular)" src="/img/skins/stickers/fruits-and-veggies-stickers/pepper-gauge-lenticular-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pepper Gauge" title="Sticker | Pepper Gauge (Lenticular)" href="/topic/skin/sticker-pepper-gauge-lenticular.html"><strong>Pepper Gauge</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Lenticular</span><span class="kc-price"><small>from</small> $3.66</span></div>
+                <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pepper Gauge"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pineapple-on-pizza-lenticular" data-rarity="red" style="--grade:#eb4b4b" weapon="fruits-and-veggies-stickers" skin-id="Pineapple On Pizza (Lenticular)">
+                <div class="kc-art"><img alt="Sticker | Pineapple On Pizza (Lenticular)" src="/img/skins/stickers/fruits-and-veggies-stickers/pineapple-on-pizza-lenticular-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Pineapple On Pizza" title="Sticker | Pineapple On Pizza (Lenticular)" href="/topic/skin/sticker-pineapple-on-pizza-lenticular.html"><strong>Pineapple On Pizza</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Lenticular">Lenticular</span><span class="kc-price"><small>from</small> $9.53</span></div>
+                <span class="wc-grade" title="Extraordinary" aria-label="Extraordinary"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pineapple On Pizza"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b-a-n-a-n-a-s-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="fruits-and-veggies-stickers" skin-id="B-A-N-A-N-A-S (Foil)">
+                <div class="kc-art"><img alt="Sticker | B-A-N-A-N-A-S (Foil)" src="/img/skins/stickers/fruits-and-veggies-stickers/b-a-n-a-n-a-s-foil-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="B-A-N-A-N-A-S" title="Sticker | B-A-N-A-N-A-S (Foil)" href="/topic/skin/sticker-b-a-n-a-n-a-s-foil.html"><strong>B-A-N-A-N-A-S</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Foil</span><span class="kc-price"><small>from</small> $0.94</span></div>
+                <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect B-A-N-A-N-A-S"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-bananart-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="fruits-and-veggies-stickers" skin-id="Bananart (Foil)">
+                <div class="kc-art"><img alt="Sticker | Bananart (Foil)" src="/img/skins/stickers/fruits-and-veggies-stickers/bananart-foil-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bananart" title="Sticker | Bananart (Foil)" href="/topic/skin/sticker-bananart-foil.html"><strong>Bananart</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Foil</span><span class="kc-price"><small>from</small> $2.06</span></div>
+                <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bananart"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-dragon-fruit-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="fruits-and-veggies-stickers" skin-id="Dragon Fruit (Foil)">
+                <div class="kc-art"><img alt="Sticker | Dragon Fruit (Foil)" src="/img/skins/stickers/fruits-and-veggies-stickers/dragon-fruit-foil-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Dragon Fruit" title="Sticker | Dragon Fruit (Foil)" href="/topic/skin/sticker-dragon-fruit-foil.html"><strong>Dragon Fruit</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Foil</span><span class="kc-price"><small>from</small> $4.40</span></div>
+                <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dragon Fruit"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-early-bird-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="fruits-and-veggies-stickers" skin-id="Early Bird (Foil)">
+                <div class="kc-art"><img alt="Sticker | Early Bird (Foil)" src="/img/skins/stickers/fruits-and-veggies-stickers/early-bird-foil-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Early Bird" title="Sticker | Early Bird (Foil)" href="/topic/skin/sticker-early-bird-foil.html"><strong>Early Bird</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Foil</span><span class="kc-price"><small>from</small> $0.68</span></div>
+                <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Early Bird"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fruit-fly-foil" data-rarity="pink" style="--grade:#d32ce6" weapon="fruits-and-veggies-stickers" skin-id="Fruit Fly (Foil)">
+                <div class="kc-art"><img alt="Sticker | Fruit Fly (Foil)" src="/img/skins/stickers/fruits-and-veggies-stickers/fruit-fly-foil-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fruit Fly" title="Sticker | Fruit Fly (Foil)" href="/topic/skin/sticker-fruit-fly-foil.html"><strong>Fruit Fly</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Foil">Foil</span><span class="kc-price"><small>from</small> $2.52</span></div>
+                <span class="wc-grade" title="Exotic" aria-label="Exotic"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fruit Fly"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aceberry-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Aceberry (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Aceberry (Glitter)" src="/img/skins/stickers/fruits-and-veggies-stickers/aceberry-glitter-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aceberry" title="Sticker | Aceberry (Glitter)" href="/topic/skin/sticker-aceberry-glitter.html"><strong>Aceberry</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">Glitter</span><span class="kc-price"><small>from</small> $0.18</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Aceberry"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-apple-a-day-glitter" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Apple A Day (Glitter)">
+                <div class="kc-art"><img alt="Sticker | Apple A Day (Glitter)" src="/img/skins/stickers/fruits-and-veggies-stickers/apple-a-day-glitter-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Apple A Day" title="Sticker | Apple A Day (Glitter)" href="/topic/skin/sticker-apple-a-day-glitter.html"><strong>Apple A Day</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glitter">Glitter</span><span class="kc-price"><small>from</small> $0.10</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Apple A Day"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-from-the-vine-holo" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="From The Vine (Holo)">
+                <div class="kc-art"><img alt="Sticker | From The Vine (Holo)" src="/img/skins/stickers/fruits-and-veggies-stickers/from-the-vine-holo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="From The Vine" title="Sticker | From The Vine (Holo)" href="/topic/skin/sticker-from-the-vine-holo.html"><strong>From The Vine</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Holo</span><span class="kc-price"><small>from</small> $0.88</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect From The Vine"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hot-pepper-holo" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Hot Pepper (Holo)">
+                <div class="kc-art"><img alt="Sticker | Hot Pepper (Holo)" src="/img/skins/stickers/fruits-and-veggies-stickers/hot-pepper-holo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hot Pepper" title="Sticker | Hot Pepper (Holo)" href="/topic/skin/sticker-hot-pepper-holo.html"><strong>Hot Pepper</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Holo</span><span class="kc-price"><small>from</small> $2.54</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hot Pepper"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-juice-box-holo" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Juice Box (Holo)">
+                <div class="kc-art"><img alt="Sticker | Juice Box (Holo)" src="/img/skins/stickers/fruits-and-veggies-stickers/juice-box-holo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Juice Box" title="Sticker | Juice Box (Holo)" href="/topic/skin/sticker-juice-box-holo.html"><strong>Juice Box</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Holo</span><span class="kc-price"><small>from</small> $0.63</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Juice Box"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-knife-streak-holo" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Knife Streak (Holo)">
+                <div class="kc-art"><img alt="Sticker | Knife Streak (Holo)" src="/img/skins/stickers/fruits-and-veggies-stickers/knife-streak-holo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Knife Streak" title="Sticker | Knife Streak (Holo)" href="/topic/skin/sticker-knife-streak-holo.html"><strong>Knife Streak</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Holo</span><span class="kc-price"><small>from</small> $0.64</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Knife Streak"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-quality-control-holo" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Quality Control (Holo)">
+                <div class="kc-art"><img alt="Sticker | Quality Control (Holo)" src="/img/skins/stickers/fruits-and-veggies-stickers/quality-control-holo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Quality Control" title="Sticker | Quality Control (Holo)" href="/topic/skin/sticker-quality-control-holo.html"><strong>Quality Control</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Holo</span><span class="kc-price"><small>from</small> $0.29</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Quality Control"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-ultra-fruity-holo" data-rarity="purple" style="--grade:#8847ff" weapon="fruits-and-veggies-stickers" skin-id="Ultra Fruity (Holo)">
+                <div class="kc-art"><img alt="Sticker | Ultra Fruity (Holo)" src="/img/skins/stickers/fruits-and-veggies-stickers/ultra-fruity-holo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Ultra Fruity" title="Sticker | Ultra Fruity (Holo)" href="/topic/skin/sticker-ultra-fruity-holo.html"><strong>Ultra Fruity</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Holo">Holo</span><span class="kc-price"><small>from</small> $0.39</span></div>
+                <span class="wc-grade" title="Remarkable" aria-label="Remarkable"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ultra Fruity"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-agent-kucumber" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Agent Kucumber">
+                <div class="kc-art"><img alt="Sticker | Agent Kucumber" src="/img/skins/stickers/fruits-and-veggies-stickers/agent-kucumber-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Agent Kucumber" title="Sticker | Agent Kucumber" href="/topic/skin/sticker-agent-kucumber.html"><strong>Agent Kucumber</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.22</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Agent Kucumber"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-b-nana-strike" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="B'nana Strike">
+                <div class="kc-art"><img alt="Sticker | B'nana Strike" src="/img/skins/stickers/fruits-and-veggies-stickers/bnana-strike-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="B'nana Strike" title="Sticker | B'nana Strike" href="/topic/skin/sticker-b-nana-strike.html"><strong>B'nana Strike</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.03</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect B'nana Strike"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-box-logo" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Box Logo">
+                <div class="kc-art"><img alt="Sticker | Box Logo" src="/img/skins/stickers/fruits-and-veggies-stickers/box-logo-sticker.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Box Logo" title="Sticker | Box Logo" href="/topic/skin/sticker-box-logo.html"><strong>Box Logo</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.04</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Box Logo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-cry-baby" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Cry Baby">
+                <div class="kc-art"><img alt="Sticker | Cry Baby" src="/img/skins/stickers/fruits-and-veggies-stickers/cry-baby-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cry Baby" title="Sticker | Cry Baby" href="/topic/skin/sticker-cry-baby.html"><strong>Cry Baby</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.06</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cry Baby"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-fresh-cut" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Fresh Cut">
+                <div class="kc-art"><img alt="Sticker | Fresh Cut" src="/img/skins/stickers/fruits-and-veggies-stickers/fresh-cut-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fresh Cut" title="Sticker | Fresh Cut" href="/topic/skin/sticker-fresh-cut.html"><strong>Fresh Cut</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.03</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fresh Cut"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-from-the-source" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="From The Source">
+                <div class="kc-art"><img alt="Sticker | From The Source" src="/img/skins/stickers/fruits-and-veggies-stickers/from-the-source-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="From The Source" title="Sticker | From The Source" href="/topic/skin/sticker-from-the-source.html"><strong>From The Source</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.04</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect From The Source"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-heckler" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Heckler">
+                <div class="kc-art"><img alt="Sticker | Heckler" src="/img/skins/stickers/fruits-and-veggies-stickers/heckler-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Heckler" title="Sticker | Heckler" href="/topic/skin/sticker-heckler.html"><strong>Heckler</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.09</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Heckler"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-lemin" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Lemin">
+                <div class="kc-art"><img alt="Sticker | Lemin" src="/img/skins/stickers/fruits-and-veggies-stickers/lemin-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Lemin" title="Sticker | Lemin" href="/topic/skin/sticker-lemin.html"><strong>Lemin</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.24</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lemin"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-peekle" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Peekle">
+                <div class="kc-art"><img alt="Sticker | Peekle" src="/img/skins/stickers/fruits-and-veggies-stickers/peekle-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Peekle" title="Sticker | Peekle" href="/topic/skin/sticker-peekle.html"><strong>Peekle</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.02</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Peekle"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-pungent-comms" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Pungent Comms">
+                <div class="kc-art"><img alt="Sticker | Pungent Comms" src="/img/skins/stickers/fruits-and-veggies-stickers/pungent-comms-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Pungent Comms" title="Sticker | Pungent Comms" href="/topic/skin/sticker-pungent-comms.html"><strong>Pungent Comms</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.04</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pungent Comms"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-radish-k" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Radish K">
+                <div class="kc-art"><img alt="Sticker | Radish K" src="/img/skins/stickers/fruits-and-veggies-stickers/radish-k-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Radish K" title="Sticker | Radish K" href="/topic/skin/sticker-radish-k.html"><strong>Radish K</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.05</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Radish K"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-scratch-n-whiff" data-rarity="blue" style="--grade:#4b69ff" weapon="fruits-and-veggies-stickers" skin-id="Scratch N' Whiff">
+                <div class="kc-art"><img alt="Sticker | Scratch N' Whiff" src="/img/skins/stickers/fruits-and-veggies-stickers/scratch-n-whiff-sticker.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scratch N' Whiff" title="Sticker | Scratch N' Whiff" href="/topic/skin/sticker-scratch-n-whiff.html"><strong>Scratch N' Whiff</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Paper</span><span class="kc-price"><small>from</small> $0.03</span></div>
+                <span class="wc-grade" title="High Grade" aria-label="High Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Scratch N' Whiff"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching items</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"sticker-pepper-gauge-lenticular":{"id":"Pepper Gauge (Lenticular)","weapon":"fruits-and-veggies-stickers","grade":"red","market":"Sticker | Pepper Gauge (Lenticular)","image":"/img/skins/stickers/fruits-and-veggies-stickers/pepper-gauge-lenticular-sticker.webp","name":"Pepper Gauge","en":"Pepper Gauge","sub":"Lenticular","subEn":"Lenticular","effect":"lenticular","min":366},"sticker-pineapple-on-pizza-lenticular":{"id":"Pineapple On Pizza (Lenticular)","weapon":"fruits-and-veggies-stickers","grade":"red","market":"Sticker | Pineapple On Pizza (Lenticular)","image":"/img/skins/stickers/fruits-and-veggies-stickers/pineapple-on-pizza-lenticular-sticker.webp","name":"Pineapple On Pizza","en":"Pineapple On Pizza","sub":"Lenticular","subEn":"Lenticular","effect":"lenticular","min":953},"sticker-b-a-n-a-n-a-s-foil":{"id":"B-A-N-A-N-A-S (Foil)","weapon":"fruits-and-veggies-stickers","grade":"pink","market":"Sticker | B-A-N-A-N-A-S (Foil)","image":"/img/skins/stickers/fruits-and-veggies-stickers/b-a-n-a-n-a-s-foil-sticker.webp","name":"B-A-N-A-N-A-S","en":"B-A-N-A-N-A-S","sub":"Foil","subEn":"Foil","effect":"foil","min":94},"sticker-bananart-foil":{"id":"Bananart (Foil)","weapon":"fruits-and-veggies-stickers","grade":"pink","market":"Sticker | Bananart (Foil)","image":"/img/skins/stickers/fruits-and-veggies-stickers/bananart-foil-sticker.webp","name":"Bananart","en":"Bananart","sub":"Foil","subEn":"Foil","effect":"foil","min":206},"sticker-dragon-fruit-foil":{"id":"Dragon Fruit (Foil)","weapon":"fruits-and-veggies-stickers","grade":"pink","market":"Sticker | Dragon Fruit (Foil)","image":"/img/skins/stickers/fruits-and-veggies-stickers/dragon-fruit-foil-sticker.webp","name":"Dragon Fruit","en":"Dragon Fruit","sub":"Foil","subEn":"Foil","effect":"foil","min":440},"sticker-early-bird-foil":{"id":"Early Bird (Foil)","weapon":"fruits-and-veggies-stickers","grade":"pink","market":"Sticker | Early Bird (Foil)","image":"/img/skins/stickers/fruits-and-veggies-stickers/early-bird-foil-sticker.webp","name":"Early Bird","en":"Early Bird","sub":"Foil","subEn":"Foil","effect":"foil","min":68},"sticker-fruit-fly-foil":{"id":"Fruit Fly (Foil)","weapon":"fruits-and-veggies-stickers","grade":"pink","market":"Sticker | Fruit Fly (Foil)","image":"/img/skins/stickers/fruits-and-veggies-stickers/fruit-fly-foil-sticker.webp","name":"Fruit Fly","en":"Fruit Fly","sub":"Foil","subEn":"Foil","effect":"foil","min":252},"sticker-aceberry-glitter":{"id":"Aceberry (Glitter)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Aceberry (Glitter)","image":"/img/skins/stickers/fruits-and-veggies-stickers/aceberry-glitter-sticker.webp","name":"Aceberry","en":"Aceberry","sub":"Glitter","subEn":"Glitter","effect":"glitter","min":18},"sticker-apple-a-day-glitter":{"id":"Apple A Day (Glitter)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Apple A Day (Glitter)","image":"/img/skins/stickers/fruits-and-veggies-stickers/apple-a-day-glitter-sticker.webp","name":"Apple A Day","en":"Apple A Day","sub":"Glitter","subEn":"Glitter","effect":"glitter","min":10},"sticker-from-the-vine-holo":{"id":"From The Vine (Holo)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | From The Vine (Holo)","image":"/img/skins/stickers/fruits-and-veggies-stickers/from-the-vine-holo-sticker.webp","name":"From The Vine","en":"From The Vine","sub":"Holo","subEn":"Holo","effect":"holo","min":88},"sticker-hot-pepper-holo":{"id":"Hot Pepper (Holo)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Hot Pepper (Holo)","image":"/img/skins/stickers/fruits-and-veggies-stickers/hot-pepper-holo-sticker.webp","name":"Hot Pepper","en":"Hot Pepper","sub":"Holo","subEn":"Holo","effect":"holo","min":254},"sticker-juice-box-holo":{"id":"Juice Box (Holo)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Juice Box (Holo)","image":"/img/skins/stickers/fruits-and-veggies-stickers/juice-box-holo-sticker.webp","name":"Juice Box","en":"Juice Box","sub":"Holo","subEn":"Holo","effect":"holo","min":63},"sticker-knife-streak-holo":{"id":"Knife Streak (Holo)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Knife Streak (Holo)","image":"/img/skins/stickers/fruits-and-veggies-stickers/knife-streak-holo-sticker.webp","name":"Knife Streak","en":"Knife Streak","sub":"Holo","subEn":"Holo","effect":"holo","min":64},"sticker-quality-control-holo":{"id":"Quality Control (Holo)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Quality Control (Holo)","image":"/img/skins/stickers/fruits-and-veggies-stickers/quality-control-holo-sticker.webp","name":"Quality Control","en":"Quality Control","sub":"Holo","subEn":"Holo","effect":"holo","min":29},"sticker-ultra-fruity-holo":{"id":"Ultra Fruity (Holo)","weapon":"fruits-and-veggies-stickers","grade":"purple","market":"Sticker | Ultra Fruity (Holo)","image":"/img/skins/stickers/fruits-and-veggies-stickers/ultra-fruity-holo-sticker.webp","name":"Ultra Fruity","en":"Ultra Fruity","sub":"Holo","subEn":"Holo","effect":"holo","min":39},"sticker-agent-kucumber":{"id":"Agent Kucumber","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Agent Kucumber","image":"/img/skins/stickers/fruits-and-veggies-stickers/agent-kucumber-sticker.webp","name":"Agent Kucumber","en":"Agent Kucumber","sub":"Paper","subEn":"Paper","effect":"paper","min":22},"sticker-b-nana-strike":{"id":"B'nana Strike","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | B'nana Strike","image":"/img/skins/stickers/fruits-and-veggies-stickers/bnana-strike-sticker.webp","name":"B'nana Strike","en":"B'nana Strike","sub":"Paper","subEn":"Paper","effect":"paper","min":3},"sticker-box-logo":{"id":"Box Logo","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Box Logo","image":"/img/skins/stickers/fruits-and-veggies-stickers/box-logo-sticker.webp","name":"Box Logo","en":"Box Logo","sub":"Paper","subEn":"Paper","effect":"paper","min":4},"sticker-cry-baby":{"id":"Cry Baby","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Cry Baby","image":"/img/skins/stickers/fruits-and-veggies-stickers/cry-baby-sticker.webp","name":"Cry Baby","en":"Cry Baby","sub":"Paper","subEn":"Paper","effect":"paper","min":6},"sticker-fresh-cut":{"id":"Fresh Cut","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Fresh Cut","image":"/img/skins/stickers/fruits-and-veggies-stickers/fresh-cut-sticker.webp","name":"Fresh Cut","en":"Fresh Cut","sub":"Paper","subEn":"Paper","effect":"paper","min":3},"sticker-from-the-source":{"id":"From The Source","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | From The Source","image":"/img/skins/stickers/fruits-and-veggies-stickers/from-the-source-sticker.webp","name":"From The Source","en":"From The Source","sub":"Paper","subEn":"Paper","effect":"paper","min":4},"sticker-heckler":{"id":"Heckler","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Heckler","image":"/img/skins/stickers/fruits-and-veggies-stickers/heckler-sticker.webp","name":"Heckler","en":"Heckler","sub":"Paper","subEn":"Paper","effect":"paper","min":9},"sticker-lemin":{"id":"Lemin","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Lemin","image":"/img/skins/stickers/fruits-and-veggies-stickers/lemin-sticker.webp","name":"Lemin","en":"Lemin","sub":"Paper","subEn":"Paper","effect":"paper","min":24},"sticker-peekle":{"id":"Peekle","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Peekle","image":"/img/skins/stickers/fruits-and-veggies-stickers/peekle-sticker.webp","name":"Peekle","en":"Peekle","sub":"Paper","subEn":"Paper","effect":"paper","min":2},"sticker-pungent-comms":{"id":"Pungent Comms","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Pungent Comms","image":"/img/skins/stickers/fruits-and-veggies-stickers/pungent-comms-sticker.webp","name":"Pungent Comms","en":"Pungent Comms","sub":"Paper","subEn":"Paper","effect":"paper","min":4},"sticker-radish-k":{"id":"Radish K","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Radish K","image":"/img/skins/stickers/fruits-and-veggies-stickers/radish-k-sticker.webp","name":"Radish K","en":"Radish K","sub":"Paper","subEn":"Paper","effect":"paper","min":5},"sticker-scratch-n-whiff":{"id":"Scratch N' Whiff","weapon":"fruits-and-veggies-stickers","grade":"blue","market":"Sticker | Scratch N' Whiff","image":"/img/skins/stickers/fruits-and-veggies-stickers/scratch-n-whiff-sticker.webp","name":"Scratch N' Whiff","en":"Scratch N' Whiff","sub":"Paper","subEn":"Paper","effect":"paper","min":3}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">
@@ -667,36 +775,6 @@
       <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
     </div>
     </div>
-  </div>
-  <div class="slider-container">
-    <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>
-    <a href="/rust" class="slider-banner" aria-label="Visit Best Rust Sites"><img src="/img/best-rust-sites-slide-2026.webp" alt="Best Rust Sites" draggable="false"></a>
-    <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
-  </div>
-  <div class="slider-container">
-    <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>
-    <a href="/rust" class="slider-banner" aria-label="Visit Best Rust Sites"><img src="/img/best-rust-sites-slide-2026.webp" alt="Best Rust Sites" draggable="false"></a>
-    <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
-  </div>
-  <div class="slider-container">
-    <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>
-    <a href="/rust" class="slider-banner" aria-label="Visit Best Rust Sites"><img src="/img/best-rust-sites-slide-2026.webp" alt="Best Rust Sites" draggable="false"></a>
-    <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
-  </div>
-  <div class="slider-container">
-    <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>
-    <a href="/rust" class="slider-banner" aria-label="Visit Best Rust Sites"><img src="/img/best-rust-sites-slide-2026.webp" alt="Best Rust Sites" draggable="false"></a>
-    <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
-  </div>
-  <div class="slider-container">
-    <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>
-    <a href="/rust" class="slider-banner" aria-label="Visit Best Rust Sites"><img src="/img/best-rust-sites-slide-2026.webp" alt="Best Rust Sites" draggable="false"></a>
-    <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
-  </div>
-  <div class="slider-container">
-    <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>
-    <a href="/rust" class="slider-banner" aria-label="Visit Best Rust Sites"><img src="/img/best-rust-sites-slide-2026.webp" alt="Best Rust Sites" draggable="false"></a>
-    <a href="/earning/offerwalls" class="slider-banner" aria-label="Visit Best Offerwall Sites"><img src="/img/earn-skins-slider-2026.webp" alt="Best Offerwall Sites" draggable="false"></a>
   </div>
   <footer>
     <div class="centralizer">

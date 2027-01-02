@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/butterfly-knife">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/butterfly-knife">
     <meta content="Explore the complete collection of Butterfly Knife skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="767a01aa29927e55a3c48c39bd4d357efd017feb">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="0b9795f869d82d0083b68a3c1da8d206cff159d3">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-26T07:08:35+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Butterfly Knife | Vanilla" draggable="false" src="/img/skins/knives/butterfly-vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue notexist">Industrial Grade</div>
-              <div class="navigation-weapon-type blue notexist">Mil-Spec</div>
-              <div class="navigation-weapon-type purple notexist">Restricted</div>
-              <div class="navigation-weapon-type pink notexist">Classified</div>
-              <div class="navigation-weapon-type red enabled solo-category">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/knives/butterfly-vanilla.webp" alt="Butterfly Knife" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Knives">
+                <strong data-en="Butterfly Knife"><span>Butterfly Knife</span></strong>
+                <span class="wc-type">Knife</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">35</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,185 +520,317 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Vanilla" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-vanilla.webp" draggable="false" alt="Butterfly Knife">
-              <div class="skin-desc-name">Butterfly Knife</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Knives" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Butterfly Knife Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="name">Name</option></select>
             </div>
-            <div class="skin red" skin-id="Stained" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-stained.webp" draggable="false" alt="Butterfly Knife | Stained">
-              <div class="skin-desc-name">Butterfly Knife | Stained</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="150">Up to $150</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option><option value="2500">Up to $2500</option><option value="5000">Up to $5000</option></select>
             </div>
-            <div class="skin red" skin-id="Rust Coat" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-rust-coat.webp" draggable="false" alt="Butterfly Knife | Rust Coat">
-              <div class="skin-desc-name">Butterfly Knife | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin red" skin-id="Damascus Steel" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-damascus.webp" draggable="false" alt="Butterfly Knife | Damascus Steel">
-              <div class="skin-desc-name">Butterfly Knife | Damascus Steel</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin red" skin-id="Urban Masked" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-urban-masked.webp" draggable="false" alt="Butterfly Knife | Urban Masked">
-              <div class="skin-desc-name">Butterfly Knife | Urban Masked</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="golden" data-tint="#e7b357">Gold</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin red" skin-id="Scorched" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-scorched.webp" draggable="false" alt="Butterfly Knife | Scorched">
-              <div class="skin-desc-name">Butterfly Knife | Scorched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Black Laminate" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-black-laminate.webp" draggable="false" alt="Butterfly Knife | Black Laminate">
-              <div class="skin-desc-name">Butterfly Knife | Black Laminate</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Night" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-night.webp" draggable="false" alt="Butterfly Knife | Night">
-              <div class="skin-desc-name">Butterfly Knife | Night</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blue Steel" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-blue-steel.webp" draggable="false" alt="Butterfly Knife | Blue Steel">
-              <div class="skin-desc-name">Butterfly Knife | Blue Steel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Safari Mesh" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-safari-mesh.webp" draggable="false" alt="Butterfly Knife | Safari Mesh">
-              <div class="skin-desc-name">Butterfly Knife | Safari Mesh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Boreal Forest" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-borealforest.webp" draggable="false" alt="Butterfly Knife | Boreal Forest">
-              <div class="skin-desc-name">Butterfly Knife | Boreal Forest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Forest DDPAT" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-forestddpat.webp" draggable="false" alt="Butterfly Knife | Forest DDPAT">
-              <div class="skin-desc-name">Butterfly Knife | Forest DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Ruby" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-ruby.webp" draggable="false" alt="Butterfly Knife | Doppler Ruby">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Ruby</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Black Pearl" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-black-pearl.webp" draggable="false" alt="Butterfly Knife | Doppler Black Pearl">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Black Pearl</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Crimson Web" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-knife-crimson-web.webp" draggable="false" alt="Butterfly Knife | Crimson Web">
-              <div class="skin-desc-name">Butterfly Knife | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Slaughter" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-knife-slaughter.webp" draggable="false" alt="Butterfly Knife | Slaughter">
-              <div class="skin-desc-name">Butterfly Knife | Slaughter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Autotronic" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-knife-autotronic.webp" draggable="false" alt="Butterfly Knife | Autotronic">
-              <div class="skin-desc-name">Butterfly Knife | Autotronic</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-fade.webp" draggable="false" alt="Butterfly Knife | Fade">
-              <div class="skin-desc-name">Butterfly Knife | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Marble Fade" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-marble-fade.webp" draggable="false" alt="Butterfly Knife | Marble Fade">
-              <div class="skin-desc-name">Butterfly Knife | Marble Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Tiger Tooth" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-tiger-tooth.webp" draggable="false" alt="Butterfly Knife | Tiger Tooth">
-              <div class="skin-desc-name">Butterfly Knife | Tiger Tooth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Lore" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-lore.webp" draggable="false" alt="Butterfly Knife | Lore">
-              <div class="skin-desc-name">Butterfly Knife | Lore</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Case Hardened" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-case-hardened.webp" draggable="false" alt="Butterfly Knife | Case Hardened">
-              <div class="skin-desc-name">Butterfly Knife | Case Hardened</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 3" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-gamma-doppler-phase-3.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Phase 3">
-              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 4" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-gamma-doppler-phase-4.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Phase 4">
-              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 2" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-gamma-doppler-phase-2.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Phase 2">
-              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-emerald.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Emerald">
-              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Emerald</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-gamma-doppler-phase-1.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Phase 1">
-              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 3" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-phase-3.webp" draggable="false" alt="Butterfly Knife | Doppler Phase 3">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 4" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-phase-4.webp" draggable="false" alt="Butterfly Knife | Doppler Phase 4">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Sapphire" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-sapphire.webp" draggable="false" alt="Butterfly Knife | Doppler Sapphire">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Sapphire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Bright Water" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-bright-water.webp" draggable="false" alt="Butterfly Knife | Bright Water">
-              <div class="skin-desc-name">Butterfly Knife | Bright Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 1" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-phase-1.webp" draggable="false" alt="Butterfly Knife | Doppler Phase 1">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 2" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-phase-2.webp" draggable="false" alt="Butterfly Knife | Doppler Phase 2">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Freehand" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-freehand.webp" draggable="false" alt="Butterfly Knife | Freehand">
-              <div class="skin-desc-name">Butterfly Knife | Freehand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Ultraviolet" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-ultraviolet.webp" draggable="false" alt="Butterfly Knife | Ultraviolet">
-              <div class="skin-desc-name">Butterfly Knife | Ultraviolet</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="butterfly-knife-autotronic" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Autotronic">
+                <div class="kc-art"><img alt="Butterfly Knife | Autotronic" src="/img/skins/knives/butterfly-knife-autotronic.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Autotronic" title="Butterfly Knife | Autotronic" href="/topic/skin/butterfly-knife-autotronic.html"><strong>Autotronic</strong></a>
+                <span class="kc-price"><small>from</small> $576.34</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Autotronic"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Ruby" src="/img/skins/knives/butterfly-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="Butterfly Knife | Doppler Ruby" href="/topic/skin/butterfly-knife-doppler-ruby.html"><strong>Doppler Ruby</strong></a>
+                <span class="kc-price"><small>from</small> $8,926.31</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Ruby"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-crimson-web" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="Butterfly Knife | Crimson Web" src="/img/skins/knives/butterfly-knife-crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="Butterfly Knife | Crimson Web" href="/topic/skin/butterfly-knife-crimson-web.html"><strong>Crimson Web</strong></a>
+                <span class="kc-price"><small>from</small> $490.05</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Crimson Web"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-slaughter" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Slaughter">
+                <div class="kc-art"><img alt="Butterfly Knife | Slaughter" src="/img/skins/knives/butterfly-knife-slaughter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slaughter" title="Butterfly Knife | Slaughter" href="/topic/skin/butterfly-knife-slaughter.html"><strong>Slaughter</strong></a>
+                <span class="kc-price"><small>from</small> $931.94</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Slaughter"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="Butterfly Knife | Marble Fade" src="/img/skins/knives/butterfly-marble-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marble Fade" title="Butterfly Knife | Marble Fade" href="/topic/skin/butterfly-knife-marble-fade.html"><strong>Marble Fade</strong></a>
+                <span class="kc-price"><small>from</small> $1,167.91</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Marble Fade"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Fade">
+                <div class="kc-art"><img alt="Butterfly Knife | Fade" src="/img/skins/knives/butterfly-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="Butterfly Knife | Fade" href="/topic/skin/butterfly-knife-fade.html"><strong>Fade</strong></a>
+                <span class="kc-price"><small>from</small> $1,825.98</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Fade"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-tiger-tooth" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Tiger Tooth">
+                <div class="kc-art"><img alt="Butterfly Knife | Tiger Tooth" src="/img/skins/knives/butterfly-tiger-tooth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tiger Tooth" title="Butterfly Knife | Tiger Tooth" href="/topic/skin/butterfly-knife-tiger-tooth.html"><strong>Tiger Tooth</strong></a>
+                <span class="kc-price"><small>from</small> $899.85</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Tiger Tooth"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-lore" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Lore">
+                <div class="kc-art"><img alt="Butterfly Knife | Lore" src="/img/skins/knives/butterfly-lore.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lore" title="Butterfly Knife | Lore" href="/topic/skin/butterfly-knife-lore.html"><strong>Lore</strong></a>
+                <span class="kc-price"><small>from</small> $448.36</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Lore"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-case-hardened" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="Butterfly Knife | Case Hardened" src="/img/skins/knives/butterfly-case-hardened.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Case Hardened" title="Butterfly Knife | Case Hardened" href="/topic/skin/butterfly-knife-case-hardened.html"><strong>Case Hardened</strong></a>
+                <span class="kc-price"><small>from</small> $539.24</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Case Hardened"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="Butterfly Knife | Safari Mesh" src="/img/skins/knives/butterfly-safari-mesh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="Butterfly Knife | Safari Mesh" href="/topic/skin/butterfly-knife-safari-mesh.html"><strong>Safari Mesh</strong></a>
+                <span class="kc-price"><small>from</small> $364.24</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Safari Mesh"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-forest-ddpat" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="Butterfly Knife | Forest DDPAT" src="/img/skins/knives/butterfly-forestddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="Butterfly Knife | Forest DDPAT" href="/topic/skin/butterfly-knife-forest-ddpat.html"><strong>Forest DDPAT</strong></a>
+                <span class="kc-price"><small>from</small> $358.41</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Forest DDPAT"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-gamma-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Gamma Doppler Phase 3">
+                <div class="kc-art"><img alt="Butterfly Knife | Gamma Doppler Phase 3" src="/img/skins/knives/butterfly-gamma-doppler-phase-3.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 3" title="Butterfly Knife | Gamma Doppler Phase 3" href="/topic/skin/butterfly-knife-gamma-doppler-phase-3.html"><strong>Gamma Doppler Phase 3</strong></a>
+                <span class="kc-price"><small>from</small> $1,462.03</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Gamma Doppler Phase 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-boreal-forest" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="Butterfly Knife | Boreal Forest" src="/img/skins/knives/butterfly-borealforest.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="Butterfly Knife | Boreal Forest" href="/topic/skin/butterfly-knife-boreal-forest.html"><strong>Boreal Forest</strong></a>
+                <span class="kc-price"><small>from</small> $375.40</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Boreal Forest"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-gamma-doppler-emerald" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Gamma Doppler Emerald">
+                <div class="kc-art"><img alt="Butterfly Knife | Gamma Doppler Emerald" src="/img/skins/knives/butterfly-emerald.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Emerald" title="Butterfly Knife | Gamma Doppler Emerald" href="/topic/skin/butterfly-knife-gamma-doppler-emerald.html"><strong>Gamma Doppler Emerald</strong></a>
+                <span class="kc-price"><small>from</small> $5,682.87</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Gamma Doppler Emerald"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-gamma-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Gamma Doppler Phase 2">
+                <div class="kc-art"><img alt="Butterfly Knife | Gamma Doppler Phase 2" src="/img/skins/knives/butterfly-gamma-doppler-phase-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 2" title="Butterfly Knife | Gamma Doppler Phase 2" href="/topic/skin/butterfly-knife-gamma-doppler-phase-2.html"><strong>Gamma Doppler Phase 2</strong></a>
+                <span class="kc-price"><small>from</small> $1,815.75</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Gamma Doppler Phase 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-gamma-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Gamma Doppler Phase 4">
+                <div class="kc-art"><img alt="Butterfly Knife | Gamma Doppler Phase 4" src="/img/skins/knives/butterfly-gamma-doppler-phase-4.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 4" title="Butterfly Knife | Gamma Doppler Phase 4" href="/topic/skin/butterfly-knife-gamma-doppler-phase-4.html"><strong>Gamma Doppler Phase 4</strong></a>
+                <span class="kc-price"><small>from</small> $1,449.05</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Gamma Doppler Phase 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-gamma-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Gamma Doppler Phase 1">
+                <div class="kc-art"><img alt="Butterfly Knife | Gamma Doppler Phase 1" src="/img/skins/knives/butterfly-gamma-doppler-phase-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 1" title="Butterfly Knife | Gamma Doppler Phase 1" href="/topic/skin/butterfly-knife-gamma-doppler-phase-1.html"><strong>Gamma Doppler Phase 1</strong></a>
+                <span class="kc-price"><small>from</small> $1,521.90</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Gamma Doppler Phase 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-bright-water" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Bright Water">
+                <div class="kc-art"><img alt="Butterfly Knife | Bright Water" src="/img/skins/knives/butterfly-bright-water.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bright Water" title="Butterfly Knife | Bright Water" href="/topic/skin/butterfly-knife-bright-water.html"><strong>Bright Water</strong></a>
+                <span class="kc-price"><small>from</small> $417.80</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bright Water"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Phase 4" src="/img/skins/knives/butterfly-doppler-phase-4.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="Butterfly Knife | Doppler Phase 4" href="/topic/skin/butterfly-knife-doppler-phase-4.html"><strong>Doppler Phase 4</strong></a>
+                <span class="kc-price"><small>from</small> $2,453.96</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Phase 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Phase 3" src="/img/skins/knives/butterfly-doppler-phase-3.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="Butterfly Knife | Doppler Phase 3" href="/topic/skin/butterfly-knife-doppler-phase-3.html"><strong>Doppler Phase 3</strong></a>
+                <span class="kc-price"><small>from</small> $1,730.05</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Phase 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Sapphire" src="/img/skins/knives/butterfly-doppler-sapphire.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="Butterfly Knife | Doppler Sapphire" href="/topic/skin/butterfly-knife-doppler-sapphire.html"><strong>Doppler Sapphire</strong></a>
+                <span class="kc-price"><small>from</small> $5,453.62</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Sapphire"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Black Pearl" src="/img/skins/knives/butterfly-doppler-black-pearl.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="Butterfly Knife | Doppler Black Pearl" href="/topic/skin/butterfly-knife-doppler-black-pearl.html"><strong>Doppler Black Pearl</strong></a>
+                <span class="kc-price"><small>from</small> $10,131.77</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Black Pearl"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-freehand" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Freehand">
+                <div class="kc-art"><img alt="Butterfly Knife | Freehand" src="/img/skins/knives/butterfly-freehand.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Freehand" title="Butterfly Knife | Freehand" href="/topic/skin/butterfly-knife-freehand.html"><strong>Freehand</strong></a>
+                <span class="kc-price"><small>from</small> $479.89</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Freehand"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Ultraviolet">
+                <div class="kc-art"><img alt="Butterfly Knife | Ultraviolet" src="/img/skins/knives/butterfly-ultraviolet.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ultraviolet" title="Butterfly Knife | Ultraviolet" href="/topic/skin/butterfly-knife-ultraviolet.html"><strong>Ultraviolet</strong></a>
+                <span class="kc-price"><small>from</small> $408.23</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Ultraviolet"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Phase 1" src="/img/skins/knives/butterfly-doppler-phase-1.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="Butterfly Knife | Doppler Phase 1" href="/topic/skin/butterfly-knife-doppler-phase-1.html"><strong>Doppler Phase 1</strong></a>
+                <span class="kc-price"><small>from</small> $1,912.14</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Phase 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="Butterfly Knife | Doppler Phase 2" src="/img/skins/knives/butterfly-doppler-phase-2.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="Butterfly Knife | Doppler Phase 2" href="/topic/skin/butterfly-knife-doppler-phase-2.html"><strong>Doppler Phase 2</strong></a>
+                <span class="kc-price"><small>from</small> $3,611.79</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doppler Phase 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-urban-masked" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Urban Masked">
+                <div class="kc-art"><img alt="Butterfly Knife | Urban Masked" src="/img/skins/knives/butterfly-urban-masked.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Masked" title="Butterfly Knife | Urban Masked" href="/topic/skin/butterfly-knife-urban-masked.html"><strong>Urban Masked</strong></a>
+                <span class="kc-price"><small>from</small> $386.44</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Urban Masked"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-black-laminate" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Black Laminate">
+                <div class="kc-art"><img alt="Butterfly Knife | Black Laminate" src="/img/skins/knives/butterfly-black-laminate.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Laminate" title="Butterfly Knife | Black Laminate" href="/topic/skin/butterfly-knife-black-laminate.html"><strong>Black Laminate</strong></a>
+                <span class="kc-price"><small>from</small> $467.15</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Black Laminate"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-damascus-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Damascus Steel">
+                <div class="kc-art"><img alt="Butterfly Knife | Damascus Steel" src="/img/skins/knives/butterfly-damascus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Damascus Steel" title="Butterfly Knife | Damascus Steel" href="/topic/skin/butterfly-knife-damascus-steel.html"><strong>Damascus Steel</strong></a>
+                <span class="kc-price"><small>from</small> $564.65</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Damascus Steel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="Butterfly Knife" src="/img/skins/knives/butterfly-vanilla.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vanilla" title="Butterfly Knife" href="/topic/skin/butterfly-knife-vanilla.html"><strong>Vanilla</strong></a>
+                <span class="kc-price"><small>from</small> $1,026.57</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vanilla"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-scorched" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Scorched">
+                <div class="kc-art"><img alt="Butterfly Knife | Scorched" src="/img/skins/knives/butterfly-scorched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scorched" title="Butterfly Knife | Scorched" href="/topic/skin/butterfly-knife-scorched.html"><strong>Scorched</strong></a>
+                <span class="kc-price"><small>from</small> $370.91</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Scorched"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-stained" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Stained">
+                <div class="kc-art"><img alt="Butterfly Knife | Stained" src="/img/skins/knives/butterfly-stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stained" title="Butterfly Knife | Stained" href="/topic/skin/butterfly-knife-stained.html"><strong>Stained</strong></a>
+                <span class="kc-price"><small>from</small> $461.61</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Stained"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-rust-coat" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="Butterfly Knife | Rust Coat" src="/img/skins/knives/butterfly-rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="Butterfly Knife | Rust Coat" href="/topic/skin/butterfly-knife-rust-coat.html"><strong>Rust Coat</strong></a>
+                <span class="kc-price"><small>from</small> $429.57</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rust Coat"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-night" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Night">
+                <div class="kc-art"><img alt="Butterfly Knife | Night" src="/img/skins/knives/butterfly-night.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Night" title="Butterfly Knife | Night" href="/topic/skin/butterfly-knife-night.html"><strong>Night</strong></a>
+                <span class="kc-price"><small>from</small> $422.54</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Night"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="butterfly-knife-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="butterfly-knife" skin-id="Blue Steel">
+                <div class="kc-art"><img alt="Butterfly Knife | Blue Steel" src="/img/skins/knives/butterfly-blue-steel.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blue Steel" title="Butterfly Knife | Blue Steel" href="/topic/skin/butterfly-knife-blue-steel.html"><strong>Blue Steel</strong></a>
+                <span class="kc-price"><small>from</small> $601.07</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Blue Steel"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"butterfly-knife-autotronic":{"id":"Autotronic","name":"Autotronic","source":"","grade":"red","image":"/img/skins/knives/butterfly-knife-autotronic.webp","market":"Butterfly Knife | Autotronic","group":"","colors":["red"],"tone":{"signature":"7a141134c4244594","h":355,"c":21,"l":76},"images":{"fn":"/img/skins/knives/butterfly-knife-autotronic-factory-new.webp","mw":"/img/skins/knives/butterfly-knife-autotronic-factory-new.webp","ft":"/img/skins/knives/butterfly-knife-autotronic-field-tested.webp","ww":"/img/skins/knives/butterfly-knife-autotronic-field-tested.webp","bs":"/img/skins/knives/butterfly-knife-autotronic-battle-scarred.webp"},"offers":{"normal":{"fn":112417,"mw":81765,"ft":66759,"ww":63947,"bs":57634},"stattrak":{"fn":115062,"mw":81829,"ft":66373,"ww":74390,"bs":65217}}},"butterfly-knife-doppler-ruby":{"id":"Doppler Ruby","name":"Doppler Ruby","source":"","grade":"red","image":"/img/skins/knives/butterfly-ruby.webp","market":"Butterfly Knife | Doppler Ruby","group":"","colors":["red"],"tone":{"signature":"ad85b78b0d781ad5","h":355,"c":65,"l":48},"images":{"fn":"/img/skins/knives/butterfly-ruby.webp","mw":"/img/skins/knives/butterfly-ruby.webp"},"offers":{"normal":{"fn":892631,"mw":1005560},"stattrak":{"fn":819548,"mw":null}}},"butterfly-knife-crimson-web":{"id":"Crimson Web","name":"Crimson Web","source":"","grade":"red","image":"/img/skins/knives/butterfly-knife-crimson-web.webp","market":"Butterfly Knife | Crimson Web","group":"","colors":["red"],"tone":{"signature":"80ec18f5b0d1865d","h":0,"c":42,"l":64},"images":{"fn":"/img/skins/knives/butterfly-knife-crimson-web-factory-new.webp","mw":"/img/skins/knives/butterfly-knife-crimson-web-factory-new.webp","ft":"/img/skins/knives/butterfly-knife-crimson-web-field-tested.webp","ww":"/img/skins/knives/butterfly-knife-crimson-web-field-tested.webp","bs":"/img/skins/knives/butterfly-knife-crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":396328,"mw":91088,"ft":58531,"ww":57014,"bs":49005},"stattrak":{"fn":null,"mw":96000,"ft":59184,"ww":73672,"bs":52839}}},"butterfly-knife-slaughter":{"id":"Slaughter","name":"Slaughter","source":"","grade":"red","image":"/img/skins/knives/butterfly-knife-slaughter.webp","market":"Butterfly Knife | Slaughter","group":"","colors":["red"],"tone":{"signature":"e4baf38fc73bfd08","h":0,"c":55,"l":62},"images":{"fn":"/img/skins/knives/butterfly-knife-slaughter-factory-new.webp","mw":"/img/skins/knives/butterfly-knife-slaughter-factory-new.webp","ft":"/img/skins/knives/butterfly-knife-slaughter-field-tested.webp"},"offers":{"normal":{"fn":121891,"mw":103990,"ft":93194},"stattrak":{"fn":136800,"mw":112199,"ft":113886}}},"butterfly-knife-marble-fade":{"id":"Marble Fade","name":"Marble Fade","source":"","grade":"red","image":"/img/skins/knives/butterfly-marble-fade.webp","market":"Butterfly Knife | Marble Fade","group":"","colors":["red"],"tone":{"signature":"5f218c35d6964638","h":10,"c":49,"l":50},"images":{"fn":"/img/skins/knives/butterfly-marble-fade-factory-new.webp","mw":"/img/skins/knives/butterfly-marble-fade-factory-new.webp"},"offers":{"normal":{"fn":116791,"mw":127388},"stattrak":{"fn":128069,"mw":132308}}},"butterfly-knife-fade":{"id":"Fade","name":"Fade","source":"","grade":"red","image":"/img/skins/knives/butterfly-fade.webp","market":"Butterfly Knife | Fade","group":"","colors":["orange"],"tone":{"signature":"da795384206a90b9","h":30,"c":57,"l":63},"images":{"fn":"/img/skins/knives/butterfly-fade-factory-new.webp","mw":"/img/skins/knives/butterfly-fade-factory-new.webp"},"offers":{"normal":{"fn":182598,"mw":198172},"stattrak":{"fn":173800,"mw":214659}}},"butterfly-knife-tiger-tooth":{"id":"Tiger Tooth","name":"Tiger Tooth","source":"","grade":"red","image":"/img/skins/knives/butterfly-tiger-tooth.webp","market":"Butterfly Knife | Tiger Tooth","group":"","colors":["orange","yellow"],"tone":{"signature":"9fd9c76d50fdba9e","h":35,"c":83,"l":75},"images":{"fn":"/img/skins/knives/butterfly-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/butterfly-tiger-tooth-factory-new.webp"},"offers":{"normal":{"fn":89985,"mw":95607},"stattrak":{"fn":96691,"mw":96870}}},"butterfly-knife-lore":{"id":"Lore","name":"Lore","source":"","grade":"red","image":"/img/skins/knives/butterfly-lore.webp","market":"Butterfly Knife | Lore","group":"","colors":["golden","yellow"],"tone":{"signature":"66dab9e946f71e1c","h":45,"c":76,"l":110},"images":{"fn":"/img/skins/knives/butterfly-lore-factory-new.webp","mw":"/img/skins/knives/butterfly-lore-factory-new.webp","ft":"/img/skins/knives/butterfly-lore-field-tested.webp","ww":"/img/skins/knives/butterfly-lore-field-tested.webp","bs":"/img/skins/knives/butterfly-lore-battle-scarred.webp"},"offers":{"normal":{"fn":160011,"mw":76453,"ft":53001,"ww":48951,"bs":44836},"stattrak":{"fn":189999,"mw":77700,"ft":57565,"ww":53388,"bs":49002}}},"butterfly-knife-case-hardened":{"id":"Case Hardened","name":"Case Hardened","source":"","grade":"red","image":"/img/skins/knives/butterfly-case-hardened.webp","market":"Butterfly Knife | Case Hardened","group":"","colors":["golden"],"tone":{"signature":"ee8c63442e58751a","h":45,"c":28,"l":87},"images":{"fn":"/img/skins/knives/butterfly-case-hardened-factory-new.webp","mw":"/img/skins/knives/butterfly-case-hardened-factory-new.webp","ft":"/img/skins/knives/butterfly-case-hardened-field-tested.webp","ww":"/img/skins/knives/butterfly-case-hardened-field-tested.webp","bs":"/img/skins/knives/butterfly-case-hardened-battle-scarred.webp"},"offers":{"normal":{"fn":113123,"mw":74454,"ft":59000,"ww":55791,"bs":53924},"stattrak":{"fn":202990,"mw":95406,"ft":70693,"ww":71123,"bs":68401}}},"butterfly-knife-safari-mesh":{"id":"Safari Mesh","name":"Safari Mesh","source":"","grade":"red","image":"/img/skins/knives/butterfly-safari-mesh.webp","market":"Butterfly Knife | Safari Mesh","group":"","colors":["yellow"],"tone":{"signature":"2bb38dfd288b8bcc","h":65,"c":17,"l":102},"images":{"fn":"/img/skins/knives/butterfly-safari-mesh-factory-new.webp","mw":"/img/skins/knives/butterfly-safari-mesh-factory-new.webp","ft":"/img/skins/knives/butterfly-safari-mesh-field-tested.webp","ww":"/img/skins/knives/butterfly-safari-mesh-field-tested.webp","bs":"/img/skins/knives/butterfly-safari-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":55246,"mw":38046,"ft":36543,"ww":36424,"bs":37685},"stattrak":{"fn":null,"mw":39785,"ft":37500,"ww":38526,"bs":41822}}},"butterfly-knife-forest-ddpat":{"id":"Forest DDPAT","name":"Forest DDPAT","source":"","grade":"red","image":"/img/skins/knives/butterfly-forestddpat.webp","market":"Butterfly Knife | Forest DDPAT","group":"","colors":["green"],"tone":{"signature":"1a89ea8db49bcf32","h":110,"c":17,"l":84},"images":{"fn":"/img/skins/knives/butterfly-forestddpat-factory-new.webp","mw":"/img/skins/knives/butterfly-forestddpat-factory-new.webp","ft":"/img/skins/knives/butterfly-forestddpat-field-tested.webp","ww":"/img/skins/knives/butterfly-forestddpat-field-tested.webp","bs":"/img/skins/knives/butterfly-forestddpat-battle-scarred.webp"},"offers":{"normal":{"fn":62399,"mw":38531,"ft":35841,"ww":38492,"bs":36848},"stattrak":{"fn":null,"mw":48974,"ft":38348,"ww":38430,"bs":39210}}},"butterfly-knife-gamma-doppler-phase-3":{"id":"Gamma Doppler Phase 3","name":"Gamma Doppler Phase 3","source":"","grade":"red","image":"/img/skins/knives/butterfly-gamma-doppler-phase-3.webp","market":"Butterfly Knife | Gamma Doppler Phase 3","group":"","colors":["cyan","green"],"tone":{"signature":"9d17948ae93c7f5d","h":130,"c":58,"l":84},"images":{"fn":"/img/skins/knives/butterfly-gamma-doppler-phase-3.webp","mw":"/img/skins/knives/butterfly-gamma-doppler-phase-3.webp"},"offers":{"normal":{"fn":146203,"mw":152039},"stattrak":{"fn":149900,"mw":null}}},"butterfly-knife-boreal-forest":{"id":"Boreal Forest","name":"Boreal Forest","source":"","grade":"red","image":"/img/skins/knives/butterfly-borealforest.webp","market":"Butterfly Knife | Boreal Forest","group":"","colors":["green"],"tone":{"signature":"a33cd6d10ed7c868","h":140,"c":30,"l":95},"images":{"fn":"/img/skins/knives/butterfly-borealforest-factory-new.webp","mw":"/img/skins/knives/butterfly-borealforest-factory-new.webp","ft":"/img/skins/knives/butterfly-borealforest-field-tested.webp","ww":"/img/skins/knives/butterfly-borealforest-field-tested.webp","bs":"/img/skins/knives/butterfly-borealforest-battle-scarred.webp"},"offers":{"normal":{"fn":78957,"mw":42987,"ft":38000,"ww":37824,"bs":37540},"stattrak":{"fn":null,"mw":41500,"ft":39257,"ww":38521,"bs":40674}}},"butterfly-knife-gamma-doppler-emerald":{"id":"Gamma Doppler Emerald","name":"Gamma Doppler Emerald","source":"","grade":"red","image":"/img/skins/knives/butterfly-emerald.webp","market":"Butterfly Knife | Gamma Doppler Emerald","group":"","colors":["green"],"tone":{"signature":"066e19f5de813916","h":145,"c":64,"l":82},"images":{"fn":"/img/skins/knives/butterfly-emerald.webp","mw":"/img/skins/knives/butterfly-emerald.webp"},"offers":{"normal":{"fn":649142,"mw":568287},"stattrak":{"fn":572791,"mw":803379}}},"butterfly-knife-gamma-doppler-phase-2":{"id":"Gamma Doppler Phase 2","name":"Gamma Doppler Phase 2","source":"","grade":"red","image":"/img/skins/knives/butterfly-gamma-doppler-phase-2.webp","market":"Butterfly Knife | Gamma Doppler Phase 2","group":"","colors":["green"],"tone":{"signature":"c6c23f41ae4c6c8d","h":165,"c":50,"l":82},"images":{"fn":"/img/skins/knives/butterfly-gamma-doppler-phase-2.webp","mw":"/img/skins/knives/butterfly-gamma-doppler-phase-2.webp"},"offers":{"normal":{"fn":181575,"mw":198102},"stattrak":{"fn":189525,"mw":null}}},"butterfly-knife-gamma-doppler-phase-4":{"id":"Gamma Doppler Phase 4","name":"Gamma Doppler Phase 4","source":"","grade":"red","image":"/img/skins/knives/butterfly-gamma-doppler-phase-4.webp","market":"Butterfly Knife | Gamma Doppler Phase 4","group":"","colors":["cyan","green"],"tone":{"signature":"11324329d4aeda83","h":80,"c":49,"l":89},"images":{"fn":"/img/skins/knives/butterfly-gamma-doppler-phase-4.webp","mw":"/img/skins/knives/butterfly-gamma-doppler-phase-4.webp"},"offers":{"normal":{"fn":144905,"mw":160000},"stattrak":{"fn":153897,"mw":254585}}},"butterfly-knife-gamma-doppler-phase-1":{"id":"Gamma Doppler Phase 1","name":"Gamma Doppler Phase 1","source":"","grade":"red","image":"/img/skins/knives/butterfly-gamma-doppler-phase-1.webp","market":"Butterfly Knife | Gamma Doppler Phase 1","group":"","colors":["cyan"],"tone":{"signature":"8138e33d02d7e610","h":155,"c":62,"l":83},"images":{"fn":"/img/skins/knives/butterfly-gamma-doppler-phase-1.webp","mw":"/img/skins/knives/butterfly-gamma-doppler-phase-1.webp"},"offers":{"normal":{"fn":152190,"mw":169670},"stattrak":{"fn":154543,"mw":null}}},"butterfly-knife-bright-water":{"id":"Bright Water","name":"Bright Water","source":"","grade":"red","image":"/img/skins/knives/butterfly-bright-water.webp","market":"Butterfly Knife | Bright Water","group":"","colors":["blue"],"tone":{"signature":"9dbdb31d1610044a","h":215,"c":41,"l":72},"images":{"fn":"/img/skins/knives/butterfly-bright-water-factory-new.webp","mw":"/img/skins/knives/butterfly-bright-water-factory-new.webp","ft":"/img/skins/knives/butterfly-bright-water-field-tested.webp","ww":"/img/skins/knives/butterfly-bright-water-field-tested.webp","bs":"/img/skins/knives/butterfly-bright-water-battle-scarred.webp"},"offers":{"normal":{"fn":49822,"mw":44300,"ft":41780,"ww":44817,"bs":42790},"stattrak":{"fn":53560,"mw":50028,"ft":47000,"ww":44482,"bs":42631}}},"butterfly-knife-doppler-phase-4":{"id":"Doppler Phase 4","name":"Doppler Phase 4","source":"","grade":"red","image":"/img/skins/knives/butterfly-doppler-phase-4.webp","market":"Butterfly Knife | Doppler Phase 4","group":"","colors":["blue"],"tone":{"signature":"c5f7313ab49f7a19","h":235,"c":55,"l":51},"images":{"fn":"/img/skins/knives/butterfly-doppler-phase-4.webp","mw":"/img/skins/knives/butterfly-doppler-phase-4.webp"},"offers":{"normal":{"fn":245396,"mw":269273},"stattrak":{"fn":239635,"mw":null}}},"butterfly-knife-doppler-phase-3":{"id":"Doppler Phase 3","name":"Doppler Phase 3","source":"","grade":"red","image":"/img/skins/knives/butterfly-doppler-phase-3.webp","market":"Butterfly Knife | Doppler Phase 3","group":"","colors":["blue"],"tone":{"signature":"b40a6dccf16d5746","h":235,"c":40,"l":48},"images":{"fn":"/img/skins/knives/butterfly-doppler-phase-3.webp","mw":"/img/skins/knives/butterfly-doppler-phase-3.webp"},"offers":{"normal":{"fn":173005,"mw":258860},"stattrak":{"fn":207448,"mw":282057}}},"butterfly-knife-doppler-sapphire":{"id":"Doppler Sapphire","name":"Doppler Sapphire","source":"","grade":"red","image":"/img/skins/knives/butterfly-doppler-sapphire.webp","market":"Butterfly Knife | Doppler Sapphire","group":"","colors":["blue"],"tone":{"signature":"cecfaa57d86562a6","h":245,"c":58,"l":50},"images":{"fn":"/img/skins/knives/butterfly-doppler-sapphire.webp","mw":"/img/skins/knives/butterfly-doppler-sapphire.webp"},"offers":{"normal":{"fn":545362,"mw":569206},"stattrak":{"fn":533930,"mw":null}}},"butterfly-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","name":"Doppler Black Pearl","source":"","grade":"red","image":"/img/skins/knives/butterfly-doppler-black-pearl.webp","market":"Butterfly Knife | Doppler Black Pearl","group":"","colors":["purple"],"tone":{"signature":"1f13005e0f3a5941","h":230,"c":25,"l":48},"images":{"fn":"/img/skins/knives/butterfly-doppler-black-pearl.webp","mw":"/img/skins/knives/butterfly-doppler-black-pearl.webp"},"offers":{"normal":{"fn":1013177,"mw":1128960},"stattrak":{"fn":1741725,"mw":null}}},"butterfly-knife-freehand":{"id":"Freehand","name":"Freehand","source":"","grade":"red","image":"/img/skins/knives/butterfly-freehand.webp","market":"Butterfly Knife | Freehand","group":"","colors":["purple"],"tone":{"signature":"399fc9ea3ab57e3b","h":255,"c":24,"l":79},"images":{"fn":"/img/skins/knives/butterfly-freehand-factory-new.webp","mw":"/img/skins/knives/butterfly-freehand-factory-new.webp","ft":"/img/skins/knives/butterfly-freehand-field-tested.webp","ww":"/img/skins/knives/butterfly-freehand-field-tested.webp","bs":"/img/skins/knives/butterfly-freehand-battle-scarred.webp"},"offers":{"normal":{"fn":55713,"mw":50667,"ft":48403,"ww":48614,"bs":47989},"stattrak":{"fn":61835,"mw":54998,"ft":49207,"ww":45792,"bs":62751}}},"butterfly-knife-ultraviolet":{"id":"Ultraviolet","name":"Ultraviolet","source":"","grade":"red","image":"/img/skins/knives/butterfly-ultraviolet.webp","market":"Butterfly Knife | Ultraviolet","group":"","colors":["black","purple"],"tone":{"signature":"6ab6bc8b98929b76","h":270,"c":22,"l":57},"images":{"fn":"/img/skins/knives/butterfly-ultraviolet-factory-new.webp","mw":"/img/skins/knives/butterfly-ultraviolet-factory-new.webp","ft":"/img/skins/knives/butterfly-ultraviolet-field-tested.webp","ww":"/img/skins/knives/butterfly-ultraviolet-field-tested.webp","bs":"/img/skins/knives/butterfly-ultraviolet-battle-scarred.webp"},"offers":{"normal":{"fn":148865,"mw":61250,"ft":49001,"ww":47229,"bs":40823},"stattrak":{"fn":600000,"mw":76459,"ft":53055,"ww":53521,"bs":47217}}},"butterfly-knife-doppler-phase-1":{"id":"Doppler Phase 1","name":"Doppler Phase 1","source":"","grade":"red","image":"/img/skins/knives/butterfly-doppler-phase-1.webp","market":"Butterfly Knife | Doppler Phase 1","group":"","colors":["purple"],"tone":{"signature":"4a7ab0b9bf833514","h":355,"c":46,"l":60},"images":{"fn":"/img/skins/knives/butterfly-doppler-phase-1.webp","mw":"/img/skins/knives/butterfly-doppler-phase-1.webp"},"offers":{"normal":{"fn":191214,"mw":252598},"stattrak":{"fn":220935,"mw":null}}},"butterfly-knife-doppler-phase-2":{"id":"Doppler Phase 2","name":"Doppler Phase 2","source":"","grade":"red","image":"/img/skins/knives/butterfly-doppler-phase-2.webp","market":"Butterfly Knife | Doppler Phase 2","group":"","colors":["pink","purple"],"tone":{"signature":"0c0a943dc08a4412","h":340,"c":54,"l":57},"images":{"fn":"/img/skins/knives/butterfly-doppler-phase-2.webp","mw":"/img/skins/knives/butterfly-doppler-phase-2.webp"},"offers":{"normal":{"fn":361179,"mw":446316},"stattrak":{"fn":385761,"mw":424631}}},"butterfly-knife-urban-masked":{"id":"Urban Masked","name":"Urban Masked","source":"","grade":"red","image":"/img/skins/knives/butterfly-urban-masked.webp","market":"Butterfly Knife | Urban Masked","group":"","colors":["gray"],"tone":{"signature":"f8bebbf803b469e3","h":200,"c":1,"l":133},"images":{"fn":"/img/skins/knives/butterfly-urban-masked-factory-new.webp","mw":"/img/skins/knives/butterfly-urban-masked-factory-new.webp","ft":"/img/skins/knives/butterfly-urban-masked-field-tested.webp","ww":"/img/skins/knives/butterfly-urban-masked-field-tested.webp","bs":"/img/skins/knives/butterfly-urban-masked-battle-scarred.webp"},"offers":{"normal":{"fn":88335,"mw":46108,"ft":38644,"ww":40799,"bs":38684},"stattrak":{"fn":120000,"mw":51006,"ft":42681,"ww":39527,"bs":40690}}},"butterfly-knife-black-laminate":{"id":"Black Laminate","name":"Black Laminate","source":"","grade":"red","image":"/img/skins/knives/butterfly-black-laminate.webp","market":"Butterfly Knife | Black Laminate","group":"","colors":["black","gray"],"tone":{"signature":"211815b7cc1ef608","h":195,"c":3,"l":86},"images":{"fn":"/img/skins/knives/butterfly-black-laminate-factory-new.webp","mw":"/img/skins/knives/butterfly-black-laminate-factory-new.webp","ft":"/img/skins/knives/butterfly-black-laminate-field-tested.webp","ww":"/img/skins/knives/butterfly-black-laminate-field-tested.webp","bs":"/img/skins/knives/butterfly-black-laminate-battle-scarred.webp"},"offers":{"normal":{"fn":76500,"mw":54154,"ft":51865,"ww":49093,"bs":46715},"stattrak":{"fn":93739,"mw":55777,"ft":51894,"ww":49891,"bs":49953}}},"butterfly-knife-damascus-steel":{"id":"Damascus Steel","name":"Damascus Steel","source":"","grade":"red","image":"/img/skins/knives/butterfly-damascus.webp","market":"Butterfly Knife | Damascus Steel","group":"","colors":["white"],"tone":{"signature":"ec61c1256fa426f3","h":200,"c":8,"l":85},"images":{"fn":"/img/skins/knives/butterfly-damascus-factory-new.webp","mw":"/img/skins/knives/butterfly-damascus-factory-new.webp","ft":"/img/skins/knives/butterfly-damascus-field-tested.webp","ww":"/img/skins/knives/butterfly-damascus-field-tested.webp","bs":"/img/skins/knives/butterfly-damascus-battle-scarred.webp"},"offers":{"normal":{"fn":69674,"mw":61511,"ft":57885,"ww":56465,"bs":59289},"stattrak":{"fn":82589,"mw":67081,"ft":60532,"ww":60989,"bs":132000}}},"butterfly-knife-vanilla":{"id":"Vanilla","name":"Vanilla","source":"","grade":"red","image":"/img/skins/knives/butterfly-vanilla.webp","market":"Butterfly Knife","group":"","colors":["gray"],"tone":{"signature":"5c9c9655b0d7a07e","h":205,"c":1,"l":81},"images":{},"offers":{"normal":{"":102657},"stattrak":{"":98118}}},"butterfly-knife-scorched":{"id":"Scorched","name":"Scorched","source":"","grade":"red","image":"/img/skins/knives/butterfly-scorched.webp","market":"Butterfly Knife | Scorched","group":"","colors":["black"],"tone":{"signature":"0ee2d3e58cc5970b","h":40,"c":4,"l":75},"images":{"fn":"/img/skins/knives/butterfly-scorched-factory-new.webp","mw":"/img/skins/knives/butterfly-scorched-factory-new.webp","ft":"/img/skins/knives/butterfly-scorched-field-tested.webp","ww":"/img/skins/knives/butterfly-scorched-field-tested.webp","bs":"/img/skins/knives/butterfly-scorched-battle-scarred.webp"},"offers":{"normal":{"fn":83000,"mw":43138,"ft":38700,"ww":39077,"bs":37091},"stattrak":{"fn":null,"mw":50000,"ft":40167,"ww":38000,"bs":40320}}},"butterfly-knife-stained":{"id":"Stained","name":"Stained","source":"","grade":"red","image":"/img/skins/knives/butterfly-stained.webp","market":"Butterfly Knife | Stained","group":"","colors":["gray"],"tone":{"signature":"13645cba680440ea","h":210,"c":8,"l":71},"images":{"fn":"/img/skins/knives/butterfly-stained-factory-new.webp","mw":"/img/skins/knives/butterfly-stained-factory-new.webp","ft":"/img/skins/knives/butterfly-stained-field-tested.webp","ww":"/img/skins/knives/butterfly-stained-field-tested.webp","bs":"/img/skins/knives/butterfly-stained-battle-scarred.webp"},"offers":{"normal":{"fn":75220,"mw":54288,"ft":49803,"ww":46161,"bs":46278},"stattrak":{"fn":71238,"mw":56591,"ft":58586,"ww":50001,"bs":46450}}},"butterfly-knife-rust-coat":{"id":"Rust Coat","name":"Rust Coat","source":"","grade":"red","image":"/img/skins/knives/butterfly-rust-coat.webp","market":"Butterfly Knife | Rust Coat","group":"","colors":["gray"],"tone":{"signature":"aed22832da1fdfaa","h":15,"c":5,"l":70},"images":{"ww":"/img/skins/knives/butterfly-rust-coat-well-worn.webp","bs":"/img/skins/knives/butterfly-rust-coat-bs.webp"},"offers":{"normal":{"ww":45239,"bs":42957},"stattrak":{"ww":48199,"bs":44076}},"wearColors":{"bs":["brown"]}},"butterfly-knife-night":{"id":"Night","name":"Night","source":"","grade":"red","image":"/img/skins/knives/butterfly-night.webp","market":"Butterfly Knife | Night","group":"","colors":["gray"],"tone":{"signature":"8f12425b132684b0","h":200,"c":9,"l":66},"images":{"fn":"/img/skins/knives/butterfly-night-factory-new.webp","mw":"/img/skins/knives/butterfly-night-factory-new.webp","ft":"/img/skins/knives/butterfly-night-field-tested.webp","ww":"/img/skins/knives/butterfly-night-field-tested.webp","bs":"/img/skins/knives/butterfly-night-battle-scarred.webp"},"offers":{"normal":{"fn":125000,"mw":55202,"ft":43074,"ww":43786,"bs":42254},"stattrak":{"fn":700000,"mw":60821,"ft":47027,"ww":46999,"bs":41361}}},"butterfly-knife-blue-steel":{"id":"Blue Steel","name":"Blue Steel","source":"","grade":"red","image":"/img/skins/knives/butterfly-blue-steel.webp","market":"Butterfly Knife | Blue Steel","group":"","colors":["black"],"tone":{"signature":"e57223173c865c83","h":210,"c":12,"l":48},"images":{"fn":"/img/skins/knives/butterfly-blue-steel-factory-new.webp","mw":"/img/skins/knives/butterfly-blue-steel-factory-new.webp","ft":"/img/skins/knives/butterfly-blue-steel-field-tested.webp","ww":"/img/skins/knives/butterfly-blue-steel-field-tested.webp","bs":"/img/skins/knives/butterfly-blue-steel-battle-scarred.webp"},"offers":{"normal":{"fn":105497,"mw":69913,"ft":65091,"ww":60318,"bs":60107},"stattrak":{"fn":160834,"mw":79900,"ft":69850,"ww":74347,"bs":70560}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

@@ -19,13 +19,13 @@ const short = {
 const esc = value => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const usd = (cents, ru = true) => "$" + (cents / 100).toLocaleString(ru ? "ru-RU" : "en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
-function picker(key, label, options, symbol) {
+function picker(key, label, options, symbol, multiple = false) {
   return `<div class="kc-picker">
     <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-${key}" aria-label="${esc(label)}" aria-expanded="false">
       ${symbol ? icon(symbol) : ""}<span class="kc-current">${esc(options[0][1])}</span>${icon("down")}
     </button>
-    <div class="kc-list" role="listbox" aria-label="${esc(label)}" id="kc-list-${key}" hidden></div>
-    <select hidden data-kc="${key}" aria-label="${esc(label)}">${options.map(([id,text,tint]) => `<option value="${esc(id)}"${tint ? ` data-tint="${esc(tint)}"` : ""}>${esc(text)}</option>`).join("")}</select>
+    <div class="kc-list" role="listbox"${multiple ? ' aria-multiselectable="true"' : ""} aria-label="${esc(label)}" id="kc-list-${key}" hidden></div>
+    <select hidden${multiple ? " multiple" : ""} data-kc="${key}" aria-label="${esc(label)}">${options.map(([id,text,tint]) => `<option value="${esc(id)}"${tint ? ` data-tint="${esc(tint)}"` : ""}>${esc(text)}</option>`).join("")}</select>
   </div>`;
 }
 
@@ -827,6 +827,9 @@ async function loadoutTotal(items, weapon, prices) {
   // A subtotal would make an incomplete loadout look deceptively cheap.
   return amounts.every(Number.isFinite) ? amounts.reduce((sum, value) => sum + value, 0) : null;
 }
+
+module.exports.renderGroup = options => require("./group-catalog.cjs").renderGroup({...options,picker,esc,usd,short});
+module.exports.renderWeapon = options => require("./weapon-catalog.cjs").renderWeapon({...options, picker, esc, usd, short});
 
 module.exports.renderColorDirectory = async function renderColorDirectory({entries, names, weapon, prices = new Map(), ru = true}) {
   const t = (r, e) => ru ? r : e;

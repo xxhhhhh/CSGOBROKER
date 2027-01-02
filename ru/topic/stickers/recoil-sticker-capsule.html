@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/recoil-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/recoil-sticker-capsule">
     <meta content="Капсула содержит 32 стикера из серии «Hello», каждый из которых представляет собой название оружия, написанное от руки, в двух вариантах: обычном и золотом. Стикеры доступны только в рамках боевого пропуска операции Broken Fang." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="8b569feb695032d92e29d7e6bb6dbf38daea6c28">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="62e6199334a1431962f53145e53801ad7836ca04">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Recoil Stickers" draggable="false" src="/img/skins/sticker-capsules/recoil-sticker-collection.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Высший класс</div>
-              <div class="navigation-weapon-type purple enabled">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/recoil-sticker-collection.webp" alt="Recoil" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Recoil"><span>Recoil</span></strong>
+                <span class="wc-type">Набор наклеек</span>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">32</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,170 +524,289 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin purple" skin-id="Hello AK-47 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-ak-47-gold.webp" draggable="false" alt="Sticker | Hello AK-47 (Gold)">
-              <div class="skin-desc-name">Hello AK-47 (Gold)</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Recoil</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="4">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="Hello AUG (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-aug-gold.webp" draggable="false" alt="Sticker | Hello AUG (Gold)">
-              <div class="skin-desc-name">Hello AUG (Gold)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin purple" skin-id="Hello AWP (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-awp-gold.webp" draggable="false" alt="Sticker | Hello AWP (Gold)">
-              <div class="skin-desc-name">Hello AWP (Gold)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Высшего класса</option><option value="purple" data-tint="#8847ff">Примечательный</option></select>
             </div>
-            <div class="skin purple" skin-id="Hello CZ75-Auto (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-cz75-auto-gold.webp" draggable="false" alt="Sticker | Hello CZ75-Auto (Gold)">
-              <div class="skin-desc-name">Hello CZ75-Auto (Gold)</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-effect" aria-label="Эффект" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg><span class="kc-current">Все эффекты</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Эффект" id="kc-list-effect" hidden></div>
+              <select hidden data-kc="effect" aria-label="Эффект"><option value="">Все эффекты</option><option value="paper">Бумажная</option><option value="gold">Золотая</option></select>
             </div>
-            <div class="skin purple" skin-id="Hello FAMAS (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-famas-gold.webp" draggable="false" alt="Sticker | Hello FAMAS (Gold)">
-              <div class="skin-desc-name">Hello FAMAS (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello Galil AR (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-galil-ar-gold.webp" draggable="false" alt="Sticker | Hello Galil AR (Gold)">
-              <div class="skin-desc-name">Hello Galil AR (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello M4A1-S (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-m4a1-s-gold.webp" draggable="false" alt="Sticker | Hello M4A1-S (Gold)">
-              <div class="skin-desc-name">Hello M4A1-S (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello M4A4 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-m4a4-gold.webp" draggable="false" alt="Sticker | Hello M4A4 (Gold)">
-              <div class="skin-desc-name">Hello M4A4 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello MAC-10 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-mac-10-gold.webp" draggable="false" alt="Sticker | Hello MAC-10 (Gold)">
-              <div class="skin-desc-name">Hello MAC-10 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello MP7 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-mp7-gold.webp" draggable="false" alt="Sticker | Hello MP7 (Gold)">
-              <div class="skin-desc-name">Hello MP7 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello MP9 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-mp9-gold.webp" draggable="false" alt="Sticker | Hello MP9 (Gold)">
-              <div class="skin-desc-name">Hello MP9 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello P90 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-p90-gold.webp" draggable="false" alt="Sticker | Hello P90 (Gold)">
-              <div class="skin-desc-name">Hello P90 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello PP-Bizon (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-pp-bizon-gold.webp" draggable="false" alt="Sticker | Hello PP-Bizon (Gold)">
-              <div class="skin-desc-name">Hello PP-Bizon (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello SG 553 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-sg-553-gold.webp" draggable="false" alt="Sticker | Hello SG 553 (Gold)">
-              <div class="skin-desc-name">Hello SG 553 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello UMP-45 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-ump-45-gold.webp" draggable="false" alt="Sticker | Hello UMP-45 (Gold)">
-              <div class="skin-desc-name">Hello UMP-45 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Hello XM1014 (Gold)" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-xm1014-gold.webp" draggable="false" alt="Sticker | Hello XM1014 (Gold)">
-              <div class="skin-desc-name">Hello XM1014 (Gold)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello AK-47" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-ak-47.webp" draggable="false" alt="Sticker | Hello AK-47">
-              <div class="skin-desc-name">Hello AK-47</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello AUG" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-aug.webp" draggable="false" alt="Sticker | Hello AUG">
-              <div class="skin-desc-name">Hello AUG</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello AWP" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-awp.webp" draggable="false" alt="Sticker | Hello AWP">
-              <div class="skin-desc-name">Hello AWP</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello CZ75-Auto" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-cz75-auto.webp" draggable="false" alt="Sticker | Hello CZ75-Auto">
-              <div class="skin-desc-name">Hello CZ75-Auto</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello FAMAS" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-famas.webp" draggable="false" alt="Sticker | Hello FAMAS">
-              <div class="skin-desc-name">Hello FAMAS</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello Galil AR" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-galil-ar.webp" draggable="false" alt="Sticker | Hello Galil AR">
-              <div class="skin-desc-name">Hello Galil AR</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello M4A1-S" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-m4a1-s.webp" draggable="false" alt="Sticker | Hello M4A1-S">
-              <div class="skin-desc-name">Hello M4A1-S</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello M4A4" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-m4a4.webp" draggable="false" alt="Sticker | Hello M4A4">
-              <div class="skin-desc-name">Hello M4A4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello MAC-10" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-mac-10.webp" draggable="false" alt="Sticker | Hello MAC-10">
-              <div class="skin-desc-name">Hello MAC-10</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello MP7" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-mp7.webp" draggable="false" alt="Sticker | Hello MP7">
-              <div class="skin-desc-name">Hello MP7</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello MP9" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-mp9.webp" draggable="false" alt="Sticker | Hello MP9">
-              <div class="skin-desc-name">Hello MP9</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello P90" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-p90.webp" draggable="false" alt="Sticker | Hello P90">
-              <div class="skin-desc-name">Hello P90</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello PP-Bizon" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-pp-bizon.webp" draggable="false" alt="Sticker | Hello PP-Bizon">
-              <div class="skin-desc-name">Hello PP-Bizon</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello SG 553" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-sg-553.webp" draggable="false" alt="Sticker | Hello SG 553">
-              <div class="skin-desc-name">Hello SG 553</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello UMP-45" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-ump-45.webp" draggable="false" alt="Sticker | Hello UMP-45">
-              <div class="skin-desc-name">Hello UMP-45</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hello XM1014" weapon="recoil-sticker-capsule">
-              <img src="/img/skins/stickers/recoil/hello-xm1014.webp" draggable="false" alt="Sticker | Hello XM1014">
-              <div class="skin-desc-name">Hello XM1014</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-hello-ak-47-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello AK-47 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello AK-47 (Gold)" src="/img/skins/stickers/recoil/hello-ak-47-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello AK-47" title="Sticker | Hello AK-47 (Gold)" href="/ru/topic/skin/sticker-hello-ak-47-gold.html"><strong>Привет, AK-47</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $3,59</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, AK-47"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-aug-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello AUG (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello AUG (Gold)" src="/img/skins/stickers/recoil/hello-aug-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello AUG" title="Sticker | Hello AUG (Gold)" href="/ru/topic/skin/sticker-hello-aug-gold.html"><strong>Привет, AUG</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, AUG"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-awp-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello AWP (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello AWP (Gold)" src="/img/skins/stickers/recoil/hello-awp-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello AWP" title="Sticker | Hello AWP (Gold)" href="/ru/topic/skin/sticker-hello-awp-gold.html"><strong>Привет, AWP</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $3,02</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, AWP"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-cz75-auto-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello CZ75-Auto (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello CZ75-Auto (Gold)" src="/img/skins/stickers/recoil/hello-cz75-auto-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello CZ75-Auto" title="Sticker | Hello CZ75-Auto (Gold)" href="/ru/topic/skin/sticker-hello-cz75-auto-gold.html"><strong>Привет, CZ75-Auto</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,93</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, CZ75-Auto"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-famas-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello FAMAS (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello FAMAS (Gold)" src="/img/skins/stickers/recoil/hello-famas-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello FAMAS" title="Sticker | Hello FAMAS (Gold)" href="/ru/topic/skin/sticker-hello-famas-gold.html"><strong>Привет, FAMAS</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,25</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, FAMAS"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-galil-ar-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello Galil AR (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello Galil AR (Gold)" src="/img/skins/stickers/recoil/hello-galil-ar-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello Galil AR" title="Sticker | Hello Galil AR (Gold)" href="/ru/topic/skin/sticker-hello-galil-ar-gold.html"><strong>Привет, «Галиль»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,03</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, «Галиль»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-m4a1-s-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello M4A1-S (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello M4A1-S (Gold)" src="/img/skins/stickers/recoil/hello-m4a1-s-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello M4A1-S" title="Sticker | Hello M4A1-S (Gold)" href="/ru/topic/skin/sticker-hello-m4a1-s-gold.html"><strong>Привет, M4A1-S</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $2,34</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, M4A1-S"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-m4a4-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello M4A4 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello M4A4 (Gold)" src="/img/skins/stickers/recoil/hello-m4a4-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello M4A4" title="Sticker | Hello M4A4 (Gold)" href="/ru/topic/skin/sticker-hello-m4a4-gold.html"><strong>Привет, M4A4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $2,05</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, M4A4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-mac-10-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello MAC-10 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello MAC-10 (Gold)" src="/img/skins/stickers/recoil/hello-mac-10-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello MAC-10" title="Sticker | Hello MAC-10 (Gold)" href="/ru/topic/skin/sticker-hello-mac-10-gold.html"><strong>Привет, MAC-10</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,06</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, MAC-10"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-mp7-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello MP7 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello MP7 (Gold)" src="/img/skins/stickers/recoil/hello-mp7-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello MP7" title="Sticker | Hello MP7 (Gold)" href="/ru/topic/skin/sticker-hello-mp7-gold.html"><strong>Привет, MP7</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,25</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, MP7"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-mp9-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello MP9 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello MP9 (Gold)" src="/img/skins/stickers/recoil/hello-mp9-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello MP9" title="Sticker | Hello MP9 (Gold)" href="/ru/topic/skin/sticker-hello-mp9-gold.html"><strong>Привет, MP9</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,10</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, MP9"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-p90-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello P90 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello P90 (Gold)" src="/img/skins/stickers/recoil/hello-p90-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello P90" title="Sticker | Hello P90 (Gold)" href="/ru/topic/skin/sticker-hello-p90-gold.html"><strong>Привет, P90</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $0,97</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, P90"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-pp-bizon-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello PP-Bizon (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello PP-Bizon (Gold)" src="/img/skins/stickers/recoil/hello-pp-bizon-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello PP-Bizon" title="Sticker | Hello PP-Bizon (Gold)" href="/ru/topic/skin/sticker-hello-pp-bizon-gold.html"><strong>Привет, ПП-19 «Бизон»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,56</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, ПП-19 «Бизон»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-sg-553-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello SG 553 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello SG 553 (Gold)" src="/img/skins/stickers/recoil/hello-sg-553-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello SG 553" title="Sticker | Hello SG 553 (Gold)" href="/ru/topic/skin/sticker-hello-sg-553-gold.html"><strong>Привет, SG 553</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,18</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, SG 553"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-ump-45-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello UMP-45 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello UMP-45 (Gold)" src="/img/skins/stickers/recoil/hello-ump-45-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello UMP-45" title="Sticker | Hello UMP-45 (Gold)" href="/ru/topic/skin/sticker-hello-ump-45-gold.html"><strong>Привет, UMP-45</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $1,78</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, UMP-45"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-xm1014-gold" data-rarity="purple" style="--grade:#8847ff" weapon="recoil-sticker-capsule" skin-id="Hello XM1014 (Gold)">
+                <div class="kc-art"><img alt="Sticker | Hello XM1014 (Gold)" src="/img/skins/stickers/recoil/hello-xm1014-gold.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello XM1014" title="Sticker | Hello XM1014 (Gold)" href="/ru/topic/skin/sticker-hello-xm1014-gold.html"><strong>Привет, XM1014</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Gold">Золотая</span><span class="kc-price"><small>от</small> $5,38</span></div>
+                <span class="wc-grade" title="Примечательный" aria-label="Примечательный"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, XM1014"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-ak-47" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello AK-47">
+                <div class="kc-art"><img alt="Sticker | Hello AK-47" src="/img/skins/stickers/recoil/hello-ak-47.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello AK-47" title="Sticker | Hello AK-47" href="/ru/topic/skin/sticker-hello-ak-47.html"><strong>Привет, AK-47</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,53</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, AK-47"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-aug" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello AUG">
+                <div class="kc-art"><img alt="Sticker | Hello AUG" src="/img/skins/stickers/recoil/hello-aug.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hello AUG" title="Sticker | Hello AUG" href="/ru/topic/skin/sticker-hello-aug.html"><strong>Привет, AUG</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,75</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, AUG"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-awp" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello AWP">
+                <div class="kc-art"><img alt="Sticker | Hello AWP" src="/img/skins/stickers/recoil/hello-awp.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello AWP" title="Sticker | Hello AWP" href="/ru/topic/skin/sticker-hello-awp.html"><strong>Привет, AWP</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,39</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, AWP"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-cz75-auto" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello CZ75-Auto">
+                <div class="kc-art"><img alt="Sticker | Hello CZ75-Auto" src="/img/skins/stickers/recoil/hello-cz75-auto.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello CZ75-Auto" title="Sticker | Hello CZ75-Auto" href="/ru/topic/skin/sticker-hello-cz75-auto.html"><strong>Привет, CZ75-Auto</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,19</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, CZ75-Auto"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-famas" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello FAMAS">
+                <div class="kc-art"><img alt="Sticker | Hello FAMAS" src="/img/skins/stickers/recoil/hello-famas.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello FAMAS" title="Sticker | Hello FAMAS" href="/ru/topic/skin/sticker-hello-famas.html"><strong>Привет, FAMAS</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,32</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, FAMAS"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-galil-ar" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello Galil AR">
+                <div class="kc-art"><img alt="Sticker | Hello Galil AR" src="/img/skins/stickers/recoil/hello-galil-ar.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello Galil AR" title="Sticker | Hello Galil AR" href="/ru/topic/skin/sticker-hello-galil-ar.html"><strong>Привет, «Галиль»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,87</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, «Галиль»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-m4a1-s" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello M4A1-S">
+                <div class="kc-art"><img alt="Sticker | Hello M4A1-S" src="/img/skins/stickers/recoil/hello-m4a1-s.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello M4A1-S" title="Sticker | Hello M4A1-S" href="/ru/topic/skin/sticker-hello-m4a1-s.html"><strong>Привет, M4A1-S</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,26</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, M4A1-S"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-m4a4" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello M4A4">
+                <div class="kc-art"><img alt="Sticker | Hello M4A4" src="/img/skins/stickers/recoil/hello-m4a4.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello M4A4" title="Sticker | Hello M4A4" href="/ru/topic/skin/sticker-hello-m4a4.html"><strong>Привет, M4A4</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $1,12</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, M4A4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-mac-10" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello MAC-10">
+                <div class="kc-art"><img alt="Sticker | Hello MAC-10" src="/img/skins/stickers/recoil/hello-mac-10.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello MAC-10" title="Sticker | Hello MAC-10" href="/ru/topic/skin/sticker-hello-mac-10.html"><strong>Привет, MAC-10</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, MAC-10"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-mp7" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello MP7">
+                <div class="kc-art"><img alt="Sticker | Hello MP7" src="/img/skins/stickers/recoil/hello-mp7.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello MP7" title="Sticker | Hello MP7" href="/ru/topic/skin/sticker-hello-mp7.html"><strong>Привет, MP7</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,36</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, MP7"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-mp9" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello MP9">
+                <div class="kc-art"><img alt="Sticker | Hello MP9" src="/img/skins/stickers/recoil/hello-mp9.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello MP9" title="Sticker | Hello MP9" href="/ru/topic/skin/sticker-hello-mp9.html"><strong>Привет, MP9</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,60</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, MP9"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-p90" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello P90">
+                <div class="kc-art"><img alt="Sticker | Hello P90" src="/img/skins/stickers/recoil/hello-p90.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello P90" title="Sticker | Hello P90" href="/ru/topic/skin/sticker-hello-p90.html"><strong>Привет, P90</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,97</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, P90"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-pp-bizon" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello PP-Bizon">
+                <div class="kc-art"><img alt="Sticker | Hello PP-Bizon" src="/img/skins/stickers/recoil/hello-pp-bizon.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello PP-Bizon" title="Sticker | Hello PP-Bizon" href="/ru/topic/skin/sticker-hello-pp-bizon.html"><strong>Привет, ПП-19 «Бизон»</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,17</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, ПП-19 «Бизон»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-sg-553" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello SG 553">
+                <div class="kc-art"><img alt="Sticker | Hello SG 553" src="/img/skins/stickers/recoil/hello-sg-553.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello SG 553" title="Sticker | Hello SG 553" href="/ru/topic/skin/sticker-hello-sg-553.html"><strong>Привет, SG 553</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,57</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, SG 553"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-ump-45" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello UMP-45">
+                <div class="kc-art"><img alt="Sticker | Hello UMP-45" src="/img/skins/stickers/recoil/hello-ump-45.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello UMP-45" title="Sticker | Hello UMP-45" href="/ru/topic/skin/sticker-hello-ump-45.html"><strong>Привет, UMP-45</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,22</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, UMP-45"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-hello-xm1014" data-rarity="blue" style="--grade:#4b69ff" weapon="recoil-sticker-capsule" skin-id="Hello XM1014">
+                <div class="kc-art"><img alt="Sticker | Hello XM1014" src="/img/skins/stickers/recoil/hello-xm1014.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hello XM1014" title="Sticker | Hello XM1014" href="/ru/topic/skin/sticker-hello-xm1014.html"><strong>Привет, XM1014</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,41</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Привет, XM1014"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-hello-ak-47-gold":{"id":"Hello AK-47 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello AK-47 (Gold)","image":"/img/skins/stickers/recoil/hello-ak-47-gold.webp","name":"Привет, AK-47","en":"Hello AK-47","sub":"Золотая","subEn":"Gold","effect":"gold","min":359},"sticker-hello-aug-gold":{"id":"Hello AUG (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello AUG (Gold)","image":"/img/skins/stickers/recoil/hello-aug-gold.webp","name":"Привет, AUG","en":"Hello AUG","sub":"Золотая","subEn":"Gold","effect":"gold","min":105},"sticker-hello-awp-gold":{"id":"Hello AWP (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello AWP (Gold)","image":"/img/skins/stickers/recoil/hello-awp-gold.webp","name":"Привет, AWP","en":"Hello AWP","sub":"Золотая","subEn":"Gold","effect":"gold","min":302},"sticker-hello-cz75-auto-gold":{"id":"Hello CZ75-Auto (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello CZ75-Auto (Gold)","image":"/img/skins/stickers/recoil/hello-cz75-auto-gold.webp","name":"Привет, CZ75-Auto","en":"Hello CZ75-Auto","sub":"Золотая","subEn":"Gold","effect":"gold","min":93},"sticker-hello-famas-gold":{"id":"Hello FAMAS (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello FAMAS (Gold)","image":"/img/skins/stickers/recoil/hello-famas-gold.webp","name":"Привет, FAMAS","en":"Hello FAMAS","sub":"Золотая","subEn":"Gold","effect":"gold","min":125},"sticker-hello-galil-ar-gold":{"id":"Hello Galil AR (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello Galil AR (Gold)","image":"/img/skins/stickers/recoil/hello-galil-ar-gold.webp","name":"Привет, «Галиль»","en":"Hello Galil AR","sub":"Золотая","subEn":"Gold","effect":"gold","min":103},"sticker-hello-m4a1-s-gold":{"id":"Hello M4A1-S (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello M4A1-S (Gold)","image":"/img/skins/stickers/recoil/hello-m4a1-s-gold.webp","name":"Привет, M4A1-S","en":"Hello M4A1-S","sub":"Золотая","subEn":"Gold","effect":"gold","min":234},"sticker-hello-m4a4-gold":{"id":"Hello M4A4 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello M4A4 (Gold)","image":"/img/skins/stickers/recoil/hello-m4a4-gold.webp","name":"Привет, M4A4","en":"Hello M4A4","sub":"Золотая","subEn":"Gold","effect":"gold","min":205},"sticker-hello-mac-10-gold":{"id":"Hello MAC-10 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello MAC-10 (Gold)","image":"/img/skins/stickers/recoil/hello-mac-10-gold.webp","name":"Привет, MAC-10","en":"Hello MAC-10","sub":"Золотая","subEn":"Gold","effect":"gold","min":106},"sticker-hello-mp7-gold":{"id":"Hello MP7 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello MP7 (Gold)","image":"/img/skins/stickers/recoil/hello-mp7-gold.webp","name":"Привет, MP7","en":"Hello MP7","sub":"Золотая","subEn":"Gold","effect":"gold","min":125},"sticker-hello-mp9-gold":{"id":"Hello MP9 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello MP9 (Gold)","image":"/img/skins/stickers/recoil/hello-mp9-gold.webp","name":"Привет, MP9","en":"Hello MP9","sub":"Золотая","subEn":"Gold","effect":"gold","min":110},"sticker-hello-p90-gold":{"id":"Hello P90 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello P90 (Gold)","image":"/img/skins/stickers/recoil/hello-p90-gold.webp","name":"Привет, P90","en":"Hello P90","sub":"Золотая","subEn":"Gold","effect":"gold","min":97},"sticker-hello-pp-bizon-gold":{"id":"Hello PP-Bizon (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello PP-Bizon (Gold)","image":"/img/skins/stickers/recoil/hello-pp-bizon-gold.webp","name":"Привет, ПП-19 «Бизон»","en":"Hello PP-Bizon","sub":"Золотая","subEn":"Gold","effect":"gold","min":156},"sticker-hello-sg-553-gold":{"id":"Hello SG 553 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello SG 553 (Gold)","image":"/img/skins/stickers/recoil/hello-sg-553-gold.webp","name":"Привет, SG 553","en":"Hello SG 553","sub":"Золотая","subEn":"Gold","effect":"gold","min":118},"sticker-hello-ump-45-gold":{"id":"Hello UMP-45 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello UMP-45 (Gold)","image":"/img/skins/stickers/recoil/hello-ump-45-gold.webp","name":"Привет, UMP-45","en":"Hello UMP-45","sub":"Золотая","subEn":"Gold","effect":"gold","min":178},"sticker-hello-xm1014-gold":{"id":"Hello XM1014 (Gold)","weapon":"recoil-sticker-capsule","grade":"purple","market":"Sticker | Hello XM1014 (Gold)","image":"/img/skins/stickers/recoil/hello-xm1014-gold.webp","name":"Привет, XM1014","en":"Hello XM1014","sub":"Золотая","subEn":"Gold","effect":"gold","min":538},"sticker-hello-ak-47":{"id":"Hello AK-47","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello AK-47","image":"/img/skins/stickers/recoil/hello-ak-47.webp","name":"Привет, AK-47","en":"Hello AK-47","sub":"Бумажная","subEn":"Paper","effect":"paper","min":53},"sticker-hello-aug":{"id":"Hello AUG","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello AUG","image":"/img/skins/stickers/recoil/hello-aug.webp","name":"Привет, AUG","en":"Hello AUG","sub":"Бумажная","subEn":"Paper","effect":"paper","min":75},"sticker-hello-awp":{"id":"Hello AWP","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello AWP","image":"/img/skins/stickers/recoil/hello-awp.webp","name":"Привет, AWP","en":"Hello AWP","sub":"Бумажная","subEn":"Paper","effect":"paper","min":39},"sticker-hello-cz75-auto":{"id":"Hello CZ75-Auto","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello CZ75-Auto","image":"/img/skins/stickers/recoil/hello-cz75-auto.webp","name":"Привет, CZ75-Auto","en":"Hello CZ75-Auto","sub":"Бумажная","subEn":"Paper","effect":"paper","min":19},"sticker-hello-famas":{"id":"Hello FAMAS","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello FAMAS","image":"/img/skins/stickers/recoil/hello-famas.webp","name":"Привет, FAMAS","en":"Hello FAMAS","sub":"Бумажная","subEn":"Paper","effect":"paper","min":32},"sticker-hello-galil-ar":{"id":"Hello Galil AR","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello Galil AR","image":"/img/skins/stickers/recoil/hello-galil-ar.webp","name":"Привет, «Галиль»","en":"Hello Galil AR","sub":"Бумажная","subEn":"Paper","effect":"paper","min":87},"sticker-hello-m4a1-s":{"id":"Hello M4A1-S","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello M4A1-S","image":"/img/skins/stickers/recoil/hello-m4a1-s.webp","name":"Привет, M4A1-S","en":"Hello M4A1-S","sub":"Бумажная","subEn":"Paper","effect":"paper","min":26},"sticker-hello-m4a4":{"id":"Hello M4A4","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello M4A4","image":"/img/skins/stickers/recoil/hello-m4a4.webp","name":"Привет, M4A4","en":"Hello M4A4","sub":"Бумажная","subEn":"Paper","effect":"paper","min":112},"sticker-hello-mac-10":{"id":"Hello MAC-10","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello MAC-10","image":"/img/skins/stickers/recoil/hello-mac-10.webp","name":"Привет, MAC-10","en":"Hello MAC-10","sub":"Бумажная","subEn":"Paper","effect":"paper","min":24},"sticker-hello-mp7":{"id":"Hello MP7","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello MP7","image":"/img/skins/stickers/recoil/hello-mp7.webp","name":"Привет, MP7","en":"Hello MP7","sub":"Бумажная","subEn":"Paper","effect":"paper","min":36},"sticker-hello-mp9":{"id":"Hello MP9","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello MP9","image":"/img/skins/stickers/recoil/hello-mp9.webp","name":"Привет, MP9","en":"Hello MP9","sub":"Бумажная","subEn":"Paper","effect":"paper","min":60},"sticker-hello-p90":{"id":"Hello P90","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello P90","image":"/img/skins/stickers/recoil/hello-p90.webp","name":"Привет, P90","en":"Hello P90","sub":"Бумажная","subEn":"Paper","effect":"paper","min":97},"sticker-hello-pp-bizon":{"id":"Hello PP-Bizon","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello PP-Bizon","image":"/img/skins/stickers/recoil/hello-pp-bizon.webp","name":"Привет, ПП-19 «Бизон»","en":"Hello PP-Bizon","sub":"Бумажная","subEn":"Paper","effect":"paper","min":17},"sticker-hello-sg-553":{"id":"Hello SG 553","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello SG 553","image":"/img/skins/stickers/recoil/hello-sg-553.webp","name":"Привет, SG 553","en":"Hello SG 553","sub":"Бумажная","subEn":"Paper","effect":"paper","min":57},"sticker-hello-ump-45":{"id":"Hello UMP-45","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello UMP-45","image":"/img/skins/stickers/recoil/hello-ump-45.webp","name":"Привет, UMP-45","en":"Hello UMP-45","sub":"Бумажная","subEn":"Paper","effect":"paper","min":22},"sticker-hello-xm1014":{"id":"Hello XM1014","weapon":"recoil-sticker-capsule","grade":"blue","market":"Sticker | Hello XM1014","image":"/img/skins/stickers/recoil/hello-xm1014.webp","name":"Привет, XM1014","en":"Hello XM1014","sub":"Бумажная","subEn":"Paper","effect":"paper","min":41}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

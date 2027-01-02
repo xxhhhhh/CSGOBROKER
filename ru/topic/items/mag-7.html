@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/mag-7">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/mag-7">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на MAG-7. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="c477cb896057e31b4ee430f7ff4245d6af32d808">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="47060913777b133476876bb1b9e1f0d70044ab5a">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="MAG-7" draggable="false" src="/img/skins/mag-7/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red notexist">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/mag-7/vanilla.webp" alt="MAG-7" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Shotguns">
+                <strong data-en="MAG-7"><span>MAG-7</span></strong>
+                <span class="wc-type">Дробовик</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">37</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,194 +525,338 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Firestarter" weapon="mag-7">
-              <img src="/img/skins/mag-7/firestarter.webp" draggable="false" alt="MAG-7 | Firestarter">
-              <div class="skin-desc-name">MAG-7 | Firestarter</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Shotguns" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины MAG-7</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin lblue" skin-id="Silver" weapon="mag-7">
-              <img src="/img/skins/mag-7/silver.webp" draggable="false" alt="MAG-7 | Silver">
-              <div class="skin-desc-name">MAG-7 | Silver</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin purple" skin-id="Petroglyph" weapon="mag-7">
-              <img src="/img/skins/mag-7/petroglyph.webp" draggable="false" alt="MAG-7 | Petroglyph">
-              <div class="skin-desc-name">MAG-7 | Petroglyph</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="white" data-tint="#b0c3d9">Ширпотреб</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option></select>
             </div>
-            <div class="skin pink" skin-id="Cinquedea" weapon="mag-7">
-              <img src="/img/skins/mag-7/cinquedea.webp" draggable="false" alt="MAG-7 | Cinquedea">
-              <div class="skin-desc-name">MAG-7 | Cinquedea</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin purple" skin-id="Praetorian" weapon="mag-7">
-              <img src="/img/skins/mag-7/praetorian.webp" draggable="false" alt="MAG-7 | Praetorian">
-              <div class="skin-desc-name">MAG-7 | Praetorian</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin lblue" skin-id="Metallic DDPAT" weapon="mag-7">
-              <img src="/img/skins/mag-7/metalic-ddpat.webp" draggable="false" alt="MAG-7 | Metallic DDPAT">
-              <div class="skin-desc-name">MAG-7 | Metallic DDPAT</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="silver" data-tint="#bdcbd7">Серебряные</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin purple" skin-id="SWAG-7" weapon="mag-7">
-              <img src="/img/skins/mag-7/swag-7.webp" draggable="false" alt="MAG-7 | SWAG-7">
-              <div class="skin-desc-name">MAG-7 | SWAG-7</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Carbon Fiber" weapon="mag-7">
-              <img src="/img/skins/mag-7/carbon-fiber.webp" draggable="false" alt="MAG-7 | Carbon Fiber">
-              <div class="skin-desc-name">MAG-7 | Carbon Fiber</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Copper Coated" weapon="mag-7">
-              <img src="/img/skins/mag-7/copper-coated.webp" draggable="false" alt="MAG-7 | Copper Coated">
-              <div class="skin-desc-name">MAG-7 | Copper Coated</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Sand Dune" weapon="mag-7">
-              <img src="/img/skins/mag-7/sand-dune.webp" draggable="false" alt="MAG-7 | Sand Dune">
-              <div class="skin-desc-name">MAG-7 | Sand Dune</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Heaven Guard" weapon="mag-7">
-              <img src="/img/skins/mag-7/heaven-guard.webp" draggable="false" alt="MAG-7 | Heaven Guard">
-              <div class="skin-desc-name">MAG-7 | Heaven Guard</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="MAGnitude" weapon="mag-7">
-              <img src="/img/skins/mag-7/magnitude.webp" draggable="false" alt="MAG-7 | MAGnitude">
-              <div class="skin-desc-name">MAG-7 | MAGnitude</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Core Breach" weapon="mag-7">
-              <img src="/img/skins/mag-7/core-breach.webp" draggable="false" alt="MAG-7 | Core Breach">
-              <div class="skin-desc-name">MAG-7 | Core Breach</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Insomnia" weapon="mag-7">
-              <img src="/img/skins/mag-7/insomnia.webp" draggable="false" alt="MAG-7 | Insomnia">
-              <div class="skin-desc-name">MAG-7 | Insomnia</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Heat" weapon="mag-7">
-              <img src="/img/skins/mag-7/heat.webp" draggable="false" alt="MAG-7 | Heat">
-              <div class="skin-desc-name">MAG-7 | Heat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight">
-              <div class="skin-desc-name">MAG-7 | Foresight</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Memento" weapon="mag-7">
-              <img src="/img/skins/mag-7/memento.webp" draggable="false" alt="MAG-7 | Memento">
-              <div class="skin-desc-name">MAG-7 | Memento</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Irradiated Alert" weapon="mag-7">
-              <img src="/img/skins/mag-7/irradiated-alert.webp" draggable="false" alt="MAG-7 | Irradiated Alert">
-              <div class="skin-desc-name">MAG-7 | Irradiated Alert</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Chainmail" weapon="mag-7">
-              <img src="/img/skins/mag-7/chainmail.webp" draggable="false" alt="MAG-7 | Chainmail">
-              <div class="skin-desc-name">MAG-7 | Chainmail</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Bulldozer" weapon="mag-7">
-              <img src="/img/skins/mag-7/bulldozer.webp" draggable="false" alt="MAG-7 | Bulldozer">
-              <div class="skin-desc-name">MAG-7 | Bulldozer</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hazard" weapon="mag-7">
-              <img src="/img/skins/mag-7/hazard.webp" draggable="false" alt="MAG-7 | Hazard">
-              <div class="skin-desc-name">MAG-7 | Hazard</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Justice" weapon="mag-7">
-              <img src="/img/skins/mag-7/justice.webp" draggable="false" alt="MAG-7 | Justice">
-              <div class="skin-desc-name">MAG-7 | Justice</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Popdog" weapon="mag-7">
-              <img src="/img/skins/mag-7/popdog.webp" draggable="false" alt="MAG-7 | Popdog">
-              <div class="skin-desc-name">MAG-7 | Popdog</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Counter Terrace" weapon="mag-7">
-              <img src="/img/skins/mag-7/counter-terrace.webp" draggable="false" alt="MAG-7 | Counter Terrace">
-              <div class="skin-desc-name">MAG-7 | Counter Terrace</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Wildwood" weapon="mag-7">
-              <img src="/img/skins/mag-7/wildwood.webp" draggable="false" alt="MAG-7 | Wildwood">
-              <div class="skin-desc-name">MAG-7 | Wildwood</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Resupply" weapon="mag-7">
-              <img src="/img/skins/mag-7/resupply.webp" draggable="false" alt="MAG-7 | Resupply">
-              <div class="skin-desc-name">MAG-7 | Resupply</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Seabird" weapon="mag-7">
-              <img src="/img/skins/mag-7/seabird.webp" draggable="false" alt="MAG-7 | Seabird">
-              <div class="skin-desc-name">MAG-7 | Seabird</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Storm" weapon="mag-7">
-              <img src="/img/skins/mag-7/storm.webp" draggable="false" alt="MAG-7 | Storm">
-              <div class="skin-desc-name">MAG-7 | Storm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Copper Oxide" weapon="mag-7">
-              <img src="/img/skins/mag-7/copper-oxide.webp" draggable="false" alt="MAG-7 | Copper Oxide">
-              <div class="skin-desc-name">MAG-7 | Copper Oxide</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Cobalt Core" weapon="mag-7">
-              <img src="/img/skins/mag-7/cobalt-core.webp" draggable="false" alt="MAG-7 | Cobalt Core">
-              <div class="skin-desc-name">MAG-7 | Cobalt Core</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Prism Terrace" weapon="mag-7">
-              <img src="/img/skins/mag-7/prism-terrace.webp" draggable="false" alt="MAG-7 | Prism Terrace">
-              <div class="skin-desc-name">MAG-7 | Prism Terrace</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Sonar" weapon="mag-7">
-              <img src="/img/skins/mag-7/sonar.webp" draggable="false" alt="MAG-7 | Sonar">
-              <div class="skin-desc-name">MAG-7 | Sonar</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hard Water" weapon="mag-7">
-              <img src="/img/skins/mag-7/hard-water.webp" draggable="false" alt="MAG-7 | Hard Water">
-              <div class="skin-desc-name">MAG-7 | Hard Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="BI83 Spectrum" weapon="mag-7">
-              <img src="/img/skins/mag-7/bi83-spectrum.webp" draggable="false" alt="MAG-7 | BI83 Spectrum">
-              <div class="skin-desc-name">MAG-7 | BI83 Spectrum</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Rust Coat" weapon="mag-7">
-              <img src="/img/skins/mag-7/rust-coat.webp" draggable="false" alt="MAG-7 | Rust Coat">
-              <div class="skin-desc-name">MAG-7 | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Navy Sheen" weapon="mag-7">
-              <img src="/img/skins/mag-7/navy-sheen.webp" draggable="false" alt="MAG-7 | Navy Sheen">
-              <div class="skin-desc-name">MAG-7 | Navy Sheen</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Monster Call" weapon="mag-7">
-              <img src="/img/skins/mag-7/monster-call.webp" draggable="false" alt="MAG-7 | Monster Call">
-              <div class="skin-desc-name">MAG-7 | Monster Call</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="mag-7-heaven-guard" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Heaven Guard">
+                <div class="kc-art"><img alt="MAG-7 | Heaven Guard" src="/img/skins/mag-7/heaven-guard.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Heaven Guard" title="MAG-7 | Heaven Guard" href="/ru/topic/skin/mag-7-heaven-guard"><strong>Райский страж</strong></a>
+                <span class="kc-price"><small>от</small> $0,39</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Райский страж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-cinquedea" data-rarity="pink" style="--grade:#d32ce6" weapon="mag-7" skin-id="Cinquedea">
+                <div class="kc-art"><img alt="MAG-7 | Cinquedea" src="/img/skins/mag-7/cinquedea.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cinquedea" title="MAG-7 | Cinquedea" href="/ru/topic/skin/mag-7-cinquedea"><strong>Чинкуэда</strong></a>
+                <span class="kc-price"><small>от</small> $387,19</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чинкуэда"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-magnitude" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="MAGnitude">
+                <div class="kc-art"><img alt="MAG-7 | MAGnitude" src="/img/skins/mag-7/magnitude.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="MAGnitude" title="MAG-7 | MAGnitude" href="/ru/topic/skin/mag-7-magnitude"><strong>МАГнитуда</strong></a>
+                <span class="kc-price"><small>от</small> $0,05</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть МАГнитуда"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-petroglyph" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Petroglyph">
+                <div class="kc-art"><img alt="MAG-7 | Petroglyph" src="/img/skins/mag-7/petroglyph.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Petroglyph" title="MAG-7 | Petroglyph" href="/ru/topic/skin/mag-7-petroglyph"><strong>Петроглиф</strong></a>
+                <span class="kc-price"><small>от</small> $0,90</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Петроглиф"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-insomnia" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Insomnia">
+                <div class="kc-art"><img alt="MAG-7 | Insomnia" src="/img/skins/mag-7/insomnia.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Insomnia" title="MAG-7 | Insomnia" href="/ru/topic/skin/mag-7-insomnia"><strong>Бессонница</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бессонница"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-core-breach" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Core Breach">
+                <div class="kc-art"><img alt="MAG-7 | Core Breach" src="/img/skins/mag-7/core-breach.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Core Breach" title="MAG-7 | Core Breach" href="/ru/topic/skin/mag-7-core-breach"><strong>Разрушение ядра</strong></a>
+                <span class="kc-price"><small>от</small> $0,71</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Разрушение ядра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-heat" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Heat">
+                <div class="kc-art"><img alt="MAG-7 | Heat" src="/img/skins/mag-7/heat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Heat" title="MAG-7 | Heat" href="/ru/topic/skin/mag-7-heat"><strong>Жар</strong></a>
+                <span class="kc-price"><small>от</small> $0,94</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Жар"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-foresight" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Foresight">
+                <div class="kc-art"><img alt="MAG-7 | Foresight" src="/img/skins/mag-7/foresight.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Foresight" title="MAG-7 | Foresight" href="/ru/topic/skin/mag-7-foresight"><strong>Предсказание</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Предсказание"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-sand-dune" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Sand Dune">
+                <div class="kc-art"><img alt="MAG-7 | Sand Dune" src="/img/skins/mag-7/sand-dune.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sand Dune" title="MAG-7 | Sand Dune" href="/ru/topic/skin/mag-7-sand-dune"><strong>Песчаные дюны</strong></a>
+                <span class="kc-price"><small>от</small> $0,95</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Песчаные дюны"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-hazard" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Hazard">
+                <div class="kc-art"><img alt="MAG-7 | Hazard" src="/img/skins/mag-7/hazard.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hazard" title="MAG-7 | Hazard" href="/ru/topic/skin/mag-7-hazard"><strong>Желто-черные полосы</strong></a>
+                <span class="kc-price"><small>от</small> $12,61</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Желто-черные полосы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-bulldozer" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Bulldozer">
+                <div class="kc-art"><img alt="MAG-7 | Bulldozer" src="/img/skins/mag-7/bulldozer.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bulldozer" title="MAG-7 | Bulldozer" href="/ru/topic/skin/mag-7-bulldozer"><strong>Бульдозер</strong></a>
+                <span class="kc-price"><small>от</small> $6,63</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бульдозер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-prism-terrace" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Prism Terrace">
+                <div class="kc-art"><img alt="MAG-7 | Prism Terrace" src="/img/skins/mag-7/prism-terrace.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Prism Terrace" title="MAG-7 | Prism Terrace" href="/ru/topic/skin/mag-7-prism-terrace"><strong>Призменная застройка</strong></a>
+                <span class="kc-price"><small>от</small> $20,41</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Призменная застройка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-wildwood" data-rarity="lblue" style="--grade:#5e98d9" weapon="mag-7" skin-id="Wildwood">
+                <div class="kc-art"><img alt="MAG-7 | Wildwood" src="/img/skins/mag-7/wildwood.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Wildwood" title="MAG-7 | Wildwood" href="/ru/topic/skin/mag-7-wildwood"><strong>Чаща</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чаща"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-resupply" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Resupply">
+                <div class="kc-art"><img alt="MAG-7 | Resupply" src="/img/skins/mag-7/resupply.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Resupply" title="MAG-7 | Resupply" href="/ru/topic/skin/mag-7-resupply"><strong>Боеприпасы</strong></a>
+                <span class="kc-price"><small>от</small> $0,03</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Боеприпасы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-counter-terrace" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Counter Terrace">
+                <div class="kc-art"><img alt="MAG-7 | Counter Terrace" src="/img/skins/mag-7/counter-terrace.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Counter Terrace" title="MAG-7 | Counter Terrace" href="/ru/topic/skin/mag-7-counter-terrace"><strong>Антитерраса</strong></a>
+                <span class="kc-price"><small>от</small> $78,70</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Антитерраса"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-storm" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Storm">
+                <div class="kc-art"><img alt="MAG-7 | Storm" src="/img/skins/mag-7/storm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Storm" title="MAG-7 | Storm" href="/ru/topic/skin/mag-7-storm"><strong>Гроза</strong></a>
+                <span class="kc-price"><small>от</small> $0,26</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гроза"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-copper-oxide" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Copper Oxide">
+                <div class="kc-art"><img alt="MAG-7 | Copper Oxide" src="/img/skins/mag-7/copper-oxide.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Copper Oxide" title="MAG-7 | Copper Oxide" href="/ru/topic/skin/mag-7-copper-oxide"><strong>Оксид меди</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Оксид меди"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-seabird" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Seabird">
+                <div class="kc-art"><img alt="MAG-7 | Seabird" src="/img/skins/mag-7/seabird.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Seabird" title="MAG-7 | Seabird" href="/ru/topic/skin/mag-7-seabird"><strong>Чайка</strong></a>
+                <span class="kc-price"><small>от</small> $1,69</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чайка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-bi83-spectrum" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="BI83 Spectrum">
+                <div class="kc-art"><img alt="MAG-7 | BI83 Spectrum" src="/img/skins/mag-7/bi83-spectrum.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="BI83 Spectrum" title="MAG-7 | BI83 Spectrum" href="/ru/topic/skin/mag-7-bi83-spectrum"><strong>Висмутовый спектр</strong></a>
+                <span class="kc-price"><small>от</small> $1,40</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Висмутовый спектр"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-sonar" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Sonar">
+                <div class="kc-art"><img alt="MAG-7 | Sonar" src="/img/skins/mag-7/sonar.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sonar" title="MAG-7 | Sonar" href="/ru/topic/skin/mag-7-sonar"><strong>Эхолот</strong></a>
+                <span class="kc-price"><small>от</small> $0,43</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эхолот"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-cobalt-core" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Cobalt Core">
+                <div class="kc-art"><img alt="MAG-7 | Cobalt Core" src="/img/skins/mag-7/cobalt-core.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cobalt Core" title="MAG-7 | Cobalt Core" href="/ru/topic/skin/mag-7-cobalt-core"><strong>Ядро кобальта</strong></a>
+                <span class="kc-price"><small>от</small> $0,34</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ядро кобальта"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-hard-water" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Hard Water">
+                <div class="kc-art"><img alt="MAG-7 | Hard Water" src="/img/skins/mag-7/hard-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hard Water" title="MAG-7 | Hard Water" href="/ru/topic/skin/mag-7-hard-water"><strong>Насыщенная вода</strong></a>
+                <span class="kc-price"><small>от</small> $2,77</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Насыщенная вода"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-rust-coat" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="MAG-7 | Rust Coat" src="/img/skins/mag-7/rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="MAG-7 | Rust Coat" href="/ru/topic/skin/mag-7-rust-coat"><strong>Пыльник</strong></a>
+                <span class="kc-price"><small>от</small> $0,01</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-justice" data-rarity="pink" style="--grade:#d32ce6" weapon="mag-7" skin-id="Justice">
+                <div class="kc-art"><img alt="MAG-7 | Justice" src="/img/skins/mag-7/justice.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Justice" title="MAG-7 | Justice" href="/ru/topic/skin/mag-7-justice"><strong>Справедливость</strong></a>
+                <span class="kc-price"><small>от</small> $4,42</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Справедливость"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-navy-sheen" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Navy Sheen">
+                <div class="kc-art"><img alt="MAG-7 | Navy Sheen" src="/img/skins/mag-7/navy-sheen.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Navy Sheen" title="MAG-7 | Navy Sheen" href="/ru/topic/skin/mag-7-navy-sheen"><strong>Флотский блеск</strong></a>
+                <span class="kc-price"><small>от</small> $0,08</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Флотский блеск"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-monster-call" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Monster Call">
+                <div class="kc-art"><img alt="MAG-7 | Monster Call" src="/img/skins/mag-7/monster-call.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Monster Call" title="MAG-7 | Monster Call" href="/ru/topic/skin/mag-7-monster-call"><strong>Зов монстра</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зов монстра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-irradiated-alert" data-rarity="white" style="--grade:#b0c3d9" weapon="mag-7" skin-id="Irradiated Alert">
+                <div class="kc-art"><img alt="MAG-7 | Irradiated Alert" src="/img/skins/mag-7/irradiated-alert.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Irradiated Alert" title="MAG-7 | Irradiated Alert" href="/ru/topic/skin/mag-7-irradiated-alert"><strong>Радиоактивная опасность</strong></a>
+                <span class="kc-price"><small>от</small> $1,86</span>
+                <span class="wc-grade" title="Ширпотреб" aria-label="Ширпотреб"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Радиоактивная опасность"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-firestarter" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Firestarter">
+                <div class="kc-art"><img alt="MAG-7 | Firestarter" src="/img/skins/mag-7/firestarter.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Firestarter" title="MAG-7 | Firestarter" href="/ru/topic/skin/mag-7-firestarter"><strong>Поджигатель</strong></a>
+                <span class="kc-price"><small>от</small> $0,36</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поджигатель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-silver" data-rarity="lblue" style="--grade:#5e98d9" weapon="mag-7" skin-id="Silver">
+                <div class="kc-art"><img alt="MAG-7 | Silver" src="/img/skins/mag-7/silver.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Silver" title="MAG-7 | Silver" href="/ru/topic/skin/mag-7-silver"><strong>Серебро</strong></a>
+                <span class="kc-price"><small>от</small> $10,12</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Серебро"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-chainmail" data-rarity="lblue" style="--grade:#5e98d9" weapon="mag-7" skin-id="Chainmail">
+                <div class="kc-art"><img alt="MAG-7 | Chainmail" src="/img/skins/mag-7/chainmail.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Chainmail" title="MAG-7 | Chainmail" href="/ru/topic/skin/mag-7-chainmail"><strong>Кольчуга</strong></a>
+                <span class="kc-price"><small>от</small> $9,13</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кольчуга"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-swag-7" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="SWAG-7">
+                <div class="kc-art"><img alt="MAG-7 | SWAG-7" src="/img/skins/mag-7/swag-7.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="SWAG-7" title="MAG-7 | SWAG-7" href="/ru/topic/skin/mag-7-swag-7"><strong>ПОНТ-7</strong></a>
+                <span class="kc-price"><small>от</small> $0,31</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ПОНТ-7"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-carbon-fiber" data-rarity="lblue" style="--grade:#5e98d9" weapon="mag-7" skin-id="Carbon Fiber">
+                <div class="kc-art"><img alt="MAG-7 | Carbon Fiber" src="/img/skins/mag-7/carbon-fiber.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Carbon Fiber" title="MAG-7 | Carbon Fiber" href="/ru/topic/skin/mag-7-carbon-fiber"><strong>Углепластик</strong></a>
+                <span class="kc-price"><small>от</small> $1,54</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Углепластик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-memento" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Memento">
+                <div class="kc-art"><img alt="MAG-7 | Memento" src="/img/skins/mag-7/memento.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Memento" title="MAG-7 | Memento" href="/ru/topic/skin/mag-7-memento"><strong>Объемные шестиугольники</strong></a>
+                <span class="kc-price"><small>от</small> $1,97</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Объемные шестиугольники"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-metallic-ddpat" data-rarity="lblue" style="--grade:#5e98d9" weapon="mag-7" skin-id="Metallic DDPAT">
+                <div class="kc-art"><img alt="MAG-7 | Metallic DDPAT" src="/img/skins/mag-7/metalic-ddpat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Metallic DDPAT" title="MAG-7 | Metallic DDPAT" href="/ru/topic/skin/mag-7-metallic-ddpat"><strong>Пиксельный камуфляж «Металлический»</strong></a>
+                <span class="kc-price"><small>от</small> $0,06</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Металлический»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-popdog" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Popdog">
+                <div class="kc-art"><img alt="MAG-7 | Popdog" src="/img/skins/mag-7/popdog.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Popdog" title="MAG-7 | Popdog" href="/ru/topic/skin/mag-7-popdog"><strong>Пёсик</strong></a>
+                <span class="kc-price"><small>от</small> $0,39</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пёсик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-copper-coated" data-rarity="blue" style="--grade:#4b69ff" weapon="mag-7" skin-id="Copper Coated">
+                <div class="kc-art"><img alt="MAG-7 | Copper Coated" src="/img/skins/mag-7/copper-coated.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Copper Coated" title="MAG-7 | Copper Coated" href="/ru/topic/skin/mag-7-copper-coated"><strong>Медное покрытие</strong></a>
+                <span class="kc-price"><small>от</small> $0,52</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Медное покрытие"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mag-7-praetorian" data-rarity="purple" style="--grade:#8847ff" weapon="mag-7" skin-id="Praetorian">
+                <div class="kc-art"><img alt="MAG-7 | Praetorian" src="/img/skins/mag-7/praetorian.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Praetorian" title="MAG-7 | Praetorian" href="/ru/topic/skin/mag-7-praetorian"><strong>Преторианец</strong></a>
+                <span class="kc-price"><small>от</small> $1,34</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Преторианец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"mag-7-heaven-guard":{"id":"Heaven Guard","name":"Райский страж","source":"Operation Phoenix Weapon Case","grade":"blue","image":"/img/skins/mag-7/heaven-guard.webp","market":"MAG-7 | Heaven Guard","group":"Operation Phoenix Weapon Case","colors":["red"],"tone":{"signature":"107075d0b0eeb4b1","h":0,"c":27,"l":87},"images":{"fn":"/img/skins/mag-7/heaven-guard-factory-new.webp","mw":"/img/skins/mag-7/heaven-guard-factory-new.webp","ft":"/img/skins/mag-7/heaven-guard-field-tested.webp","ww":"/img/skins/mag-7/heaven-guard-field-tested.webp"},"offers":{"normal":{"fn":53,"mw":39,"ft":39,"ww":48},"stattrak":{"fn":92,"mw":59,"ft":39,"ww":64}}},"mag-7-cinquedea":{"id":"Cinquedea","name":"Чинкуэда","source":"The Canals Collection","grade":"pink","image":"/img/skins/mag-7/cinquedea.webp","market":"MAG-7 | Cinquedea","group":"The Canals Collection","colors":["red"],"tone":{"signature":"107323bdb5c9b7bd","h":5,"c":44,"l":68},"images":{"fn":"/img/skins/mag-7/cinquedea-factory-new.webp","mw":"/img/skins/mag-7/cinquedea-factory-new.webp","ft":"/img/skins/mag-7/cinquedea-field-tested.webp","ww":"/img/skins/mag-7/cinquedea-field-tested.webp","bs":"/img/skins/mag-7/cinquedea-battle-scarred.webp"},"offers":{"normal":{"fn":55618,"mw":48925,"ft":43959,"ww":41659,"bs":38719}}},"mag-7-magnitude":{"id":"MAGnitude","name":"МАГнитуда","source":"Sealed Genesis Terminal","grade":"blue","image":"/img/skins/mag-7/magnitude.webp","market":"MAG-7 | MAGnitude","group":"Sealed Genesis Terminal","colors":["red","gray"],"tone":{"signature":"567c59e8874e8905","h":5,"c":15,"l":64},"images":{"fn":"/img/skins/mag-7/magnitude-factory-new.webp","mw":"/img/skins/mag-7/magnitude-factory-new.webp","ft":"/img/skins/mag-7/magnitude-field-tested.webp","ww":"/img/skins/mag-7/magnitude-field-tested.webp","bs":"/img/skins/mag-7/magnitude-battle-scarred.webp"},"offers":{"normal":{"fn":85,"mw":20,"ft":8,"ww":5,"bs":5},"stattrak":{"fn":106,"mw":42,"ft":21,"ww":18,"bs":13}}},"mag-7-petroglyph":{"id":"Petroglyph","name":"Петроглиф","source":"Gamma 2 Case","grade":"purple","image":"/img/skins/mag-7/petroglyph.webp","market":"MAG-7 | Petroglyph","group":"Gamma 2 Case","colors":["red"],"tone":{"signature":"85d4645e21d6a88b","h":10,"c":21,"l":79},"images":{"fn":"/img/skins/mag-7/petroglyph-factory-new.webp","mw":"/img/skins/mag-7/petroglyph-factory-new.webp","ft":"/img/skins/mag-7/petroglyph-field-tested.webp","ww":"/img/skins/mag-7/petroglyph-field-tested.webp"},"offers":{"normal":{"fn":171,"mw":107,"ft":90,"ww":93},"stattrak":{"fn":182,"mw":87,"ft":76,"ww":92}}},"mag-7-insomnia":{"id":"Insomnia","name":"Бессонница","source":"Revolution Case","grade":"blue","image":"/img/skins/mag-7/insomnia.webp","market":"MAG-7 | Insomnia","group":"Revolution Case","colors":["black","orange"],"tone":{"signature":"7d93a973c74f867d","h":10,"c":70,"l":71},"images":{"fn":"/img/skins/mag-7/insomnia-factory-new.webp","mw":"/img/skins/mag-7/insomnia-factory-new.webp","ft":"/img/skins/mag-7/insomnia-field-tested.webp","ww":"/img/skins/mag-7/insomnia-field-tested.webp","bs":"/img/skins/mag-7/insomnia-battle-scarred.webp"},"offers":{"normal":{"fn":67,"mw":15,"ft":5,"ww":4,"bs":3},"stattrak":{"fn":69,"mw":13,"ft":5,"ww":5,"bs":5}}},"mag-7-core-breach":{"id":"Core Breach","name":"Разрушение ядра","source":"The 2018 Nuke Collection","grade":"purple","image":"/img/skins/mag-7/core-breach.webp","market":"MAG-7 | Core Breach","group":"The 2018 Nuke Collection","colors":["orange"],"tone":{"signature":"2fb11812f1e80006","h":10,"c":79,"l":66},"images":{"fn":"/img/skins/mag-7/core-breach-factory-new.webp","mw":"/img/skins/mag-7/core-breach-factory-new.webp","ft":"/img/skins/mag-7/core-breach-field-tested.webp","ww":"/img/skins/mag-7/core-breach-field-tested.webp","bs":"/img/skins/mag-7/core-breach-battle-scarred.webp"},"offers":{"normal":{"fn":1040,"mw":297,"ft":94,"ww":86,"bs":71},"souvenir":{"fn":2169,"mw":549,"ft":95,"ww":85,"bs":150}}},"mag-7-heat":{"id":"Heat","name":"Жар","source":"Chroma 2 Case","grade":"purple","image":"/img/skins/mag-7/heat.webp","market":"MAG-7 | Heat","group":"Chroma 2 Case","colors":["orange"],"tone":{"signature":"04a856421f1f47ca","h":15,"c":107,"l":83},"images":{"fn":"/img/skins/mag-7/heat-factory-new.webp","mw":"/img/skins/mag-7/heat-factory-new.webp","ft":"/img/skins/mag-7/heat-field-tested.webp","ww":"/img/skins/mag-7/heat-field-tested.webp","bs":"/img/skins/mag-7/heat-battle-scarred.webp"},"offers":{"normal":{"fn":593,"mw":179,"ft":105,"ww":97,"bs":94},"stattrak":{"fn":1188,"mw":351,"ft":162,"ww":116,"bs":107}}},"mag-7-foresight":{"id":"Foresight","name":"Предсказание","source":"Dreams & Nightmares Case","grade":"blue","image":"/img/skins/mag-7/foresight.webp","market":"MAG-7 | Foresight","group":"Dreams & Nightmares Case","colors":["black","orange"],"tone":{"signature":"5395b3f7caea74fd","h":30,"c":12,"l":65},"images":{"fn":"/img/skins/mag-7/foresight-factory-new.webp","mw":"/img/skins/mag-7/foresight-factory-new.webp","ft":"/img/skins/mag-7/foresight-field-tested.webp","ww":"/img/skins/mag-7/foresight-field-tested.webp","bs":"/img/skins/mag-7/foresight-battle-scarred.webp"},"offers":{"normal":{"fn":32,"mw":10,"ft":4,"ww":4,"bs":4},"stattrak":{"fn":22,"mw":11,"ft":5,"ww":7,"bs":4}}},"mag-7-sand-dune":{"id":"Sand Dune","name":"Песчаные дюны","source":"The Inferno Collection","grade":"white","image":"/img/skins/mag-7/sand-dune.webp","market":"MAG-7 | Sand Dune","group":"The Inferno Collection","colors":["golden"],"tone":{"signature":"0e8ab2f82edb9251","h":40,"c":55,"l":172},"images":{"fn":"/img/skins/mag-7/sand-dune-factory-new.webp","mw":"/img/skins/mag-7/sand-dune-factory-new.webp","ft":"/img/skins/mag-7/sand-dune-field-tested.webp","ww":"/img/skins/mag-7/sand-dune-field-tested.webp","bs":"/img/skins/mag-7/sand-dune-battle-scarred.webp"},"offers":{"normal":{"fn":3570,"mw":354,"ft":98,"ww":148,"bs":95},"souvenir":{"fn":1975,"mw":269,"ft":79,"ww":83,"bs":64}}},"mag-7-hazard":{"id":"Hazard","name":"Желто-черные полосы","source":"The Alpha Collection","grade":"blue","image":"/img/skins/mag-7/hazard.webp","market":"MAG-7 | Hazard","group":"The Alpha Collection","colors":["yellow"],"tone":{"signature":"39e721fbd0c709b0","h":45,"c":94,"l":97},"images":{"fn":"/img/skins/mag-7/hazard-factory-new.webp","mw":"/img/skins/mag-7/hazard-factory-new.webp","ft":"/img/skins/mag-7/hazard-field-tested.webp","ww":"/img/skins/mag-7/hazard-field-tested.webp","bs":"/img/skins/mag-7/hazard-battle-scarred.webp"},"offers":{"normal":{"fn":14165,"mw":1801,"ft":1261,"ww":1973,"bs":1674}}},"mag-7-bulldozer":{"id":"Bulldozer","name":"Бульдозер","source":"The Mirage Collection","grade":"purple","image":"/img/skins/mag-7/bulldozer.webp","market":"MAG-7 | Bulldozer","group":"The Mirage Collection","colors":["yellow"],"tone":{"signature":"9c796515d8252264","h":55,"c":126,"l":157},"images":{"fn":"/img/skins/mag-7/bulldozer-factory-new.webp","mw":"/img/skins/mag-7/bulldozer-factory-new.webp","ft":"/img/skins/mag-7/bulldozer-field-tested.webp","ww":"/img/skins/mag-7/bulldozer-field-tested.webp","bs":"/img/skins/mag-7/bulldozer-battle-scarred.webp"},"offers":{"normal":{"fn":18807,"mw":2863,"ft":845,"ww":749,"bs":663},"souvenir":{"fn":17900,"mw":3731,"ft":1170,"ww":1830,"bs":1025}}},"mag-7-prism-terrace":{"id":"Prism Terrace","name":"Призменная застройка","source":"The 2021 Vertigo Collection","grade":"purple","image":"/img/skins/mag-7/prism-terrace.webp","market":"MAG-7 | Prism Terrace","group":"The 2021 Vertigo Collection","colors":["yellow"],"tone":{"signature":"6e13b1831c938439","h":85,"c":33,"l":92},"images":{"fn":"/img/skins/mag-7/prism-terrace-factory-new.webp","mw":"/img/skins/mag-7/prism-terrace-factory-new.webp","ft":"/img/skins/mag-7/prism-terrace-field-tested.webp"},"offers":{"normal":{"fn":2933,"mw":2041,"ft":2355},"souvenir":{"fn":1808,"mw":1559,"ft":1058}}},"mag-7-wildwood":{"id":"Wildwood","name":"Чаща","source":"The Sport & Field Collection","grade":"lblue","image":"/img/skins/mag-7/wildwood.webp","market":"MAG-7 | Wildwood","group":"The Sport & Field Collection","colors":["green"],"tone":{"signature":"9a7bd93090df2055","h":20,"c":28,"l":87},"images":{"fn":"/img/skins/mag-7/wildwood-factory-new.webp","mw":"/img/skins/mag-7/wildwood-factory-new.webp","ft":"/img/skins/mag-7/wildwood-field-tested.webp","ww":"/img/skins/mag-7/wildwood-field-tested.webp","bs":"/img/skins/mag-7/wildwood-battle-scarred.webp"},"offers":{"normal":{"fn":14,"mw":4,"ft":3,"ww":4,"bs":3}}},"mag-7-resupply":{"id":"Resupply","name":"Боеприпасы","source":"Fever Case","grade":"blue","image":"/img/skins/mag-7/resupply.webp","market":"MAG-7 | Resupply","group":"Fever Case","colors":["green"],"tone":{"signature":"a6e5c7c0c1646b58","h":60,"c":13,"l":68},"images":{"fn":"/img/skins/mag-7/resupply-factory-new.webp","mw":"/img/skins/mag-7/resupply-factory-new.webp","ft":"/img/skins/mag-7/resupply-field-tested.webp","ww":"/img/skins/mag-7/resupply-field-tested.webp","bs":"/img/skins/mag-7/resupply-battle-scarred.webp"},"offers":{"normal":{"fn":69,"mw":11,"ft":7,"ww":3,"bs":4},"stattrak":{"fn":72,"mw":14,"ft":8,"ww":5,"bs":4}}},"mag-7-counter-terrace":{"id":"Counter Terrace","name":"Антитерраса","source":"The Rising Sun Collection","grade":"blue","image":"/img/skins/mag-7/counter-terrace.webp","market":"MAG-7 | Counter Terrace","group":"The Rising Sun Collection","colors":["green"],"tone":{"signature":"6b1733a57305e734","h":95,"c":66,"l":115},"images":{"fn":"/img/skins/mag-7/counter-terrace-factory-new.webp","mw":"/img/skins/mag-7/counter-terrace-factory-new.webp","ft":"/img/skins/mag-7/counter-terrace-field-tested.webp","ww":"/img/skins/mag-7/counter-terrace-field-tested.webp","bs":"/img/skins/mag-7/counter-terrace-battle-scarred.webp"},"offers":{"normal":{"fn":10656,"mw":7870,"ft":8906,"ww":9025,"bs":8862}}},"mag-7-storm":{"id":"Storm","name":"Гроза","source":"The Overpass Collection","grade":"white","image":"/img/skins/mag-7/storm.webp","market":"MAG-7 | Storm","group":"The Overpass Collection","colors":["cyan"],"tone":{"signature":"de65566332891d28","h":120,"c":21,"l":162},"images":{"fn":"/img/skins/mag-7/storm-factory-new.webp","mw":"/img/skins/mag-7/storm-factory-new.webp","ft":"/img/skins/mag-7/storm-field-tested.webp","ww":"/img/skins/mag-7/storm-field-tested.webp","bs":"/img/skins/mag-7/storm-battle-scarred.webp"},"offers":{"normal":{"fn":1291,"mw":76,"ft":26,"ww":50,"bs":29},"souvenir":{"fn":338,"mw":39,"ft":14,"ww":17,"bs":15}}},"mag-7-copper-oxide":{"id":"Copper Oxide","name":"Оксид меди","source":"The Boreal Collection","grade":"white","image":"/img/skins/mag-7/copper-oxide.webp","market":"MAG-7 | Copper Oxide","group":"The Boreal Collection","colors":["brown","cyan"],"tone":{"signature":"b65d3b12592d7332","h":10,"c":12,"l":93},"images":{"fn":"/img/skins/mag-7/copper-oxide-factory-new.webp","mw":"/img/skins/mag-7/copper-oxide-factory-new.webp","ft":"/img/skins/mag-7/copper-oxide-field-tested.webp","ww":"/img/skins/mag-7/copper-oxide-field-tested.webp","bs":"/img/skins/mag-7/copper-oxide-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"mag-7-seabird":{"id":"Seabird","name":"Чайка","source":"The Chop Shop Collection","grade":"white","image":"/img/skins/mag-7/seabird.webp","market":"MAG-7 | Seabird","group":"The Chop Shop Collection","colors":["cyan"],"tone":{"signature":"37ee51093081e9ab","h":165,"c":33,"l":127},"images":{"fn":"/img/skins/mag-7/seabird-factory-new.webp","mw":"/img/skins/mag-7/seabird-factory-new.webp","ft":"/img/skins/mag-7/seabird-field-tested.webp","ww":"/img/skins/mag-7/seabird-field-tested.webp","bs":"/img/skins/mag-7/seabird-battle-scarred.webp"},"offers":{"normal":{"fn":569,"mw":323,"ft":295,"ww":240,"bs":169}}},"mag-7-bi83-spectrum":{"id":"BI83 Spectrum","name":"Висмутовый спектр","source":"Operation Riptide Case","grade":"purple","image":"/img/skins/mag-7/bi83-spectrum.webp","market":"MAG-7 | BI83 Spectrum","group":"Operation Riptide Case","colors":["cyan","pink"],"tone":{"signature":"f6b223e82423a5ac","h":180,"c":11,"l":54},"images":{"fn":"/img/skins/mag-7/bi83-spectrum-factory-new.webp","mw":"/img/skins/mag-7/bi83-spectrum-factory-new.webp","ft":"/img/skins/mag-7/bi83-spectrum-field-tested.webp","ww":"/img/skins/mag-7/bi83-spectrum-field-tested.webp","bs":"/img/skins/mag-7/bi83-spectrum-battle-scarred.webp"},"offers":{"normal":{"fn":450,"mw":213,"ft":140,"ww":145,"bs":140},"stattrak":{"fn":600,"mw":365,"ft":160,"ww":155,"bs":158}}},"mag-7-sonar":{"id":"Sonar","name":"Эхолот","source":"Glove Case","grade":"blue","image":"/img/skins/mag-7/sonar.webp","market":"MAG-7 | Sonar","group":"Glove Case","colors":["cyan"],"tone":{"signature":"6e4591aeb0599bea","h":185,"c":12,"l":71},"images":{"fn":"/img/skins/mag-7/sonar-factory-new.webp","mw":"/img/skins/mag-7/sonar-factory-new.webp","ft":"/img/skins/mag-7/sonar-field-tested.webp","ww":"/img/skins/mag-7/sonar-field-tested.webp"},"offers":{"normal":{"fn":197,"mw":53,"ft":43,"ww":44},"stattrak":{"fn":95,"mw":40,"ft":25,"ww":24}}},"mag-7-cobalt-core":{"id":"Cobalt Core","name":"Ядро кобальта","source":"Shadow Case","grade":"blue","image":"/img/skins/mag-7/cobalt-core.webp","market":"MAG-7 | Cobalt Core","group":"Shadow Case","colors":["blue","cyan"],"tone":{"signature":"8ddb768970fcbebd","h":200,"c":60,"l":88},"images":{"fn":"/img/skins/mag-7/cobalt-core-factory-new.webp","mw":"/img/skins/mag-7/cobalt-core-factory-new.webp","ft":"/img/skins/mag-7/cobalt-core-field-tested.webp","ww":"/img/skins/mag-7/cobalt-core-field-tested.webp","bs":"/img/skins/mag-7/cobalt-core-battle-scarred.webp"},"offers":{"normal":{"fn":74,"mw":47,"ft":34,"ww":46,"bs":36},"stattrak":{"fn":143,"mw":105,"ft":34,"ww":34,"bs":51}}},"mag-7-hard-water":{"id":"Hard Water","name":"Насыщенная вода","source":"Operation Hydra Case","grade":"blue","image":"/img/skins/mag-7/hard-water.webp","market":"MAG-7 | Hard Water","group":"Operation Hydra Case","colors":["blue"],"tone":{"signature":"164300ff3ce7b38d","h":200,"c":24,"l":69},"images":{"fn":"/img/skins/mag-7/hard-water-factory-new.webp","mw":"/img/skins/mag-7/hard-water-factory-new.webp","ft":"/img/skins/mag-7/hard-water-field-tested.webp","ww":"/img/skins/mag-7/hard-water-field-tested.webp"},"offers":{"normal":{"fn":436,"mw":323,"ft":292,"ww":277},"stattrak":{"fn":560,"mw":433,"ft":236,"ww":401}}},"mag-7-rust-coat":{"id":"Rust Coat","name":"Пыльник","source":"The 2018 Inferno Collection","grade":"white","image":"/img/skins/mag-7/rust-coat.webp","market":"MAG-7 | Rust Coat","group":"The 2018 Inferno Collection","colors":["blue"],"tone":{"signature":"29fb0cb8e6f59d2e","h":205,"c":5,"l":71},"images":{"fn":"/img/skins/mag-7/rust-coat-factory-new.webp","mw":"/img/skins/mag-7/rust-coat-factory-new.webp","ft":"/img/skins/mag-7/rust-coat-field-tested.webp","ww":"/img/skins/mag-7/rust-coat-field-tested.webp","bs":"/img/skins/mag-7/rust-coat-bs.webp"},"offers":{"normal":{"fn":18,"mw":1,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":23,"mw":6,"ft":3,"ww":4,"bs":13}},"wearColors":{"bs":["brown"]}},"mag-7-justice":{"id":"Justice","name":"Справедливость","source":"Prisma 2 Case","grade":"pink","image":"/img/skins/mag-7/justice.webp","market":"MAG-7 | Justice","group":"Prisma 2 Case","colors":["blue","yellow"],"tone":{"signature":"fe3bb63d35a9232f","h":210,"c":21,"l":43},"images":{"fn":"/img/skins/mag-7/justice-factory-new.webp","mw":"/img/skins/mag-7/justice-factory-new.webp","ft":"/img/skins/mag-7/justice-field-tested.webp","ww":"/img/skins/mag-7/justice-field-tested.webp","bs":"/img/skins/mag-7/justice-battle-scarred.webp"},"offers":{"normal":{"fn":1550,"mw":625,"ft":469,"ww":442,"bs":453},"stattrak":{"fn":3312,"mw":1161,"ft":521,"ww":496,"bs":462}}},"mag-7-navy-sheen":{"id":"Navy Sheen","name":"Флотский блеск","source":"The 2021 Mirage Collection","grade":"white","image":"/img/skins/mag-7/navy-sheen.webp","market":"MAG-7 | Navy Sheen","group":"The 2021 Mirage Collection","colors":["blue"],"tone":{"signature":"d3ea40371e0b4bf8","h":220,"c":21,"l":67},"images":{"fn":"/img/skins/mag-7/navy-sheen-factory-new.webp","mw":"/img/skins/mag-7/navy-sheen-factory-new.webp","ft":"/img/skins/mag-7/navy-sheen-field-tested.webp","ww":"/img/skins/mag-7/navy-sheen-field-tested.webp","bs":"/img/skins/mag-7/navy-sheen-battle-scarred.webp"},"offers":{"normal":{"fn":28,"mw":18,"ft":9,"ww":16,"bs":8},"souvenir":{"fn":15,"mw":8,"ft":2,"ww":4,"bs":4}}},"mag-7-monster-call":{"id":"Monster Call","name":"Зов монстра","source":"Fracture Case","grade":"blue","image":"/img/skins/mag-7/monster-call.webp","market":"MAG-7 | Monster Call","group":"Fracture Case","colors":["blue"],"tone":{"signature":"2563adcc70b93022","h":230,"c":42,"l":81},"images":{"fn":"/img/skins/mag-7/monster-call-factory-new.webp","mw":"/img/skins/mag-7/monster-call-factory-new.webp","ft":"/img/skins/mag-7/monster-call-field-tested.webp","ww":"/img/skins/mag-7/monster-call-field-tested.webp","bs":"/img/skins/mag-7/monster-call-battle-scarred.webp"},"offers":{"normal":{"fn":363,"mw":84,"ft":33,"ww":29,"bs":30},"stattrak":{"fn":526,"mw":141,"ft":55,"ww":46,"bs":43}}},"mag-7-irradiated-alert":{"id":"Irradiated Alert","name":"Радиоактивная опасность","source":"The Nuke Collection","grade":"white","image":"/img/skins/mag-7/irradiated-alert.webp","market":"MAG-7 | Irradiated Alert","group":"The Nuke Collection","colors":["brown"],"tone":{"signature":"af284ff1f1ad0919","h":30,"c":36,"l":69},"images":{"fn":"/img/skins/mag-7/irradiated-alert-factory-new.webp","mw":"/img/skins/mag-7/irradiated-alert-factory-new.webp","ft":"/img/skins/mag-7/irradiated-alert-field-tested.webp","ww":"/img/skins/mag-7/irradiated-alert-field-tested.webp","bs":"/img/skins/mag-7/irradiated-alert-battle-scarred.webp"},"offers":{"normal":{"fn":2315,"mw":352,"ft":186,"ww":198,"bs":231},"souvenir":{"fn":3383,"mw":337,"ft":173,"ww":163,"bs":156}}},"mag-7-firestarter":{"id":"Firestarter","name":"Поджигатель","source":"Operation Vanguard Weapon Case","grade":"blue","image":"/img/skins/mag-7/firestarter.webp","market":"MAG-7 | Firestarter","group":"Operation Vanguard Weapon Case","colors":["white"],"tone":{"signature":"92050cdc3f4b13dc","h":35,"c":27,"l":147},"images":{"fn":"/img/skins/mag-7/firestarter-factory-new.webp","mw":"/img/skins/mag-7/firestarter-factory-new.webp","ft":"/img/skins/mag-7/firestarter-field-tested.webp","ww":"/img/skins/mag-7/firestarter-field-tested.webp","bs":"/img/skins/mag-7/firestarter-battle-scarred.webp"},"offers":{"normal":{"fn":596,"mw":197,"ft":36,"ww":47,"bs":48},"stattrak":{"fn":1348,"mw":163,"ft":78,"ww":106,"bs":122}}},"mag-7-silver":{"id":"Silver","name":"Серебро","source":"The Cobblestone Collection","grade":"lblue","image":"/img/skins/mag-7/silver.webp","market":"MAG-7 | Silver","group":"The Cobblestone Collection","colors":["gray","silver"],"tone":{"signature":"1910eaef964d9306","h":40,"c":2,"l":97},"images":{"fn":"/img/skins/mag-7/silver-factory-new.webp","mw":"/img/skins/mag-7/silver-factory-new.webp"},"offers":{"normal":{"fn":1012,"mw":1200},"souvenir":{"fn":918,"mw":1148}}},"mag-7-chainmail":{"id":"Chainmail","name":"Кольчуга","source":"The Norse Collection","grade":"lblue","image":"/img/skins/mag-7/chainmail.webp","market":"MAG-7 | Chainmail","group":"The Norse Collection","colors":["gray"],"tone":{"signature":"93506bec87873484","h":50,"c":19,"l":77},"images":{"fn":"/img/skins/mag-7/chainmail-factory-new.webp","mw":"/img/skins/mag-7/chainmail-factory-new.webp","ft":"/img/skins/mag-7/chainmail-field-tested.webp"},"offers":{"normal":{"fn":1137,"mw":913,"ft":942}}},"mag-7-swag-7":{"id":"SWAG-7","name":"ПОНТ-7","source":"Clutch Case","grade":"purple","image":"/img/skins/mag-7/swag-7.webp","market":"MAG-7 | SWAG-7","group":"Clutch Case","colors":["black","gray"],"tone":{"signature":"83c0e044ddf5e7cb","h":200,"c":2,"l":63},"images":{"fn":"/img/skins/mag-7/swag-7-factory-new.webp","mw":"/img/skins/mag-7/swag-7-factory-new.webp","ft":"/img/skins/mag-7/swag-7-field-tested.webp","ww":"/img/skins/mag-7/swag-7-field-tested.webp","bs":"/img/skins/mag-7/swag-7-battle-scarred.webp"},"offers":{"normal":{"fn":304,"mw":91,"ft":34,"ww":34,"bs":31},"stattrak":{"fn":682,"mw":165,"ft":55,"ww":45,"bs":48}}},"mag-7-carbon-fiber":{"id":"Carbon Fiber","name":"Углепластик","source":"The Control Collection","grade":"lblue","image":"/img/skins/mag-7/carbon-fiber.webp","market":"MAG-7 | Carbon Fiber","group":"The Control Collection","colors":["black"],"tone":{"signature":"9a9c9e5a0ddac56f","h":35,"c":1,"l":61},"images":{"fn":"/img/skins/mag-7/carbon-fiber-factory-new.webp","mw":"/img/skins/mag-7/carbon-fiber-factory-new.webp"},"offers":{"normal":{"fn":175,"mw":154}}},"mag-7-memento":{"id":"Memento","name":"Объемные шестиугольники","source":"eSports 2013 Case","grade":"blue","image":"/img/skins/mag-7/memento.webp","market":"MAG-7 | Memento","group":"eSports 2013 Case","colors":["black"],"tone":{"signature":"eac8dc831af5e07c","h":25,"c":18,"l":60},"images":{"fn":"/img/skins/mag-7/memento-factory-new.webp","mw":"/img/skins/mag-7/memento-factory-new.webp","ft":"/img/skins/mag-7/memento-field-tested.webp"},"offers":{"normal":{"fn":363,"mw":197,"ft":276},"stattrak":{"fn":569,"mw":286,"ft":441}}},"mag-7-metallic-ddpat":{"id":"Metallic DDPAT","name":"Пиксельный камуфляж «Металлический»","source":"The Train Collection","grade":"lblue","image":"/img/skins/mag-7/metalic-ddpat.webp","market":"MAG-7 | Metallic DDPAT","group":"The Train Collection","colors":["gray"],"tone":{"signature":"e6fdf6c627cb0f58","h":205,"c":2,"l":60},"images":{"fn":"/img/skins/mag-7/metalic-ddpat-factory-new.webp","mw":"/img/skins/mag-7/metalic-ddpat-factory-new.webp"},"offers":{"normal":{"fn":6,"mw":10},"souvenir":{"fn":103,"mw":445}}},"mag-7-popdog":{"id":"Popdog","name":"Пёсик","source":"CS20 Case","grade":"purple","image":"/img/skins/mag-7/popdog.webp","market":"MAG-7 | Popdog","group":"CS20 Case","colors":["gray"],"tone":{"signature":"c6c570db4ae420b5","h":45,"c":11,"l":58},"images":{"fn":"/img/skins/mag-7/popdog-factory-new.webp","mw":"/img/skins/mag-7/popdog-factory-new.webp","ft":"/img/skins/mag-7/popdog-field-tested.webp","ww":"/img/skins/mag-7/popdog-field-tested.webp","bs":"/img/skins/mag-7/popdog-battle-scarred.webp"},"offers":{"normal":{"fn":77,"mw":42,"ft":48,"ww":55,"bs":39},"stattrak":{"fn":97,"mw":24,"ft":13,"ww":25,"bs":14}}},"mag-7-copper-coated":{"id":"Copper Coated","name":"Медное покрытие","source":"The Anubis Collection","grade":"blue","image":"/img/skins/mag-7/copper-coated.webp","market":"MAG-7 | Copper Coated","group":"The Anubis Collection","colors":["black"],"tone":{"signature":"3f9a61ed82b15634","h":25,"c":8,"l":47},"images":{"fn":"/img/skins/mag-7/copper-coated-factory-new.webp","mw":"/img/skins/mag-7/copper-coated-factory-new.webp","ft":"/img/skins/mag-7/copper-coated-field-tested.webp","ww":"/img/skins/mag-7/copper-coated-field-tested.webp","bs":"/img/skins/mag-7/copper-coated-battle-scarred.webp"},"offers":{"normal":{"fn":407,"mw":216,"ft":66,"ww":55,"bs":52},"souvenir":{"fn":457,"mw":239,"ft":73,"ww":58,"bs":57}}},"mag-7-praetorian":{"id":"Praetorian","name":"Преторианец","source":"Operation Wildfire Case","grade":"purple","image":"/img/skins/mag-7/praetorian.webp","market":"MAG-7 | Praetorian","group":"Operation Wildfire Case","colors":["black"],"tone":{"signature":"6e467d1dbe351742","h":5,"c":6,"l":34},"images":{"fn":"/img/skins/mag-7/praetorian-factory-new.webp","mw":"/img/skins/mag-7/praetorian-factory-new.webp","ft":"/img/skins/mag-7/praetorian-field-tested.webp","ww":"/img/skins/mag-7/praetorian-field-tested.webp"},"offers":{"normal":{"fn":885,"mw":160,"ft":134,"ww":145},"stattrak":{"fn":643,"mw":320,"ft":211,"ww":389}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

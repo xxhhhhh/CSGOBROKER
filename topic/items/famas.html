@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/famas">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/famas">
     <meta content="Explore the complete collection of FAMAS skins available for CS2. Discover a wide array of unique designs and styles to enhance your gaming experience." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="84090637f4f03096f8308ddfa06f815987503753">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="d39dbe1df04526e9c077d40a5968db76590b02eb">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-09-26T07:03:15+03:00"
+      "dateModified": "2026-12-31T19:13:55+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,34 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="FAMAS" draggable="false" src="/img/skins/famas/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white enabled">Consumer Grade</div>
-              <div class="navigation-weapon-type lblue enabled">Industrial Grade</div>
-              <div class="navigation-weapon-type blue enabled">Mil-Spec</div>
-              <div class="navigation-weapon-type purple enabled">Restricted</div>
-              <div class="navigation-weapon-type pink enabled">Classified</div>
-              <div class="navigation-weapon-type red enabled">Covert</div>
-              <div class="navigation-weapon-type gold notexist">Contraband</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/famas/vanilla.webp" alt="FAMAS" draggable="false">
+                <div class="wc-options" role="group" aria-label="Display options">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Show rarity" title="Show rarity"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Show prices" title="Show prices"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Always show glow and shine" title="Always show glow and shine"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Rifles">
+                <strong data-en="FAMAS"><span>FAMAS</span></strong>
+                <span class="wc-type">Assault Rifle</span>
+                <span class="wc-count" title="Skin count"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Skins in catalog">44</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Sort By Rarity" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Rarity" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Show Prices" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Sort By Price" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,230 +520,387 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin pink" skin-id="Mecha Industries" weapon="famas">
-              <img src="/img/skins/famas/mecha-industries.webp" draggable="false" alt="FAMAS | Mecha Industries">
-              <div class="skin-desc-name">FAMAS | Mecha Industries</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Rifles" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">FAMAS Skins</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Search by skin, case or collection"></label>
+                  <button type="button" class="kc-reset" disabled title="Reset filters" aria-label="Reset filters"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Sort by" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">By color</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Sort by" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Sort by"><option value="">By color</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="rare">Rarest first</option><option value="common">Most common first</option><option value="name">Name</option></select>
             </div>
-            <div class="skin blue" skin-id="2A2F" weapon="famas">
-              <img src="/img/skins/famas/2a2f.webp" draggable="false" alt="FAMAS | 2A2F">
-              <div class="skin-desc-name">FAMAS | 2A2F</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Maximum price" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Any price</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Maximum price" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Maximum price"><option value="">Any price</option><option value="1">Up to $1</option><option value="5">Up to $5</option><option value="10">Up to $10</option><option value="25">Up to $25</option><option value="50">Up to $50</option><option value="100">Up to $100</option><option value="250">Up to $250</option><option value="500">Up to $500</option><option value="1000">Up to $1000</option></select>
             </div>
-            <div class="skin white" skin-id="Contrast Spray" weapon="famas">
-              <img src="/img/skins/famas/contrast-spray.webp" draggable="false" alt="FAMAS | Contrast Spray">
-              <div class="skin-desc-name">FAMAS | Contrast Spray</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Rarity" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">All rarities</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Rarity" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Rarity"><option value="">All rarities</option><option value="white" data-tint="#b0c3d9">Consumer Grade</option><option value="lblue" data-tint="#5e98d9">Industrial Grade</option><option value="blue" data-tint="#4b69ff">Mil-Spec Grade</option><option value="purple" data-tint="#8847ff">Restricted</option><option value="pink" data-tint="#d32ce6">Classified</option><option value="red" data-tint="#eb4b4b">Covert</option></select>
             </div>
-            <div class="skin lblue" skin-id="Grey Ghost" weapon="famas">
-              <img src="/img/skins/famas/grey-ghost.webp" draggable="false" alt="FAMAS | Grey Ghost">
-              <div class="skin-desc-name">FAMAS | Grey Ghost</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Version" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Normal</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Version" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Version"><option value="">Normal</option><option value="stattrak">StatTrak™</option><option value="souvenir">Souvenir</option></select>
             </div>
-            <div class="skin lblue" skin-id="Halftone Wash" weapon="famas">
-              <img src="/img/skins/famas/halftone-wash.webp" draggable="false" alt="FAMAS | Halftone Wash">
-              <div class="skin-desc-name">FAMAS | Halftone Wash</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Wear" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Any wear</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Wear" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Wear"><option value="">Any wear</option><option value="fn">FN · Factory New</option><option value="mw">MW · Minimal Wear</option><option value="ft">FT · Field-Tested</option><option value="ww">WW · Well-Worn</option><option value="bs">BS · Battle-Scarred</option></select>
             </div>
-            <div class="skin blue" skin-id="Doomkitty" weapon="famas">
-              <img src="/img/skins/famas/doomkitty.webp" draggable="false" alt="FAMAS | Doomkitty">
-              <div class="skin-desc-name">FAMAS | Doomkitty</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Skin color" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">All colors</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Skin color" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Skin color"><option value="">All colors</option><option value="red" data-tint="#ef4552">Red</option><option value="orange" data-tint="#fc8a3d">Orange</option><option value="yellow" data-tint="#ffda41">Yellow</option><option value="green" data-tint="#67d765">Green</option><option value="cyan" data-tint="#4bddde">Cyan</option><option value="blue" data-tint="#4080ff">Blue</option><option value="purple" data-tint="#a274f5">Purple</option><option value="pink" data-tint="#ff70c2">Pink</option><option value="golden" data-tint="#e7b357">Gold</option><option value="brown" data-tint="#9d6841">Brown</option><option value="black" data-tint="#424248">Black</option><option value="gray" data-tint="#858795">Gray</option><option value="white" data-tint="#f2f1f0">White</option></select>
             </div>
-            <div class="skin lblue" skin-id="Half Sleeve" weapon="famas">
-              <img src="/img/skins/famas/half-sleeve.webp" draggable="false" alt="FAMAS | Half Sleeve">
-              <div class="skin-desc-name">FAMAS | Half Sleeve</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Corp Defense" weapon="famas">
-              <img src="/img/skins/famas/corp-defense.webp" draggable="false" alt="FAMAS | Corp Defense">
-              <div class="skin-desc-name">FAMAS | Corp Defense</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Vendetta" weapon="famas">
-              <img src="/img/skins/famas/vendetta.webp" draggable="false" alt="FAMAS | Vendetta">
-              <div class="skin-desc-name">FAMAS | Vendetta</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Night Borre" weapon="famas">
-              <img src="/img/skins/famas/night-borre.webp" draggable="false" alt="FAMAS | Night Borre">
-              <div class="skin-desc-name">FAMAS | Night Borre</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Decommissioned" weapon="famas">
-              <img src="/img/skins/famas/decommissioned.webp" draggable="false" alt="FAMAS | Decommissioned">
-              <div class="skin-desc-name">FAMAS | Decommissioned</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Faulty Wiring" weapon="famas">
-              <img src="/img/skins/famas/faulty-wiring.webp" draggable="false" alt="FAMAS | Faulty Wiring">
-              <div class="skin-desc-name">FAMAS | Faulty Wiring</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Sergeant" weapon="famas">
-              <img src="/img/skins/famas/sergeant.webp" draggable="false" alt="FAMAS | Sergeant">
-              <div class="skin-desc-name">FAMAS | Sergeant</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Dark Water" weapon="famas">
-              <img src="/img/skins/famas/dark-water.webp" draggable="false" alt="FAMAS | Dark Water">
-              <div class="skin-desc-name">FAMAS | Dark Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Djinn" weapon="famas">
-              <img src="/img/skins/famas/djinn.webp" draggable="false" alt="FAMAS | Djinn">
-              <div class="skin-desc-name">FAMAS | Djinn</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="ZX Spectron" weapon="famas">
-              <img src="/img/skins/famas/zx-spectron.webp" draggable="false" alt="FAMAS | ZX Spectron">
-              <div class="skin-desc-name">FAMAS | ZX Spectron</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Valence" weapon="famas">
-              <img src="/img/skins/famas/valence.webp" draggable="false" alt="FAMAS | Valence">
-              <div class="skin-desc-name">FAMAS | Valence</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Roll Cage" weapon="famas">
-              <img src="/img/skins/famas/roll-cage.webp" draggable="false" alt="FAMAS | Roll Cage">
-              <div class="skin-desc-name">FAMAS | Roll Cage</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Styx" weapon="famas">
-              <img src="/img/skins/famas/styx.webp" draggable="false" alt="FAMAS | Styx">
-              <div class="skin-desc-name">FAMAS | Styx</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Survivor Z" weapon="famas">
-              <img src="/img/skins/famas/survivor-z.webp" draggable="false" alt="FAMAS | Survivor Z">
-              <div class="skin-desc-name">FAMAS | Survivor Z</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Eye of Athena" weapon="famas">
-              <img src="/img/skins/famas/eye-of-athena.webp" draggable="false" alt="FAMAS | Eye of Athena">
-              <div class="skin-desc-name">FAMAS | Eye of Athena</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="CaliCamo" weapon="famas">
-              <img src="/img/skins/famas/calicamo.webp" draggable="false" alt="FAMAS | CaliCamo">
-              <div class="skin-desc-name">FAMAS | CaliCamo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Crypsis" weapon="famas">
-              <img src="/img/skins/famas/crypsis.webp" draggable="false" alt="FAMAS | Crypsis">
-              <div class="skin-desc-name">FAMAS | Crypsis</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Meltdown" weapon="famas">
-              <img src="/img/skins/famas/meltdown.webp" draggable="false" alt="FAMAS | Meltdown">
-              <div class="skin-desc-name">FAMAS | Meltdown</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Commemoration" weapon="famas">
-              <img src="/img/skins/famas/commemoration.webp" draggable="false" alt="FAMAS | Commemoration">
-              <div class="skin-desc-name">FAMAS | Commemoration</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Neural Net" weapon="famas">
-              <img src="/img/skins/famas/neural net.webp" draggable="false" alt="FAMAS | Neural Net">
-              <div class="skin-desc-name">FAMAS | Neural Net</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Byproduct" weapon="famas">
-              <img src="/img/skins/famas/byproduct.webp" draggable="false" alt="FAMAS | Byproduct">
-              <div class="skin-desc-name">FAMAS | Byproduct</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Colony" weapon="famas">
-              <img src="/img/skins/famas/colony.webp" draggable="false" alt="FAMAS | Colony">
-              <div class="skin-desc-name">FAMAS | Colony</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Palm" weapon="famas">
-              <img src="/img/skins/famas/palm.webp" draggable="false" alt="FAMAS | Palm">
-              <div class="skin-desc-name">FAMAS | Palm</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Macabre" weapon="famas">
-              <img src="/img/skins/famas/macabre.webp" draggable="false" alt="FAMAS | Macabre">
-              <div class="skin-desc-name">FAMAS | Macabre</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Snake Song" weapon="famas">
-              <img src="/img/skins/famas/snake-song.webp" draggable="false" alt="FAMAS | Snake Song">
-              <div class="skin-desc-name">FAMAS | Snake Song</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Meow 36" weapon="famas">
-              <img src="/img/skins/famas/meow-36.webp" draggable="false" alt="FAMAS | Meow 36">
-              <div class="skin-desc-name">FAMAS | Meow 36</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Spitfire" weapon="famas">
-              <img src="/img/skins/famas/spitfire.webp" draggable="false" alt="FAMAS | Spitfire">
-              <div class="skin-desc-name">FAMAS | Spitfire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Bad Trip" weapon="famas">
-              <img src="/img/skins/famas/bad-trip.webp" draggable="false" alt="FAMAS | Bad Trip">
-              <div class="skin-desc-name">FAMAS | Bad Trip</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Waters of Nephthys" weapon="famas">
-              <img src="/img/skins/famas/waters-of-nephthys.webp" draggable="false" alt="FAMAS | Waters of Nephthys">
-              <div class="skin-desc-name">FAMAS | Waters of Nephthys</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Prime Conspiracy" weapon="famas">
-              <img src="/img/skins/famas/prime-conspiracy.webp" draggable="false" alt="FAMAS | Prime Conspiracy">
-              <div class="skin-desc-name">FAMAS | Prime Conspiracy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hexane" weapon="famas">
-              <img src="/img/skins/famas/hexane.webp" draggable="false" alt="FAMAS | Hexane">
-              <div class="skin-desc-name">FAMAS | Hexane</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Cyanospatter" weapon="famas">
-              <img src="/img/skins/famas/cyanospatter.webp" draggable="false" alt="FAMAS | Cyanospatter">
-              <div class="skin-desc-name">FAMAS | Cyanospatter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Yeti Camo" weapon="famas">
-              <img src="/img/skins/famas/yeti-camo.webp" draggable="false" alt="FAMAS | Yeti Camo">
-              <div class="skin-desc-name">FAMAS | Yeti Camo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Teardown" weapon="famas">
-              <img src="/img/skins/famas/teardown.webp" draggable="false" alt="FAMAS | Teardown">
-              <div class="skin-desc-name">FAMAS | Teardown</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Afterimage" weapon="famas">
-              <img src="/img/skins/famas/afterimage.webp" draggable="false" alt="FAMAS | Afterimage">
-              <div class="skin-desc-name">FAMAS | Afterimage</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Sundown" weapon="famas">
-              <img src="/img/skins/famas/sundown.webp" draggable="false" alt="FAMAS | Sundown">
-              <div class="skin-desc-name">FAMAS | Sundown</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Rapid Eye Movement" weapon="famas">
-              <img src="/img/skins/famas/rapid-eye-movement.webp" draggable="false" alt="FAMAS | Rapid Eye Movement">
-              <div class="skin-desc-name">FAMAS | Rapid Eye Movement</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Pulse" weapon="famas">
-              <img src="/img/skins/famas/pulse.webp" draggable="false" alt="FAMAS | Pulse">
-              <div class="skin-desc-name">FAMAS | Pulse</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Cards per row">
+                  <button type="button" data-step="-1" aria-label="Fewer cards per row" title="Fewer cards per row" disabled></button>
+                  <button type="button" data-step="0" aria-label="Fit cards to the available width" title="Auto size"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="More cards per row" title="More cards per row"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="famas-zx-spectron" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="ZX Spectron">
+                <div class="kc-art"><img alt="FAMAS | ZX Spectron" src="/img/skins/famas/zx-spectron.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="ZX Spectron" title="FAMAS | ZX Spectron" href="/topic/skin/famas-zx-spectron.html"><strong>ZX Spectron</strong></a>
+                <span class="kc-price"><small>from</small> $2.13</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect ZX Spectron"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-styx" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Styx">
+                <div class="kc-art"><img alt="FAMAS | Styx" src="/img/skins/famas/styx.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Styx" title="FAMAS | Styx" href="/topic/skin/famas-styx.html"><strong>Styx</strong></a>
+                <span class="kc-price"><small>from</small> $5.88</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Styx"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-roll-cage" data-rarity="red" style="--grade:#eb4b4b" weapon="famas" skin-id="Roll Cage">
+                <div class="kc-art"><img alt="FAMAS | Roll Cage" src="/img/skins/famas/roll-cage.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Roll Cage" title="FAMAS | Roll Cage" href="/topic/skin/famas-roll-cage.html"><strong>Roll Cage</strong></a>
+                <span class="kc-price"><small>from</small> $89.71</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Roll Cage"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-survivor-z" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Survivor Z">
+                <div class="kc-art"><img alt="FAMAS | Survivor Z" src="/img/skins/famas/survivor-z.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Survivor Z" title="FAMAS | Survivor Z" href="/topic/skin/famas-survivor-z.html"><strong>Survivor Z</strong></a>
+                <span class="kc-price"><small>from</small> $0.34</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Survivor Z"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-decommissioned" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Decommissioned">
+                <div class="kc-art"><img alt="FAMAS | Decommissioned" src="/img/skins/famas/decommissioned.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Decommissioned" title="FAMAS | Decommissioned" href="/topic/skin/famas-decommissioned.html"><strong>Decommissioned</strong></a>
+                <span class="kc-price"><small>from</small> $0.28</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Decommissioned"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-valence" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Valence">
+                <div class="kc-art"><img alt="FAMAS | Valence" src="/img/skins/famas/valence.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Valence" title="FAMAS | Valence" href="/topic/skin/famas-valence.html"><strong>Valence</strong></a>
+                <span class="kc-price"><small>from</small> $2.08</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Valence"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-commemoration" data-rarity="red" style="--grade:#eb4b4b" weapon="famas" skin-id="Commemoration">
+                <div class="kc-art"><img alt="FAMAS | Commemoration" src="/img/skins/famas/commemoration.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Commemoration" title="FAMAS | Commemoration" href="/topic/skin/famas-commemoration.html"><strong>Commemoration</strong></a>
+                <span class="kc-price"><small>from</small> $24.92</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Commemoration"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-byproduct" data-rarity="white" style="--grade:#b0c3d9" weapon="famas" skin-id="Byproduct">
+                <div class="kc-art"><img alt="FAMAS | Byproduct" src="/img/skins/famas/byproduct.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Byproduct" title="FAMAS | Byproduct" href="/topic/skin/famas-byproduct.html"><strong>Byproduct</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Byproduct"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-neural-net" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Neural Net">
+                <div class="kc-art"><img alt="FAMAS | Neural Net" src="/img/skins/famas/neural net.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Neural Net" title="FAMAS | Neural Net" href="/topic/skin/famas-neural-net.html"><strong>Neural Net</strong></a>
+                <span class="kc-price"><small>from</small> $0.67</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Neural Net"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-meltdown" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Meltdown">
+                <div class="kc-art"><img alt="FAMAS | Meltdown" src="/img/skins/famas/meltdown.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Meltdown" title="FAMAS | Meltdown" href="/topic/skin/famas-meltdown.html"><strong>Meltdown</strong></a>
+                <span class="kc-price"><small>from</small> $27.82</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Meltdown"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-bad-trip" data-rarity="red" style="--grade:#eb4b4b" weapon="famas" skin-id="Bad Trip">
+                <div class="kc-art"><img alt="FAMAS | Bad Trip" src="/img/skins/famas/bad-trip.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Bad Trip" title="FAMAS | Bad Trip" href="/topic/skin/famas-bad-trip.html"><strong>Bad Trip</strong></a>
+                <span class="kc-price"><small>from</small> $35.37</span>
+                <span class="wc-grade" title="Covert" aria-label="Covert"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Bad Trip"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-colony" data-rarity="white" style="--grade:#b0c3d9" weapon="famas" skin-id="Colony">
+                <div class="kc-art"><img alt="FAMAS | Colony" src="/img/skins/famas/colony.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Colony" title="FAMAS | Colony" href="/topic/skin/famas-colony.html"><strong>Colony</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Colony"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-snake-song" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Snake Song">
+                <div class="kc-art"><img alt="FAMAS | Snake Song" src="/img/skins/famas/snake-song.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Snake Song" title="FAMAS | Snake Song" href="/topic/skin/famas-snake-song.html"><strong>Snake Song</strong></a>
+                <span class="kc-price"><small>from</small> $0.34</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Snake Song"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-palm" data-rarity="white" style="--grade:#b0c3d9" weapon="famas" skin-id="Palm">
+                <div class="kc-art"><img alt="FAMAS | Palm" src="/img/skins/famas/palm.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Palm" title="FAMAS | Palm" href="/topic/skin/famas-palm.html"><strong>Palm</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Palm"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-macabre" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Macabre">
+                <div class="kc-art"><img alt="FAMAS | Macabre" src="/img/skins/famas/macabre.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Macabre" title="FAMAS | Macabre" href="/topic/skin/famas-macabre.html"><strong>Macabre</strong></a>
+                <span class="kc-price"><small>from</small> $2.42</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Macabre"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-spitfire" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Spitfire">
+                <div class="kc-art"><img alt="FAMAS | Spitfire" src="/img/skins/famas/spitfire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Spitfire" title="FAMAS | Spitfire" href="/topic/skin/famas-spitfire.html"><strong>Spitfire</strong></a>
+                <span class="kc-price"><small>from</small> $15.41</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Spitfire"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-meow-36" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Meow 36">
+                <div class="kc-art"><img alt="FAMAS | Meow 36" src="/img/skins/famas/meow-36.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Meow 36" title="FAMAS | Meow 36" href="/topic/skin/famas-meow-36.html"><strong>Meow 36</strong></a>
+                <span class="kc-price"><small>from</small> $0.04</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Meow 36"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-sergeant" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Sergeant">
+                <div class="kc-art"><img alt="FAMAS | Sergeant" src="/img/skins/famas/sergeant.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Sergeant" title="FAMAS | Sergeant" href="/topic/skin/famas-sergeant.html"><strong>Sergeant</strong></a>
+                <span class="kc-price"><small>from</small> $2.13</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sergeant"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-waters-of-nephthys" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Waters of Nephthys">
+                <div class="kc-art"><img alt="FAMAS | Waters of Nephthys" src="/img/skins/famas/waters-of-nephthys.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Waters of Nephthys" title="FAMAS | Waters of Nephthys" href="/topic/skin/famas-waters-of-nephthys.html"><strong>Waters of Nephthys</strong></a>
+                <span class="kc-price"><small>from</small> $27.51</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Waters of Nephthys"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-cyanospatter" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="Cyanospatter">
+                <div class="kc-art"><img alt="FAMAS | Cyanospatter" src="/img/skins/famas/cyanospatter.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Cyanospatter" title="FAMAS | Cyanospatter" href="/topic/skin/famas-cyanospatter.html"><strong>Cyanospatter</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Cyanospatter"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-prime-conspiracy" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Prime Conspiracy">
+                <div class="kc-art"><img alt="FAMAS | Prime Conspiracy" src="/img/skins/famas/prime-conspiracy.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Prime Conspiracy" title="FAMAS | Prime Conspiracy" href="/topic/skin/famas-prime-conspiracy.html"><strong>Prime Conspiracy</strong></a>
+                <span class="kc-price"><small>from</small> $62.82</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Prime Conspiracy"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-hexane" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Hexane">
+                <div class="kc-art"><img alt="FAMAS | Hexane" src="/img/skins/famas/hexane.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hexane" title="FAMAS | Hexane" href="/topic/skin/famas-hexane.html"><strong>Hexane</strong></a>
+                <span class="kc-price"><small>from</small> $1.76</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Hexane"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-yeti-camo" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Yeti Camo">
+                <div class="kc-art"><img alt="FAMAS | Yeti Camo" src="/img/skins/famas/yeti-camo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Yeti Camo" title="FAMAS | Yeti Camo" href="/topic/skin/famas-yeti-camo.html"><strong>Yeti Camo</strong></a>
+                <span class="kc-price"><small>from</small> $0.13</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Yeti Camo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-afterimage" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Afterimage">
+                <div class="kc-art"><img alt="FAMAS | Afterimage" src="/img/skins/famas/afterimage.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Afterimage" title="FAMAS | Afterimage" href="/topic/skin/famas-afterimage.html"><strong>Afterimage</strong></a>
+                <span class="kc-price"><small>from</small> $13.02</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Afterimage"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-teardown" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Teardown">
+                <div class="kc-art"><img alt="FAMAS | Teardown" src="/img/skins/famas/teardown.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Teardown" title="FAMAS | Teardown" href="/topic/skin/famas-teardown.html"><strong>Teardown</strong></a>
+                <span class="kc-price"><small>from</small> $0.10</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Teardown"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-night-borre" data-rarity="white" style="--grade:#b0c3d9" weapon="famas" skin-id="Night Borre">
+                <div class="kc-art"><img alt="FAMAS | Night Borre" src="/img/skins/famas/night-borre.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Night Borre" title="FAMAS | Night Borre" href="/topic/skin/famas-night-borre.html"><strong>Night Borre</strong></a>
+                <span class="kc-price"><small>from</small> $4.10</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Night Borre"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-sundown" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Sundown">
+                <div class="kc-art"><img alt="FAMAS | Sundown" src="/img/skins/famas/sundown.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Sundown" title="FAMAS | Sundown" href="/topic/skin/famas-sundown.html"><strong>Sundown</strong></a>
+                <span class="kc-price"><small>from</small> $43.20</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Sundown"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-pulse" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Pulse">
+                <div class="kc-art"><img alt="FAMAS | Pulse" src="/img/skins/famas/pulse.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Pulse" title="FAMAS | Pulse" href="/topic/skin/famas-pulse.html"><strong>Pulse</strong></a>
+                <span class="kc-price"><small>from</small> $7.44</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Pulse"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-rapid-eye-movement" data-rarity="purple" style="--grade:#8847ff" weapon="famas" skin-id="Rapid Eye Movement">
+                <div class="kc-art"><img alt="FAMAS | Rapid Eye Movement" src="/img/skins/famas/rapid-eye-movement.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rapid Eye Movement" title="FAMAS | Rapid Eye Movement" href="/topic/skin/famas-rapid-eye-movement.html"><strong>Rapid Eye Movement</strong></a>
+                <span class="kc-price"><small>from</small> $4.70</span>
+                <span class="wc-grade" title="Restricted" aria-label="Restricted"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Rapid Eye Movement"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-calicamo" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="CaliCamo">
+                <div class="kc-art"><img alt="FAMAS | CaliCamo" src="/img/skins/famas/calicamo.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="CaliCamo" title="FAMAS | CaliCamo" href="/topic/skin/famas-calicamo.html"><strong>CaliCamo</strong></a>
+                <span class="kc-price"><small>from</small> $0.28</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect CaliCamo"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-crypsis" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Crypsis">
+                <div class="kc-art"><img alt="FAMAS | Crypsis" src="/img/skins/famas/crypsis.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Crypsis" title="FAMAS | Crypsis" href="/topic/skin/famas-crypsis.html"><strong>Crypsis</strong></a>
+                <span class="kc-price"><small>from</small> $0.24</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Crypsis"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-eye-of-athena" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Eye of Athena">
+                <div class="kc-art"><img alt="FAMAS | Eye of Athena" src="/img/skins/famas/eye-of-athena.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Eye of Athena" title="FAMAS | Eye of Athena" href="/topic/skin/famas-eye-of-athena.html"><strong>Eye of Athena</strong></a>
+                <span class="kc-price"><small>from</small> $3.32</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Eye of Athena"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-mecha-industries" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Mecha Industries">
+                <div class="kc-art"><img alt="FAMAS | Mecha Industries" src="/img/skins/famas/mecha-industries.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mecha Industries" title="FAMAS | Mecha Industries" href="/topic/skin/famas-mecha-industries.html"><strong>Mecha Industries</strong></a>
+                <span class="kc-price"><small>from</small> $25.28</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Mecha Industries"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-contrast-spray" data-rarity="white" style="--grade:#b0c3d9" weapon="famas" skin-id="Contrast Spray">
+                <div class="kc-art"><img alt="FAMAS | Contrast Spray" src="/img/skins/famas/contrast-spray.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Contrast Spray" title="FAMAS | Contrast Spray" href="/topic/skin/famas-contrast-spray.html"><strong>Contrast Spray</strong></a>
+                <span class="kc-price"><small>from</small> $6.50</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Contrast Spray"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-2a2f" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="2A2F">
+                <div class="kc-art"><img alt="FAMAS | 2A2F" src="/img/skins/famas/2a2f.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="2A2F" title="FAMAS | 2A2F" href="/topic/skin/famas-2a2f.html"><strong>2A2F</strong></a>
+                <span class="kc-price"><small>from</small> $0.11</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect 2A2F"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-grey-ghost" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="Grey Ghost">
+                <div class="kc-art"><img alt="FAMAS | Grey Ghost" src="/img/skins/famas/grey-ghost.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Grey Ghost" title="FAMAS | Grey Ghost" href="/topic/skin/famas-grey-ghost.html"><strong>Grey Ghost</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Grey Ghost"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-halftone-wash" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="Halftone Wash">
+                <div class="kc-art"><img alt="FAMAS | Halftone Wash" src="/img/skins/famas/halftone-wash.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Halftone Wash" title="FAMAS | Halftone Wash" href="/topic/skin/famas-halftone-wash.html"><strong>Halftone Wash</strong></a>
+                <span class="kc-price"><small>from</small> $0.09</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Halftone Wash"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-faulty-wiring" data-rarity="white" style="--grade:#b0c3d9" weapon="famas" skin-id="Faulty Wiring">
+                <div class="kc-art"><img alt="FAMAS | Faulty Wiring" src="/img/skins/famas/faulty-wiring.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Faulty Wiring" title="FAMAS | Faulty Wiring" href="/topic/skin/famas-faulty-wiring.html"><strong>Faulty Wiring</strong></a>
+                <span class="kc-price"><small>from</small> $0.42</span>
+                <span class="wc-grade" title="Consumer Grade" aria-label="Consumer Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Faulty Wiring"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-doomkitty" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Doomkitty">
+                <div class="kc-art"><img alt="FAMAS | Doomkitty" src="/img/skins/famas/doomkitty.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doomkitty" title="FAMAS | Doomkitty" href="/topic/skin/famas-doomkitty.html"><strong>Doomkitty</strong></a>
+                <span class="kc-price"><small>from</small> $5.49</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Doomkitty"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-corp-defense" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="Corp Defense">
+                <div class="kc-art"><img alt="FAMAS | Corp Defense" src="/img/skins/famas/corp-defense.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Corp Defense" title="FAMAS | Corp Defense" href="/topic/skin/famas-corp-defense.html"><strong>Corp Defense</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Corp Defense"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-half-sleeve" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="Half Sleeve">
+                <div class="kc-art"><img alt="FAMAS | Half Sleeve" src="/img/skins/famas/half-sleeve.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Half Sleeve" title="FAMAS | Half Sleeve" href="/topic/skin/famas-half-sleeve.html"><strong>Half Sleeve</strong></a>
+                <span class="kc-price"><small>from</small> $0.02</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Half Sleeve"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-vendetta" data-rarity="lblue" style="--grade:#5e98d9" weapon="famas" skin-id="Vendetta">
+                <div class="kc-art"><img alt="FAMAS | Vendetta" src="/img/skins/famas/vendetta.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vendetta" title="FAMAS | Vendetta" href="/topic/skin/famas-vendetta.html"><strong>Vendetta</strong></a>
+                <span class="kc-price"><small>from</small> $0.01</span>
+                <span class="wc-grade" title="Industrial Grade" aria-label="Industrial Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Vendetta"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-dark-water" data-rarity="blue" style="--grade:#4b69ff" weapon="famas" skin-id="Dark Water">
+                <div class="kc-art"><img alt="FAMAS | Dark Water" src="/img/skins/famas/dark-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dark Water" title="FAMAS | Dark Water" href="/topic/skin/famas-dark-water.html"><strong>Dark Water</strong></a>
+                <span class="kc-price"><small>from</small> $3.06</span>
+                <span class="wc-grade" title="Mil-Spec Grade" aria-label="Mil-Spec Grade"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Dark Water"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="famas-djinn" data-rarity="pink" style="--grade:#d32ce6" weapon="famas" skin-id="Djinn">
+                <div class="kc-art"><img alt="FAMAS | Djinn" src="/img/skins/famas/djinn.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Djinn" title="FAMAS | Djinn" href="/topic/skin/famas-djinn.html"><strong>Djinn</strong></a>
+                <span class="kc-price"><small>from</small> $8.91</span>
+                <span class="wc-grade" title="Classified" aria-label="Classified"></span>
+                <button type="button" class="wc-inspect" title="Inspect" aria-label="Inspect Djinn"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>No matching skins</strong><button type="button" data-reset>Reset filters</button></div>
+              <script type="application/json" id="kc-data">{"famas-zx-spectron":{"id":"ZX Spectron","name":"ZX Spectron","source":"Operation Riptide Case","grade":"purple","image":"/img/skins/famas/zx-spectron.webp","market":"FAMAS | ZX Spectron","group":"Operation Riptide Case","colors":["black","red"],"tone":{"signature":"e3a63cd7c4864b34","h":0,"c":32,"l":58},"images":{"fn":"/img/skins/famas/zx-spectron-factory-new.webp","mw":"/img/skins/famas/zx-spectron-factory-new.webp","ft":"/img/skins/famas/zx-spectron-field-tested.webp","ww":"/img/skins/famas/zx-spectron-field-tested.webp","bs":"/img/skins/famas/zx-spectron-battle-scarred.webp"},"offers":{"normal":{"fn":2852,"mw":513,"ft":290,"ww":216,"bs":213},"stattrak":{"fn":2737,"mw":964,"ft":526,"ww":395,"bs":398}}},"famas-styx":{"id":"Styx","name":"Styx","source":"The Cache Collection","grade":"purple","image":"/img/skins/famas/styx.webp","market":"FAMAS | Styx","group":"The Cache Collection","colors":["red"],"tone":{"signature":"eb89334665c6a743","h":0,"c":34,"l":51},"images":{"fn":"/img/skins/famas/styx-factory-new.webp","mw":"/img/skins/famas/styx-factory-new.webp","ft":"/img/skins/famas/styx-field-tested.webp","ww":"/img/skins/famas/styx-field-tested.webp","bs":"/img/skins/famas/styx-battle-scarred.webp"},"offers":{"normal":{"fn":16224,"mw":2194,"ft":802,"ww":620,"bs":588},"souvenir":{"fn":7080,"mw":2368,"ft":1095,"ww":2796,"bs":1241}}},"famas-roll-cage":{"id":"Roll Cage","name":"Roll Cage","source":"Gamma 2 Case","grade":"red","image":"/img/skins/famas/roll-cage.webp","market":"FAMAS | Roll Cage","group":"Gamma 2 Case","colors":["red"],"tone":{"signature":"f1d003c52d3fa6e2","h":5,"c":41,"l":66},"images":{"fn":"/img/skins/famas/roll-cage-factory-new.webp","mw":"/img/skins/famas/roll-cage-factory-new.webp","ft":"/img/skins/famas/roll-cage-field-tested.webp","ww":"/img/skins/famas/roll-cage-field-tested.webp","bs":"/img/skins/famas/roll-cage-battle-scarred.webp"},"offers":{"normal":{"fn":15530,"mw":9568,"ft":9029,"ww":9138,"bs":8971},"stattrak":{"fn":15499,"mw":8213,"ft":7908,"ww":7164,"bs":6940}}},"famas-survivor-z":{"id":"Survivor Z","name":"Survivor Z","source":"Shadow Case","grade":"blue","image":"/img/skins/famas/survivor-z.webp","market":"FAMAS | Survivor Z","group":"Shadow Case","colors":["red"],"tone":{"signature":"fe7cb3b8ee6ab04e","h":10,"c":57,"l":87},"images":{"fn":"/img/skins/famas/survivor-z-factory-new.webp","mw":"/img/skins/famas/survivor-z-factory-new.webp","ft":"/img/skins/famas/survivor-z-field-tested.webp","ww":"/img/skins/famas/survivor-z-field-tested.webp","bs":"/img/skins/famas/survivor-z-battle-scarred.webp"},"offers":{"normal":{"fn":295,"mw":65,"ft":37,"ww":43,"bs":34},"stattrak":{"fn":241,"mw":142,"ft":67,"ww":75,"bs":63}}},"famas-decommissioned":{"id":"Decommissioned","name":"Decommissioned","source":"CS20 Case","grade":"blue","image":"/img/skins/famas/decommissioned.webp","market":"FAMAS | Decommissioned","group":"CS20 Case","colors":["red"],"tone":{"signature":"8f808bb0e2aa8766","h":10,"c":23,"l":62},"images":{"fn":"/img/skins/famas/decommissioned-factory-new.webp","mw":"/img/skins/famas/decommissioned-factory-new.webp","ft":"/img/skins/famas/decommissioned-field-tested.webp","ww":"/img/skins/famas/decommissioned-field-tested.webp","bs":"/img/skins/famas/decommissioned-battle-scarred.webp"},"offers":{"normal":{"fn":564,"mw":38,"ft":33,"ww":31,"bs":28},"stattrak":{"fn":304,"mw":56,"ft":32,"ww":25,"bs":23}}},"famas-valence":{"id":"Valence","name":"Valence","source":"Operation Wildfire Case","grade":"purple","image":"/img/skins/famas/valence.webp","market":"FAMAS | Valence","group":"Operation Wildfire Case","colors":["red"],"tone":{"signature":"00ff199899d650ee","h":15,"c":28,"l":58},"images":{"fn":"/img/skins/famas/valence-factory-new.webp","mw":"/img/skins/famas/valence-factory-new.webp","ft":"/img/skins/famas/valence-field-tested.webp","ww":"/img/skins/famas/valence-field-tested.webp","bs":"/img/skins/famas/valence-battle-scarred.webp"},"offers":{"normal":{"fn":4287,"mw":596,"ft":285,"ww":293,"bs":208},"stattrak":{"fn":2285,"mw":995,"ft":474,"ww":502,"bs":417}}},"famas-commemoration":{"id":"Commemoration","name":"Commemoration","source":"CS20 Case","grade":"red","image":"/img/skins/famas/commemoration.webp","market":"FAMAS | Commemoration","group":"CS20 Case","colors":["golden","yellow"],"tone":{"signature":"7bc6dea784f8e278","h":35,"c":55,"l":72},"images":{"fn":"/img/skins/famas/commemoration-factory-new.webp","mw":"/img/skins/famas/commemoration-factory-new.webp","ft":"/img/skins/famas/commemoration-field-tested.webp","ww":"/img/skins/famas/commemoration-field-tested.webp","bs":"/img/skins/famas/commemoration-battle-scarred.webp"},"offers":{"normal":{"fn":7102,"mw":2799,"ft":2594,"ww":2619,"bs":2492},"stattrak":{"fn":5719,"mw":3660,"ft":2913,"ww":3896,"bs":4211}}},"famas-byproduct":{"id":"Byproduct","name":"Byproduct","source":"The Harlequin Collection","grade":"white","image":"/img/skins/famas/byproduct.webp","market":"FAMAS | Byproduct","group":"The Harlequin Collection","colors":["yellow"],"tone":{"signature":"accea2e8e811eb5d","h":45,"c":35,"l":92},"images":{"fn":"/img/skins/famas/byproduct-factory-new.webp","mw":"/img/skins/famas/byproduct-factory-new.webp","ft":"/img/skins/famas/byproduct-field-tested.webp","ww":"/img/skins/famas/byproduct-field-tested.webp","bs":"/img/skins/famas/byproduct-battle-scarred.webp"},"offers":{"normal":{"fn":1,"mw":1,"ft":1,"ww":1,"bs":1}}},"famas-neural-net":{"id":"Neural Net","name":"Neural Net","source":"Falchion Case","grade":"purple","image":"/img/skins/famas/neural net.webp","market":"FAMAS | Neural Net","group":"Falchion Case","colors":["yellow"],"tone":{"signature":"9b85a19c24094abf","h":45,"c":67,"l":84},"images":{"fn":"/img/skins/famas/neural net-factory-new.webp","mw":"/img/skins/famas/neural net-factory-new.webp","ft":"/img/skins/famas/neural net-field-tested.webp","ww":"/img/skins/famas/neural net-field-tested.webp","bs":"/img/skins/famas/neural net-battle-scarred.webp"},"offers":{"normal":{"fn":726,"mw":133,"ft":67,"ww":94,"bs":68},"stattrak":{"fn":509,"mw":284,"ft":134,"ww":188,"bs":126}}},"famas-meltdown":{"id":"Meltdown","name":"Meltdown","source":"The 2021 Train Collection","grade":"pink","image":"/img/skins/famas/meltdown.webp","market":"FAMAS | Meltdown","group":"The 2021 Train Collection","colors":["orange","yellow"],"tone":{"signature":"0ac0e0ebc1d2b373","h":50,"c":36,"l":52},"images":{"fn":"/img/skins/famas/meltdown-factory-new.webp","mw":"/img/skins/famas/meltdown-factory-new.webp","ft":"/img/skins/famas/meltdown-field-tested.webp","ww":"/img/skins/famas/meltdown-field-tested.webp"},"offers":{"normal":{"fn":8705,"mw":3133,"ft":2782,"ww":3312}}},"famas-bad-trip":{"id":"Bad Trip","name":"Bad Trip","source":"Fever Case","grade":"red","image":"/img/skins/famas/bad-trip.webp","market":"FAMAS | Bad Trip","group":"Fever Case","colors":["yellow"],"tone":{"signature":"073efa4b7e00cded","h":55,"c":66,"l":113},"images":{"fn":"/img/skins/famas/bad-trip-factory-new.webp","mw":"/img/skins/famas/bad-trip-factory-new.webp","ft":"/img/skins/famas/bad-trip-field-tested.webp","ww":"/img/skins/famas/bad-trip-field-tested.webp","bs":"/img/skins/famas/bad-trip-battle-scarred.webp"},"offers":{"normal":{"fn":7996,"mw":4335,"ft":3942,"ww":3599,"bs":3537},"stattrak":{"fn":7072,"mw":4781,"ft":4108,"ww":3602,"bs":3644}}},"famas-colony":{"id":"Colony","name":"Colony","source":"The Italy Collection","grade":"white","image":"/img/skins/famas/colony.webp","market":"FAMAS | Colony","group":"The Italy Collection","colors":["green"],"tone":{"signature":"62f53c3afeb3f499","h":50,"c":49,"l":140},"images":{"fn":"/img/skins/famas/colony-factory-new.webp","mw":"/img/skins/famas/colony-factory-new.webp","ft":"/img/skins/famas/colony-field-tested.webp","ww":"/img/skins/famas/colony-field-tested.webp","bs":"/img/skins/famas/colony-battle-scarred.webp"},"offers":{"normal":{"fn":109,"mw":3,"ft":1,"ww":1,"bs":1},"souvenir":{"fn":710,"mw":329,"ft":168,"ww":437,"bs":234}}},"famas-snake-song":{"id":"Snake Song","name":"Snake Song","source":"The Arabesque Collection","grade":"blue","image":"/img/skins/famas/snake-song.webp","market":"FAMAS | Snake Song","group":"The Arabesque Collection","colors":["green"],"tone":{"signature":"9a0ed0e918da6c7f","h":45,"c":48,"l":122},"images":{"fn":"/img/skins/famas/snake-song.webp","mw":"/img/skins/famas/snake-song.webp","ft":"/img/skins/famas/snake-song.webp","ww":"/img/skins/famas/snake-song.webp","bs":"/img/skins/famas/snake-song.webp"},"offers":{"normal":{"fn":944,"mw":258,"ft":34,"ww":64,"bs":44}}},"famas-palm":{"id":"Palm","name":"Palm","source":"The Boreal Collection","grade":"white","image":"/img/skins/famas/palm.webp","market":"FAMAS | Palm","group":"The Boreal Collection","colors":["green"],"tone":{"signature":"981634351e1ec0d5","h":45,"c":40,"l":106},"images":{"fn":"/img/skins/famas/palm-factory-new.webp","mw":"/img/skins/famas/palm-factory-new.webp","ft":"/img/skins/famas/palm-field-tested.webp","ww":"/img/skins/famas/palm-field-tested.webp","bs":"/img/skins/famas/palm-battle-scarred.webp"},"offers":{"normal":{"fn":2,"mw":1,"ft":1,"ww":1,"bs":1}}},"famas-macabre":{"id":"Macabre","name":"Macabre","source":"Operation Hydra Case","grade":"blue","image":"/img/skins/famas/macabre.webp","market":"FAMAS | Macabre","group":"Operation Hydra Case","colors":["green"],"tone":{"signature":"c708f776bc731ea8","h":50,"c":34,"l":105},"images":{"fn":"/img/skins/famas/macabre-factory-new.webp","mw":"/img/skins/famas/macabre-factory-new.webp","ft":"/img/skins/famas/macabre-field-tested.webp","ww":"/img/skins/famas/macabre-field-tested.webp","bs":"/img/skins/famas/macabre-battle-scarred.webp"},"offers":{"normal":{"fn":7148,"mw":605,"ft":383,"ww":298,"bs":242},"stattrak":{"fn":804,"mw":559,"ft":351,"ww":368,"bs":301}}},"famas-spitfire":{"id":"Spitfire","name":"Spitfire","source":"The Alpha Collection","grade":"purple","image":"/img/skins/famas/spitfire.webp","market":"FAMAS | Spitfire","group":"The Alpha Collection","colors":["green"],"tone":{"signature":"bf680dfe7342b685","h":55,"c":37,"l":90},"images":{"fn":"/img/skins/famas/spitfire-factory-new.webp","mw":"/img/skins/famas/spitfire-factory-new.webp","ft":"/img/skins/famas/spitfire-field-tested.webp","ww":"/img/skins/famas/spitfire-field-tested.webp","bs":"/img/skins/famas/spitfire-battle-scarred.webp"},"offers":{"normal":{"fn":39614,"mw":4426,"ft":1542,"ww":1727,"bs":1541}}},"famas-meow-36":{"id":"Meow 36","name":"Meow 36","source":"Recoil Case","grade":"blue","image":"/img/skins/famas/meow-36.webp","market":"FAMAS | Meow 36","group":"Recoil Case","colors":["green"],"tone":{"signature":"28f7dac74357e62b","h":70,"c":19,"l":64},"images":{"fn":"/img/skins/famas/meow-36-factory-new.webp","mw":"/img/skins/famas/meow-36-factory-new.webp","ft":"/img/skins/famas/meow-36-field-tested.webp","ww":"/img/skins/famas/meow-36-field-tested.webp","bs":"/img/skins/famas/meow-36-battle-scarred.webp"},"offers":{"normal":{"fn":85,"mw":12,"ft":6,"ww":5,"bs":4},"stattrak":{"fn":116,"mw":24,"ft":9,"ww":6,"bs":6}}},"famas-sergeant":{"id":"Sergeant","name":"Sergeant","source":"Operation Phoenix Weapon Case","grade":"purple","image":"/img/skins/famas/sergeant.webp","market":"FAMAS | Sergeant","group":"Operation Phoenix Weapon Case","colors":["green"],"tone":{"signature":"3720bd937aefcf3a","h":40,"c":1,"l":46},"images":{"mw":"/img/skins/famas/sergeant-minimal-wear.webp","ft":"/img/skins/famas/sergeant-field-tested.webp","ww":"/img/skins/famas/sergeant-field-tested.webp","bs":"/img/skins/famas/sergeant-battle-scarred.webp"},"offers":{"normal":{"mw":1268,"ft":226,"ww":220,"bs":213},"stattrak":{"mw":1641,"ft":414,"ww":286,"bs":249}}},"famas-waters-of-nephthys":{"id":"Waters of Nephthys","name":"Waters of Nephthys","source":"The Anubis Collection","grade":"pink","image":"/img/skins/famas/waters-of-nephthys.webp","market":"FAMAS | Waters of Nephthys","group":"The Anubis Collection","colors":["blue","cyan"],"tone":{"signature":"37e39e721c2eea61","h":175,"c":79,"l":122},"images":{"fn":"/img/skins/famas/waters-of-nephthys-factory-new.webp","mw":"/img/skins/famas/waters-of-nephthys-factory-new.webp","ft":"/img/skins/famas/waters-of-nephthys-field-tested.webp","ww":"/img/skins/famas/waters-of-nephthys-field-tested.webp","bs":"/img/skins/famas/waters-of-nephthys-battle-scarred.webp"},"offers":{"normal":{"fn":17797,"mw":5958,"ft":3624,"ww":3531,"bs":2751},"souvenir":{"fn":19648,"mw":7417,"ft":3751,"ww":4627,"bs":2832}}},"famas-cyanospatter":{"id":"Cyanospatter","name":"Cyanospatter","source":"The Lake Collection","grade":"lblue","image":"/img/skins/famas/cyanospatter.webp","market":"FAMAS | Cyanospatter","group":"The Lake Collection","colors":["blue"],"tone":{"signature":"d140d7e1b16d8ca8","h":195,"c":27,"l":113},"images":{"fn":"/img/skins/famas/cyanospatter-factory-new.webp","mw":"/img/skins/famas/cyanospatter-factory-new.webp","ft":"/img/skins/famas/cyanospatter-field-tested.webp","ww":"/img/skins/famas/cyanospatter-field-tested.webp","bs":"/img/skins/famas/cyanospatter-battle-scarred.webp"},"offers":{"normal":{"fn":816,"mw":16,"ft":2,"ww":3,"bs":3},"souvenir":{"fn":null,"mw":697,"ft":643,"ww":3422,"bs":803}}},"famas-prime-conspiracy":{"id":"Prime Conspiracy","name":"Prime Conspiracy","source":"The Control Collection","grade":"purple","image":"/img/skins/famas/prime-conspiracy.webp","market":"FAMAS | Prime Conspiracy","group":"The Control Collection","colors":["blue","purple"],"tone":{"signature":"6b83d7666d51a44f","h":195,"c":34,"l":53},"images":{"fn":"/img/skins/famas/prime-conspiracy-factory-new.webp","mw":"/img/skins/famas/prime-conspiracy-factory-new.webp","ft":"/img/skins/famas/prime-conspiracy-field-tested.webp","ww":"/img/skins/famas/prime-conspiracy-field-tested.webp","bs":"/img/skins/famas/prime-conspiracy-battle-scarred.webp"},"offers":{"normal":{"fn":6955,"mw":6775,"ft":6282,"ww":7592,"bs":6332}}},"famas-hexane":{"id":"Hexane","name":"Hexane","source":"CS:GO Weapon Case 2","grade":"blue","image":"/img/skins/famas/hexane.webp","market":"FAMAS | Hexane","group":"CS:GO Weapon Case 2","colors":["blue"],"tone":{"signature":"241016dc61174b8d","h":200,"c":22,"l":59},"images":{"fn":"/img/skins/famas/hexane-factory-new.webp","mw":"/img/skins/famas/hexane-factory-new.webp","ft":"/img/skins/famas/hexane-field-tested.webp","ww":"/img/skins/famas/hexane-field-tested.webp"},"offers":{"normal":{"fn":1973,"mw":232,"ft":176,"ww":223},"stattrak":{"fn":547,"mw":390,"ft":279,"ww":419}}},"famas-yeti-camo":{"id":"Yeti Camo","name":"Yeti Camo","source":"The Ascent Collection","grade":"blue","image":"/img/skins/famas/yeti-camo.webp","market":"FAMAS | Yeti Camo","group":"The Ascent Collection","colors":["white","blue"],"tone":{"signature":"41ad0b2a9b99d389","h":220,"c":26,"l":122},"images":{"fn":"/img/skins/famas/yeti-camo-factory-new.webp","mw":"/img/skins/famas/yeti-camo-factory-new.webp","ft":"/img/skins/famas/yeti-camo-field-tested.webp","ww":"/img/skins/famas/yeti-camo-field-tested.webp","bs":"/img/skins/famas/yeti-camo-battle-scarred.webp"},"offers":{"normal":{"fn":131,"mw":54,"ft":15,"ww":14,"bs":13}}},"famas-afterimage":{"id":"Afterimage","name":"Afterimage","source":"eSports 2013 Winter Case","grade":"pink","image":"/img/skins/famas/afterimage.webp","market":"FAMAS | Afterimage","group":"eSports 2013 Winter Case","colors":["blue"],"tone":{"signature":"b380d39bdb2352e6","h":225,"c":41,"l":76},"images":{"fn":"/img/skins/famas/afterimage-factory-new.webp","mw":"/img/skins/famas/afterimage-factory-new.webp","ft":"/img/skins/famas/afterimage-field-tested.webp","ww":"/img/skins/famas/afterimage-field-tested.webp"},"offers":{"normal":{"fn":5475,"mw":1394,"ft":1302,"ww":1400},"stattrak":{"fn":4556,"mw":2136,"ft":1547,"ww":2885}}},"famas-teardown":{"id":"Teardown","name":"Teardown","source":"The Safehouse Collection","grade":"blue","image":"/img/skins/famas/teardown.webp","market":"FAMAS | Teardown","group":"The Safehouse Collection","colors":["blue","red"],"tone":{"signature":"c6daf678b154119b","h":225,"c":34,"l":58},"images":{"fn":"/img/skins/famas/teardown-factory-new.webp","mw":"/img/skins/famas/teardown-factory-new.webp","ft":"/img/skins/famas/teardown-field-tested.webp","ww":"/img/skins/famas/teardown-field-tested.webp","bs":"/img/skins/famas/teardown-battle-scarred.webp"},"offers":{"normal":{"fn":74,"mw":22,"ft":10,"ww":10,"bs":11},"souvenir":{"fn":1198,"mw":1380,"ft":850,"ww":null,"bs":1726}}},"famas-night-borre":{"id":"Night Borre","name":"Night Borre","source":"The Norse Collection","grade":"white","image":"/img/skins/famas/night-borre.webp","market":"FAMAS | Night Borre","group":"The Norse Collection","colors":["blue","gray"],"tone":{"signature":"e07e0b031ca73320","h":235,"c":8,"l":75},"images":{"fn":"/img/skins/famas/night-borre-factory-new.webp","mw":"/img/skins/famas/night-borre-factory-new.webp","ft":"/img/skins/famas/night-borre-field-tested.webp","ww":"/img/skins/famas/night-borre-field-tested.webp","bs":"/img/skins/famas/night-borre-battle-scarred.webp"},"offers":{"normal":{"fn":1326,"mw":562,"ft":492,"ww":410,"bs":433}}},"famas-sundown":{"id":"Sundown","name":"Sundown","source":"The St. Marc Collection","grade":"blue","image":"/img/skins/famas/sundown.webp","market":"FAMAS | Sundown","group":"The St. Marc Collection","colors":["purple"],"tone":{"signature":"ea9dd4010fae20de","h":255,"c":14,"l":65},"images":{"fn":"/img/skins/famas/sundown-factory-new.webp","mw":"/img/skins/famas/sundown-factory-new.webp","ft":"/img/skins/famas/sundown-field-tested.webp","ww":"/img/skins/famas/sundown-field-tested.webp","bs":"/img/skins/famas/sundown-battle-scarred.webp"},"offers":{"normal":{"fn":9569,"mw":4790,"ft":4320,"ww":6819,"bs":6693}}},"famas-pulse":{"id":"Pulse","name":"Pulse","source":"Winter Offensive Weapon Case","grade":"pink","image":"/img/skins/famas/pulse.webp","market":"FAMAS | Pulse","group":"Winter Offensive Weapon Case","colors":["pink","purple"],"tone":{"signature":"6bbc2fe75e578179","h":330,"c":81,"l":63},"images":{"fn":"/img/skins/famas/pulse-factory-new.webp","mw":"/img/skins/famas/pulse-factory-new.webp","ft":"/img/skins/famas/pulse-field-tested.webp","ww":"/img/skins/famas/pulse-field-tested.webp"},"offers":{"normal":{"fn":4745,"mw":840,"ft":744,"ww":1067},"stattrak":{"fn":1559,"mw":1316,"ft":802,"ww":1711}}},"famas-rapid-eye-movement":{"id":"Rapid Eye Movement","name":"Rapid Eye Movement","source":"Dreams & Nightmares Case","grade":"purple","image":"/img/skins/famas/rapid-eye-movement.webp","market":"FAMAS | Rapid Eye Movement","group":"Dreams & Nightmares Case","colors":["pink","purple"],"tone":{"signature":"be92d5b0cb404320","h":355,"c":31,"l":56},"images":{"fn":"/img/skins/famas/rapid-eye-movement-factory-new.webp","mw":"/img/skins/famas/rapid-eye-movement-factory-new.webp","ft":"/img/skins/famas/rapid-eye-movement-field-tested.webp","ww":"/img/skins/famas/rapid-eye-movement-field-tested.webp","bs":"/img/skins/famas/rapid-eye-movement-battle-scarred.webp"},"offers":{"normal":{"fn":1685,"mw":620,"ft":503,"ww":494,"bs":470},"stattrak":{"fn":1407,"mw":618,"ft":485,"ww":490,"bs":466}}},"famas-calicamo":{"id":"CaliCamo","name":"CaliCamo","source":"The 2021 Mirage Collection","grade":"lblue","image":"/img/skins/famas/calicamo.webp","market":"FAMAS | CaliCamo","group":"The 2021 Mirage Collection","colors":["brown"],"tone":{"signature":"604104568de4e833","h":30,"c":51,"l":106},"images":{"fn":"/img/skins/famas/calicamo-factory-new.webp","mw":"/img/skins/famas/calicamo-factory-new.webp","ft":"/img/skins/famas/calicamo-field-tested.webp","ww":"/img/skins/famas/calicamo-field-tested.webp","bs":"/img/skins/famas/calicamo-battle-scarred.webp"},"offers":{"normal":{"fn":282,"mw":66,"ft":28,"ww":35,"bs":32},"souvenir":{"fn":96,"mw":67,"ft":15,"ww":22,"bs":19}}},"famas-crypsis":{"id":"Crypsis","name":"Crypsis","source":"Prisma Case","grade":"blue","image":"/img/skins/famas/crypsis.webp","market":"FAMAS | Crypsis","group":"Prisma Case","colors":["brown"],"tone":{"signature":"30340249b61d8a2e","h":25,"c":47,"l":82},"images":{"fn":"/img/skins/famas/crypsis-factory-new.webp","mw":"/img/skins/famas/crypsis-factory-new.webp","ft":"/img/skins/famas/crypsis-field-tested.webp","ww":"/img/skins/famas/crypsis-field-tested.webp","bs":"/img/skins/famas/crypsis-battle-scarred.webp"},"offers":{"normal":{"fn":105,"mw":32,"ft":32,"ww":25,"bs":24},"stattrak":{"fn":98,"mw":55,"ft":27,"ww":28,"bs":27}}},"famas-eye-of-athena":{"id":"Eye of Athena","name":"Eye of Athena","source":"Horizon Case","grade":"pink","image":"/img/skins/famas/eye-of-athena.webp","market":"FAMAS | Eye of Athena","group":"Horizon Case","colors":["brown"],"tone":{"signature":"ecba835a5eafb764","h":20,"c":44,"l":67},"images":{"fn":"/img/skins/famas/eye-of-athena-factory-new.webp","mw":"/img/skins/famas/eye-of-athena-factory-new.webp","ft":"/img/skins/famas/eye-of-athena-field-tested.webp","ww":"/img/skins/famas/eye-of-athena-field-tested.webp","bs":"/img/skins/famas/eye-of-athena-battle-scarred.webp"},"offers":{"normal":{"fn":4782,"mw":730,"ft":407,"ww":396,"bs":332},"stattrak":{"fn":2512,"mw":1491,"ft":826,"ww":1044,"bs":1098}}},"famas-mecha-industries":{"id":"Mecha Industries","name":"Mecha Industries","source":"Glove Case","grade":"pink","image":"/img/skins/famas/mecha-industries.webp","market":"FAMAS | Mecha Industries","group":"Glove Case","colors":["white"],"tone":{"signature":"c764a84455ed5a92","h":10,"c":31,"l":142},"images":{"fn":"/img/skins/famas/mecha-industries-factory-new.webp","mw":"/img/skins/famas/mecha-industries-factory-new.webp","ft":"/img/skins/famas/mecha-industries-field-tested.webp","ww":"/img/skins/famas/mecha-industries-field-tested.webp","bs":"/img/skins/famas/mecha-industries-battle-scarred.webp"},"offers":{"normal":{"fn":8800,"mw":2866,"ft":2563,"ww":2528,"bs":2589},"stattrak":{"fn":3551,"mw":2482,"ft":1786,"ww":1740,"bs":1520}}},"famas-contrast-spray":{"id":"Contrast Spray","name":"Contrast Spray","source":"The Office Collection","grade":"white","image":"/img/skins/famas/contrast-spray.webp","market":"FAMAS | Contrast Spray","group":"The Office Collection","colors":["gray"],"tone":{"signature":"e7c59ef150da0335","h":45,"c":11,"l":133},"images":{"fn":"/img/skins/famas/contrast-spray-factory-new.webp","mw":"/img/skins/famas/contrast-spray-factory-new.webp","ft":"/img/skins/famas/contrast-spray-field-tested.webp","ww":"/img/skins/famas/contrast-spray-field-tested.webp","bs":"/img/skins/famas/contrast-spray-battle-scarred.webp"},"offers":{"normal":{"fn":7415,"mw":1424,"ft":728,"ww":706,"bs":650}}},"famas-2a2f":{"id":"2A2F","name":"2A2F","source":"The Train 2025 Collection","grade":"blue","image":"/img/skins/famas/2a2f.webp","market":"FAMAS | 2A2F","group":"The Train 2025 Collection","colors":["white"],"tone":{"signature":"2fa2f55c14c32ed3","h":20,"c":28,"l":94},"images":{"fn":"/img/skins/famas/2a2f-factory-new.webp","mw":"/img/skins/famas/2a2f-factory-new.webp","ft":"/img/skins/famas/2a2f-field-tested.webp","ww":"/img/skins/famas/2a2f-field-tested.webp","bs":"/img/skins/famas/2a2f-battle-scarred.webp"},"offers":{"normal":{"fn":401,"mw":84,"ft":16,"ww":17,"bs":11}}},"famas-grey-ghost":{"id":"Grey Ghost","name":"Grey Ghost","source":"The Radiant Collection","grade":"lblue","image":"/img/skins/famas/grey-ghost.webp","market":"FAMAS | Grey Ghost","group":"The Radiant Collection","colors":["gray"],"tone":{"signature":"988d816c84e40b06","h":5,"c":11,"l":92},"images":{"fn":"/img/skins/famas/grey-ghost-factory-new.webp","mw":"/img/skins/famas/grey-ghost-factory-new.webp","ft":"/img/skins/famas/grey-ghost-field-tested.webp","ww":"/img/skins/famas/grey-ghost-field-tested.webp","bs":"/img/skins/famas/grey-ghost-battle-scarred.webp"},"offers":{"normal":{"fn":11,"mw":2,"ft":1,"ww":1,"bs":1}}},"famas-halftone-wash":{"id":"Halftone Wash","name":"Halftone Wash","source":"The Graphic Design Collection","grade":"lblue","image":"/img/skins/famas/halftone-wash.webp","market":"FAMAS | Halftone Wash","group":"The Graphic Design Collection","colors":["gray"],"tone":{"signature":"bcc393b5720200f8","h":205,"c":12,"l":89},"images":{"fn":"/img/skins/famas/halftone-wash-factory-new.webp","mw":"/img/skins/famas/halftone-wash-factory-new.webp","ft":"/img/skins/famas/halftone-wash-field-tested.webp","ww":"/img/skins/famas/halftone-wash-field-tested.webp","bs":"/img/skins/famas/halftone-wash-battle-scarred.webp"},"offers":{"normal":{"fn":48,"mw":22,"ft":9,"ww":11,"bs":14}}},"famas-faulty-wiring":{"id":"Faulty Wiring","name":"Faulty Wiring","source":"The 2021 Vertigo Collection","grade":"white","image":"/img/skins/famas/faulty-wiring.webp","market":"FAMAS | Faulty Wiring","group":"The 2021 Vertigo Collection","colors":["gray"],"tone":{"signature":"fb05f46b69d4dfaa","h":65,"c":7,"l":86},"images":{"fn":"/img/skins/famas/faulty-wiring-factory-new.webp","mw":"/img/skins/famas/faulty-wiring-factory-new.webp","ft":"/img/skins/famas/faulty-wiring-field-tested.webp","ww":"/img/skins/famas/faulty-wiring-field-tested.webp","bs":"/img/skins/famas/faulty-wiring-battle-scarred.webp"},"offers":{"normal":{"fn":611,"mw":61,"ft":42,"ww":87,"bs":93},"souvenir":{"fn":62,"mw":55,"ft":35,"ww":34,"bs":31}}},"famas-doomkitty":{"id":"Doomkitty","name":"Doomkitty","source":"eSports 2013 Case","grade":"blue","image":"/img/skins/famas/doomkitty.webp","market":"FAMAS | Doomkitty","group":"eSports 2013 Case","colors":["gray"],"tone":{"signature":"25911b16e283ee38","h":35,"c":5,"l":79},"images":{"mw":"/img/skins/famas/doomkitty-minimal-wear.webp","ft":"/img/skins/famas/doomkitty-field-tested.webp"},"offers":{"normal":{"mw":939,"ft":549},"stattrak":{"mw":348,"ft":315}}},"famas-corp-defense":{"id":"Corp Defense","name":"Corp Defense","source":"The Spy Tech Collection","grade":"lblue","image":"/img/skins/famas/corp-defense.webp","market":"FAMAS | Corp Defense","group":"The Spy Tech Collection","colors":["gray"],"tone":{"signature":"66482aa7a36ed05b","h":10,"c":3,"l":74},"images":{"fn":"/img/skins/famas/corp-defense.webp","mw":"/img/skins/famas/corp-defense.webp","ft":"/img/skins/famas/corp-defense.webp","ww":"/img/skins/famas/corp-defense.webp","bs":"/img/skins/famas/corp-defense.webp"},"offers":{"normal":{"fn":311,"mw":23,"ft":2,"ww":5,"bs":4}}},"famas-half-sleeve":{"id":"Half Sleeve","name":"Half Sleeve","source":"The Sport & Field Collection","grade":"lblue","image":"/img/skins/famas/half-sleeve.webp","market":"FAMAS | Half Sleeve","group":"The Sport & Field Collection","colors":["black","gray"],"tone":{"signature":"87b1759ca9a2f61a","h":45,"c":5,"l":73},"images":{"fn":"/img/skins/famas/half-sleeve-factory-new.webp","mw":"/img/skins/famas/half-sleeve-factory-new.webp","ft":"/img/skins/famas/half-sleeve-field-tested.webp","ww":"/img/skins/famas/half-sleeve-field-tested.webp","bs":"/img/skins/famas/half-sleeve-battle-scarred.webp"},"offers":{"normal":{"fn":55,"mw":8,"ft":3,"ww":3,"bs":2}}},"famas-vendetta":{"id":"Vendetta","name":"Vendetta","source":"The Achroma Collection","grade":"lblue","image":"/img/skins/famas/vendetta.webp","market":"FAMAS | Vendetta","group":"The Achroma Collection","colors":["gray"],"tone":{"signature":"f617b8cc66f32b96","h":45,"c":0,"l":60},"images":{"fn":"/img/skins/famas/vendetta-factory-new.webp","mw":"/img/skins/famas/vendetta-factory-new.webp","ft":"/img/skins/famas/vendetta-field-tested.webp","ww":"/img/skins/famas/vendetta-field-tested.webp","bs":"/img/skins/famas/vendetta-battle-scarred.webp"},"offers":{"normal":{"fn":10,"mw":2,"ft":1,"ww":1,"bs":1}}},"famas-dark-water":{"id":"Dark Water","name":"Dark Water","source":"The Ancient Collection","grade":"blue","image":"/img/skins/famas/dark-water.webp","market":"FAMAS | Dark Water","group":"The Ancient Collection","colors":["gray"],"tone":{"signature":"69611763be85d23d","h":205,"c":1,"l":52},"images":{"mw":"/img/skins/famas/dark-water-minimal-wear.webp","ft":"/img/skins/famas/dark-water-field-tested.webp"},"offers":{"normal":{"mw":1519,"ft":306},"souvenir":{"mw":322,"ft":222}}},"famas-djinn":{"id":"Djinn","name":"Djinn","source":"Chroma 2 Case","grade":"pink","image":"/img/skins/famas/djinn.webp","market":"FAMAS | Djinn","group":"Chroma 2 Case","colors":["black"],"tone":{"signature":"092f02102df4c331","h":60,"c":1,"l":51},"images":{"fn":"/img/skins/famas/djinn-factory-new.webp","mw":"/img/skins/famas/djinn-factory-new.webp","ft":"/img/skins/famas/djinn-field-tested.webp","ww":"/img/skins/famas/djinn-field-tested.webp","bs":"/img/skins/famas/djinn-battle-scarred.webp"},"offers":{"normal":{"fn":4139,"mw":1156,"ft":1030,"ww":999,"bs":891},"stattrak":{"fn":3153,"mw":1409,"ft":880,"ww":842,"bs":812}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

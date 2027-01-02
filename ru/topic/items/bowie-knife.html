@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/bowie-knife">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/bowie-knife">
     <meta name="description" content="Исследуйте полную коллекцию Скинов для CS2, доступных на Bowie Knife. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт.">
@@ -60,7 +61,7 @@
         });
      </script>
      <noscript><div><img src="https://mc.yandex.ru/watch/93265864" style="position:absolute; left:-9999px;" alt="Yandex" /></div></noscript>
-<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b9fc3a360faf086376db87f5b7cf3936898a9a1c">
+<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="70a79a3038e69e14026001da631384acc91ede96">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +94,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img src="/img/skins/knives/bowie-vanilla.webp" draggable="false" alt="Bowie Knife | Vanilla">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue notexist">Армейское</div>
-              <div class="navigation-weapon-type purple notexist">Запрещенное</div>
-              <div class="navigation-weapon-type pink notexist">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled solo-category">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/knives/bowie-vanilla.webp" alt="Bowie Knife" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Knives">
+                <strong data-en="Bowie Knife"><span>Нож Боуи</span></strong>
+                <span class="wc-type">Нож</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">35</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,179 +525,317 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Vanilla" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-vanilla.webp" draggable="false" alt="Bowie Knife">
-              <div class="skin-desc-name">Bowie Knife</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Knives" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины Bowie Knife</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Stained" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-stained.webp" draggable="false" alt="Bowie Knife | Stained">
-              <div class="skin-desc-name">Bowie Knife | Stained</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="50">До $50</option><option value="100">До $100</option><option value="150">До $150</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option><option value="2500">До $2500</option><option value="5000">До $5000</option></select>
             </div>
-            <div class="skin red" skin-id="Rust Coat" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-rust-coat.webp" draggable="false" alt="Bowie Knife | Rust Coat">
-              <div class="skin-desc-name">Bowie Knife | Rust Coat</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin red" skin-id="Damascus Steel" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-damascus.webp" draggable="false" alt="Bowie Knife | Damascus Steel">
-              <div class="skin-desc-name">Bowie Knife | Damascus Steel</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin red" skin-id="Urban Masked" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-urban-masked.webp" draggable="false" alt="Bowie Knife | Urban Masked">
-              <div class="skin-desc-name">Bowie Knife | Urban Masked</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin red" skin-id="Scorched" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-scorched.webp" draggable="false" alt="Bowie Knife | Scorched">
-              <div class="skin-desc-name">Bowie Knife | Scorched</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Black Laminate" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-black-laminate.webp" draggable="false" alt="Bowie Knife | Black Laminate">
-              <div class="skin-desc-name">Bowie Knife | Black Laminate</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Night" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-night.webp" draggable="false" alt="Bowie Knife | Night">
-              <div class="skin-desc-name">Bowie Knife | Night</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blue Steel" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-blue-steel.webp" draggable="false" alt="Bowie Knife | Blue Steel">
-              <div class="skin-desc-name">Bowie Knife | Blue Steel</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Safari Mesh" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-safari-mesh.webp" draggable="false" alt="Bowie Knife | Safari Mesh">
-              <div class="skin-desc-name">Bowie Knife | Safari Mesh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Boreal Forest" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-boreal.webp" draggable="false" alt="Bowie Knife | Boreal Forest">
-              <div class="skin-desc-name">Bowie Knife | Boreal Forest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Forest DDPAT" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-ddpat.webp" draggable="false" alt="Bowie Knife | Forest DDPAT">
-              <div class="skin-desc-name">Bowie Knife | Forest DDPAT</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Ruby" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-ruby.webp" draggable="false" alt="Bowie Knife | Doppler Ruby">
-              <div class="skin-desc-name">Bowie Knife | Doppler Ruby</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Crimson Web" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-knife-crimson-web.webp" draggable="false" alt="Bowie Knife | Crimson Web">
-              <div class="skin-desc-name">Bowie Knife | Crimson Web</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Slaughter" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-knife-slaughter.webp" draggable="false" alt="Bowie Knife | Slaughter">
-              <div class="skin-desc-name">Bowie Knife | Slaughter</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Autotronic" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-knife-autotronic.webp" draggable="false" alt="Bowie Knife | Autotronic">
-              <div class="skin-desc-name">Bowie Knife | Autotronic</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-fade.webp" draggable="false" alt="Bowie Knife | Fade">
-              <div class="skin-desc-name">Bowie Knife | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Marble Fade" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-marble-fade.webp" draggable="false" alt="Bowie Knife | Marble Fade">
-              <div class="skin-desc-name">Bowie Knife | Marble Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Tiger Tooth" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-tiger-tooth.webp" draggable="false" alt="Bowie Knife | Tiger Tooth">
-              <div class="skin-desc-name">Bowie Knife | Tiger Tooth</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Lore" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-lore.webp" draggable="false" alt="Bowie Knife | Lore">
-              <div class="skin-desc-name">Bowie Knife | Lore</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Case Hardened" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-case-hardened.webp" draggable="false" alt="Bowie Knife | Case Hardened">
-              <div class="skin-desc-name">Bowie Knife | Case Hardened</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 3" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-gamma-doppler-phase-3.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Phase 3">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 4" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-gamma-doppler-phase-4.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Phase 4">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 2" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-gamma-doppler-phase-2.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Phase 2">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-emerald.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Emerald">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Emerald</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-gamma-doppler-phase-1.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Phase 1">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 3" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-doppler-phase-3.webp" draggable="false" alt="Bowie Knife | Doppler Phase 3">
-              <div class="skin-desc-name">Bowie Knife | Doppler Phase 3</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 4" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-doppler-phase-4.webp" draggable="false" alt="Bowie Knife | Doppler Phase 4">
-              <div class="skin-desc-name">Bowie Knife | Doppler Phase 4</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Sapphire" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-doppler-sapphire.webp" draggable="false" alt="Bowie | Doppler Sapphire">
-              <div class="skin-desc-name">Bowie | Doppler Sapphire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Bright Water" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-bright-water.webp" draggable="false" alt="Bowie Knife | Bright Water">
-              <div class="skin-desc-name">Bowie Knife | Bright Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 1" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-doppler-phase-1.webp" draggable="false" alt="Bowie Knife | Doppler Phase 1">
-              <div class="skin-desc-name">Bowie Knife | Doppler Phase 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Phase 2" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-doppler-phase-2.webp" draggable="false" alt="Bowie Knife | Doppler Phase 2">
-              <div class="skin-desc-name">Bowie Knife | Doppler Phase 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Freehand" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-freehand.webp" draggable="false" alt="Bowie Knife | Freehand">
-              <div class="skin-desc-name">Bowie Knife | Freehand</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Ultraviolet" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-ultraviolet.webp" draggable="false" alt="Bowie Knife | Ultraviolet">
-              <div class="skin-desc-name">Bowie Knife | Ultraviolet</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="bowie-knife-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Fade">
+                <div class="kc-art"><img alt="Bowie Knife | Fade" src="/img/skins/knives/bowie-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fade" title="Bowie Knife | Fade" href="/ru/topic/skin/bowie-knife-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $178,59</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-slaughter" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Slaughter">
+                <div class="kc-art"><img alt="Bowie Knife | Slaughter" src="/img/skins/knives/bowie-knife-slaughter.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slaughter" title="Bowie Knife | Slaughter" href="/ru/topic/skin/bowie-knife-slaughter"><strong>Убийство</strong></a>
+                <span class="kc-price"><small>от</small> $137,98</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Убийство"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-ruby" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Ruby">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Ruby" src="/img/skins/knives/bowie-ruby.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Doppler Ruby" title="Bowie Knife | Doppler Ruby" href="/ru/topic/skin/bowie-knife-doppler-ruby"><strong>Рубин</strong></a>
+                <span class="kc-price"><small>от</small> $585,00</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рубин"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-autotronic" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Autotronic">
+                <div class="kc-art"><img alt="Bowie Knife | Autotronic" src="/img/skins/knives/bowie-knife-autotronic.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Autotronic" title="Bowie Knife | Autotronic" href="/ru/topic/skin/bowie-knife-autotronic"><strong>Автотроника</strong></a>
+                <span class="kc-price"><small>от</small> $60,80</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Автотроника"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-crimson-web" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Crimson Web">
+                <div class="kc-art"><img alt="Bowie Knife | Crimson Web" src="/img/skins/knives/bowie-knife-crimson-web.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Crimson Web" title="Bowie Knife | Crimson Web" href="/ru/topic/skin/bowie-knife-crimson-web"><strong>Кровавая паутина</strong></a>
+                <span class="kc-price"><small>от</small> $86,97</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавая паутина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="Bowie Knife | Marble Fade" src="/img/skins/knives/bowie-marble-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marble Fade" title="Bowie Knife | Marble Fade" href="/ru/topic/skin/bowie-knife-marble-fade"><strong>Мраморный градиент</strong></a>
+                <span class="kc-price"><small>от</small> $128,71</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-tiger-tooth" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Tiger Tooth">
+                <div class="kc-art"><img alt="Bowie Knife | Tiger Tooth" src="/img/skins/knives/bowie-tiger-tooth.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tiger Tooth" title="Bowie Knife | Tiger Tooth" href="/ru/topic/skin/bowie-knife-tiger-tooth"><strong>Зуб тигра</strong></a>
+                <span class="kc-price"><small>от</small> $102,21</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Зуб тигра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-lore" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Lore">
+                <div class="kc-art"><img alt="Bowie Knife | Lore" src="/img/skins/knives/bowie-lore.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lore" title="Bowie Knife | Lore" href="/ru/topic/skin/bowie-knife-lore"><strong>Легенды</strong></a>
+                <span class="kc-price"><small>от</small> $55,59</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Легенды"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-safari-mesh" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Safari Mesh">
+                <div class="kc-art"><img alt="Bowie Knife | Safari Mesh" src="/img/skins/knives/bowie-safari-mesh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Safari Mesh" title="Bowie Knife | Safari Mesh" href="/ru/topic/skin/bowie-knife-safari-mesh"><strong>Африканская сетка</strong></a>
+                <span class="kc-price"><small>от</small> $38,92</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Африканская сетка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-forest-ddpat" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Forest DDPAT">
+                <div class="kc-art"><img alt="Bowie Knife | Forest DDPAT" src="/img/skins/knives/bowie-ddpat.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Forest DDPAT" title="Bowie Knife | Forest DDPAT" href="/ru/topic/skin/bowie-knife-forest-ddpat"><strong>Пиксельный камуфляж «Лес»</strong></a>
+                <span class="kc-price"><small>от</small> $39,39</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пиксельный камуфляж «Лес»"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-boreal-forest" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="Bowie Knife | Boreal Forest" src="/img/skins/knives/bowie-boreal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="Bowie Knife | Boreal Forest" href="/ru/topic/skin/bowie-knife-boreal-forest"><strong>Северный лес</strong></a>
+                <span class="kc-price"><small>от</small> $39,90</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Северный лес"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-gamma-doppler-emerald" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Gamma Doppler Emerald">
+                <div class="kc-art"><img alt="Bowie Knife | Gamma Doppler Emerald" src="/img/skins/knives/bowie-emerald.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Emerald" title="Bowie Knife | Gamma Doppler Emerald" href="/ru/topic/skin/bowie-knife-gamma-doppler-emerald"><strong>Изумруд</strong></a>
+                <span class="kc-price"><small>от</small> $365,34</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Изумруд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-gamma-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Gamma Doppler Phase 2">
+                <div class="kc-art"><img alt="Bowie Knife | Gamma Doppler Phase 2" src="/img/skins/knives/bowie-gamma-doppler-phase-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 2" title="Bowie Knife | Gamma Doppler Phase 2" href="/ru/topic/skin/bowie-knife-gamma-doppler-phase-2"><strong>Гамма-волны · фаза 2</strong></a>
+                <span class="kc-price"><small>от</small> $155,40</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-gamma-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Gamma Doppler Phase 1">
+                <div class="kc-art"><img alt="Bowie Knife | Gamma Doppler Phase 1" src="/img/skins/knives/bowie-gamma-doppler-phase-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 1" title="Bowie Knife | Gamma Doppler Phase 1" href="/ru/topic/skin/bowie-knife-gamma-doppler-phase-1"><strong>Гамма-волны · фаза 1</strong></a>
+                <span class="kc-price"><small>от</small> $152,73</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-gamma-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Gamma Doppler Phase 4">
+                <div class="kc-art"><img alt="Bowie Knife | Gamma Doppler Phase 4" src="/img/skins/knives/bowie-gamma-doppler-phase-4.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 4" title="Bowie Knife | Gamma Doppler Phase 4" href="/ru/topic/skin/bowie-knife-gamma-doppler-phase-4"><strong>Гамма-волны · фаза 4</strong></a>
+                <span class="kc-price"><small>от</small> $152,18</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-gamma-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Gamma Doppler Phase 3">
+                <div class="kc-art"><img alt="Bowie Knife | Gamma Doppler Phase 3" src="/img/skins/knives/bowie-gamma-doppler-phase-3.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Gamma Doppler Phase 3" title="Bowie Knife | Gamma Doppler Phase 3" href="/ru/topic/skin/bowie-knife-gamma-doppler-phase-3"><strong>Гамма-волны · фаза 3</strong></a>
+                <span class="kc-price"><small>от</small> $154,95</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Гамма-волны · фаза 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-case-hardened" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Case Hardened">
+                <div class="kc-art"><img alt="Bowie Knife | Case Hardened" src="/img/skins/knives/bowie-case-hardened.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Case Hardened" title="Bowie Knife | Case Hardened" href="/ru/topic/skin/bowie-knife-case-hardened"><strong>Поверхностная закалка</strong></a>
+                <span class="kc-price"><small>от</small> $91,58</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поверхностная закалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-blue-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Blue Steel">
+                <div class="kc-art"><img alt="Bowie Knife | Blue Steel" src="/img/skins/knives/bowie-blue-steel.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blue Steel" title="Bowie Knife | Blue Steel" href="/ru/topic/skin/bowie-knife-blue-steel"><strong>Вороненая сталь</strong></a>
+                <span class="kc-price"><small>от</small> $69,75</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вороненая сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-bright-water" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Bright Water">
+                <div class="kc-art"><img alt="Bowie Knife | Bright Water" src="/img/skins/knives/bowie-bright-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bright Water" title="Bowie Knife | Bright Water" href="/ru/topic/skin/bowie-knife-bright-water"><strong>Чистая вода</strong></a>
+                <span class="kc-price"><small>от</small> $42,42</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чистая вода"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-phase-4" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Phase 4">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Phase 4" src="/img/skins/knives/bowie-doppler-phase-4.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 4" title="Bowie Knife | Doppler Phase 4" href="/ru/topic/skin/bowie-knife-doppler-phase-4"><strong>Волны · фаза 4</strong></a>
+                <span class="kc-price"><small>от</small> $225,80</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 4"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-sapphire" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Sapphire">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Sapphire" src="/img/skins/knives/bowie-doppler-sapphire.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Sapphire" title="Bowie Knife | Doppler Sapphire" href="/ru/topic/skin/bowie-knife-doppler-sapphire"><strong>Сапфир</strong></a>
+                <span class="kc-price"><small>от</small> $362,75</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сапфир"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-phase-3" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Phase 3">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Phase 3" src="/img/skins/knives/bowie-doppler-phase-3.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 3" title="Bowie Knife | Doppler Phase 3" href="/ru/topic/skin/bowie-knife-doppler-phase-3"><strong>Волны · фаза 3</strong></a>
+                <span class="kc-price"><small>от</small> $201,89</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 3"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-black-pearl" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Black Pearl">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Black Pearl" src="/img/skins/knives/bowie-doppler-black-pearl.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Black Pearl" title="Bowie Knife | Doppler Black Pearl" href="/ru/topic/skin/bowie-knife-doppler-black-pearl"><strong>Чёрная жемчужина</strong></a>
+                <span class="kc-price"><small>от</small> $697,64</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрная жемчужина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-freehand" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Freehand">
+                <div class="kc-art"><img alt="Bowie Knife | Freehand" src="/img/skins/knives/bowie-freehand.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Freehand" title="Bowie Knife | Freehand" href="/ru/topic/skin/bowie-knife-freehand"><strong>Ручная роспись</strong></a>
+                <span class="kc-price"><small>от</small> $52,19</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ручная роспись"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-ultraviolet" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Ultraviolet">
+                <div class="kc-art"><img alt="Bowie Knife | Ultraviolet" src="/img/skins/knives/bowie-ultraviolet.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Ultraviolet" title="Bowie Knife | Ultraviolet" href="/ru/topic/skin/bowie-knife-ultraviolet"><strong>Ультрафиолет</strong></a>
+                <span class="kc-price"><small>от</small> $46,64</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ультрафиолет"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-phase-1" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Phase 1">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Phase 1" src="/img/skins/knives/bowie-doppler-phase-1.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 1" title="Bowie Knife | Doppler Phase 1" href="/ru/topic/skin/bowie-knife-doppler-phase-1"><strong>Волны · фаза 1</strong></a>
+                <span class="kc-price"><small>от</small> $213,86</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-doppler-phase-2" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Doppler Phase 2">
+                <div class="kc-art"><img alt="Bowie Knife | Doppler Phase 2" src="/img/skins/knives/bowie-doppler-phase-2.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Doppler Phase 2" title="Bowie Knife | Doppler Phase 2" href="/ru/topic/skin/bowie-knife-doppler-phase-2"><strong>Волны · фаза 2</strong></a>
+                <span class="kc-price"><small>от</small> $233,60</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Волны · фаза 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-urban-masked" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Urban Masked">
+                <div class="kc-art"><img alt="Bowie Knife | Urban Masked" src="/img/skins/knives/bowie-urban-masked.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Urban Masked" title="Bowie Knife | Urban Masked" href="/ru/topic/skin/bowie-knife-urban-masked"><strong>Городская маскировка</strong></a>
+                <span class="kc-price"><small>от</small> $40,93</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Городская маскировка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-damascus-steel" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Damascus Steel">
+                <div class="kc-art"><img alt="Bowie Knife | Damascus Steel" src="/img/skins/knives/bowie-damascus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Damascus Steel" title="Bowie Knife | Damascus Steel" href="/ru/topic/skin/bowie-knife-damascus-steel"><strong>Дамасская сталь</strong></a>
+                <span class="kc-price"><small>от</small> $60,80</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дамасская сталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-vanilla" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Vanilla">
+                <div class="kc-art"><img alt="Bowie Knife" src="/img/skins/knives/bowie-vanilla.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vanilla" title="Bowie Knife" href="/ru/topic/skin/bowie-knife-vanilla"><strong>Ванилла</strong></a>
+                <span class="kc-price"><small>от</small> $70,90</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ванилла"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-black-laminate" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Black Laminate">
+                <div class="kc-art"><img alt="Bowie Knife | Black Laminate" src="/img/skins/knives/bowie-black-laminate.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Laminate" title="Bowie Knife | Black Laminate" href="/ru/topic/skin/bowie-knife-black-laminate"><strong>Черный глянец</strong></a>
+                <span class="kc-price"><small>от</small> $40,98</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Черный глянец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-stained" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Stained">
+                <div class="kc-art"><img alt="Bowie Knife | Stained" src="/img/skins/knives/bowie-stained.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stained" title="Bowie Knife | Stained" href="/ru/topic/skin/bowie-knife-stained"><strong>Патина</strong></a>
+                <span class="kc-price"><small>от</small> $55,85</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Патина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-scorched" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Scorched">
+                <div class="kc-art"><img alt="Bowie Knife | Scorched" src="/img/skins/knives/bowie-scorched.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Scorched" title="Bowie Knife | Scorched" href="/ru/topic/skin/bowie-knife-scorched"><strong>Сажа</strong></a>
+                <span class="kc-price"><small>от</small> $42,55</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сажа"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-rust-coat" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Rust Coat">
+                <div class="kc-art"><img alt="Bowie Knife | Rust Coat" src="/img/skins/knives/bowie-rust-coat.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rust Coat" title="Bowie Knife | Rust Coat" href="/ru/topic/skin/bowie-knife-rust-coat"><strong>Пыльник</strong></a>
+                <span class="kc-price"><small>от</small> $39,67</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пыльник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="bowie-knife-night" data-rarity="red" style="--grade:#eb4b4b" weapon="bowie-knife" skin-id="Night">
+                <div class="kc-art"><img alt="Bowie Knife | Night" src="/img/skins/knives/bowie-night.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Night" title="Bowie Knife | Night" href="/ru/topic/skin/bowie-knife-night"><strong>Ночь</strong></a>
+                <span class="kc-price"><small>от</small> $44,58</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"bowie-knife-fade":{"id":"Fade","name":"Градиент","source":"","grade":"red","image":"/img/skins/knives/bowie-fade.webp","market":"Bowie Knife | Fade","group":"","colors":["red"],"tone":{"signature":"4464001e7655c26d","h":350,"c":68,"l":88},"images":{"fn":"/img/skins/knives/bowie-fade-factory-new.webp","mw":"/img/skins/knives/bowie-fade-factory-new.webp"},"offers":{"normal":{"fn":17859,"mw":23036},"stattrak":{"fn":19499,"mw":54737}}},"bowie-knife-slaughter":{"id":"Slaughter","name":"Убийство","source":"","grade":"red","image":"/img/skins/knives/bowie-knife-slaughter.webp","market":"Bowie Knife | Slaughter","group":"","colors":["red"],"tone":{"signature":"f2e0202e10ecfb94","h":355,"c":75,"l":89},"images":{"fn":"/img/skins/knives/bowie-knife-slaughter-factory-new.webp","mw":"/img/skins/knives/bowie-knife-slaughter-factory-new.webp","ft":"/img/skins/knives/bowie-knife-slaughter-field-tested.webp"},"offers":{"normal":{"fn":16499,"mw":14560,"ft":13798},"stattrak":{"fn":25700,"mw":22083,"ft":23116}}},"bowie-knife-doppler-ruby":{"id":"Doppler Ruby","name":"Рубин","source":"","grade":"red","image":"/img/skins/knives/bowie-ruby.webp","market":"Bowie Knife | Doppler Ruby","group":"","colors":["red"],"tone":{"signature":"89ed1dad49f4e937","h":355,"c":96,"l":63},"images":{"fn":"/img/skins/knives/bowie-ruby.webp","mw":"/img/skins/knives/bowie-ruby.webp"},"offers":{"normal":{"fn":58500,"mw":75995},"stattrak":{"fn":78785,"mw":null}}},"bowie-knife-autotronic":{"id":"Autotronic","name":"Автотроника","source":"","grade":"red","image":"/img/skins/knives/bowie-knife-autotronic.webp","market":"Bowie Knife | Autotronic","group":"","colors":["red"],"tone":{"signature":"cb534637b5070fca","h":0,"c":74,"l":120},"images":{"fn":"/img/skins/knives/bowie-knife-autotronic-factory-new.webp","mw":"/img/skins/knives/bowie-knife-autotronic-factory-new.webp","ft":"/img/skins/knives/bowie-knife-autotronic-field-tested.webp","ww":"/img/skins/knives/bowie-knife-autotronic-field-tested.webp","bs":"/img/skins/knives/bowie-knife-autotronic-battle-scarred.webp"},"offers":{"normal":{"fn":11766,"mw":7644,"ft":6170,"ww":7036,"bs":6080},"stattrak":{"fn":16465,"mw":10512,"ft":7807,"ww":9941,"bs":7389}}},"bowie-knife-crimson-web":{"id":"Crimson Web","name":"Кровавая паутина","source":"","grade":"red","image":"/img/skins/knives/bowie-knife-crimson-web.webp","market":"Bowie Knife | Crimson Web","group":"","colors":["red"],"tone":{"signature":"e423d09ba08f4d3e","h":0,"c":59,"l":77},"images":{"fn":"/img/skins/knives/bowie-knife-crimson-web-factory-new.webp","mw":"/img/skins/knives/bowie-knife-crimson-web-factory-new.webp","ft":"/img/skins/knives/bowie-knife-crimson-web-field-tested.webp","ww":"/img/skins/knives/bowie-knife-crimson-web-field-tested.webp","bs":"/img/skins/knives/bowie-knife-crimson-web-battle-scarred.webp"},"offers":{"normal":{"fn":119000,"mw":13187,"ft":8697,"ww":8833,"bs":12536},"stattrak":{"fn":600000,"mw":23199,"ft":13341,"ww":53512,"bs":22971}}},"bowie-knife-marble-fade":{"id":"Marble Fade","name":"Мраморный градиент","source":"","grade":"red","image":"/img/skins/knives/bowie-marble-fade.webp","market":"Bowie Knife | Marble Fade","group":"","colors":["red"],"tone":{"signature":"7c78626ba6d693cd","h":5,"c":61,"l":68},"images":{"fn":"/img/skins/knives/bowie-marble-fade-factory-new.webp","mw":"/img/skins/knives/bowie-marble-fade-factory-new.webp"},"offers":{"normal":{"fn":12871,"mw":15632},"stattrak":{"fn":15175,"mw":28508}}},"bowie-knife-tiger-tooth":{"id":"Tiger Tooth","name":"Зуб тигра","source":"","grade":"red","image":"/img/skins/knives/bowie-tiger-tooth.webp","market":"Bowie Knife | Tiger Tooth","group":"","colors":["orange","yellow"],"tone":{"signature":"578fb6123594bec7","h":35,"c":121,"l":110},"images":{"fn":"/img/skins/knives/bowie-tiger-tooth-factory-new.webp","mw":"/img/skins/knives/bowie-tiger-tooth-factory-new.webp"},"offers":{"normal":{"fn":10221,"mw":11727},"stattrak":{"fn":12595,"mw":1151248}}},"bowie-knife-lore":{"id":"Lore","name":"Легенды","source":"","grade":"red","image":"/img/skins/knives/bowie-lore.webp","market":"Bowie Knife | Lore","group":"","colors":["golden","yellow"],"tone":{"signature":"56825302eb890378","h":50,"c":82,"l":131},"images":{"fn":"/img/skins/knives/bowie-lore-factory-new.webp","mw":"/img/skins/knives/bowie-lore-factory-new.webp","ft":"/img/skins/knives/bowie-lore-field-tested.webp","ww":"/img/skins/knives/bowie-lore-field-tested.webp","bs":"/img/skins/knives/bowie-lore-battle-scarred.webp"},"offers":{"normal":{"fn":11900,"mw":8499,"ft":6472,"ww":5953,"bs":5559},"stattrak":{"fn":18546,"mw":10068,"ft":7908,"ww":8183,"bs":7399}}},"bowie-knife-safari-mesh":{"id":"Safari Mesh","name":"Африканская сетка","source":"","grade":"red","image":"/img/skins/knives/bowie-safari-mesh.webp","market":"Bowie Knife | Safari Mesh","group":"","colors":["yellow"],"tone":{"signature":"2790cd2f04e192dd","h":60,"c":22,"l":112},"images":{"fn":"/img/skins/knives/bowie-safari-mesh.webp","mw":"/img/skins/knives/bowie-safari-mesh-minimal-wear.webp","ft":"/img/skins/knives/bowie-safari-mesh-field-tested.webp","ww":"/img/skins/knives/bowie-safari-mesh-field-tested.webp","bs":"/img/skins/knives/bowie-safari-mesh-battle-scarred.webp"},"offers":{"normal":{"fn":null,"mw":4135,"ft":3892,"ww":4160,"bs":4318},"stattrak":{"fn":null,"mw":6561,"ft":4607,"ww":6852,"bs":5401}}},"bowie-knife-forest-ddpat":{"id":"Forest DDPAT","name":"Пиксельный камуфляж «Лес»","source":"","grade":"red","image":"/img/skins/knives/bowie-ddpat.webp","market":"Bowie Knife | Forest DDPAT","group":"","colors":["green"],"tone":{"signature":"c60bfe3e2d51fd53","h":50,"c":24,"l":103},"images":{"fn":"/img/skins/knives/bowie-ddpat-factory-new.webp","mw":"/img/skins/knives/bowie-ddpat-factory-new.webp","ft":"/img/skins/knives/bowie-ddpat-field-tested.webp","ww":"/img/skins/knives/bowie-ddpat-field-tested.webp","bs":"/img/skins/knives/bowie-ddpat-battle-scarred.webp"},"offers":{"normal":{"fn":14655,"mw":4783,"ft":3939,"ww":4051,"bs":4342},"stattrak":{"fn":null,"mw":7627,"ft":5618,"ww":6108,"bs":6770}}},"bowie-knife-boreal-forest":{"id":"Boreal Forest","name":"Северный лес","source":"","grade":"red","image":"/img/skins/knives/bowie-boreal.webp","market":"Bowie Knife | Boreal Forest","group":"","colors":["green"],"tone":{"signature":"d8568bd72cba410b","h":135,"c":29,"l":106},"images":{"fn":"/img/skins/knives/bowie-boreal-factory-new.webp","mw":"/img/skins/knives/bowie-boreal-factory-new.webp","ft":"/img/skins/knives/bowie-boreal-field-tested.webp","ww":"/img/skins/knives/bowie-boreal-field-tested.webp","bs":"/img/skins/knives/bowie-boreal-battle-scarred.webp"},"offers":{"normal":{"fn":18878,"mw":4996,"ft":3990,"ww":4353,"bs":4481},"stattrak":{"fn":35099,"mw":8975,"ft":5209,"ww":9586,"bs":12816}}},"bowie-knife-gamma-doppler-emerald":{"id":"Gamma Doppler Emerald","name":"Изумруд","source":"","grade":"red","image":"/img/skins/knives/bowie-emerald.webp","market":"Bowie Knife | Gamma Doppler Emerald","group":"","colors":["green"],"tone":{"signature":"7da958ba3e24268b","h":145,"c":94,"l":116},"images":{"fn":"/img/skins/knives/bowie-emerald.webp","mw":"/img/skins/knives/bowie-emerald.webp"},"offers":{"normal":{"fn":36534,"mw":50804},"stattrak":{"fn":37167,"mw":null}}},"bowie-knife-gamma-doppler-phase-2":{"id":"Gamma Doppler Phase 2","name":"Гамма-волны · фаза 2","source":"","grade":"red","image":"/img/skins/knives/bowie-gamma-doppler-phase-2.webp","market":"Bowie Knife | Gamma Doppler Phase 2","group":"","colors":["green"],"tone":{"signature":"7f89564d0cfc09ba","h":170,"c":68,"l":113},"images":{"fn":"/img/skins/knives/bowie-gamma-doppler-phase-2.webp","mw":"/img/skins/knives/bowie-gamma-doppler-phase-2.webp"},"offers":{"normal":{"fn":15540,"mw":19006},"stattrak":{"fn":17646,"mw":41860}}},"bowie-knife-gamma-doppler-phase-1":{"id":"Gamma Doppler Phase 1","name":"Гамма-волны · фаза 1","source":"","grade":"red","image":"/img/skins/knives/bowie-gamma-doppler-phase-1.webp","market":"Bowie Knife | Gamma Doppler Phase 1","group":"","colors":["cyan"],"tone":{"signature":"e747236148512b92","h":150,"c":68,"l":115},"images":{"fn":"/img/skins/knives/bowie-gamma-doppler-phase-1.webp","mw":"/img/skins/knives/bowie-gamma-doppler-phase-1.webp"},"offers":{"normal":{"fn":15273,"mw":19365},"stattrak":{"fn":17976,"mw":40187}}},"bowie-knife-gamma-doppler-phase-4":{"id":"Gamma Doppler Phase 4","name":"Гамма-волны · фаза 4","source":"","grade":"red","image":"/img/skins/knives/bowie-gamma-doppler-phase-4.webp","market":"Bowie Knife | Gamma Doppler Phase 4","group":"","colors":["cyan","green"],"tone":{"signature":"4ab125ba6ca7c607","h":180,"c":62,"l":122},"images":{"fn":"/img/skins/knives/bowie-gamma-doppler-phase-4.webp","mw":"/img/skins/knives/bowie-gamma-doppler-phase-4.webp"},"offers":{"normal":{"fn":15218,"mw":19365},"stattrak":{"fn":16980,"mw":45000}}},"bowie-knife-gamma-doppler-phase-3":{"id":"Gamma Doppler Phase 3","name":"Гамма-волны · фаза 3","source":"","grade":"red","image":"/img/skins/knives/bowie-gamma-doppler-phase-3.webp","market":"Bowie Knife | Gamma Doppler Phase 3","group":"","colors":["cyan","green"],"tone":{"signature":"e85ab8467e534204","h":190,"c":74,"l":116},"images":{"fn":"/img/skins/knives/bowie-gamma-doppler-phase-3.webp","mw":"/img/skins/knives/bowie-gamma-doppler-phase-3.webp"},"offers":{"normal":{"fn":15495,"mw":19365},"stattrak":{"fn":18414,"mw":41460}}},"bowie-knife-case-hardened":{"id":"Case Hardened","name":"Поверхностная закалка","source":"","grade":"red","image":"/img/skins/knives/bowie-case-hardened.webp","market":"Bowie Knife | Case Hardened","group":"","colors":["blue"],"tone":{"signature":"3725c670fdf13f0f","h":210,"c":45,"l":121},"images":{"fn":"/img/skins/knives/bowie-case-hardened-factory-new.webp","mw":"/img/skins/knives/bowie-case-hardened-factory-new.webp","ft":"/img/skins/knives/bowie-case-hardened-field-tested.webp","ww":"/img/skins/knives/bowie-case-hardened-field-tested.webp","bs":"/img/skins/knives/bowie-case-hardened-battle-scarred.webp"},"offers":{"normal":{"fn":46563,"mw":13912,"ft":11700,"ww":9442,"bs":9158},"stattrak":{"fn":null,"mw":26186,"ft":19712,"ww":19013,"bs":19600}}},"bowie-knife-blue-steel":{"id":"Blue Steel","name":"Вороненая сталь","source":"","grade":"red","image":"/img/skins/knives/bowie-blue-steel.webp","market":"Bowie Knife | Blue Steel","group":"","colors":["blue"],"tone":{"signature":"04cbc674f663fbcd","h":210,"c":19,"l":67},"images":{"fn":"/img/skins/knives/bowie-blue-steel-factory-new.webp","mw":"/img/skins/knives/bowie-blue-steel-factory-new.webp","ft":"/img/skins/knives/bowie-blue-steel-field-tested.webp","ww":"/img/skins/knives/bowie-blue-steel-field-tested.webp","bs":"/img/skins/knives/bowie-blue-steel-battle-scarred.webp"},"offers":{"normal":{"fn":160622,"mw":9936,"ft":8095,"ww":6975,"bs":6998},"stattrak":{"fn":38713,"mw":20069,"ft":11611,"ww":11766,"bs":12246}}},"bowie-knife-bright-water":{"id":"Bright Water","name":"Чистая вода","source":"","grade":"red","image":"/img/skins/knives/bowie-bright-water.webp","market":"Bowie Knife | Bright Water","group":"","colors":["blue"],"tone":{"signature":"e84e6a59678764b6","h":215,"c":51,"l":87},"images":{"fn":"/img/skins/knives/bowie-bright-water-factory-new.webp","mw":"/img/skins/knives/bowie-bright-water-factory-new.webp","ft":"/img/skins/knives/bowie-bright-water-field-tested.webp","ww":"/img/skins/knives/bowie-bright-water-field-tested.webp","bs":"/img/skins/knives/bowie-bright-water-battle-scarred.webp"},"offers":{"normal":{"fn":5048,"mw":4533,"ft":4242,"ww":4294,"bs":5080},"stattrak":{"fn":6267,"mw":5155,"ft":4836,"ww":5221,"bs":12000}}},"bowie-knife-doppler-phase-4":{"id":"Doppler Phase 4","name":"Волны · фаза 4","source":"","grade":"red","image":"/img/skins/knives/bowie-doppler-phase-4.webp","market":"Bowie Knife | Doppler Phase 4","group":"","colors":["blue"],"tone":{"signature":"eacf8d07b09d9b74","h":235,"c":67,"l":67},"images":{"fn":"/img/skins/knives/bowie-doppler-phase-4.webp","mw":"/img/skins/knives/bowie-doppler-phase-4.webp"},"offers":{"normal":{"fn":22580,"mw":32542},"stattrak":{"fn":36978,"mw":null}}},"bowie-knife-doppler-sapphire":{"id":"Doppler Sapphire","name":"Сапфир","source":"","grade":"red","image":"/img/skins/knives/bowie-doppler-sapphire.webp","market":"Bowie Knife | Doppler Sapphire","group":"","colors":["blue"],"tone":{"signature":"6d994fb5f1c2024d","h":245,"c":83,"l":67},"images":{"fn":"/img/skins/knives/bowie-doppler-sapphire.webp","mw":"/img/skins/knives/bowie-doppler-sapphire.webp"},"offers":{"normal":{"fn":36275,"mw":37867},"stattrak":{"fn":42866,"mw":169999}}},"bowie-knife-doppler-phase-3":{"id":"Doppler Phase 3","name":"Волны · фаза 3","source":"","grade":"red","image":"/img/skins/knives/bowie-doppler-phase-3.webp","market":"Bowie Knife | Doppler Phase 3","group":"","colors":["purple"],"tone":{"signature":"be436b8499057698","h":240,"c":55,"l":61},"images":{"fn":"/img/skins/knives/bowie-doppler-phase-3.webp","mw":"/img/skins/knives/bowie-doppler-phase-3.webp"},"offers":{"normal":{"fn":20189,"mw":30633},"stattrak":{"fn":23286,"mw":null}}},"bowie-knife-doppler-black-pearl":{"id":"Doppler Black Pearl","name":"Чёрная жемчужина","source":"","grade":"red","image":"/img/skins/knives/bowie-doppler-black-pearl.webp","market":"Bowie Knife | Doppler Black Pearl","group":"","colors":["purple"],"tone":{"signature":"077f788c164b1f58","h":230,"c":27,"l":60},"images":{"fn":"/img/skins/knives/bowie-doppler-black-pearl.webp","mw":"/img/skins/knives/bowie-doppler-black-pearl.webp"},"offers":{"normal":{"fn":69764,"mw":103996},"stattrak":{"fn":null,"mw":null}}},"bowie-knife-freehand":{"id":"Freehand","name":"Ручная роспись","source":"","grade":"red","image":"/img/skins/knives/bowie-freehand.webp","market":"Bowie Knife | Freehand","group":"","colors":["purple"],"tone":{"signature":"1b6f50e64450cdf0","h":255,"c":29,"l":110},"images":{"fn":"/img/skins/knives/bowie-freehand-factory-new.webp","mw":"/img/skins/knives/bowie-freehand-factory-new.webp","ft":"/img/skins/knives/bowie-freehand-field-tested.webp","ww":"/img/skins/knives/bowie-freehand-field-tested.webp","bs":"/img/skins/knives/bowie-freehand-battle-scarred.webp"},"offers":{"normal":{"fn":6413,"mw":5535,"ft":5219,"ww":5568,"bs":5399},"stattrak":{"fn":8873,"mw":6609,"ft":5880,"ww":7268,"bs":9514}}},"bowie-knife-ultraviolet":{"id":"Ultraviolet","name":"Ультрафиолет","source":"","grade":"red","image":"/img/skins/knives/bowie-ultraviolet.webp","market":"Bowie Knife | Ultraviolet","group":"","colors":["black","purple"],"tone":{"signature":"dd5e78a7fae847b0","h":270,"c":20,"l":71},"images":{"fn":"/img/skins/knives/bowie-ultraviolet-factory-new.webp","mw":"/img/skins/knives/bowie-ultraviolet-factory-new.webp","ft":"/img/skins/knives/bowie-ultraviolet-field-tested.webp","ww":"/img/skins/knives/bowie-ultraviolet-field-tested.webp","bs":"/img/skins/knives/bowie-ultraviolet-battle-scarred.webp"},"offers":{"normal":{"fn":27913,"mw":6548,"ft":4907,"ww":5118,"bs":4664},"stattrak":{"fn":null,"mw":8746,"ft":6366,"ww":7778,"bs":7007}}},"bowie-knife-doppler-phase-1":{"id":"Doppler Phase 1","name":"Волны · фаза 1","source":"","grade":"red","image":"/img/skins/knives/bowie-doppler-phase-1.webp","market":"Bowie Knife | Doppler Phase 1","group":"","colors":["purple"],"tone":{"signature":"99bfa2fb61cdd05a","h":350,"c":51,"l":83},"images":{"fn":"/img/skins/knives/bowie-doppler-phase-1.webp","mw":"/img/skins/knives/bowie-doppler-phase-1.webp"},"offers":{"normal":{"fn":21386,"mw":42930},"stattrak":{"fn":29044,"mw":null}}},"bowie-knife-doppler-phase-2":{"id":"Doppler Phase 2","name":"Волны · фаза 2","source":"","grade":"red","image":"/img/skins/knives/bowie-doppler-phase-2.webp","market":"Bowie Knife | Doppler Phase 2","group":"","colors":["pink","purple"],"tone":{"signature":"8e8bf62303a0517d","h":330,"c":45,"l":85},"images":{"fn":"/img/skins/knives/bowie-doppler-phase-2.webp","mw":"/img/skins/knives/bowie-doppler-phase-2.webp"},"offers":{"normal":{"fn":23360,"mw":33059},"stattrak":{"fn":28389,"mw":null}}},"bowie-knife-urban-masked":{"id":"Urban Masked","name":"Городская маскировка","source":"","grade":"red","image":"/img/skins/knives/bowie-urban-masked.webp","market":"Bowie Knife | Urban Masked","group":"","colors":["gray"],"tone":{"signature":"1f0bf13ea5f796f1","h":110,"c":1,"l":155},"images":{"fn":"/img/skins/knives/bowie-urban-masked.webp","mw":"/img/skins/knives/bowie-urban-masked-minimal-wear.webp","ft":"/img/skins/knives/bowie-urban-masked-field-tested.webp","ww":"/img/skins/knives/bowie-urban-masked-field-tested.webp","bs":"/img/skins/knives/bowie-urban-masked-battle-scarred.webp"},"offers":{"normal":{"fn":null,"mw":6301,"ft":4093,"ww":4439,"bs":5952},"stattrak":{"fn":null,"mw":12726,"ft":5469,"ww":7335,"bs":17250}}},"bowie-knife-damascus-steel":{"id":"Damascus Steel","name":"Дамасская сталь","source":"","grade":"red","image":"/img/skins/knives/bowie-damascus.webp","market":"Bowie Knife | Damascus Steel","group":"","colors":["white"],"tone":{"signature":"dc79ae505a632e62","h":200,"c":11,"l":122},"images":{"fn":"/img/skins/knives/bowie-damascus-factory-new.webp","mw":"/img/skins/knives/bowie-damascus-factory-new.webp","ft":"/img/skins/knives/bowie-damascus-field-tested.webp","ww":"/img/skins/knives/bowie-damascus-field-tested.webp","bs":"/img/skins/knives/bowie-damascus-battle-scarred.webp"},"offers":{"normal":{"fn":8200,"mw":6298,"ft":6080,"ww":6338,"bs":6154},"stattrak":{"fn":12696,"mw":8477,"ft":7978,"ww":9365,"bs":9953}}},"bowie-knife-vanilla":{"id":"Vanilla","name":"Ванилла","source":"","grade":"red","image":"/img/skins/knives/bowie-vanilla.webp","market":"Bowie Knife","group":"","colors":["gray"],"tone":{"signature":"57e048bca33e4ce2","h":85,"c":5,"l":108},"images":{},"offers":{"normal":{"":7090},"stattrak":{"":8745}}},"bowie-knife-black-laminate":{"id":"Black Laminate","name":"Черный глянец","source":"","grade":"red","image":"/img/skins/knives/bowie-black-laminate.webp","market":"Bowie Knife | Black Laminate","group":"","colors":["black","gray"],"tone":{"signature":"35ab69111dd694c4","h":45,"c":5,"l":107},"images":{"fn":"/img/skins/knives/bowie-black-laminate-factory-new.webp","mw":"/img/skins/knives/bowie-black-laminate-factory-new.webp","ft":"/img/skins/knives/bowie-black-laminate-field-tested.webp","ww":"/img/skins/knives/bowie-black-laminate-field-tested.webp","bs":"/img/skins/knives/bowie-black-laminate-battle-scarred.webp"},"offers":{"normal":{"fn":6614,"mw":4700,"ft":4307,"ww":4098,"bs":4149},"stattrak":{"fn":15919,"mw":5473,"ft":4691,"ww":4959,"bs":4751}}},"bowie-knife-stained":{"id":"Stained","name":"Патина","source":"","grade":"red","image":"/img/skins/knives/bowie-stained.webp","market":"Bowie Knife | Stained","group":"","colors":["gray","white"],"tone":{"signature":"0bc14f9624bf2db4","h":210,"c":11,"l":104},"images":{"fn":"/img/skins/knives/bowie-stained-factory-new.webp","mw":"/img/skins/knives/bowie-stained-factory-new.webp","ft":"/img/skins/knives/bowie-stained-field-tested.webp","ww":"/img/skins/knives/bowie-stained-field-tested.webp","bs":"/img/skins/knives/bowie-stained-battle-scarred.webp"},"offers":{"normal":{"fn":12399,"mw":6138,"ft":5625,"ww":5585,"bs":5597},"stattrak":{"fn":20404,"mw":17855,"ft":8312,"ww":9499,"bs":9119}}},"bowie-knife-scorched":{"id":"Scorched","name":"Сажа","source":"","grade":"red","image":"/img/skins/knives/bowie-scorched.webp","market":"Bowie Knife | Scorched","group":"","colors":["black","gray"],"tone":{"signature":"184d987257c6bdac","h":35,"c":6,"l":100},"images":{"fn":"/img/skins/knives/bowie-scorched-factory-new.webp","mw":"/img/skins/knives/bowie-scorched-factory-new.webp","ft":"/img/skins/knives/bowie-scorched-field-tested.webp","ww":"/img/skins/knives/bowie-scorched-field-tested.webp","bs":"/img/skins/knives/bowie-scorched-battle-scarred.webp"},"offers":{"normal":{"fn":null,"mw":5090,"ft":4255,"ww":4600,"bs":4675},"stattrak":{"fn":null,"mw":14474,"ft":5512,"ww":8477,"bs":6500}}},"bowie-knife-rust-coat":{"id":"Rust Coat","name":"Пыльник","source":"","grade":"red","image":"/img/skins/knives/bowie-rust-coat.webp","market":"Bowie Knife | Rust Coat","group":"","colors":["gray"],"tone":{"signature":"8e7f5a0cfecd21c7","h":210,"c":11,"l":96},"images":{"ww":"/img/skins/knives/bowie-rust-coat-well-worn.webp","bs":"/img/skins/knives/bowie-rust-coat-bs.webp"},"offers":{"normal":{"ww":4785,"bs":3967},"stattrak":{"ww":6000,"bs":4634}},"wearColors":{"bs":["brown"]}},"bowie-knife-night":{"id":"Night","name":"Ночь","source":"","grade":"red","image":"/img/skins/knives/bowie-night.webp","market":"Bowie Knife | Night","group":"","colors":["gray"],"tone":{"signature":"8f22273c1b2e366e","h":200,"c":8,"l":73},"images":{"fn":"/img/skins/knives/bowie-night-factory-new.webp","mw":"/img/skins/knives/bowie-night-factory-new.webp","ft":"/img/skins/knives/bowie-night-field-tested.webp","ww":"/img/skins/knives/bowie-night-field-tested.webp","bs":"/img/skins/knives/bowie-night-battle-scarred.webp"},"offers":{"normal":{"fn":27028,"mw":6647,"ft":4458,"ww":4737,"bs":5159},"stattrak":{"fn":46456,"mw":10879,"ft":8257,"ww":9869,"bs":12347}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

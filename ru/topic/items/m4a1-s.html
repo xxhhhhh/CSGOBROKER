@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/items/m4a1-s">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/items/m4a1-s">
     <meta content="Исследуйте полную коллекцию Скинов для CS2, доступных на M4A1-S. Откройте для себя широкий спектр уникальных дизайнов и стилей, чтобы скрасить ваш игровой опыт." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="99da73906062bedadb9c5c7e4ebdcff544670e0c">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="f302057d0f4f9483603cdb3aea2961bde777a2ac">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -477,36 +478,39 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="M4A1-S" draggable="false" src="/img/skins/m4a1-s/vanilla.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue enabled">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side">
+              <div class="wc-hero">
+                <img src="/img/skins/m4a1-s/vanilla.webp" alt="M4A1-S" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="Rifles">
+                <strong data-en="M4A1-S"><span>M4A1-S</span></strong>
+                <span class="wc-type">Штурмовая винтовка</span>
+                <span class="wc-count" title="Количество скинов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Скинов в каталоге">46</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -521,239 +525,401 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="Printstream" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/printstream.webp" draggable="false" alt="M4A1-S | Printstream">
-              <div class="skin-desc-name">M4A1-S | Printstream</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon showprice showrarity" data-group="Rifles" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Скины M4A1-S</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию скина, кейса или коллекции"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="6">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По цвету</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По цвету</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="Mecha Industries" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/mecha-industries.webp" draggable="false" alt="M4A1-S | Mecha Industries">
-              <div class="skin-desc-name">M4A1-S | Mecha Industries</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin red" skin-id="Vaporwave" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/vaporwave.webp" draggable="false" alt="M4A1-S | Vaporwave">
-              <div class="skin-desc-name">M4A1-S | Vaporwave</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="lblue" data-tint="#5e98d9">Промышленное</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin blue" skin-id="Briefing" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/briefing.webp" draggable="false" alt="M4A1-S | Briefing">
-              <div class="skin-desc-name">M4A1-S | Briefing</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option><option value="souvenir">Сувенирная</option></select>
             </div>
-            <div class="skin pink" skin-id="Control Panel" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/control-panel.webp" draggable="false" alt="M4A1-S | Control Panel">
-              <div class="skin-desc-name">M4A1-S | Control Panel</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin purple" skin-id="Basilisk" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/basilisk.webp" draggable="false" alt="M4A1-S | Basilisk">
-              <div class="skin-desc-name">M4A1-S | Basilisk</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="cyan" data-tint="#4bddde">Бирюзовые</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="golden" data-tint="#e7b357">Золотые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin purple" skin-id="Dark Water" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/dark-water.webp" draggable="false" alt="M4A1-S | Dark Water">
-              <div class="skin-desc-name">M4A1-S | Dark Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Mud-Spec" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/mud-spec.webp" draggable="false" alt="M4A1-S | Mud-Spec">
-              <div class="skin-desc-name">M4A1-S | Mud-Spec</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="VariCamo" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/varicamo.webp" draggable="false" alt="M4A1-S | VariCamo">
-              <div class="skin-desc-name">M4A1-S | VariCamo</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fizzy POP" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/fizzy-pop.webp" draggable="false" alt="M4A1-S | Fizzy POP">
-              <div class="skin-desc-name">M4A1-S | Fizzy POP</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Wash me plz" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/wash-me-plz.webp" draggable="false" alt="M4A1-S | Wash me plz">
-              <div class="skin-desc-name">M4A1-S | Wash me plz</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Rose Hex" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/rose-hex.webp" draggable="false" alt="M4A1-S | Rose Hex">
-              <div class="skin-desc-name">M4A1-S | Rose Hex</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Welcome to the Jungle" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/welcome-to-the-jungle.webp" draggable="false" alt="M4A1-S | Welcome to the Jungle">
-              <div class="skin-desc-name">M4A1-S | Welcome to the Jungle</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/fade.webp" draggable="false" alt="M4A1-S | Fade">
-              <div class="skin-desc-name">M4A1-S | Fade</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Cyrex" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/cyrex.webp" draggable="false" alt="M4A1-S | Cyrex">
-              <div class="skin-desc-name">M4A1-S | Cyrex</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="M4A1-S | Night Terror">
-              <div class="skin-desc-name">M4A1-S | Night Terror</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Blood Tiger" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/blood-tiger.webp" draggable="false" alt="M4A1-S | Blood Tiger">
-              <div class="skin-desc-name">M4A1-S | Blood Tiger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Hot Rod" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/hot-rod.webp" draggable="false" alt="M4A1-S | Hot Rod">
-              <div class="skin-desc-name">M4A1-S | Hot Rod</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Atomic Alloy" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/atomic-alloy.webp" draggable="false" alt="M4A1-S | Atomic Alloy">
-              <div class="skin-desc-name">M4A1-S | Atomic Alloy</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Leaded Glass" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/leaded-glass.webp" draggable="false" alt="M4A1-S | Leaded Glass">
-              <div class="skin-desc-name">M4A1-S | Leaded Glass</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Golden Coil" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/golden-coil.webp" draggable="false" alt="M4A1-S | Golden Coil">
-              <div class="skin-desc-name">M4A1-S | Golden Coil</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Nitro" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/nitro.webp" draggable="false" alt="M4A1-S | Nitro">
-              <div class="skin-desc-name">M4A1-S | Nitro</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Player Two" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/player-two.webp" draggable="false" alt="M4A1-S | Player Two">
-              <div class="skin-desc-name">M4A1-S | Player Two</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Chantico's Fire" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/chantico-fire.webp" draggable="false" alt="M4A1-S | Chantico's Fire">
-              <div class="skin-desc-name">M4A1-S | Chantico's Fire</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Knight" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/knight.webp" draggable="false" alt="M4A1-S | Knight">
-              <div class="skin-desc-name">M4A1-S | Knight</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Imminent Danger" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/imminent-danger.webp" draggable="false" alt="M4A1-S | Imminent Danger">
-              <div class="skin-desc-name">M4A1-S | Imminent Danger</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Boreal Forest" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/boreal-forest.webp" draggable="false" alt="M4A1-S | Boreal Forest">
-              <div class="skin-desc-name">M4A1-S | Boreal Forest</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Moss Quartz" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/moss-quartz.webp" draggable="false" alt="M4A1-S | Moss Quartz">
-              <div class="skin-desc-name">M4A1-S | Moss Quartz</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Flashback" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/flashback.webp" draggable="false" alt="M4A1-S | Flashback">
-              <div class="skin-desc-name">M4A1-S | Flashback</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Fatal Glitch" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/fatal-glitch.webp" draggable="false" alt="M4A1-S | Fatal Glitch">
-              <div class="skin-desc-name">M4A1-S | Fatal Glitch</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Electrum" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/electrum.webp" draggable="false" alt="M4A1-S | Electrum">
-              <div class="skin-desc-name">M4A1-S | Electrum</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Emphorosaur-S" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/emphorosaur.webp" draggable="false" alt="M4A1-S | Emphorosaur-S">
-              <div class="skin-desc-name">M4A1-S | Emphorosaur-S</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Icarus Fell" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/icarus-fell.webp" draggable="false" alt="M4A1-S | Icarus Fell">
-              <div class="skin-desc-name">M4A1-S | Icarus Fell</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Nightmare" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/nightmare.webp" draggable="false" alt="M4A1-S | Nightmare">
-              <div class="skin-desc-name">M4A1-S | Nightmare</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Bright Water" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/bright-water.webp" draggable="false" alt="M4A1-S | Bright Water">
-              <div class="skin-desc-name">M4A1-S | Bright Water</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Solitude" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/solitude.webp" draggable="false" alt="M4A1-S | Solitude">
-              <div class="skin-desc-name">M4A1-S | Solitude</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Guardian" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/guardian.webp" draggable="false" alt="M4A1-S | Guardian">
-              <div class="skin-desc-name">M4A1-S | Guardian</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Master Piece" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/master-piece.webp" draggable="false" alt="M4A1-S | Master Piece">
-              <div class="skin-desc-name">M4A1-S | Master Piece</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Hyper Beast" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/hyper-beast.webp" draggable="false" alt="M4A1-S | Hyper Beast">
-              <div class="skin-desc-name">M4A1-S | Hyper Beast</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Party Animal" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/party-animal.webp" draggable="false" alt="M4A1-S | Party Animal">
-              <div class="skin-desc-name">M4A1-S | Party Animal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Blue Phosphor" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/blue-phosphor.webp" draggable="false" alt="M4A1-S | Blue Phosphor">
-              <div class="skin-desc-name">M4A1-S | Blue Phosphor</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Stratosphere" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/stratosphere.webp" draggable="false" alt="M4A1-S | Stratosphere">
-              <div class="skin-desc-name">M4A1-S | Stratosphere</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Black Lotus" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/black-lotus.webp" draggable="false" alt="M4A1-S | Black Lotus">
-              <div class="skin-desc-name">M4A1-S | Black Lotus</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Liquidation" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/liquidation.webp" draggable="false" alt="M4A1-S | Liquidation">
-              <div class="skin-desc-name">M4A1-S | Liquidation</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Decimator" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/deciminator.webp" draggable="false" alt="M4A1-S | Decimator">
-              <div class="skin-desc-name">M4A1-S | Decimator</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Glitched Paint" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/glitched-paint.webp" draggable="false" alt="M4A1-S | Glitched Paint">
-              <div class="skin-desc-name">M4A1-S | Glitched Paint</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-          </div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="m4a1-s-hot-rod" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Hot Rod">
+                <div class="kc-art"><img alt="M4A1-S | Hot Rod" src="/img/skins/m4a1-s/hot-rod.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Hot Rod" title="M4A1-S | Hot Rod" href="/ru/topic/skin/m4a1-s-hot-rod"><strong>Хот-род</strong></a>
+                <span class="kc-price"><small>от</small> $1 316,35</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хот-род"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-cyrex" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Cyrex">
+                <div class="kc-art"><img alt="M4A1-S | Cyrex" src="/img/skins/m4a1-s/cyrex.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cyrex" title="M4A1-S | Cyrex" href="/ru/topic/skin/m4a1-s-cyrex"><strong>Сайрекс</strong></a>
+                <span class="kc-price"><small>от</small> $146,98</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сайрекс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-night-terror" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Night Terror">
+                <div class="kc-art"><img alt="M4A1-S | Night Terror" src="/img/skins/m4a1-s/night-terror.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Night Terror" title="M4A1-S | Night Terror" href="/ru/topic/skin/m4a1-s-night-terror"><strong>Ночной ужас</strong></a>
+                <span class="kc-price"><small>от</small> $0,51</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночной ужас"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-blood-tiger" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="Blood Tiger">
+                <div class="kc-art"><img alt="M4A1-S | Blood Tiger" src="/img/skins/m4a1-s/blood-tiger.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blood Tiger" title="M4A1-S | Blood Tiger" href="/ru/topic/skin/m4a1-s-blood-tiger"><strong>Кровавый тигр</strong></a>
+                <span class="kc-price"><small>от</small> $3,80</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавый тигр"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-player-two" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Player Two">
+                <div class="kc-art"><img alt="M4A1-S | Player Two" src="/img/skins/m4a1-s/player-two.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Player Two" title="M4A1-S | Player Two" href="/ru/topic/skin/m4a1-s-player-two"><strong>Второй игрок</strong></a>
+                <span class="kc-price"><small>от</small> $45,63</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Второй игрок"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-nitro" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Nitro">
+                <div class="kc-art"><img alt="M4A1-S | Nitro" src="/img/skins/m4a1-s/nitro.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nitro" title="M4A1-S | Nitro" href="/ru/topic/skin/m4a1-s-nitro"><strong>Нитро</strong></a>
+                <span class="kc-price"><small>от</small> $0,29</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нитро"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-atomic-alloy" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Atomic Alloy">
+                <div class="kc-art"><img alt="M4A1-S | Atomic Alloy" src="/img/skins/m4a1-s/atomic-alloy.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Atomic Alloy" title="M4A1-S | Atomic Alloy" href="/ru/topic/skin/m4a1-s-atomic-alloy"><strong>Атомный сплав</strong></a>
+                <span class="kc-price"><small>от</small> $22,76</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Атомный сплав"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-leaded-glass" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Leaded Glass">
+                <div class="kc-art"><img alt="M4A1-S | Leaded Glass" src="/img/skins/m4a1-s/leaded-glass.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Leaded Glass" title="M4A1-S | Leaded Glass" href="/ru/topic/skin/m4a1-s-leaded-glass"><strong>Хрусталь</strong></a>
+                <span class="kc-price"><small>от</small> $8,69</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хрусталь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-golden-coil" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Golden Coil">
+                <div class="kc-art"><img alt="M4A1-S | Golden Coil" src="/img/skins/m4a1-s/golden-coil.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Golden Coil" title="M4A1-S | Golden Coil" href="/ru/topic/skin/m4a1-s-golden-coil"><strong>Золотая спираль</strong></a>
+                <span class="kc-price"><small>от</small> $40,53</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Золотая спираль"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-varicamo" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="VariCamo">
+                <div class="kc-art"><img alt="M4A1-S | VariCamo" src="/img/skins/m4a1-s/varicamo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="VariCamo" title="M4A1-S | VariCamo" href="/ru/topic/skin/m4a1-s-varicamo"><strong>Смешанный камуфляж</strong></a>
+                <span class="kc-price"><small>от</small> $0,21</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Смешанный камуфляж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-fizzy-pop" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="Fizzy POP">
+                <div class="kc-art"><img alt="M4A1-S | Fizzy POP" src="/img/skins/m4a1-s/fizzy-pop.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fizzy POP" title="M4A1-S | Fizzy POP" href="/ru/topic/skin/m4a1-s-fizzy-pop"><strong>Поп-шипучка</strong></a>
+                <span class="kc-price"><small>от</small> $1,10</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поп-шипучка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-electrum" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Electrum">
+                <div class="kc-art"><img alt="M4A1-S | Electrum" src="/img/skins/m4a1-s/electrum.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Electrum" title="M4A1-S | Electrum" href="/ru/topic/skin/m4a1-s-electrum"><strong>Электрум</strong></a>
+                <span class="kc-price"><small>от</small> $0,76</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Электрум"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-knight" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Knight">
+                <div class="kc-art"><img alt="M4A1-S | Knight" src="/img/skins/m4a1-s/knight.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Knight" title="M4A1-S | Knight" href="/ru/topic/skin/m4a1-s-knight"><strong>Рыцарь</strong></a>
+                <span class="kc-price"><small>от</small> $2 304,76</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Рыцарь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-chantico-s-fire" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Chantico's Fire">
+                <div class="kc-art"><img alt="M4A1-S | Chantico's Fire" src="/img/skins/m4a1-s/chantico-fire.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chantico's Fire" title="M4A1-S | Chantico's Fire" href="/ru/topic/skin/m4a1-s-chantico-s-fire"><strong>Огонь Чантико</strong></a>
+                <span class="kc-price"><small>от</small> $92,85</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Огонь Чантико"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-fatal-glitch" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Fatal Glitch">
+                <div class="kc-art"><img alt="M4A1-S | Fatal Glitch" src="/img/skins/m4a1-s/fatal-glitch.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Fatal Glitch" title="M4A1-S | Fatal Glitch" href="/ru/topic/skin/m4a1-s-fatal-glitch"><strong>Фатальный сбой</strong></a>
+                <span class="kc-price"><small>от</small> $26,78</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Фатальный сбой"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-flashback" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Flashback">
+                <div class="kc-art"><img alt="M4A1-S | Flashback" src="/img/skins/m4a1-s/flashback.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Flashback" title="M4A1-S | Flashback" href="/ru/topic/skin/m4a1-s-flashback"><strong>Взгляд в прошлое</strong></a>
+                <span class="kc-price"><small>от</small> $2,51</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Взгляд в прошлое"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-boreal-forest" data-rarity="lblue" style="--grade:#5e98d9" weapon="m4a1-s" skin-id="Boreal Forest">
+                <div class="kc-art"><img alt="M4A1-S | Boreal Forest" src="/img/skins/m4a1-s/boreal-forest.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Boreal Forest" title="M4A1-S | Boreal Forest" href="/ru/topic/skin/m4a1-s-boreal-forest"><strong>Северный лес</strong></a>
+                <span class="kc-price"><small>от</small> $0,07</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Северный лес"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-moss-quartz" data-rarity="lblue" style="--grade:#5e98d9" weapon="m4a1-s" skin-id="Moss Quartz">
+                <div class="kc-art"><img alt="M4A1-S | Moss Quartz" src="/img/skins/m4a1-s/moss-quartz.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Moss Quartz" title="M4A1-S | Moss Quartz" href="/ru/topic/skin/m4a1-s-moss-quartz"><strong>Моховый кварц</strong></a>
+                <span class="kc-price"><small>от</small> $16,22</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Моховый кварц"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-emphorosaur-s" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Emphorosaur-S">
+                <div class="kc-art"><img alt="M4A1-S | Emphorosaur-S" src="/img/skins/m4a1-s/emphorosaur.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Emphorosaur-S" title="M4A1-S | Emphorosaur-S" href="/ru/topic/skin/m4a1-s-emphorosaur-s"><strong>Эмфорозавр-S</strong></a>
+                <span class="kc-price"><small>от</small> $0,38</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эмфорозавр-S"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-icarus-fell" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Icarus Fell">
+                <div class="kc-art"><img alt="M4A1-S | Icarus Fell" src="/img/skins/m4a1-s/icarus-fell.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Icarus Fell" title="M4A1-S | Icarus Fell" href="/ru/topic/skin/m4a1-s-icarus-fell"><strong>Падение Икара</strong></a>
+                <span class="kc-price"><small>от</small> $421,11</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Падение Икара"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-nightmare" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Nightmare">
+                <div class="kc-art"><img alt="M4A1-S | Nightmare" src="/img/skins/m4a1-s/nightmare.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Nightmare" title="M4A1-S | Nightmare" href="/ru/topic/skin/m4a1-s-nightmare"><strong>Ночной кошмар</strong></a>
+                <span class="kc-price"><small>от</small> $5,20</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ночной кошмар"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-master-piece" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Master Piece">
+                <div class="kc-art"><img alt="M4A1-S | Master Piece" src="/img/skins/m4a1-s/master-piece.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Master Piece" title="M4A1-S | Master Piece" href="/ru/topic/skin/m4a1-s-master-piece"><strong>Шедевр</strong></a>
+                <span class="kc-price"><small>от</small> $65,51</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Шедевр"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-solitude" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Solitude">
+                <div class="kc-art"><img alt="M4A1-S | Solitude" src="/img/skins/m4a1-s/solitude.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Solitude" title="M4A1-S | Solitude" href="/ru/topic/skin/m4a1-s-solitude"><strong>Уединение</strong></a>
+                <span class="kc-price"><small>от</small> $0,87</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Уединение"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-control-panel" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Control Panel">
+                <div class="kc-art"><img alt="M4A1-S | Control Panel" src="/img/skins/m4a1-s/control-panel.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Control Panel" title="M4A1-S | Control Panel" href="/ru/topic/skin/m4a1-s-control-panel"><strong>Панель управления</strong></a>
+                <span class="kc-price"><small>от</small> $2,86</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Панель управления"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-party-animal" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Party Animal">
+                <div class="kc-art"><img alt="M4A1-S | Party Animal" src="/img/skins/m4a1-s/party-animal.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Party Animal" title="M4A1-S | Party Animal" href="/ru/topic/skin/m4a1-s-party-animal"><strong>Дикий тусовщик</strong></a>
+                <span class="kc-price"><small>от</small> $4,87</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Дикий тусовщик"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-guardian" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Guardian">
+                <div class="kc-art"><img alt="M4A1-S | Guardian" src="/img/skins/m4a1-s/guardian.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Guardian" title="M4A1-S | Guardian" href="/ru/topic/skin/m4a1-s-guardian"><strong>Страж</strong></a>
+                <span class="kc-price"><small>от</small> $23,40</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Страж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-hyper-beast" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Hyper Beast">
+                <div class="kc-art"><img alt="M4A1-S | Hyper Beast" src="/img/skins/m4a1-s/hyper-beast.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Hyper Beast" title="M4A1-S | Hyper Beast" href="/ru/topic/skin/m4a1-s-hyper-beast"><strong>Скоростной зверь</strong></a>
+                <span class="kc-price"><small>от</small> $94,85</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Скоростной зверь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-decimator" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Decimator">
+                <div class="kc-art"><img alt="M4A1-S | Decimator" src="/img/skins/m4a1-s/deciminator.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Decimator" title="M4A1-S | Decimator" href="/ru/topic/skin/m4a1-s-decimator"><strong>Опустошитель</strong></a>
+                <span class="kc-price"><small>от</small> $9,78</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Опустошитель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-blue-phosphor" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Blue Phosphor">
+                <div class="kc-art"><img alt="M4A1-S | Blue Phosphor" src="/img/skins/m4a1-s/blue-phosphor.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Blue Phosphor" title="M4A1-S | Blue Phosphor" href="/ru/topic/skin/m4a1-s-blue-phosphor"><strong>Синий фосфор</strong></a>
+                <span class="kc-price"><small>от</small> $492,58</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Синий фосфор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-bright-water" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Bright Water">
+                <div class="kc-art"><img alt="M4A1-S | Bright Water" src="/img/skins/m4a1-s/bright-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Bright Water" title="M4A1-S | Bright Water" href="/ru/topic/skin/m4a1-s-bright-water"><strong>Чистая вода</strong></a>
+                <span class="kc-price"><small>от</small> $26,93</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чистая вода"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-liquidation" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Liquidation">
+                <div class="kc-art"><img alt="M4A1-S | Liquidation" src="/img/skins/m4a1-s/liquidation.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Liquidation" title="M4A1-S | Liquidation" href="/ru/topic/skin/m4a1-s-liquidation"><strong>Ликвидация</strong></a>
+                <span class="kc-price"><small>от</small> $0,85</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ликвидация"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-stratosphere" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Stratosphere">
+                <div class="kc-art"><img alt="M4A1-S | Stratosphere" src="/img/skins/m4a1-s/stratosphere.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Stratosphere" title="M4A1-S | Stratosphere" href="/ru/topic/skin/m4a1-s-stratosphere"><strong>Стратосфера</strong></a>
+                <span class="kc-price"><small>от</small> $2,15</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стратосфера"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-black-lotus" data-rarity="pink" style="--grade:#d32ce6" weapon="m4a1-s" skin-id="Black Lotus">
+                <div class="kc-art"><img alt="M4A1-S | Black Lotus" src="/img/skins/m4a1-s/black-lotus.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Black Lotus" title="M4A1-S | Black Lotus" href="/ru/topic/skin/m4a1-s-black-lotus"><strong>Чёрный лотос</strong></a>
+                <span class="kc-price"><small>от</small> $3,27</span>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрный лотос"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-vaporwave" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Vaporwave">
+                <div class="kc-art"><img alt="M4A1-S | Vaporwave" src="/img/skins/m4a1-s/vaporwave.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Vaporwave" title="M4A1-S | Vaporwave" href="/ru/topic/skin/m4a1-s-vaporwave"><strong>Вейпорвейв</strong></a>
+                <span class="kc-price"><small>от</small> $34,03</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Вейпорвейв"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-glitched-paint" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Glitched Paint">
+                <div class="kc-art"><img alt="M4A1-S | Glitched Paint" src="/img/skins/m4a1-s/glitched-paint.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Glitched Paint" title="M4A1-S | Glitched Paint" href="/ru/topic/skin/m4a1-s-glitched-paint"><strong>Глюк-краска</strong></a>
+                <span class="kc-price"><small>от</small> $0,88</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Глюк-краска"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-welcome-to-the-jungle" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Welcome to the Jungle">
+                <div class="kc-art"><img alt="M4A1-S | Welcome to the Jungle" src="/img/skins/m4a1-s/welcome-to-the-jungle.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Welcome to the Jungle" title="M4A1-S | Welcome to the Jungle" href="/ru/topic/skin/m4a1-s-welcome-to-the-jungle"><strong>Добро пожаловать в джунгли</strong></a>
+                <span class="kc-price"><small>от</small> $399,29</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Добро пожаловать в джунгли"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Fade">
+                <div class="kc-art"><img alt="M4A1-S | Fade" src="/img/skins/m4a1-s/fade.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Fade" title="M4A1-S | Fade" href="/ru/topic/skin/m4a1-s-fade"><strong>Градиент</strong></a>
+                <span class="kc-price"><small>от</small> $157,94</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-wash-me-plz" data-rarity="lblue" style="--grade:#5e98d9" weapon="m4a1-s" skin-id="Wash me plz">
+                <div class="kc-art"><img alt="M4A1-S | Wash me plz" src="/img/skins/m4a1-s/wash-me-plz.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Wash me plz" title="M4A1-S | Wash me plz" href="/ru/topic/skin/m4a1-s-wash-me-plz"><strong>Помой меня пж</strong></a>
+                <span class="kc-price"><small>от</small> $0,04</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Помой меня пж"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-rose-hex" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="Rose Hex">
+                <div class="kc-art"><img alt="M4A1-S | Rose Hex" src="/img/skins/m4a1-s/rose-hex.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Rose Hex" title="M4A1-S | Rose Hex" href="/ru/topic/skin/m4a1-s-rose-hex"><strong>Розовые шестигранники</strong></a>
+                <span class="kc-price"><small>от</small> $0,10</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Розовые шестигранники"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-imminent-danger" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Imminent Danger">
+                <div class="kc-art"><img alt="M4A1-S | Imminent Danger" src="/img/skins/m4a1-s/imminent-danger.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Imminent Danger" title="M4A1-S | Imminent Danger" href="/ru/topic/skin/m4a1-s-imminent-danger"><strong>Неотвратимая угроза</strong></a>
+                <span class="kc-price"><small>от</small> $442,33</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Неотвратимая угроза"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-mud-spec" data-rarity="lblue" style="--grade:#5e98d9" weapon="m4a1-s" skin-id="Mud-Spec">
+                <div class="kc-art"><img alt="M4A1-S | Mud-Spec" src="/img/skins/m4a1-s/mud-spec.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mud-Spec" title="M4A1-S | Mud-Spec" href="/ru/topic/skin/m4a1-s-mud-spec"><strong>Грязевой стандарт</strong></a>
+                <span class="kc-price"><small>от</small> $0,26</span>
+                <span class="wc-grade" title="Промышленное" aria-label="Промышленное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Грязевой стандарт"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-printstream" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Printstream">
+                <div class="kc-art"><img alt="M4A1-S | Printstream" src="/img/skins/m4a1-s/printstream.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Printstream" title="M4A1-S | Printstream" href="/ru/topic/skin/m4a1-s-printstream"><strong>Поток информации</strong></a>
+                <span class="kc-price"><small>от</small> $123,90</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Поток информации"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-mecha-industries" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a1-s" skin-id="Mecha Industries">
+                <div class="kc-art"><img alt="M4A1-S | Mecha Industries" src="/img/skins/m4a1-s/mecha-industries.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Mecha Industries" title="M4A1-S | Mecha Industries" href="/ru/topic/skin/m4a1-s-mecha-industries"><strong>Механо-пушка</strong></a>
+                <span class="kc-price"><small>от</small> $92,01</span>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Механо-пушка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-briefing" data-rarity="blue" style="--grade:#4b69ff" weapon="m4a1-s" skin-id="Briefing">
+                <div class="kc-art"><img alt="M4A1-S | Briefing" src="/img/skins/m4a1-s/briefing.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Briefing" title="M4A1-S | Briefing" href="/ru/topic/skin/m4a1-s-briefing"><strong>Брифинг</strong></a>
+                <span class="kc-price"><small>от</small> $3,19</span>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Брифинг"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-basilisk" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Basilisk">
+                <div class="kc-art"><img alt="M4A1-S | Basilisk" src="/img/skins/m4a1-s/basilisk.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Basilisk" title="M4A1-S | Basilisk" href="/ru/topic/skin/m4a1-s-basilisk"><strong>Василиск</strong></a>
+                <span class="kc-price"><small>от</small> $6,35</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Василиск"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m4a1-s-dark-water" data-rarity="purple" style="--grade:#8847ff" weapon="m4a1-s" skin-id="Dark Water">
+                <div class="kc-art"><img alt="M4A1-S | Dark Water" src="/img/skins/m4a1-s/dark-water.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Dark Water" title="M4A1-S | Dark Water" href="/ru/topic/skin/m4a1-s-dark-water"><strong>Тёмная вода</strong></a>
+                <span class="kc-price"><small>от</small> $55,63</span>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тёмная вода"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет скинов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"m4a1-s-hot-rod":{"id":"Hot Rod","name":"Хот-род","source":"The Chop Shop Collection","grade":"pink","image":"/img/skins/m4a1-s/hot-rod.webp","market":"M4A1-S | Hot Rod","group":"The Chop Shop Collection","colors":["red"],"tone":{"signature":"745add27852e1741","h":0,"c":43,"l":41},"images":{"fn":"/img/skins/m4a1-s/hot-rod-factory-new.webp","mw":"/img/skins/m4a1-s/hot-rod-factory-new.webp"},"offers":{"normal":{"fn":131964,"mw":131635}}},"m4a1-s-cyrex":{"id":"Cyrex","name":"Сайрекс","source":"Operation Breakout Weapon Case","grade":"red","image":"/img/skins/m4a1-s/cyrex.webp","market":"M4A1-S | Cyrex","group":"Operation Breakout Weapon Case","colors":["black","red"],"tone":{"signature":"765bfec619926f9b","h":5,"c":52,"l":76},"images":{"fn":"/img/skins/m4a1-s/cyrex-factory-new.webp","mw":"/img/skins/m4a1-s/cyrex-factory-new.webp","ft":"/img/skins/m4a1-s/cyrex-field-tested.webp","ww":"/img/skins/m4a1-s/cyrex-field-tested.webp","bs":"/img/skins/m4a1-s/cyrex-battle-scarred.webp"},"offers":{"normal":{"fn":21918,"mw":15382,"ft":14698,"ww":14809,"bs":15524},"stattrak":{"fn":20371,"mw":16959,"ft":14242,"ww":14225,"bs":14433}}},"m4a1-s-night-terror":{"id":"Night Terror","name":"Ночной ужас","source":"Dreams & Nightmares Case","grade":"purple","image":"/img/skins/m4a1-s/night-terror.webp","market":"M4A1-S | Night Terror","group":"Dreams & Nightmares Case","colors":["black","red"],"tone":{"signature":"830c8d211cad246b","h":5,"c":16,"l":50},"images":{"fn":"/img/skins/m4a1-s/night-terror-factory-new.webp","mw":"/img/skins/m4a1-s/night-terror-factory-new.webp","ft":"/img/skins/m4a1-s/night-terror-field-tested.webp","ww":"/img/skins/m4a1-s/night-terror-field-tested.webp","bs":"/img/skins/m4a1-s/night-terror-battle-scarred.webp"},"offers":{"normal":{"fn":207,"mw":78,"ft":51,"ww":56,"bs":58},"stattrak":{"fn":412,"mw":145,"ft":83,"ww":125,"bs":190}}},"m4a1-s-blood-tiger":{"id":"Blood Tiger","name":"Кровавый тигр","source":"CS:GO Weapon Case 2","grade":"blue","image":"/img/skins/m4a1-s/blood-tiger.webp","market":"M4A1-S | Blood Tiger","group":"CS:GO Weapon Case 2","colors":["black","red"],"tone":{"signature":"deaa996239767009","h":10,"c":27,"l":64},"images":{"fn":"/img/skins/m4a1-s/blood-tiger-factory-new.webp","mw":"/img/skins/m4a1-s/blood-tiger-factory-new.webp","ft":"/img/skins/m4a1-s/blood-tiger-field-tested.webp"},"offers":{"normal":{"fn":1209,"mw":389,"ft":380},"stattrak":{"fn":1332,"mw":1274,"ft":1357}}},"m4a1-s-player-two":{"id":"Player Two","name":"Второй игрок","source":"Prisma 2 Case","grade":"red","image":"/img/skins/m4a1-s/player-two.webp","market":"M4A1-S | Player Two","group":"Prisma 2 Case","colors":["blue","orange"],"tone":{"signature":"e76f83811b615b11","h":15,"c":78,"l":119},"images":{"fn":"/img/skins/m4a1-s/player-two-factory-new.webp","mw":"/img/skins/m4a1-s/player-two-factory-new.webp","ft":"/img/skins/m4a1-s/player-two-field-tested.webp","ww":"/img/skins/m4a1-s/player-two-field-tested.webp","bs":"/img/skins/m4a1-s/player-two-battle-scarred.webp"},"offers":{"normal":{"fn":14180,"mw":5408,"ft":4655,"ww":4563,"bs":4623},"stattrak":{"fn":22002,"mw":8778,"ft":5178,"ww":6613,"bs":5030}}},"m4a1-s-nitro":{"id":"Nitro","name":"Нитро","source":"The Safehouse Collection","grade":"purple","image":"/img/skins/m4a1-s/nitro.webp","market":"M4A1-S | Nitro","group":"The Safehouse Collection","colors":["black","orange"],"tone":{"signature":"d34e90a35a149f47","h":15,"c":40,"l":98},"images":{"fn":"/img/skins/m4a1-s/nitro-factory-new.webp","mw":"/img/skins/m4a1-s/nitro-factory-new.webp","ft":"/img/skins/m4a1-s/nitro-field-tested.webp","ww":"/img/skins/m4a1-s/nitro-field-tested.webp","bs":"/img/skins/m4a1-s/nitro-battle-scarred.webp"},"offers":{"normal":{"fn":861,"mw":76,"ft":31,"ww":33,"bs":29},"souvenir":{"fn":2361,"mw":1369,"ft":881,"ww":1429,"bs":4800}}},"m4a1-s-atomic-alloy":{"id":"Atomic Alloy","name":"Атомный сплав","source":"Huntsman Weapon Case","grade":"pink","image":"/img/skins/m4a1-s/atomic-alloy.webp","market":"M4A1-S | Atomic Alloy","group":"Huntsman Weapon Case","colors":["black","orange"],"tone":{"signature":"ff3d868e020449d6","h":20,"c":44,"l":39},"images":{"fn":"/img/skins/m4a1-s/atomic-alloy-factory-new.webp","mw":"/img/skins/m4a1-s/atomic-alloy-factory-new.webp","ft":"/img/skins/m4a1-s/atomic-alloy-field-tested.webp","ww":"/img/skins/m4a1-s/atomic-alloy-field-tested.webp","bs":"/img/skins/m4a1-s/atomic-alloy-battle-scarred.webp"},"offers":{"normal":{"fn":19693,"mw":3653,"ft":2276,"ww":2444,"bs":2289},"stattrak":{"fn":12618,"mw":6329,"ft":3660,"ww":3412,"bs":3041}}},"m4a1-s-leaded-glass":{"id":"Leaded Glass","name":"Хрусталь","source":"Spectrum 2 Case","grade":"pink","image":"/img/skins/m4a1-s/leaded-glass.webp","market":"M4A1-S | Leaded Glass","group":"Spectrum 2 Case","colors":["orange"],"tone":{"signature":"00b11a097b724536","h":25,"c":48,"l":70},"images":{"fn":"/img/skins/m4a1-s/leaded-glass-factory-new.webp","mw":"/img/skins/m4a1-s/leaded-glass-factory-new.webp","ft":"/img/skins/m4a1-s/leaded-glass-field-tested.webp","ww":"/img/skins/m4a1-s/leaded-glass-field-tested.webp","bs":"/img/skins/m4a1-s/leaded-glass-battle-scarred.webp"},"offers":{"normal":{"fn":5007,"mw":940,"ft":891,"ww":877,"bs":869},"stattrak":{"fn":2893,"mw":1719,"ft":1114,"ww":1426,"bs":1088}}},"m4a1-s-golden-coil":{"id":"Golden Coil","name":"Золотая спираль","source":"Shadow Case","grade":"red","image":"/img/skins/m4a1-s/golden-coil.webp","market":"M4A1-S | Golden Coil","group":"Shadow Case","colors":["golden","yellow"],"tone":{"signature":"cc6d554e32cb747e","h":35,"c":96,"l":97},"images":{"fn":"/img/skins/m4a1-s/golden-coil-factory-new.webp","mw":"/img/skins/m4a1-s/golden-coil-factory-new.webp","ft":"/img/skins/m4a1-s/golden-coil-field-tested.webp","ww":"/img/skins/m4a1-s/golden-coil-field-tested.webp","bs":"/img/skins/m4a1-s/golden-coil-battle-scarred.webp"},"offers":{"normal":{"fn":23360,"mw":7590,"ft":5531,"ww":4726,"bs":4053},"stattrak":{"fn":27781,"mw":17216,"ft":10310,"ww":8225,"bs":7806}}},"m4a1-s-varicamo":{"id":"VariCamo","name":"Смешанный камуфляж","source":"The Dust 2 Collection","grade":"blue","image":"/img/skins/m4a1-s/varicamo.webp","market":"M4A1-S | VariCamo","group":"The Dust 2 Collection","colors":["golden"],"tone":{"signature":"728b05c031a3be89","h":40,"c":37,"l":120},"images":{"fn":"/img/skins/m4a1-s/varicamo-factory-new.webp","mw":"/img/skins/m4a1-s/varicamo-factory-new.webp","ft":"/img/skins/m4a1-s/varicamo-field-tested.webp","ww":"/img/skins/m4a1-s/varicamo-field-tested.webp","bs":"/img/skins/m4a1-s/varicamo-battle-scarred.webp"},"offers":{"normal":{"fn":98,"mw":36,"ft":21,"ww":22,"bs":23},"souvenir":{"fn":685,"mw":703,"ft":440,"ww":2354,"bs":1632}}},"m4a1-s-fizzy-pop":{"id":"Fizzy POP","name":"Поп-шипучка","source":"The 2021 Train Collection","grade":"blue","image":"/img/skins/m4a1-s/fizzy-pop.webp","market":"M4A1-S | Fizzy POP","group":"The 2021 Train Collection","colors":["golden"],"tone":{"signature":"09fa3e6a10898b16","h":45,"c":55,"l":137},"images":{"fn":"/img/skins/m4a1-s/fizzy-pop-factory-new.webp","mw":"/img/skins/m4a1-s/fizzy-pop-factory-new.webp","ft":"/img/skins/m4a1-s/fizzy-pop-field-tested.webp","ww":"/img/skins/m4a1-s/fizzy-pop-field-tested.webp","bs":"/img/skins/m4a1-s/fizzy-pop-battle-scarred.webp"},"offers":{"normal":{"fn":951,"mw":180,"ft":110,"ww":126,"bs":118}}},"m4a1-s-electrum":{"id":"Electrum","name":"Электрум","source":"Sealed Dead Hand Terminal","grade":"purple","image":"/img/skins/m4a1-s/electrum.webp","market":"M4A1-S | Electrum","group":"Sealed Dead Hand Terminal","colors":["golden"],"tone":{"signature":"e5f8c9db54ec0049","h":145,"c":23,"l":63},"images":{"fn":"/img/skins/m4a1-s/electrum-factory-new.webp","mw":"/img/skins/m4a1-s/electrum-factory-new.webp","ft":"/img/skins/m4a1-s/electrum-field-tested.webp","ww":"/img/skins/m4a1-s/electrum-field-tested.webp","bs":"/img/skins/m4a1-s/electrum-battle-scarred.webp"},"offers":{"normal":{"fn":731,"mw":248,"ft":117,"ww":78,"bs":76},"stattrak":{"fn":1792,"mw":757,"ft":420,"ww":264,"bs":270}}},"m4a1-s-knight":{"id":"Knight","name":"Рыцарь","source":"The Cobblestone Collection","grade":"pink","image":"/img/skins/m4a1-s/knight.webp","market":"M4A1-S | Knight","group":"The Cobblestone Collection","colors":["black","yellow"],"tone":{"signature":"6e182ae167ccc5c2","h":45,"c":19,"l":54},"images":{"fn":"/img/skins/m4a1-s/knight-factory-new.webp","mw":"/img/skins/m4a1-s/knight.webp"},"offers":{"normal":{"fn":230476,"mw":null},"souvenir":{"fn":243351,"mw":217191}}},"m4a1-s-chantico-s-fire":{"id":"Chantico's Fire","name":"Огонь Чантико","source":"Chroma 3 Case","grade":"red","image":"/img/skins/m4a1-s/chantico-fire.webp","market":"M4A1-S | Chantico's Fire","group":"Chroma 3 Case","colors":["red","yellow"],"tone":{"signature":"cdde6aca0ab63769","h":55,"c":83,"l":125},"images":{"fn":"/img/skins/m4a1-s/chantico-fire-factory-new.webp","mw":"/img/skins/m4a1-s/chantico-fire-factory-new.webp","ft":"/img/skins/m4a1-s/chantico-fire-field-tested.webp","ww":"/img/skins/m4a1-s/chantico-fire-field-tested.webp","bs":"/img/skins/m4a1-s/chantico-fire-battle-scarred.webp"},"offers":{"normal":{"fn":26703,"mw":10624,"ft":9514,"ww":9379,"bs":9285},"stattrak":{"fn":28900,"mw":13177,"ft":9782,"ww":9709,"bs":9789}}},"m4a1-s-fatal-glitch":{"id":"Fatal Glitch","name":"Фатальный сбой","source":"The Spy Tech Collection","grade":"pink","image":"/img/skins/m4a1-s/fatal-glitch.webp","market":"M4A1-S | Fatal Glitch","group":"The Spy Tech Collection","colors":["green"],"tone":{"signature":"f60866d31b0d4c18","h":70,"c":64,"l":114},"images":{"fn":"/img/skins/m4a1-s/fatal-glitch.webp","mw":"/img/skins/m4a1-s/fatal-glitch.webp","ft":"/img/skins/m4a1-s/fatal-glitch.webp","ww":"/img/skins/m4a1-s/fatal-glitch.webp","bs":"/img/skins/m4a1-s/fatal-glitch.webp"},"offers":{"normal":{"fn":50192,"mw":14128,"ft":3061,"ww":2752,"bs":2678}}},"m4a1-s-flashback":{"id":"Flashback","name":"Взгляд в прошлое","source":"Glove Case","grade":"purple","image":"/img/skins/m4a1-s/flashback.webp","market":"M4A1-S | Flashback","group":"Glove Case","colors":["green"],"tone":{"signature":"ed2cd108546a08d0","h":45,"c":27,"l":93},"images":{"fn":"/img/skins/m4a1-s/flashback-factory-new.webp","mw":"/img/skins/m4a1-s/flashback-factory-new.webp","ft":"/img/skins/m4a1-s/flashback-field-tested.webp","ww":"/img/skins/m4a1-s/flashback-field-tested.webp","bs":"/img/skins/m4a1-s/flashback-battle-scarred.webp"},"offers":{"normal":{"fn":7194,"mw":594,"ft":297,"ww":279,"bs":251},"stattrak":{"fn":1714,"mw":423,"ft":206,"ww":214,"bs":213}}},"m4a1-s-boreal-forest":{"id":"Boreal Forest","name":"Северный лес","source":"The Italy Collection","grade":"lblue","image":"/img/skins/m4a1-s/boreal-forest.webp","market":"M4A1-S | Boreal Forest","group":"The Italy Collection","colors":["green"],"tone":{"signature":"02601f4d038a4d8b","h":55,"c":31,"l":92},"images":{"fn":"/img/skins/m4a1-s/boreal-forest-factory-new.webp","mw":"/img/skins/m4a1-s/boreal-forest-factory-new.webp","ft":"/img/skins/m4a1-s/boreal-forest-field-tested.webp","ww":"/img/skins/m4a1-s/boreal-forest-field-tested.webp","bs":"/img/skins/m4a1-s/boreal-forest-battle-scarred.webp"},"offers":{"normal":{"fn":1252,"mw":20,"ft":7,"ww":7,"bs":10},"souvenir":{"fn":4757,"mw":442,"ft":293,"ww":499,"bs":379}}},"m4a1-s-moss-quartz":{"id":"Moss Quartz","name":"Моховый кварц","source":"The Norse Collection","grade":"lblue","image":"/img/skins/m4a1-s/moss-quartz.webp","market":"M4A1-S | Moss Quartz","group":"The Norse Collection","colors":["green"],"tone":{"signature":"2757f45454b69b41","h":85,"c":19,"l":76},"images":{"fn":"/img/skins/m4a1-s/moss-quartz-factory-new.webp","mw":"/img/skins/m4a1-s/moss-quartz-factory-new.webp","ft":"/img/skins/m4a1-s/moss-quartz-field-tested.webp","ww":"/img/skins/m4a1-s/moss-quartz-field-tested.webp","bs":"/img/skins/m4a1-s/moss-quartz-battle-scarred.webp"},"offers":{"normal":{"fn":8764,"mw":2695,"ft":1622,"ww":1735,"bs":1772}}},"m4a1-s-emphorosaur-s":{"id":"Emphorosaur-S","name":"Эмфорозавр-S","source":"Revolution Case","grade":"purple","image":"/img/skins/m4a1-s/emphorosaur.webp","market":"M4A1-S | Emphorosaur-S","group":"Revolution Case","colors":["green","yellow"],"tone":{"signature":"e21f28cafdb06fc0","h":105,"c":70,"l":103},"images":{"fn":"/img/skins/m4a1-s/emphorosaur-factory-new.webp","mw":"/img/skins/m4a1-s/emphorosaur-factory-new.webp","ft":"/img/skins/m4a1-s/emphorosaur-field-tested.webp","ww":"/img/skins/m4a1-s/emphorosaur-field-tested.webp","bs":"/img/skins/m4a1-s/emphorosaur-battle-scarred.webp"},"offers":{"normal":{"fn":224,"mw":79,"ft":38,"ww":45,"bs":38},"stattrak":{"fn":505,"mw":161,"ft":78,"ww":110,"bs":80}}},"m4a1-s-icarus-fell":{"id":"Icarus Fell","name":"Падение Икара","source":"The Gods and Monsters Collection","grade":"purple","image":"/img/skins/m4a1-s/icarus-fell.webp","market":"M4A1-S | Icarus Fell","group":"The Gods and Monsters Collection","colors":["black","cyan"],"tone":{"signature":"110a7cf128fb0d98","h":195,"c":80,"l":82},"images":{"fn":"/img/skins/m4a1-s/icarus-fell-factory-new.webp","mw":"/img/skins/m4a1-s/icarus-fell-factory-new.webp"},"offers":{"normal":{"fn":42111,"mw":49375}}},"m4a1-s-nightmare":{"id":"Nightmare","name":"Ночной кошмар","source":"Horizon Case","grade":"pink","image":"/img/skins/m4a1-s/nightmare.webp","market":"M4A1-S | Nightmare","group":"Horizon Case","colors":["blue","cyan"],"tone":{"signature":"fbea284f5c999add","h":195,"c":44,"l":77},"images":{"fn":"/img/skins/m4a1-s/nightmare-factory-new.webp","mw":"/img/skins/m4a1-s/nightmare-factory-new.webp","ft":"/img/skins/m4a1-s/nightmare-field-tested.webp","ww":"/img/skins/m4a1-s/nightmare-field-tested.webp","bs":"/img/skins/m4a1-s/nightmare-battle-scarred.webp"},"offers":{"normal":{"fn":17672,"mw":1824,"ft":775,"ww":529,"bs":520},"stattrak":{"fn":10006,"mw":4382,"ft":2225,"ww":1866,"bs":1949}}},"m4a1-s-master-piece":{"id":"Master Piece","name":"Шедевр","source":"The Overpass Collection","grade":"pink","image":"/img/skins/m4a1-s/master-piece.webp","market":"M4A1-S | Master Piece","group":"The Overpass Collection","colors":["blue"],"tone":{"signature":"5bbcefefd7c59e7f","h":195,"c":42,"l":88},"images":{"fn":"/img/skins/m4a1-s/master-piece-factory-new.webp","mw":"/img/skins/m4a1-s/master-piece-factory-new.webp","ft":"/img/skins/m4a1-s/master-piece-field-tested.webp","ww":"/img/skins/m4a1-s/master-piece-field-tested.webp","bs":"/img/skins/m4a1-s/master-piece-battle-scarred.webp"},"offers":{"normal":{"fn":44628,"mw":15857,"ft":9694,"ww":7391,"bs":6551},"souvenir":{"fn":46391,"mw":14399,"ft":9037,"ww":6627,"bs":5738}}},"m4a1-s-solitude":{"id":"Solitude","name":"Уединение","source":"Limited Edition Item","grade":"pink","image":"/img/skins/m4a1-s/solitude.webp","market":"M4A1-S | Solitude","group":"Limited Edition Item","colors":["blue","white"],"tone":{"signature":"10974c23160507bb","h":200,"c":44,"l":115},"images":{"fn":"/img/skins/m4a1-s/solitude-factory-new.webp","mw":"/img/skins/m4a1-s/solitude-factory-new.webp","ft":"/img/skins/m4a1-s/solitude-field-tested.webp","ww":"/img/skins/m4a1-s/solitude-field-tested.webp","bs":"/img/skins/m4a1-s/solitude-battle-scarred.webp"},"offers":{"normal":{"fn":1179,"mw":355,"ft":134,"ww":130,"bs":87}}},"m4a1-s-control-panel":{"id":"Control Panel","name":"Панель управления","source":"The 2018 Nuke Collection","grade":"pink","image":"/img/skins/m4a1-s/control-panel.webp","market":"M4A1-S | Control Panel","group":"The 2018 Nuke Collection","colors":["blue","gray"],"tone":{"signature":"79747d10d3dbfa37","h":200,"c":15,"l":52},"images":{"fn":"/img/skins/m4a1-s/control-panel-factory-new.webp","mw":"/img/skins/m4a1-s/control-panel-factory-new.webp","ft":"/img/skins/m4a1-s/control-panel-field-tested.webp","ww":"/img/skins/m4a1-s/control-panel-field-tested.webp","bs":"/img/skins/m4a1-s/control-panel-battle-scarred.webp"},"offers":{"normal":{"fn":13137,"mw":3112,"ft":1528,"ww":340,"bs":286},"souvenir":{"fn":20911,"mw":5650,"ft":2057,"ww":2608,"bs":2613}}},"m4a1-s-party-animal":{"id":"Party Animal","name":"Дикий тусовщик","source":"The Harlequin Collection","grade":"pink","image":"/img/skins/m4a1-s/party-animal.webp","market":"M4A1-S | Party Animal","group":"The Harlequin Collection","colors":["blue","purple"],"tone":{"signature":"0ed88db62dc2d224","h":205,"c":70,"l":91},"images":{"fn":"/img/skins/m4a1-s/party-animal-factory-new.webp","mw":"/img/skins/m4a1-s/party-animal-factory-new.webp","ft":"/img/skins/m4a1-s/party-animal-field-tested.webp","ww":"/img/skins/m4a1-s/party-animal-field-tested.webp","bs":"/img/skins/m4a1-s/party-animal-battle-scarred.webp"},"offers":{"normal":{"fn":2368,"mw":1298,"ft":569,"ww":631,"bs":487}}},"m4a1-s-guardian":{"id":"Guardian","name":"Страж","source":"Winter Offensive Weapon Case","grade":"purple","image":"/img/skins/m4a1-s/guardian.webp","market":"M4A1-S | Guardian","group":"Winter Offensive Weapon Case","colors":["blue"],"tone":{"signature":"de20654dd70c57c0","h":205,"c":24,"l":79},"images":{"fn":"/img/skins/m4a1-s/guardian-factory-new.webp","mw":"/img/skins/m4a1-s/guardian-factory-new.webp","ft":"/img/skins/m4a1-s/guardian-field-tested.webp","ww":"/img/skins/m4a1-s/guardian-field-tested.webp","bs":"/img/skins/m4a1-s/guardian-battle-scarred.webp"},"offers":{"normal":{"fn":6472,"mw":2501,"ft":2340,"ww":2441,"bs":2370},"stattrak":{"fn":7644,"mw":5960,"ft":4581,"ww":5170,"bs":4917}}},"m4a1-s-hyper-beast":{"id":"Hyper Beast","name":"Скоростной зверь","source":"Chroma 2 Case","grade":"red","image":"/img/skins/m4a1-s/hyper-beast.webp","market":"M4A1-S | Hyper Beast","group":"Chroma 2 Case","colors":["blue","purple"],"tone":{"signature":"20094e3f3fd869f0","h":205,"c":58,"l":77},"images":{"fn":"/img/skins/m4a1-s/hyper-beast-factory-new.webp","mw":"/img/skins/m4a1-s/hyper-beast-factory-new.webp","ft":"/img/skins/m4a1-s/hyper-beast-field-tested.webp","ww":"/img/skins/m4a1-s/hyper-beast-field-tested.webp","bs":"/img/skins/m4a1-s/hyper-beast-battle-scarred.webp"},"offers":{"normal":{"fn":26186,"mw":10475,"ft":9527,"ww":9600,"bs":9485},"stattrak":{"fn":37866,"mw":15321,"ft":9793,"ww":8651,"bs":9065}}},"m4a1-s-decimator":{"id":"Decimator","name":"Опустошитель","source":"Spectrum Case","grade":"pink","image":"/img/skins/m4a1-s/deciminator.webp","market":"M4A1-S | Decimator","group":"Spectrum Case","colors":["blue","pink","purple"],"tone":{"signature":"9c46f3850cd88a1b","h":205,"c":26,"l":39},"images":{"fn":"/img/skins/m4a1-s/deciminator-factory-new.webp","mw":"/img/skins/m4a1-s/deciminator-factory-new.webp","ft":"/img/skins/m4a1-s/deciminator-field-tested.webp","ww":"/img/skins/m4a1-s/deciminator-field-tested.webp","bs":"/img/skins/m4a1-s/deciminator-battle-scarred.webp"},"offers":{"normal":{"fn":4018,"mw":1639,"ft":1039,"ww":1104,"bs":978},"stattrak":{"fn":7026,"mw":4007,"ft":2239,"ww":2487,"bs":2178}}},"m4a1-s-blue-phosphor":{"id":"Blue Phosphor","name":"Синий фосфор","source":"The Control Collection","grade":"pink","image":"/img/skins/m4a1-s/blue-phosphor.webp","market":"M4A1-S | Blue Phosphor","group":"The Control Collection","colors":["blue"],"tone":{"signature":"57db93df388ecb17","h":210,"c":54,"l":38},"images":{"fn":"/img/skins/m4a1-s/blue-phosphor-factory-new.webp","mw":"/img/skins/m4a1-s/blue-phosphor-factory-new.webp"},"offers":{"normal":{"fn":49258,"mw":60675}}},"m4a1-s-bright-water":{"id":"Bright Water","name":"Чистая вода","source":"Operation Bravo Case","grade":"purple","image":"/img/skins/m4a1-s/bright-water.webp","market":"M4A1-S | Bright Water","group":"Operation Bravo Case","colors":["blue"],"tone":{"signature":"0e1f1cd5c2632138","h":215,"c":44,"l":87},"images":{"mw":"/img/skins/m4a1-s/bright-water-minimal-wear.webp","ft":"/img/skins/m4a1-s/bright-water-field-tested.webp"},"offers":{"normal":{"mw":4902,"ft":2693},"stattrak":{"mw":5210,"ft":4409}}},"m4a1-s-liquidation":{"id":"Liquidation","name":"Ликвидация","source":"Sealed Genesis Terminal","grade":"purple","image":"/img/skins/m4a1-s/liquidation.webp","market":"M4A1-S | Liquidation","group":"Sealed Genesis Terminal","colors":["purple","blue"],"tone":{"signature":"067e2722b4f06fb9","h":215,"c":42,"l":74},"images":{"fn":"/img/skins/m4a1-s/liquidation-factory-new.webp","mw":"/img/skins/m4a1-s/liquidation-factory-new.webp","ft":"/img/skins/m4a1-s/liquidation-field-tested.webp","ww":"/img/skins/m4a1-s/liquidation-field-tested.webp","bs":"/img/skins/m4a1-s/liquidation-battle-scarred.webp"},"offers":{"normal":{"fn":933,"mw":411,"ft":197,"ww":123,"bs":85},"stattrak":{"fn":2605,"mw":1210,"ft":551,"ww":421,"bs":319}}},"m4a1-s-stratosphere":{"id":"Stratosphere","name":"Стратосфера","source":"The Ascent Collection","grade":"pink","image":"/img/skins/m4a1-s/stratosphere.webp","market":"M4A1-S | Stratosphere","group":"The Ascent Collection","colors":["purple"],"tone":{"signature":"584f4ef451456632","h":215,"c":28,"l":79},"images":{"fn":"/img/skins/m4a1-s/stratosphere-factory-new.webp","mw":"/img/skins/m4a1-s/stratosphere-factory-new.webp","ft":"/img/skins/m4a1-s/stratosphere-field-tested.webp","ww":"/img/skins/m4a1-s/stratosphere-field-tested.webp","bs":"/img/skins/m4a1-s/stratosphere-battle-scarred.webp"},"offers":{"normal":{"fn":3310,"mw":998,"ft":318,"ww":338,"bs":215}}},"m4a1-s-black-lotus":{"id":"Black Lotus","name":"Чёрный лотос","source":"Kilowatt Case","grade":"pink","image":"/img/skins/m4a1-s/black-lotus.webp","market":"M4A1-S | Black Lotus","group":"Kilowatt Case","colors":["blue","purple"],"tone":{"signature":"18f5c95f452f8218","h":250,"c":15,"l":50},"images":{"fn":"/img/skins/m4a1-s/black-lotus-factory-new.webp","mw":"/img/skins/m4a1-s/black-lotus-factory-new.webp","ft":"/img/skins/m4a1-s/black-lotus-field-tested.webp","ww":"/img/skins/m4a1-s/black-lotus-field-tested.webp","bs":"/img/skins/m4a1-s/black-lotus-battle-scarred.webp"},"offers":{"normal":{"fn":1037,"mw":576,"ft":327,"ww":395,"bs":375},"stattrak":{"fn":3002,"mw":1738,"ft":1024,"ww":1117,"bs":1207}}},"m4a1-s-vaporwave":{"id":"Vaporwave","name":"Вейпорвейв","source":"Gallery Case","grade":"red","image":"/img/skins/m4a1-s/vaporwave.webp","market":"M4A1-S | Vaporwave","group":"Gallery Case","colors":["pink","purple","white"],"tone":{"signature":"d747b818f834509b","h":340,"c":54,"l":140},"images":{"fn":"/img/skins/m4a1-s/vaporwave-factory-new.webp","mw":"/img/skins/m4a1-s/vaporwave-factory-new.webp","ft":"/img/skins/m4a1-s/vaporwave-field-tested.webp","ww":"/img/skins/m4a1-s/vaporwave-field-tested.webp","bs":"/img/skins/m4a1-s/vaporwave-battle-scarred.webp"},"offers":{"normal":{"fn":12921,"mw":6823,"ft":4325,"ww":4254,"bs":3403},"stattrak":{"fn":25847,"mw":14511,"ft":7945,"ww":9597,"bs":6532}}},"m4a1-s-glitched-paint":{"id":"Glitched Paint","name":"Глюк-краска","source":"The Radiant Collection","grade":"purple","image":"/img/skins/m4a1-s/glitched-paint.webp","market":"M4A1-S | Glitched Paint","group":"The Radiant Collection","colors":["pink"],"tone":{"signature":"5fe11b82ab4e764d","h":5,"c":48,"l":92},"images":{"fn":"/img/skins/m4a1-s/glitched-paint-factory-new.webp","mw":"/img/skins/m4a1-s/glitched-paint-factory-new.webp","ft":"/img/skins/m4a1-s/glitched-paint-field-tested.webp","ww":"/img/skins/m4a1-s/glitched-paint-field-tested.webp","bs":"/img/skins/m4a1-s/glitched-paint-battle-scarred.webp"},"offers":{"normal":{"fn":500,"mw":237,"ft":104,"ww":149,"bs":88}}},"m4a1-s-welcome-to-the-jungle":{"id":"Welcome to the Jungle","name":"Добро пожаловать в джунгли","source":"The Ancient Collection","grade":"red","image":"/img/skins/m4a1-s/welcome-to-the-jungle.webp","market":"M4A1-S | Welcome to the Jungle","group":"The Ancient Collection","colors":["pink"],"tone":{"signature":"c8a1729a835ad963","h":0,"c":55,"l":78},"images":{"fn":"/img/skins/m4a1-s/welcome-to-the-jungle-factory-new.webp","mw":"/img/skins/m4a1-s/welcome-to-the-jungle-factory-new.webp","ft":"/img/skins/m4a1-s/welcome-to-the-jungle-field-tested.webp","ww":"/img/skins/m4a1-s/welcome-to-the-jungle-field-tested.webp","bs":"/img/skins/m4a1-s/welcome-to-the-jungle-battle-scarred.webp"},"offers":{"normal":{"fn":149990,"mw":91000,"ft":61990,"ww":46195,"bs":39929},"souvenir":{"fn":155808,"mw":89191,"ft":59998,"ww":46281,"bs":43362}}},"m4a1-s-fade":{"id":"Fade","name":"Градиент","source":"The Sport & Field Collection","grade":"red","image":"/img/skins/m4a1-s/fade.webp","market":"M4A1-S | Fade","group":"The Sport & Field Collection","colors":["pink","purple"],"tone":{"signature":"3059331e7f7a8ac9","h":30,"c":51,"l":68},"images":{"fn":"/img/skins/m4a1-s/fade-factory-new.webp","mw":"/img/skins/m4a1-s/fade-factory-new.webp"},"offers":{"normal":{"fn":15794,"mw":18189}}},"m4a1-s-wash-me-plz":{"id":"Wash me plz","name":"Помой меня пж","source":"The Overpass 2024 Collection","grade":"lblue","image":"/img/skins/m4a1-s/wash-me-plz.webp","market":"M4A1-S | Wash me plz","group":"The Overpass 2024 Collection","colors":["brown"],"tone":{"signature":"e9b3f74d80fede52","h":25,"c":47,"l":105},"images":{"fn":"/img/skins/m4a1-s/wash-me-plz-factory-new.webp","mw":"/img/skins/m4a1-s/wash-me-plz-factory-new.webp","ft":"/img/skins/m4a1-s/wash-me-plz-field-tested.webp","ww":"/img/skins/m4a1-s/wash-me-plz-field-tested.webp","bs":"/img/skins/m4a1-s/wash-me-plz-battle-scarred.webp"},"offers":{"normal":{"fn":29,"mw":9,"ft":4,"ww":7,"bs":6}}},"m4a1-s-rose-hex":{"id":"Rose Hex","name":"Розовые шестигранники","source":"The Radiant Collection","grade":"blue","image":"/img/skins/m4a1-s/rose-hex.webp","market":"M4A1-S | Rose Hex","group":"The Radiant Collection","colors":["brown"],"tone":{"signature":"b915000bb28c63fd","h":20,"c":27,"l":90},"images":{"fn":"/img/skins/m4a1-s/rose-hex-factory-new.webp","mw":"/img/skins/m4a1-s/rose-hex-factory-new.webp","ft":"/img/skins/m4a1-s/rose-hex-field-tested.webp","ww":"/img/skins/m4a1-s/rose-hex-field-tested.webp","bs":"/img/skins/m4a1-s/rose-hex-battle-scarred.webp"},"offers":{"normal":{"fn":48,"mw":23,"ft":10,"ww":12,"bs":11}}},"m4a1-s-imminent-danger":{"id":"Imminent Danger","name":"Неотвратимая угроза","source":"The 2021 Vertigo Collection","grade":"red","image":"/img/skins/m4a1-s/imminent-danger.webp","market":"M4A1-S | Imminent Danger","group":"The 2021 Vertigo Collection","colors":["brown"],"tone":{"signature":"fb4217bcf6a4eeac","h":35,"c":42,"l":78},"images":{"fn":"/img/skins/m4a1-s/imminent-danger-factory-new.webp","mw":"/img/skins/m4a1-s/imminent-danger-factory-new.webp","ft":"/img/skins/m4a1-s/imminent-danger-field-tested.webp","ww":"/img/skins/m4a1-s/imminent-danger-field-tested.webp","bs":"/img/skins/m4a1-s/imminent-danger-battle-scarred.webp"},"offers":{"normal":{"fn":108020,"mw":66959,"ft":57963,"ww":60439,"bs":44233},"souvenir":{"fn":143999,"mw":69225,"ft":44325,"ww":null,"bs":38795}}},"m4a1-s-mud-spec":{"id":"Mud-Spec","name":"Грязевой стандарт","source":"The Anubis Collection","grade":"lblue","image":"/img/skins/m4a1-s/mud-spec.webp","market":"M4A1-S | Mud-Spec","group":"The Anubis Collection","colors":["brown"],"tone":{"signature":"3189c56e75ad3110","h":40,"c":7,"l":40},"images":{"fn":"/img/skins/m4a1-s/mud-spec-factory-new.webp","mw":"/img/skins/m4a1-s/mud-spec-factory-new.webp","ft":"/img/skins/m4a1-s/mud-spec-field-tested.webp","ww":"/img/skins/m4a1-s/mud-spec-field-tested.webp","bs":"/img/skins/m4a1-s/mud-spec-battle-scarred.webp"},"offers":{"normal":{"fn":182,"mw":58,"ft":26,"ww":35,"bs":35},"souvenir":{"fn":390,"mw":124,"ft":54,"ww":171,"bs":127}}},"m4a1-s-printstream":{"id":"Printstream","name":"Поток информации","source":"Operation Broken Fang Case","grade":"red","image":"/img/skins/m4a1-s/printstream.webp","market":"M4A1-S | Printstream","group":"Operation Broken Fang Case","colors":["white"],"tone":{"signature":"26f31bae58768681","h":40,"c":13,"l":169},"images":{"fn":"/img/skins/m4a1-s/printstream-factory-new.webp","mw":"/img/skins/m4a1-s/printstream-factory-new.webp","ft":"/img/skins/m4a1-s/printstream-field-tested.webp","ww":"/img/skins/m4a1-s/printstream-field-tested.webp","bs":"/img/skins/m4a1-s/printstream-battle-scarred.webp"},"offers":{"normal":{"fn":35708,"mw":21779,"ft":15013,"ww":14592,"bs":12390},"stattrak":{"fn":78614,"mw":44451,"ft":26279,"ww":32989,"bs":20764}}},"m4a1-s-mecha-industries":{"id":"Mecha Industries","name":"Механо-пушка","source":"Gamma Case","grade":"red","image":"/img/skins/m4a1-s/mecha-industries.webp","market":"M4A1-S | Mecha Industries","group":"Gamma Case","colors":["white"],"tone":{"signature":"c2f36fc40682d5bb","h":15,"c":23,"l":131},"images":{"fn":"/img/skins/m4a1-s/mecha-industries-factory-new.webp","mw":"/img/skins/m4a1-s/mecha-industries-factory-new.webp","ft":"/img/skins/m4a1-s/mecha-industries-field-tested.webp","ww":"/img/skins/m4a1-s/mecha-industries-field-tested.webp","bs":"/img/skins/m4a1-s/mecha-industries-battle-scarred.webp"},"offers":{"normal":{"fn":18457,"mw":9813,"ft":9579,"ww":9968,"bs":9201},"stattrak":{"fn":19861,"mw":11484,"ft":8481,"ww":9694,"bs":8390}}},"m4a1-s-briefing":{"id":"Briefing","name":"Брифинг","source":"Operation Hydra Case","grade":"blue","image":"/img/skins/m4a1-s/briefing.webp","market":"M4A1-S | Briefing","group":"Operation Hydra Case","colors":["gray"],"tone":{"signature":"75d0db7b8f1e99e2","h":0,"c":28,"l":79},"images":{"fn":"/img/skins/m4a1-s/briefing-factory-new.webp","mw":"/img/skins/m4a1-s/briefing-factory-new.webp","ft":"/img/skins/m4a1-s/briefing-field-tested.webp","ww":"/img/skins/m4a1-s/briefing-field-tested.webp","bs":"/img/skins/m4a1-s/briefing-battle-scarred.webp"},"offers":{"normal":{"fn":5201,"mw":605,"ft":333,"ww":349,"bs":319},"stattrak":{"fn":2918,"mw":1263,"ft":607,"ww":687,"bs":612}}},"m4a1-s-basilisk":{"id":"Basilisk","name":"Василиск","source":"Operation Vanguard Weapon Case","grade":"purple","image":"/img/skins/m4a1-s/basilisk.webp","market":"M4A1-S | Basilisk","group":"Operation Vanguard Weapon Case","colors":["black","gray"],"tone":{"signature":"6bcd5e718dc39c0f","h":200,"c":2,"l":57},"images":{"fn":"/img/skins/m4a1-s/basilisk-factory-new.webp","mw":"/img/skins/m4a1-s/basilisk-factory-new.webp","ft":"/img/skins/m4a1-s/basilisk-field-tested.webp","ww":"/img/skins/m4a1-s/basilisk-field-tested.webp","bs":"/img/skins/m4a1-s/basilisk-battle-scarred.webp"},"offers":{"normal":{"fn":2866,"mw":920,"ft":635,"ww":722,"bs":664},"stattrak":{"fn":3971,"mw":2463,"ft":1645,"ww":2091,"bs":1658}}},"m4a1-s-dark-water":{"id":"Dark Water","name":"Тёмная вода","source":"CS:GO Weapon Case","grade":"purple","image":"/img/skins/m4a1-s/dark-water.webp","market":"M4A1-S | Dark Water","group":"CS:GO Weapon Case","colors":["gray"],"tone":{"signature":"aeaaf01e8c5691c1","h":205,"c":2,"l":45},"images":{"mw":"/img/skins/m4a1-s/dark-water-minimal-wear.webp","ft":"/img/skins/m4a1-s/dark-water-field-tested.webp"},"offers":{"normal":{"mw":7620,"ft":5563},"stattrak":{"mw":11089,"ft":8556}}}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

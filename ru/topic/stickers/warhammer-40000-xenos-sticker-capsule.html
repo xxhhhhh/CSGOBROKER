@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/stickers/warhammer-40000-xenos-sticker-capsule">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/stickers/warhammer-40000-xenos-sticker-capsule">
     <meta content="Капсула содержит стикеры, вдохновлённые расами Ксеносов из вселенной Warhammer 40,000, включая Орков, Некронов и Тиранид. Эти агрессивные инопланетные фракции представлены в ярких и детализированных дизайнах, подчёркивающих их уникальность и угрозу для Империума. Выпущена 22 Мая 2025 года вместе с обновлением «Austin 2025 Major»." name="description">
@@ -58,7 +59,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="fc0885ce4dfe2630277e9de10bbefc68a396863b">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="16f79970f01f1158c0ae19a5bba16fcc460c7f38">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -91,7 +92,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -476,36 +477,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="«Warhammer 40,000: Xenos» Stickers" draggable="false" src="/img/skins/sticker-capsules/warhammer-40-000-xenos-sticker-capsule.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled solo-category">Высший класс</div>
-              <div class="navigation-weapon-type purple notexist">Примечательное</div>
-              <div class="navigation-weapon-type pink notexist">Экзотичное</div>
-              <div class="navigation-weapon-type red notexist">Экстраординарное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/sticker-capsules/warhammer-40-000-xenos-sticker-capsule.webp" alt="Warhammer 40,000 Xenos" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="stickers">
+                <strong data-en="Warhammer 40,000 Xenos"><span>Warhammer 40,000 Xenos</span></strong>
+                <span class="wc-type">Капсула с наклейками</span><a class="wc-quote" href="/ru/topic/skin/warhammer-40000-xenos-sticker-capsule.html" title="Цена капсулы · Warhammer 40,000 Xenos Sticker Capsule" aria-label="Цена капсулы от $0,79">
+                <small>от</small> $0,79<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">18</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -520,100 +525,177 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin blue" skin-id="Aeldari 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/aeldari-1.webp" draggable="false" alt="Sticker | Aeldari 1">
-              <div class="skin-desc-name">Aeldari 1</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="stickers" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Warhammer 40,000 Xenos</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="2">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin blue" skin-id="Aeldari 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/aeldari-2.webp" draggable="false" alt="Sticker | Aeldari 2">
-              <div class="skin-desc-name">Aeldari 2</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option></select>
             </div>
-            <div class="skin blue" skin-id="Drukhari 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/drukhari-1.webp" draggable="false" alt="Sticker | Drukhari 1">
-              <div class="skin-desc-name">Drukhari 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Drukhari 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/drukhari-2.webp" draggable="false" alt="Sticker | Drukhari 2">
-              <div class="skin-desc-name">Drukhari 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Genestealer Cults 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/genestealer-cults-1.webp" draggable="false" alt="Sticker | Genestealer Cults 1">
-              <div class="skin-desc-name">Genestealer Cults 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Genestealer Cults 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/genestealer-cults-2.webp" draggable="false" alt="Sticker | Genestealer Cults 2">
-              <div class="skin-desc-name">Genestealer Cults 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Harlequins 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/harlequins-1.webp" draggable="false" alt="Sticker | Harlequins 1">
-              <div class="skin-desc-name">Harlequins 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Harlequins 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/harlequins-2.webp" draggable="false" alt="Sticker | Harlequins 2">
-              <div class="skin-desc-name">Harlequins 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Leagues of Votann 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/leagues-of-votann-1.webp" draggable="false" alt="Sticker | Leagues of Votann 1">
-              <div class="skin-desc-name">Leagues of Votann 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Leagues of Votann 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/leagues-of-votann-2.webp" draggable="false" alt="Sticker | Leagues of Votann 2">
-              <div class="skin-desc-name">Leagues of Votann 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necron Ankh" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/necron-ankh.webp" draggable="false" alt="Sticker | Necron Ankh">
-              <div class="skin-desc-name">Necron Ankh</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necron Glyphs" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/necron-glyphs.webp" draggable="false" alt="Sticker | Necron Glyphs">
-              <div class="skin-desc-name">Necron Glyphs</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Orks 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/orks-1.webp" draggable="false" alt="Sticker | Orks 1">
-              <div class="skin-desc-name">Orks 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Orks 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/orks-2.webp" draggable="false" alt="Sticker | Orks 2">
-              <div class="skin-desc-name">Orks 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="T'au Empire 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/t-au-empire-1.webp" draggable="false" alt="Sticker | T'au Empire 1">
-              <div class="skin-desc-name">T'au Empire 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="T'au Empire 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/t-au-empire-2.webp" draggable="false" alt="Sticker | T'au Empire 2">
-              <div class="skin-desc-name">T'au Empire 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Tyranids 1" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/tyranids-1.webp" draggable="false" alt="Sticker | Tyranids 1">
-              <div class="skin-desc-name">Tyranids 1</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Tyranids 2" weapon="warhammer-40000-xenos-sticker-capsule">
-              <img src="/img/skins/stickers/warhammer-40000/tyranids-2.webp" draggable="false" alt="Sticker | Tyranids 2">
-              <div class="skin-desc-name">Tyranids 2</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <article class="kc-card wc-skin" data-slug="sticker-aeldari-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Aeldari 1">
+                <div class="kc-art"><img alt="Sticker | Aeldari 1" src="/img/skins/stickers/warhammer-40000/aeldari-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aeldari 1" title="Sticker | Aeldari 1" href="/ru/topic/skin/sticker-aeldari-1.html"><strong>Эльдар 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,24</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эльдар 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-aeldari-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Aeldari 2">
+                <div class="kc-art"><img alt="Sticker | Aeldari 2" src="/img/skins/stickers/warhammer-40000/aeldari-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Aeldari 2" title="Sticker | Aeldari 2" href="/ru/topic/skin/sticker-aeldari-2.html"><strong>Эльдар 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,20</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Эльдар 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-drukhari-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Drukhari 1">
+                <div class="kc-art"><img alt="Sticker | Drukhari 1" src="/img/skins/stickers/warhammer-40000/drukhari-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Drukhari 1" title="Sticker | Drukhari 1" href="/ru/topic/skin/sticker-drukhari-1.html"><strong>Друкари 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $1,21</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Друкари 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-drukhari-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Drukhari 2">
+                <div class="kc-art"><img alt="Sticker | Drukhari 2" src="/img/skins/stickers/warhammer-40000/drukhari-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Drukhari 2" title="Sticker | Drukhari 2" href="/ru/topic/skin/sticker-drukhari-2.html"><strong>Друкари 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,56</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Друкари 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-genestealer-cults-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Genestealer Cults 1">
+                <div class="kc-art"><img alt="Sticker | Genestealer Cults 1" src="/img/skins/stickers/warhammer-40000/genestealer-cults-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Genestealer Cults 1" title="Sticker | Genestealer Cults 1" href="/ru/topic/skin/sticker-genestealer-cults-1.html"><strong>Культ генокрадов 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,34</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Культ генокрадов 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-genestealer-cults-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Genestealer Cults 2">
+                <div class="kc-art"><img alt="Sticker | Genestealer Cults 2" src="/img/skins/stickers/warhammer-40000/genestealer-cults-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Genestealer Cults 2" title="Sticker | Genestealer Cults 2" href="/ru/topic/skin/sticker-genestealer-cults-2.html"><strong>Культ генокрадов 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,18</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Культ генокрадов 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-harlequins-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Harlequins 1">
+                <div class="kc-art"><img alt="Sticker | Harlequins 1" src="/img/skins/stickers/warhammer-40000/harlequins-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Harlequins 1" title="Sticker | Harlequins 1" href="/ru/topic/skin/sticker-harlequins-1.html"><strong>Арлекины 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,77</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Арлекины 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-harlequins-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Harlequins 2">
+                <div class="kc-art"><img alt="Sticker | Harlequins 2" src="/img/skins/stickers/warhammer-40000/harlequins-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Harlequins 2" title="Sticker | Harlequins 2" href="/ru/topic/skin/sticker-harlequins-2.html"><strong>Арлекины 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $3,74</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Арлекины 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-leagues-of-votann-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Leagues of Votann 1">
+                <div class="kc-art"><img alt="Sticker | Leagues of Votann 1" src="/img/skins/stickers/warhammer-40000/leagues-of-votann-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Leagues of Votann 1" title="Sticker | Leagues of Votann 1" href="/ru/topic/skin/sticker-leagues-of-votann-1.html"><strong>Лиги Вотанна 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,79</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лиги Вотанна 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-leagues-of-votann-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Leagues of Votann 2">
+                <div class="kc-art"><img alt="Sticker | Leagues of Votann 2" src="/img/skins/stickers/warhammer-40000/leagues-of-votann-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Leagues of Votann 2" title="Sticker | Leagues of Votann 2" href="/ru/topic/skin/sticker-leagues-of-votann-2.html"><strong>Лиги Вотанна 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Лиги Вотанна 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-necron-ankh" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Necron Ankh">
+                <div class="kc-art"><img alt="Sticker | Necron Ankh" src="/img/skins/stickers/warhammer-40000/necron-ankh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Necron Ankh" title="Sticker | Necron Ankh" href="/ru/topic/skin/sticker-necron-ankh.html"><strong>Анх некронов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,51</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Анх некронов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-necron-glyphs" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Necron Glyphs">
+                <div class="kc-art"><img alt="Sticker | Necron Glyphs" src="/img/skins/stickers/warhammer-40000/necron-glyphs.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Necron Glyphs" title="Sticker | Necron Glyphs" href="/ru/topic/skin/sticker-necron-glyphs.html"><strong>Глифы некронов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $6,40</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Глифы некронов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-orks-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Orks 1">
+                <div class="kc-art"><img alt="Sticker | Orks 1" src="/img/skins/stickers/warhammer-40000/orks-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orks 1" title="Sticker | Orks 1" href="/ru/topic/skin/sticker-orks-1.html"><strong>Орки 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,22</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Орки 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-orks-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Orks 2">
+                <div class="kc-art"><img alt="Sticker | Orks 2" src="/img/skins/stickers/warhammer-40000/orks-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Orks 2" title="Sticker | Orks 2" href="/ru/topic/skin/sticker-orks-2.html"><strong>Орки 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,29</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Орки 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-t-au-empire-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="T'au Empire 1">
+                <div class="kc-art"><img alt="Sticker | T'au Empire 1" src="/img/skins/stickers/warhammer-40000/t-au-empire-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="T'au Empire 1" title="Sticker | T'au Empire 1" href="/ru/topic/skin/sticker-t-au-empire-1.html"><strong>Империя Тау 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,39</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Империя Тау 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-t-au-empire-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="T'au Empire 2">
+                <div class="kc-art"><img alt="Sticker | T'au Empire 2" src="/img/skins/stickers/warhammer-40000/t-au-empire-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="T'au Empire 2" title="Sticker | T'au Empire 2" href="/ru/topic/skin/sticker-t-au-empire-2.html"><strong>Империя Тау 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,11</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Империя Тау 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-tyranids-1" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Tyranids 1">
+                <div class="kc-art"><img alt="Sticker | Tyranids 1" src="/img/skins/stickers/warhammer-40000/tyranids-1.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tyranids 1" title="Sticker | Tyranids 1" href="/ru/topic/skin/sticker-tyranids-1.html"><strong>Тираниды 1</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,14</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тираниды 1"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sticker-tyranids-2" data-rarity="blue" style="--grade:#4b69ff" weapon="warhammer-40000-xenos-sticker-capsule" skin-id="Tyranids 2">
+                <div class="kc-art"><img alt="Sticker | Tyranids 2" src="/img/skins/stickers/warhammer-40000/tyranids-2.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tyranids 2" title="Sticker | Tyranids 2" href="/ru/topic/skin/sticker-tyranids-2.html"><strong>Тираниды 2</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Paper">Бумажная</span><span class="kc-price"><small>от</small> $0,17</span></div>
+                <span class="wc-grade" title="Высшего класса" aria-label="Высшего класса"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тираниды 2"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"sticker-aeldari-1":{"id":"Aeldari 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Aeldari 1","image":"/img/skins/stickers/warhammer-40000/aeldari-1.webp","name":"Эльдар 1","en":"Aeldari 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":24},"sticker-aeldari-2":{"id":"Aeldari 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Aeldari 2","image":"/img/skins/stickers/warhammer-40000/aeldari-2.webp","name":"Эльдар 2","en":"Aeldari 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":20},"sticker-drukhari-1":{"id":"Drukhari 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Drukhari 1","image":"/img/skins/stickers/warhammer-40000/drukhari-1.webp","name":"Друкари 1","en":"Drukhari 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":121},"sticker-drukhari-2":{"id":"Drukhari 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Drukhari 2","image":"/img/skins/stickers/warhammer-40000/drukhari-2.webp","name":"Друкари 2","en":"Drukhari 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":56},"sticker-genestealer-cults-1":{"id":"Genestealer Cults 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Genestealer Cults 1","image":"/img/skins/stickers/warhammer-40000/genestealer-cults-1.webp","name":"Культ генокрадов 1","en":"Genestealer Cults 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":34},"sticker-genestealer-cults-2":{"id":"Genestealer Cults 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Genestealer Cults 2","image":"/img/skins/stickers/warhammer-40000/genestealer-cults-2.webp","name":"Культ генокрадов 2","en":"Genestealer Cults 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":18},"sticker-harlequins-1":{"id":"Harlequins 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Harlequins 1","image":"/img/skins/stickers/warhammer-40000/harlequins-1.webp","name":"Арлекины 1","en":"Harlequins 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":77},"sticker-harlequins-2":{"id":"Harlequins 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Harlequins 2","image":"/img/skins/stickers/warhammer-40000/harlequins-2.webp","name":"Арлекины 2","en":"Harlequins 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":374},"sticker-leagues-of-votann-1":{"id":"Leagues of Votann 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Leagues of Votann 1","image":"/img/skins/stickers/warhammer-40000/leagues-of-votann-1.webp","name":"Лиги Вотанна 1","en":"Leagues of Votann 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":79},"sticker-leagues-of-votann-2":{"id":"Leagues of Votann 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Leagues of Votann 2","image":"/img/skins/stickers/warhammer-40000/leagues-of-votann-2.webp","name":"Лиги Вотанна 2","en":"Leagues of Votann 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-necron-ankh":{"id":"Necron Ankh","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Necron Ankh","image":"/img/skins/stickers/warhammer-40000/necron-ankh.webp","name":"Анх некронов","en":"Necron Ankh","sub":"Бумажная","subEn":"Paper","effect":"paper","min":51},"sticker-necron-glyphs":{"id":"Necron Glyphs","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Necron Glyphs","image":"/img/skins/stickers/warhammer-40000/necron-glyphs.webp","name":"Глифы некронов","en":"Necron Glyphs","sub":"Бумажная","subEn":"Paper","effect":"paper","min":640},"sticker-orks-1":{"id":"Orks 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Orks 1","image":"/img/skins/stickers/warhammer-40000/orks-1.webp","name":"Орки 1","en":"Orks 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":22},"sticker-orks-2":{"id":"Orks 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Orks 2","image":"/img/skins/stickers/warhammer-40000/orks-2.webp","name":"Орки 2","en":"Orks 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":29},"sticker-t-au-empire-1":{"id":"T'au Empire 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | T'au Empire 1","image":"/img/skins/stickers/warhammer-40000/t-au-empire-1.webp","name":"Империя Тау 1","en":"T'au Empire 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":39},"sticker-t-au-empire-2":{"id":"T'au Empire 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | T'au Empire 2","image":"/img/skins/stickers/warhammer-40000/t-au-empire-2.webp","name":"Империя Тау 2","en":"T'au Empire 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":11},"sticker-tyranids-1":{"id":"Tyranids 1","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Tyranids 1","image":"/img/skins/stickers/warhammer-40000/tyranids-1.webp","name":"Тираниды 1","en":"Tyranids 1","sub":"Бумажная","subEn":"Paper","effect":"paper","min":14},"sticker-tyranids-2":{"id":"Tyranids 2","weapon":"warhammer-40000-xenos-sticker-capsule","grade":"blue","market":"Sticker | Tyranids 2","image":"/img/skins/stickers/warhammer-40000/tyranids-2.webp","name":"Тираниды 2","en":"Tyranids 2","sub":"Бумажная","subEn":"Paper","effect":"paper","min":17}}</script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">

@@ -4,10 +4,11 @@
   const root = document.querySelector(".kc");
   if (!root) return;
   const grid = root.querySelector(".kc-grid");
-  const input = root.closest(".topic-boxes-holder").querySelector(".kc-search");
+  const weaponPage = root.classList.contains("kc-weapon");
+  const input = (root.closest(".topic-boxes-holder") || root).querySelector(".kc-search");
   const ru = document.documentElement.lang === "ru";
   const palette = root.classList.contains("kc-shades");
-  const masked = palette || root.querySelector('[data-kc="finish"]') !== null;
+  const masked = weaponPage || palette || root.querySelector('[data-kc="finish"]') !== null;
   const motion = catalogMotion();
   if (palette) return initColorDirectory();
   const directory = root.classList.contains("kc-directory");
@@ -32,14 +33,14 @@
   const pageSize = isSetCatalog ? 12 : 20;
   let page = 1, showSkins = false, skinRows;
   let skinCards = new Map();
-  const total = root.querySelector(".kc-total");
+  const total = weaponPage ? document.querySelector(".wc-count .kc-total") : root.querySelector(".kc-total");
   const empty = root.querySelector(".kc-empty");
   const normalize = s => s.toLowerCase().replace(/ё/g,"е").replace(/[öā]/g, ch => ch === "ö" ? "o" : "a")
     .replace("карамбит","керамбит").replace(/[^\p{L}\d]/gu, "");
   const usd = new Intl.NumberFormat(ru ? "ru-RU" : "en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
   const aliases = { "AK-47":"АК-47", "AWP":"АВП", "M4A1-S":"М4А1-С", "M4A4":"М4А4", "Glock-18":"Глок-18", "Desert Eagle":"Дигл" };
   const sets = isSetCatalog ? [...grid.children].map(accessories ? readAccessories : readSet) : null;
-  const models = sets || directory ? [] : [...grid.children].map(card => {
+  const models = weaponPage || sets || directory ? [] : [...grid.children].map(card => {
     const image = card.querySelector("img");
     const name = card.querySelector("strong").textContent;
     const alias = card.dataset.alias || card.querySelector(".kc-en")?.textContent || "";
@@ -85,9 +86,33 @@
       for (const option of modelOptions) {
         option.hidden = directory ? !grid.hidden : root.classList.contains("kc-skins");
       }
+      if (field.multiple) {
+        const chosen = Array.from(field.selectedOptions);
+        const first = chosen[0];
+        const tint = chosen.length === 1 && first.dataset.tint;
+        current.textContent = chosen.length > 1 ? field.getAttribute("aria-label") + " · " + chosen.length
+          : (first || field.options[0]).textContent;
+        current.classList.toggle("kc-tint", !!tint);
+        current.style.setProperty("--tint", tint || "");
+        trigger.title = chosen.map(option => option.textContent).join(", ");
+        box.classList.toggle("kc-active", !!first);
+        items.forEach((row,i) => row.setAttribute("aria-selected", String(i ? field.options[i].selected : !first)));
+        return;
+      }
       const selected = field.selectedIndex;
       if (items[selected].getAttribute("aria-selected") === "true") return;
-      current.textContent = items[selected].textContent;
+      const label = items[selected].textContent;
+      current.textContent = label;
+      if (weaponPage && field.value) {
+        // Keep the full descriptions in the dropdown, including the five wear names.
+        if (field.dataset.kc === "wear") current.textContent = field.value.toUpperCase();
+        if (field === sort) current.textContent = (ru ? {
+          asc:"Цена ↑", desc:"Цена ↓", rare:"Редкость ↓", common:"Редкость ↑", name:"А – Я",
+        } : {
+          asc:"Price ↑", desc:"Price ↓", rare:"Rarity ↓", common:"Rarity ↑", name:"A – Z",
+        })[field.value] || label;
+        trigger.title = label;
+      } else if (weaponPage) trigger.removeAttribute("title");
       if (field === color || field === grade) {
         const tint = field.selectedOptions[0].dataset.tint;
         current.classList.toggle("kc-tint", !!tint);
@@ -103,7 +128,8 @@
       const below = window.innerHeight - rect.bottom - 2 * gap;
       // Leave space for the fixed header and its wrapping page title.
       const top = Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom || 0,
-        document.getElementById("PageTitle")?.getBoundingClientRect().bottom || 0);
+        document.getElementById("PageTitle")?.getBoundingClientRect().bottom || 0,
+        weaponPage ? document.querySelector(".category-selector")?.getBoundingClientRect().bottom || 0 : 0);
       const above = rect.top - top - 2 * gap;
       const up = below < Math.min(list.scrollHeight, 320) && above > below;
       list.classList.toggle("kc-up", up);
@@ -144,8 +170,13 @@
     }
 
     function commit(index) {
-      close();
-      field.selectedIndex = index;
+      if (field.multiple && index > 0) {
+        field.options[index].selected = !field.options[index].selected;
+        point(index);
+      } else {
+        close();
+        field.selectedIndex = field.multiple ? -1 : index;
+      }
       field.dispatchEvent(new Event("change"));
       trigger.focus({preventScroll: true});
     }
@@ -192,6 +223,7 @@
   window.addEventListener("resize", () => opened?.place());
 
   if (directory) return initDirectory();
+  if (weaponPage) return initWeapon();
 
   // Geometry is captured before and after the synchronous filter/render pass.
   // Animations never delay the new links, counts, pagination or history.
@@ -450,6 +482,323 @@
     restore();
   }
 
+  function initWeapon() {
+    const edition = root.querySelector('[data-kc="edition"]');
+    const wear = root.querySelector('[data-kc="wear"]');
+    const grades = Array.from(grade?.options || [],option => option.value).filter(Boolean);
+    const modelTitle = document.querySelector(".wc-summary strong");
+    const model = modelTitle.dataset.en || modelTitle.textContent;
+    const localModel = modelTitle.textContent;
+    const modelTerms = [model, aliases[model], localModel].filter(Boolean).map(normalize);
+    const group = root.classList.contains("wc-group");
+    const pets = root.dataset.group === "pets";
+    const moreItems = root.querySelector(".wc-more");
+    const batch = Number(moreItems?.dataset.stepSize) || Infinity;
+    const feature = grid.querySelector(".wc-pool");
+    const extraFields = fields.filter(f=>["weapon","kind","effect","collection"].includes(f.dataset.kc));
+    const prototype = grid.querySelector(".wc-skin").cloneNode(true);
+    const seeded = new Map([...grid.querySelectorAll(".wc-skin")].map(card=>[card.dataset.slug,card]));
+    const rows = Object.entries(data).map(([slug,row]) => {
+      const card = seeded.get(slug);
+      const en = row.en || card?.querySelector(".wc-name").dataset.en || row.name;
+      return {slug,card,row,en,name:row.name,rarity:grades.indexOf(row.grade),
+        terms:[row.market,row.name,row.id,row.source,row.group,row.sub,row.subEn,row.collection,
+          aliases[row.subEn],row.sub && row.sub+row.name,row.sub && row.name+row.sub].filter(Boolean).map(normalize)};
+    });
+    let matching = [], rendered = 0;
+    const tints = Object.fromEntries(Array.from(grade?.options || [], o=>[o.value,o]));
+    // Only the first batch is in the HTML. Fill later cards with text and attributes, never innerHTML.
+    function getCard(entry) {
+      const {row,slug} = entry;
+      if (!entry.card) {
+        const card = prototype.cloneNode(true);
+        card.dataset.slug = slug;
+        card.dataset.rarity = row.grade;
+        card.setAttribute("weapon",row.weapon);
+        card.setAttribute("skin-id",row.id);
+        const info = tints[row.grade];
+        if (info) {
+          card.style.setProperty("--grade",info.dataset.tint);
+          const badge = card.querySelector(".wc-grade");
+          badge.title = info.textContent;
+          badge.setAttribute("aria-label",info.textContent);
+        }
+        const img = card.querySelector(".kc-art img");
+        img.alt = row.market;
+        img.loading = "lazy";
+        const caption = card.querySelector(".wc-name");
+        const tag = pets ? "span" : slug.startsWith("pending-") ? "button" : "a";
+        if (caption.localName !== tag) {
+          const next = document.createElement(tag);
+          next.className = "wc-name";
+          next.append(document.createElement("strong"));
+          caption.replaceWith(next);
+        }
+        const link = card.querySelector("a.wc-name");
+        if (link) link.href = skinPath + slug + ".html";
+        entry.card = card;
+      }
+      const card = entry.card;
+      const {code,version,cents,high} = entry;
+      paintName(entry);
+      const img = card.querySelector(".kc-art img");
+      const src = row.images?.[code] || row.image;
+      if (img.getAttribute("src") !== src) img.src = src;
+      if (pets) return card;
+      const price = card.querySelector(".kc-price");
+      card.dataset.range = cents ? money(cents) + (high > cents ? " – " + money(high) : "") : "—";
+      card.dataset.cents = cents || "";
+      price.title = card.dataset.range;
+      setPrice(price,cents,row.defaultEdition && !edition?.value ? (ru ? "Сув. от" : "Souvenir from") : "");
+      const link = card.querySelector("a.wc-name");
+      if (link) {
+        const variant = version !== "normal" ? version : code ? "wear" : "";
+        link.hash = [variant,code].filter(Boolean).join("-");
+      }
+      return card;
+    }
+    const money = n => "$" + usd.format(n / 100);
+
+    // A mouse can pull the corner into the card. Let the native click open the
+    // preview on release, and leave touch scrolling and keyboard activation alone.
+    grid.addEventListener("pointerdown", event => {
+      const button = event.target.closest(".wc-inspect");
+      if (!button || event.button !== 0 || event.pointerType !== "mouse") return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const bounds = button.closest(".wc-skin").getBoundingClientRect();
+      const {pointerId,clientX,clientY} = event;
+      button.setPointerCapture(pointerId);
+      function pull(move) {
+        if (move.pointerId !== pointerId) return;
+        const {clientX:x,clientY:y} = move;
+        if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) {
+          button.releasePointerCapture(pointerId);
+          return;
+        }
+        const distance = Math.max(0, clientX - x + y - clientY);
+        button.style.setProperty("--pull", 1 + distance / 200);
+      }
+      button.addEventListener("pointermove", pull);
+      button.addEventListener("lostpointercapture", () => {
+        button.removeEventListener("pointermove", pull);
+        button.style.removeProperty("--pull");
+      }, {once:true});
+    });
+
+    // Only the displayed names change. Keep both search languages and the original market name.
+    const language = ru && document.querySelector(".wc-language");
+    const nameKey = "weaponCatalog.nameLanguage";
+    let nameLocale = ru ? "ru" : "en";
+    function paintName(entry) {
+      const {row,card} = entry;
+      const english = nameLocale === "en";
+      const caption = card.querySelector(".wc-name");
+      const sub = english ? row.subEn : row.sub;
+      let title = modelTitle.textContent + " | " + entry.name;
+      if (group) {
+        if (english) title = row.market;
+        else if (row.effect) title = entry.name + " (" + sub.toLocaleLowerCase("ru") + ")";
+        else if (root.dataset.group === "agents") title = [entry.name,sub].filter(Boolean).join(" | ");
+        else title = [sub,entry.name].filter(Boolean).join(" | ");
+      }
+      caption.lang = nameLocale;
+      caption.dataset.en = entry.en;
+      caption.title = title;
+      caption.querySelector("strong").textContent = entry.name;
+      const secondary = card.querySelector(".wc-sub");
+      if (secondary) {
+        secondary.textContent = sub || "";
+        secondary.dataset.en = row.subEn || "";
+      }
+      const inspect = card.querySelector(".wc-inspect");
+      if (inspect) inspect.setAttribute("aria-label", (ru ? "Осмотреть " : "Inspect ") + title);
+    }
+    function setNameLocale(locale) {
+      nameLocale = locale;
+      const english = locale === "en";
+      language.title = english ? "Показать названия на русском" : "Показать названия на английском";
+      language.setAttribute("aria-pressed", String(english));
+      modelTitle.textContent = english ? model : localModel;
+      modelTitle.lang = locale;
+      for (const entry of rows) {
+        entry.name = english ? entry.en : entry.row.name;
+        if (entry.card?.isConnected) paintName(entry);
+      }
+    }
+    if (language) {
+      try {
+        if (localStorage.getItem(nameKey) === "en") nameLocale = "en";
+      } catch { /* Storage may be disabled. */ }
+      setNameLocale(nameLocale);
+      document.documentElement.classList.remove("wc-pre-en");
+      language.addEventListener("click", () => {
+        setNameLocale(nameLocale === "ru" ? "en" : "ru");
+        try { localStorage.setItem(nameKey, nameLocale); } catch { /* Keep the current choice for this page. */ }
+        if (sort.value === "name") motion.update(display);
+      });
+    }
+
+    const tools = root.querySelector(".wc-density");
+    const less = tools.querySelector('[data-step="-1"]');
+    const more = tools.querySelector('[data-step="1"]');
+    const auto = tools.querySelector('[data-step="0"]');
+    const storageKey = "weaponCatalog.columns";
+    let preferred = 0, columns;
+    try {
+      const n = Number(localStorage.getItem(storageKey));
+      if (Number.isInteger(n) && n >= 6 && n <= 12) preferred = n;
+    } catch { /* local storage can be disabled */ }
+
+    function sizeGrid() {
+      const css = getComputedStyle(grid);
+      const natural = parseInt(css.getPropertyValue("--wc-auto"),10);
+      // A narrow viewport keeps its own layout without losing the desktop preference.
+      const limit = Math.max(6, Math.min(12, Math.floor((grid.clientWidth + 8) / 126)));
+      const manual = natural >= 6 && preferred;
+      const next = manual ? Math.min(preferred,limit) : natural;
+      columns = next;
+      if (manual) grid.style.setProperty("--columns",String(next));
+      else grid.style.removeProperty("--columns");
+      auto.setAttribute("aria-label", ru ? "Автоматический размер. Сейчас в ряду " + next : "Auto size. Currently " + next + " cards per row");
+      less.disabled = columns <= 6;
+      more.disabled = columns >= limit;
+      auto.setAttribute("aria-pressed",String(!manual));
+      auto.title = ru ? "Автоматический размер · " + natural + " в ряду" : "Auto size · " + natural + " per row";
+    }
+    tools.addEventListener("click", event => {
+      const button = event.target.closest("[data-step]");
+      if (!button || button.disabled) return;
+      const delta = Number(button.dataset.step);
+      preferred = delta ? columns + delta : 0;
+      try {
+        if (preferred) localStorage.setItem(storageKey,String(preferred));
+        else localStorage.removeItem(storageKey);
+      } catch { /* The preference still works for the open page. */ }
+      motion.update(sizeGrid);
+    });
+    sizeGrid();
+    if (window.ResizeObserver) new ResizeObserver(sizeGrid).observe(root);
+    else window.addEventListener("resize",sizeGrid);
+
+    function showNext() {
+      if (rendered >= matching.length) return;
+      grid.append(...matching.slice(rendered,rendered+batch).map(getCard));
+      rendered = Math.min(rendered+batch,matching.length);
+      syncMore();
+    }
+    function syncMore() {
+      if (!moreItems) return;
+      moreItems.hidden = rendered >= matching.length;
+      moreItems.querySelector("span").textContent = rendered + "/" + matching.length;
+    }
+    if (moreItems) {
+      moreItems.addEventListener("click",showNext);
+      if (window.IntersectionObserver) {
+        const observer = new IntersectionObserver(entries=>{
+          if (entries.some(r=>r.isIntersecting)) showNext();
+        },{rootMargin:"420px 0px"});
+        observer.observe(moreItems);
+      }
+    }
+
+    function display() {
+      let term = normalize(input.value);
+      const prefix = !group && modelTerms.find(name => term.startsWith(name));
+      if (prefix) term = term.slice(prefix.length);
+      const rarities = new Set(Array.from(grade?.selectedOptions || [],option => option.value));
+      const shown = [];
+      for (const entry of rows) {
+        const {row,terms} = entry;
+        if (rarities.size && !rarities.has(row.grade)) continue;
+        if (term && !terms.some(label => label.includes(term))) continue;
+        if (extraFields.some(f=>f.value && row[f.dataset.kc] !== f.value)) continue;
+        let code = wear?.value || "";
+        if (color?.value && !(row.wearColors?.[code] || row.colors).includes(color.value)) {
+          if (code) continue;
+          code = Object.keys(row.wearColors || {}).find(k => row.wearColors[k].includes(color.value));
+          if (!code) continue;
+        }
+        const version = edition?.value || row.defaultEdition || "normal";
+        let cents = row.min, high;
+        if (row.offers) {
+          const offers = row.offers[version];
+          if (!offers || (code && !Object.hasOwn(offers,code))) continue;
+          const values = (code ? [offers[code]] : Object.values(offers)).filter(Number.isFinite);
+          cents = values.length ? Math.min(...values) : null;
+          high = values.length ? Math.max(...values) : null;
+        }
+        if (max?.value && (!cents || cents > 100 * Number(max.value))) continue;
+        Object.assign(entry,{cents,high,version,code});
+        shown.push(entry);
+      }
+      switch (sort.value) {
+        case "asc": case "desc": {
+          const sign = sort.value === "asc" ? 1 : -1;
+          shown.sort((a,b) => Number(!a.cents)-Number(!b.cents) || sign * (a.cents-b.cents));
+          break;
+        }
+        case "common": case "rare":
+          shown.sort((a,b) => (a.rarity-b.rarity) * (sort.value === "rare" ? -1 : 1));
+          break;
+        case "name":
+          shown.sort((a,b) => a.name.localeCompare(b.name,nameLocale));
+      }
+      matching = shown;
+      rendered = Math.min(batch,matching.length);
+      const cards = matching.slice(0,rendered).map(getCard);
+      if (feature && (!input.value && !fields.some(f=>f!==sort && f.value))) cards.unshift(feature);
+      if (cards.length !== grid.children.length || cards.some((card,i)=>grid.children[i]!==card))
+        grid.replaceChildren(...cards);
+      syncMore();
+      empty.hidden = !!shown.length;
+      total.textContent = shown.length === rows.length ? String(rows.length) : shown.length + "/" + rows.length;
+      resetFilters.disabled = !(input.value || fields.some(field => field.value));
+      pickers.forEach(p => p.sync());
+    }
+
+    function change(replace = false) {
+      motion.update(display);
+      const url = new URL(location.href);
+      const set = (key,value) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key);
+      for (const field of fields) {
+        const value = field.multiple ? Array.from(field.selectedOptions,opt => opt.value).join(",") : field.value;
+        set(field.dataset.kc,value);
+      }
+      set("q",input.value.trim());
+      if (url.href !== location.href) history[replace ? "replaceState" : "pushState"](history.state,"",url);
+    }
+
+    function restore(params) {
+      for (const field of fields) {
+        const value = params.get(field.dataset.kc) || "";
+        if (field.multiple) {
+          const values = new Set(value.split(",").filter(Boolean));
+          for (const option of field.options) option.selected = values.has(option.value);
+        } else {
+          field.value = value;
+          if (field.selectedIndex < 0) field.selectedIndex = 0;
+        }
+      }
+      input.value = params.get("q") || "";
+    }
+
+    fields.forEach(field => field.addEventListener("change", () => change()));
+    input.addEventListener("input", () => change(true));
+    for (const button of [resetFilters,empty.querySelector("[data-reset]")]) {
+      button.addEventListener("click", () => {
+        restore(new URLSearchParams());
+        change();
+      });
+    }
+    function load() {
+      motion.stop();
+      restore(new URLSearchParams(location.search));
+      display();
+    }
+    window.addEventListener("popstate",load);
+    load();
+  }
+
   function initDirectory() {
     const modelGrid = root.querySelector("#kc-models");
     const secondary = root.querySelector(".kc-other");
@@ -551,11 +900,11 @@
     setPrice(price, cents);
   }
 
-  function setPrice(price, cents) {
+  function setPrice(price, cents, label = "") {
     price.replaceChildren();
     if (cents) {
       const prefix = document.createElement("small");
-      prefix.textContent = ru ? "от" : "from";
+      prefix.textContent = label || (ru ? "от" : "from");
       price.append(prefix, " $" + usd.format(cents / 100));
     } else price.textContent = "—";
   }

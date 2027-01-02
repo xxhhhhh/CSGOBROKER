@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.cc/topic/cases/snakebite-case">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.cc/ru/topic/cases/snakebite-case">
     <meta content="Ознакомьтесь с полной коллекцией скинов из кейса «Змеиный укус», добавленного в Мае 2021 года." name="description">
@@ -59,7 +60,7 @@
              accurateTrackBounce:true
         });
      </script>
-     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="eb7420a92b129289562425e90398faad4cc0fe51">
+     <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="229ca154bfd4873c8a227f9e00e7aa513046405b">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,7 +93,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T19:13:55+03:00"
+      "dateModified": "2027-01-02T17:47:02+03:00"
     },
     {
       "@type": "ImageObject",
@@ -483,36 +484,40 @@
 <div class="siteleftpannel">
       <div class="siteblock">
         <div class="item-topic-grandbox">
-          <div class="logobg">
-            <img alt="Snakebite Case" draggable="false" src="/img/skins/cases/snakebite-case.webp">
-          </div>
-
-          <div class="topic-grandbox">          <!-- AUTO:items-nav:start -->
-            <div class="section first">
-              <div class="navigation-weapon-type white notexist">Ширпотреб</div>
-              <div class="navigation-weapon-type lblue notexist">Промышленное</div>
-              <div class="navigation-weapon-type blue enabled">Армейское</div>
-              <div class="navigation-weapon-type purple enabled">Запрещенное</div>
-              <div class="navigation-weapon-type pink enabled">Засекреченное</div>
-              <div class="navigation-weapon-type red enabled">Тайное</div>
-              <div class="navigation-weapon-type gold notexist">Контрабанда</div>
+          <div class="wc-side wc-group-side">
+              <div class="wc-hero">
+                <img src="/img/skins/cases/snakebite-case.webp" alt="Snakebite Case" draggable="false">
+                <div class="wc-options" role="group" aria-label="Отображение карточек">
+                  <button type="button" id="Rarity-Toggle" aria-pressed="true" aria-label="Показывать метку редкости" title="Показывать метку редкости"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg></button>
+                  <button type="button" id="Price-Toggle" aria-pressed="true" aria-label="Показывать цены" title="Показывать цены"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg></button>
+                  <button type="button" id="Glow-Toggle" aria-pressed="false" aria-label="Постоянная подсветка и блик" title="Постоянная подсветка и блик"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.8 6.7 2.3 8.2 9 9-6.7.8-8.2 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+                  <button type="button" class="wc-language" aria-pressed="false" aria-label="Английские названия скинов" title="Показать названия на английском"><svg class="wh-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="lang-en" d="M2 12 6 2l4 10M3.3 9h5.4"/><path class="lang-ru" d="M21 22V12h-5a3 3 0 0 0 0 6h5m-5 0-3.5 4"/><path class="lang-swap" d="M14 3a7 7 0 0 1 7 5m0-4v4h-4M10 21a7 7 0 0 1-7-5m0 4v-4h4"/></svg></button>
+                  <script>
+                    // Apply stored choices before the browser reaches the first card.
+                    (() => {
+                      const bar = document.currentScript.parentElement;
+                      try {
+                        if (localStorage.getItem("weaponCatalog.nameLanguage") === "en") {
+                          document.documentElement.classList.add("wc-pre-en");
+                          bar.querySelector(".wc-language").setAttribute("aria-pressed","true");
+                        }
+                        const state = JSON.parse(localStorage.getItem("SkinsToggleState")) || {};
+                        for (const [id,key] of [["Price","showprice"],["Rarity","showrarity"],["Glow","showglow"]]) {
+                          if (typeof state[key] === "boolean")
+                            bar.querySelector("#" + id + "-Toggle").setAttribute("aria-pressed",String(state[key]));
+                        }
+                      } catch { /* Use the static defaults when storage is unavailable. */ }
+                    })();
+                  </script>
+                </div>
+              </div>
+              <div class="wc-summary" data-group="cases">
+                <strong data-en="Snakebite Case"><span>Snakebite Case</span></strong>
+                <span class="wc-type">Оружейный кейс</span><a class="wc-quote" href="/ru/topic/skin/snakebite-case.html" title="Цена кейса · Snakebite Case" aria-label="Цена кейса от $0,33">
+                <small>от</small> $0,33<svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <span class="wc-count" title="Количество предметов"><svg class="wh-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-total" role="status" aria-label="Предметов в каталоге">17</span></span>
+              </div>
             </div>
-            <div class="section searchers">
-              <div class="navigation-weapon-sort" data-title="Сорт по Редкости" id="Quality-Filter">
-                <i class="officon sort"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Редкость" id="Rarity-Toggle">
-                <i class="officon diamond"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Показать Цены" id="Price-Toggle">
-                <i class="officon price"></i>
-              </div>
-              <div class="navigation-weapon-sort" data-title="Сорт по Цене" id="Price-Filter">
-                <i class="officon sort"></i>
-              </div>
-            </div>
-          <!-- AUTO:items-nav:end -->
-          </div>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -527,95 +532,440 @@
           <!-- AUTO:topic-nav-desktop:end -->
         </div>
         
-        <div class="box-skins solo">
-
-          <div class="box-skins-list">
-            <div class="skin red" skin-id="In Living Color" weapon="m4a4">
-              <img src="/img/skins/m4a4/in-living-color.webp" draggable="false" alt="M4A4 | In Living Color">
-              <div class="skin-desc-name">M4A4 | In Living Color</div>
-              <div class="skin-price-info loading"></div>
+        <div class="wc-catalog">
+          <section class="kc kc-weapon wc-group showprice showrarity" data-group="cases" aria-labelledby="kc-heading">
+              <script>
+                // Deferred handlers take over these same classes after parsing.
+                for (const id of ["Price","Rarity","Glow"]) {
+                  const button = document.getElementById(id + "-Toggle");
+                  document.currentScript.parentElement.classList.toggle("show" + id.toLowerCase(), button.getAttribute("aria-pressed") === "true");
+                }
+              </script>
+              <h2 class="kc-label" id="kc-heading">Snakebite Case</h2>
+              <div class="wc-controls">
+                <div class="wc-start">
+                  <label class="wc-search"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" class="kc-search" autocomplete="off" aria-label="Поиск по названию предмета"></label>
+                  <button type="button" class="kc-reset" disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+                </div>
+                <div class="wc-pickers" data-count="7">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rare">Сначала редкие</option><option value="common">Сначала обычные</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin red" skin-id="The Traitor" weapon="usp-s">
-              <img src="/img/skins/usp-s/traitor.webp" draggable="false" alt="USP-S | The Traitor">
-              <div class="skin-desc-name">USP-S | The Traitor</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="1">До $1</option><option value="5">До $5</option><option value="10">До $10</option><option value="25">До $25</option><option value="50">До $50</option><option value="100">До $100</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option></select>
             </div>
-            <div class="skin pink" skin-id="Chromatic Aberration" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/chromatic-aberration.webp" draggable="false" alt="Galil AR | Chromatic Aberration">
-              <div class="skin-desc-name">Galil AR | Chromatic Aberration</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 6-10 11L2 10zM2 10h20M12 21 8.5 10 12 4l3.5 6L12 21"/></svg><span class="kc-current">Все редкости</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-multiselectable="true" aria-label="Редкость" id="kc-list-grade" hidden></div>
+              <select hidden multiple data-kc="grade" aria-label="Редкость"><option value="">Все редкости</option><option value="blue" data-tint="#4b69ff">Армейское</option><option value="purple" data-tint="#8847ff">Запрещённое</option><option value="pink" data-tint="#d32ce6">Засекреченное</option><option value="red" data-tint="#eb4b4b">Тайное</option></select>
             </div>
-            <div class="skin pink" skin-id="Food Chain" weapon="mp9">
-              <img src="/img/skins/mp9/food-chain.webp" draggable="false" alt="MP9 | Food Chain">
-              <div class="skin-desc-name">MP9 | Food Chain</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-weapon" aria-label="Модель" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все модели</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Модель" id="kc-list-weapon" hidden></div>
+              <select hidden data-kc="weapon" aria-label="Модель"><option value="">Все модели</option><option value="galil-ar">Автомат «Галиль»</option><option value="negev">Негев</option><option value="r8-revolver">Револьвер R8</option><option value="ak-47">AK-47</option><option value="cz75-auto">CZ75-Auto</option><option value="desert-eagle">Desert Eagle</option><option value="glock-18">Glock-18</option><option value="m249">M249</option><option value="m4a4">M4A4</option><option value="mac-10">MAC-10</option><option value="mp9">MP9</option><option value="nova">Nova</option><option value="p250">P250</option><option value="sg-553">SG 553</option><option value="ump-45">UMP-45</option><option value="usp-s">USP-S</option><option value="xm1014">XM1014</option></select>
             </div>
-            <div class="skin pink" skin-id="XOXO" weapon="xm1014">
-              <img src="/img/skins/xm1014/xoxo.webp" draggable="false" alt="XM1014 | XOXO">
-              <div class="skin-desc-name">XM1014 | XOXO</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-edition" aria-label="Версия" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Обычная</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Версия" id="kc-list-edition" hidden></div>
+              <select hidden data-kc="edition" aria-label="Версия"><option value="">Обычная</option><option value="stattrak">StatTrak™</option></select>
             </div>
-            <div class="skin purple" skin-id="Slate" weapon="ak-47">
-              <img src="/img/skins/ak-47/slate.webp" draggable="false" alt="AK-47 | Slate">
-              <div class="skin-desc-name">AK-47 | Slate</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin purple" skin-id="Trigger Discipline" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/trigger-discipline.webp" draggable="false" alt="Desert Eagle | Trigger Discipline">
-              <div class="skin-desc-name">Desert Eagle | Trigger Discipline</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="blue" data-tint="#4080ff">Синие</option><option value="purple" data-tint="#a274f5">Фиолетовые</option><option value="pink" data-tint="#ff70c2">Розовые</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin purple" skin-id="Cyber Shell" weapon="p250">
-              <img src="/img/skins/p250/cyber-shell.webp" draggable="false" alt="P250 | Cyber Shell">
-              <div class="skin-desc-name">P250 | Cyber Shell</div>
-              <div class="skin-price-info loading"></div>
+                </div>
+                <div class="wc-density" role="group" aria-label="Карточек в ряду">
+                  <button type="button" data-step="-1" aria-label="Меньше карточек в ряду" title="Меньше карточек в ряду" disabled></button>
+                  <button type="button" data-step="0" aria-label="Автоматически подбирать число карточек в ряду" title="Автоматический размер"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+                  <button type="button" data-step="1" aria-label="Больше карточек в ряду" title="Больше карточек в ряду"></button>
+                </div>
+              </div>
+              <div class="box-skins solo">
+                <div class="kc-grid" data-box-id="weapon-catalog">
+                  <a class="kc-card wc-pool" href="?pool=rare" aria-label="Перчатки · 24">
+              <span class="wc-four"><img src="/img/skins/gloves/nocts.webp" alt="★ Sport Gloves | Nocts" draggable="false" decoding="async"><img src="/img/skins/gloves/snow-leopard.webp" alt="★ Driver Gloves | Snow Leopard" draggable="false" decoding="async"><img src="/img/skins/gloves/slingshot.webp" alt="★ Sport Gloves | Slingshot" draggable="false" decoding="async"><img src="/img/skins/gloves/scarlet-shamagh.webp" alt="★ Sport Gloves | Scarlet Shamagh" draggable="false" decoding="async"></span>
+              <strong>Перчатки<svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></strong>
+              <span><svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>24</span>
+            </a><article class="kc-card wc-skin" data-slug="m4a4-in-living-color" data-rarity="red" style="--grade:#eb4b4b" weapon="m4a4" skin-id="In Living Color">
+                <div class="kc-art"><img alt="M4A4 | In Living Color" src="/img/skins/m4a4/in-living-color.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="In Living Color" title="M4A4 | In Living Color" href="/ru/topic/skin/m4a4-in-living-color.html"><strong>В живом цвете</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M4A4">M4A4</span><span class="kc-price"><small>от</small> $22,64</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть В живом цвете"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="usp-s-the-traitor" data-rarity="red" style="--grade:#eb4b4b" weapon="usp-s" skin-id="The Traitor">
+                <div class="kc-art"><img alt="USP-S | The Traitor" src="/img/skins/usp-s/traitor.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="The Traitor" title="USP-S | The Traitor" href="/ru/topic/skin/usp-s-the-traitor.html"><strong>Предатель</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="USP-S">USP-S</span><span class="kc-price"><small>от</small> $26,16</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Предатель"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="galil-ar-chromatic-aberration" data-rarity="pink" style="--grade:#d32ce6" weapon="galil-ar" skin-id="Chromatic Aberration">
+                <div class="kc-art"><img alt="Galil AR | Chromatic Aberration" src="/img/skins/galil-ar/chromatic-aberration.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Chromatic Aberration" title="Galil AR | Chromatic Aberration" href="/ru/topic/skin/galil-ar-chromatic-aberration.html"><strong>Хроматическая аберрация</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Galil AR">Автомат «Галиль»</span><span class="kc-price"><small>от</small> $2,96</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Хроматическая аберрация"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mp9-food-chain" data-rarity="pink" style="--grade:#d32ce6" weapon="mp9" skin-id="Food Chain">
+                <div class="kc-art"><img alt="MP9 | Food Chain" src="/img/skins/mp9/food-chain.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Food Chain" title="MP9 | Food Chain" href="/ru/topic/skin/mp9-food-chain.html"><strong>Пищевая цепь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MP9">MP9</span><span class="kc-price"><small>от</small> $2,66</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пищевая цепь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="xm1014-xoxo" data-rarity="pink" style="--grade:#d32ce6" weapon="xm1014" skin-id="XOXO">
+                <div class="kc-art"><img alt="XM1014 | XOXO" src="/img/skins/xm1014/xoxo.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="XOXO" title="XM1014 | XOXO" href="/ru/topic/skin/xm1014-xoxo.html"><strong>Целую-обнимаю</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="XM1014">XM1014</span><span class="kc-price"><small>от</small> $2,68</span></div>
+                <span class="wc-grade" title="Засекреченное" aria-label="Засекреченное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Целую-обнимаю"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ak47-slate" data-rarity="purple" style="--grade:#8847ff" weapon="ak-47" skin-id="Slate">
+                <div class="kc-art"><img alt="AK-47 | Slate" src="/img/skins/ak-47/slate.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slate" title="AK-47 | Slate" href="/ru/topic/skin/ak47-slate.html"><strong>Сланец</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="AK-47">AK-47</span><span class="kc-price"><small>от</small> $3,23</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Сланец"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="desert-eagle-trigger-discipline" data-rarity="purple" style="--grade:#8847ff" weapon="desert-eagle" skin-id="Trigger Discipline">
+                <div class="kc-art"><img alt="Desert Eagle | Trigger Discipline" src="/img/skins/desert-eagle/trigger-discipline.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Trigger Discipline" title="Desert Eagle | Trigger Discipline" href="/ru/topic/skin/desert-eagle-trigger-discipline.html"><strong>Стрелковая дисциплина</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Desert Eagle">Desert Eagle</span><span class="kc-price"><small>от</small> $0,51</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Стрелковая дисциплина"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="p250-cyber-shell" data-rarity="purple" style="--grade:#8847ff" weapon="p250" skin-id="Cyber Shell">
+                <div class="kc-art"><img alt="P250 | Cyber Shell" src="/img/skins/p250/cyber-shell.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Cyber Shell" title="P250 | Cyber Shell" href="/ru/topic/skin/p250-cyber-shell.html"><strong>Киберпанцирь</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="P250">P250</span><span class="kc-price"><small>от</small> $0,28</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Киберпанцирь"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="negev-dev-texture" data-rarity="purple" style="--grade:#8847ff" weapon="negev" skin-id="dev_texture">
+                <div class="kc-art"><img alt="Negev | dev_texture" src="/img/skins/negev/dev-texture.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="dev_texture" title="Negev | dev_texture" href="/ru/topic/skin/negev-dev-texture.html"><strong>dev_texture</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Negev">Негев</span><span class="kc-price"><small>от</small> $0,32</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть dev_texture"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="mac-10-button-masher" data-rarity="purple" style="--grade:#8847ff" weapon="mac-10" skin-id="Button Masher">
+                <div class="kc-art"><img alt="MAC-10 | Button Masher" src="/img/skins/mac-10/button-masher.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Button Masher" title="MAC-10 | Button Masher" href="/ru/topic/skin/mac-10-button-masher.html"><strong>Кнопкодав</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="MAC-10">MAC-10</span><span class="kc-price"><small>от</small> $0,30</span></div>
+                <span class="wc-grade" title="Запрещённое" aria-label="Запрещённое"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кнопкодав"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="glock-18-clear-polymer" data-rarity="blue" style="--grade:#4b69ff" weapon="glock-18" skin-id="Clear Polymer">
+                <div class="kc-art"><img alt="Glock-18 | Clear Polymer" src="/img/skins/glock-18/clear-polymer.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Clear Polymer" title="Glock-18 | Clear Polymer" href="/ru/topic/skin/glock-18-clear-polymer.html"><strong>Прозрачный полимер</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Glock-18">Glock-18</span><span class="kc-price"><small>от</small> $0,26</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Прозрачный полимер"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="cz75-auto-circaetus" data-rarity="blue" style="--grade:#4b69ff" weapon="cz75-auto" skin-id="Circaetus">
+                <div class="kc-art"><img alt="CZ75-Auto | Circaetus" src="/img/skins/cz75-auto/circaetus.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Circaetus" title="CZ75-Auto | Circaetus" href="/ru/topic/skin/cz75-auto-circaetus.html"><strong>Настоящий змееяд</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="CZ75-Auto">CZ75-Auto</span><span class="kc-price"><small>от</small> $0,23</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Настоящий змееяд"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="nova-windblown" data-rarity="blue" style="--grade:#4b69ff" weapon="nova" skin-id="Windblown">
+                <div class="kc-art"><img alt="Nova | Windblown" src="/img/skins/nova/windblown.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Windblown" title="Nova | Windblown" href="/ru/topic/skin/nova-windblown.html"><strong>На крыльях ветра</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Nova">Nova</span><span class="kc-price"><small>от</small> $0,22</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть На крыльях ветра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sg-553-heavy-metal" data-rarity="blue" style="--grade:#4b69ff" weapon="sg-553" skin-id="Heavy Metal">
+                <div class="kc-art"><img alt="SG 553 | Heavy Metal" src="/img/skins/sg-553/heavy-metal.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Heavy Metal" title="SG 553 | Heavy Metal" href="/ru/topic/skin/sg-553-heavy-metal.html"><strong>Тяжёлый метал</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="SG 553">SG 553</span><span class="kc-price"><small>от</small> $0,22</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Тяжёлый метал"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="r8-revolver-junk-yard" data-rarity="blue" style="--grade:#4b69ff" weapon="r8-revolver" skin-id="Junk Yard">
+                <div class="kc-art"><img alt="R8 Revolver | Junk Yard" src="/img/skins/r8-revolver/junk-yard.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Junk Yard" title="R8 Revolver | Junk Yard" href="/ru/topic/skin/r8-revolver-junk-yard.html"><strong>Автосвалка</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="R8 Revolver">Револьвер R8</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Автосвалка"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="ump-45-oscillator" data-rarity="blue" style="--grade:#4b69ff" weapon="ump-45" skin-id="Oscillator">
+                <div class="kc-art"><img alt="UMP-45 | Oscillator" src="/img/skins/ump-45/oscillator.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Oscillator" title="UMP-45 | Oscillator" href="/ru/topic/skin/ump-45-oscillator.html"><strong>Осциллятор</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="UMP-45">UMP-45</span><span class="kc-price"><small>от</small> $0,21</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Осциллятор"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="m249-o-s-i-p-r" data-rarity="blue" style="--grade:#4b69ff" weapon="m249" skin-id="O.S.I.P.R.">
+                <div class="kc-art"><img alt="M249 | O.S.I.P.R." src="/img/skins/m249/osipr.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="O.S.I.P.R." title="M249 | O.S.I.P.R." href="/ru/topic/skin/m249-o-s-i-p-r.html"><strong>O.S.I.P.R.</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="M249">M249</span><span class="kc-price"><small>от</small> $0,22</span></div>
+                <span class="wc-grade" title="Армейское" aria-label="Армейское"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть O.S.I.P.R."><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                </div>
+              </div>
+              <div class="kc-empty" hidden><strong>Нет предметов с такими параметрами</strong><button type="button" data-reset>Сбросить фильтры</button></div>
+              <script type="application/json" id="kc-data">{"m4a4-in-living-color":{"id":"In Living Color","weapon":"m4a4","grade":"red","market":"M4A4 | In Living Color","image":"/img/skins/m4a4/in-living-color.webp","name":"В живом цвете","en":"In Living Color","sub":"M4A4","subEn":"M4A4","offers":{"normal":{"fn":8183,"mw":3844,"ft":3373,"ww":2734,"bs":2264},"stattrak":{"fn":10499,"mw":5092,"ft":2699,"ww":2674,"bs":2406}},"images":{"fn":"/img/skins/m4a4/in-living-color-factory-new.webp","mw":"/img/skins/m4a4/in-living-color-factory-new.webp","ft":"/img/skins/m4a4/in-living-color-field-tested.webp","ww":"/img/skins/m4a4/in-living-color-field-tested.webp","bs":"/img/skins/m4a4/in-living-color-battle-scarred.webp"},"colors":[],"min":2264},"usp-s-the-traitor":{"id":"The Traitor","weapon":"usp-s","grade":"red","market":"USP-S | The Traitor","image":"/img/skins/usp-s/traitor.webp","name":"Предатель","en":"The Traitor","sub":"USP-S","subEn":"USP-S","offers":{"normal":{"fn":9725,"mw":4635,"ft":3045,"ww":2754,"bs":2616},"stattrak":{"fn":19500,"mw":7273,"ft":4683,"ww":3432,"bs":3321}},"images":{"fn":"/img/skins/usp-s/traitor-factory-new.webp","mw":"/img/skins/usp-s/traitor-factory-new.webp","ft":"/img/skins/usp-s/traitor-field-tested.webp","ww":"/img/skins/usp-s/traitor-field-tested.webp","bs":"/img/skins/usp-s/traitor-battle-scarred.webp"},"colors":["red"],"min":2616},"galil-ar-chromatic-aberration":{"id":"Chromatic Aberration","weapon":"galil-ar","grade":"pink","market":"Galil AR | Chromatic Aberration","image":"/img/skins/galil-ar/chromatic-aberration.webp","name":"Хроматическая аберрация","en":"Chromatic Aberration","sub":"Автомат «Галиль»","subEn":"Galil AR","offers":{"normal":{"fn":1866,"mw":647,"ft":365,"ww":302,"bs":296},"stattrak":{"fn":3308,"mw":1210,"ft":665,"ww":449,"bs":442}},"images":{"fn":"/img/skins/galil-ar/chromatic-aberration-factory-new.webp","mw":"/img/skins/galil-ar/chromatic-aberration-factory-new.webp","ft":"/img/skins/galil-ar/chromatic-aberration-field-tested.webp","ww":"/img/skins/galil-ar/chromatic-aberration-field-tested.webp","bs":"/img/skins/galil-ar/chromatic-aberration-battle-scarred.webp"},"colors":["black","pink","purple"],"min":296},"mp9-food-chain":{"id":"Food Chain","weapon":"mp9","grade":"pink","market":"MP9 | Food Chain","image":"/img/skins/mp9/food-chain.webp","name":"Пищевая цепь","en":"Food Chain","sub":"MP9","subEn":"MP9","offers":{"normal":{"fn":1553,"mw":588,"ft":330,"ww":307,"bs":266},"stattrak":{"fn":2986,"mw":1328,"ft":513,"ww":343,"bs":339}},"images":{"fn":"/img/skins/mp9/food-chain-factory-new.webp","mw":"/img/skins/mp9/food-chain-factory-new.webp","ft":"/img/skins/mp9/food-chain-field-tested.webp","ww":"/img/skins/mp9/food-chain-field-tested.webp","bs":"/img/skins/mp9/food-chain-battle-scarred.webp"},"colors":[],"min":266},"xm1014-xoxo":{"id":"XOXO","weapon":"xm1014","grade":"pink","market":"XM1014 | XOXO","image":"/img/skins/xm1014/xoxo.webp","name":"Целую-обнимаю","en":"XOXO","sub":"XM1014","subEn":"XM1014","offers":{"normal":{"fn":1232,"mw":466,"ft":318,"ww":295,"bs":268},"stattrak":{"fn":2309,"mw":727,"ft":333,"ww":300,"bs":312}},"images":{"fn":"/img/skins/xm1014/xoxo-factory-new.webp","mw":"/img/skins/xm1014/xoxo-factory-new.webp","ft":"/img/skins/xm1014/xoxo-field-tested.webp","ww":"/img/skins/xm1014/xoxo-field-tested.webp","bs":"/img/skins/xm1014/xoxo-battle-scarred.webp"},"colors":["green","pink"],"min":268},"ak47-slate":{"id":"Slate","weapon":"ak-47","grade":"purple","market":"AK-47 | Slate","image":"/img/skins/ak-47/slate.webp","name":"Сланец","en":"Slate","sub":"AK-47","subEn":"AK-47","offers":{"normal":{"fn":1243,"mw":613,"ft":371,"ww":342,"bs":323},"stattrak":{"fn":3800,"mw":1750,"ft":1071,"ww":966,"bs":909}},"images":{"fn":"/img/skins/ak-47/slate-factory-new.webp","mw":"/img/skins/ak-47/slate-factory-new.webp","ft":"/img/skins/ak-47/slate-field-tested.webp","ww":"/img/skins/ak-47/slate-field-tested.webp","bs":"/img/skins/ak-47/slate-battle-scarred.webp"},"colors":["black"],"min":323},"desert-eagle-trigger-discipline":{"id":"Trigger Discipline","weapon":"desert-eagle","grade":"purple","market":"Desert Eagle | Trigger Discipline","image":"/img/skins/desert-eagle/trigger-discipline.webp","name":"Стрелковая дисциплина","en":"Trigger Discipline","sub":"Desert Eagle","subEn":"Desert Eagle","offers":{"normal":{"fn":507,"mw":162,"ft":63,"ww":51,"bs":52},"stattrak":{"fn":919,"mw":390,"ft":170,"ww":114,"bs":104}},"images":{"fn":"/img/skins/desert-eagle/trigger-discipline-factory-new.webp","mw":"/img/skins/desert-eagle/trigger-discipline-factory-new.webp","ft":"/img/skins/desert-eagle/trigger-discipline-field-tested.webp","ww":"/img/skins/desert-eagle/trigger-discipline-field-tested.webp","bs":"/img/skins/desert-eagle/trigger-discipline-battle-scarred.webp"},"colors":["gray","pink"],"min":51},"p250-cyber-shell":{"id":"Cyber Shell","weapon":"p250","grade":"purple","market":"P250 | Cyber Shell","image":"/img/skins/p250/cyber-shell.webp","name":"Киберпанцирь","en":"Cyber Shell","sub":"P250","subEn":"P250","offers":{"normal":{"fn":332,"mw":69,"ft":35,"ww":33,"bs":28},"stattrak":{"fn":328,"mw":118,"ft":45,"ww":45,"bs":36}},"images":{"fn":"/img/skins/p250/cyber-shell-factory-new.webp","mw":"/img/skins/p250/cyber-shell-factory-new.webp","ft":"/img/skins/p250/cyber-shell-field-tested.webp","ww":"/img/skins/p250/cyber-shell-field-tested.webp","bs":"/img/skins/p250/cyber-shell-battle-scarred.webp"},"colors":["gray"],"min":28},"negev-dev-texture":{"id":"dev_texture","weapon":"negev","grade":"purple","market":"Negev | dev_texture","image":"/img/skins/negev/dev-texture.webp","name":"dev_texture","en":"dev_texture","sub":"Негев","subEn":"Negev","offers":{"normal":{"fn":158,"mw":57,"ft":33,"ww":32,"bs":32},"stattrak":{"fn":243,"mw":100,"ft":43,"ww":41,"bs":39}},"images":{"fn":"/img/skins/negev/dev-texture-factory-new.webp","mw":"/img/skins/negev/dev-texture-factory-new.webp","ft":"/img/skins/negev/dev-texture-field-tested.webp","ww":"/img/skins/negev/dev-texture-field-tested.webp","bs":"/img/skins/negev/dev-texture-battle-scarred.webp"},"colors":["orange"],"min":32},"mac-10-button-masher":{"id":"Button Masher","weapon":"mac-10","grade":"purple","market":"MAC-10 | Button Masher","image":"/img/skins/mac-10/button-masher.webp","name":"Кнопкодав","en":"Button Masher","sub":"MAC-10","subEn":"MAC-10","offers":{"normal":{"fn":338,"mw":102,"ft":34,"ww":30,"bs":32},"stattrak":{"fn":307,"mw":115,"ft":47,"ww":35,"bs":34}},"images":{"fn":"/img/skins/mac-10/button-masher-factory-new.webp","mw":"/img/skins/mac-10/button-masher-factory-new.webp","ft":"/img/skins/mac-10/button-masher-field-tested.webp","ww":"/img/skins/mac-10/button-masher-field-tested.webp","bs":"/img/skins/mac-10/button-masher-battle-scarred.webp"},"colors":["gray"],"min":30},"glock-18-clear-polymer":{"id":"Clear Polymer","weapon":"glock-18","grade":"blue","market":"Glock-18 | Clear Polymer","image":"/img/skins/glock-18/clear-polymer.webp","name":"Прозрачный полимер","en":"Clear Polymer","sub":"Glock-18","subEn":"Glock-18","offers":{"normal":{"fn":286,"mw":68,"ft":32,"ww":26,"bs":26},"stattrak":{"fn":513,"mw":141,"ft":70,"ww":42,"bs":41}},"images":{"fn":"/img/skins/glock-18/clear-polymer-factory-new.webp","mw":"/img/skins/glock-18/clear-polymer-factory-new.webp","ft":"/img/skins/glock-18/clear-polymer-field-tested.webp","ww":"/img/skins/glock-18/clear-polymer-field-tested.webp","bs":"/img/skins/glock-18/clear-polymer-battle-scarred.webp"},"colors":["brown"],"min":26},"cz75-auto-circaetus":{"id":"Circaetus","weapon":"cz75-auto","grade":"blue","market":"CZ75-Auto | Circaetus","image":"/img/skins/cz75-auto/circaetus.webp","name":"Настоящий змееяд","en":"Circaetus","sub":"CZ75-Auto","subEn":"CZ75-Auto","offers":{"normal":{"fn":107,"mw":28,"ft":23,"ww":24,"bs":27},"stattrak":{"fn":163,"mw":51,"ft":27,"ww":24,"bs":23}},"images":{"fn":"/img/skins/cz75-auto/circaetus-factory-new.webp","mw":"/img/skins/cz75-auto/circaetus-factory-new.webp","ft":"/img/skins/cz75-auto/circaetus-field-tested.webp","ww":"/img/skins/cz75-auto/circaetus-field-tested.webp","bs":"/img/skins/cz75-auto/circaetus-battle-scarred.webp"},"colors":["brown","orange"],"min":23},"nova-windblown":{"id":"Windblown","weapon":"nova","grade":"blue","market":"Nova | Windblown","image":"/img/skins/nova/windblown.webp","name":"На крыльях ветра","en":"Windblown","sub":"Nova","subEn":"Nova","offers":{"normal":{"fn":32,"mw":22,"ft":23,"ww":22,"bs":22},"stattrak":{"fn":77,"mw":43,"ft":31,"ww":31,"bs":29}},"images":{"fn":"/img/skins/nova/windblown-factory-new.webp","mw":"/img/skins/nova/windblown-factory-new.webp","ft":"/img/skins/nova/windblown-field-tested.webp","ww":"/img/skins/nova/windblown-field-tested.webp","bs":"/img/skins/nova/windblown-battle-scarred.webp"},"colors":["blue","white"],"min":22},"sg-553-heavy-metal":{"id":"Heavy Metal","weapon":"sg-553","grade":"blue","market":"SG 553 | Heavy Metal","image":"/img/skins/sg-553/heavy-metal.webp","name":"Тяжёлый метал","en":"Heavy Metal","sub":"SG 553","subEn":"SG 553","offers":{"normal":{"fn":87,"mw":27,"ft":30,"ww":22,"bs":22},"stattrak":{"fn":176,"mw":53,"ft":30,"ww":25,"bs":21}},"images":{"fn":"/img/skins/sg-553/heavy-metal-factory-new.webp","mw":"/img/skins/sg-553/heavy-metal-factory-new.webp","ft":"/img/skins/sg-553/heavy-metal-field-tested.webp","ww":"/img/skins/sg-553/heavy-metal-field-tested.webp","bs":"/img/skins/sg-553/heavy-metal-battle-scarred.webp"},"colors":["black"],"min":22},"r8-revolver-junk-yard":{"id":"Junk Yard","weapon":"r8-revolver","grade":"blue","market":"R8 Revolver | Junk Yard","image":"/img/skins/r8-revolver/junk-yard.webp","name":"Автосвалка","en":"Junk Yard","sub":"Револьвер R8","subEn":"R8 Revolver","offers":{"normal":{"fn":132,"mw":29,"ft":29,"ww":22,"bs":21},"stattrak":{"fn":173,"mw":55,"ft":30,"ww":25,"bs":24}},"images":{"fn":"/img/skins/r8-revolver/junk-yard-factory-new.webp","mw":"/img/skins/r8-revolver/junk-yard-factory-new.webp","ft":"/img/skins/r8-revolver/junk-yard-field-tested.webp","ww":"/img/skins/r8-revolver/junk-yard-field-tested.webp","bs":"/img/skins/r8-revolver/junk-yard-battle-scarred.webp"},"colors":["red"],"min":21},"ump-45-oscillator":{"id":"Oscillator","weapon":"ump-45","grade":"blue","market":"UMP-45 | Oscillator","image":"/img/skins/ump-45/oscillator.webp","name":"Осциллятор","en":"Oscillator","sub":"UMP-45","subEn":"UMP-45","offers":{"normal":{"fn":33,"mw":23,"ft":23,"ww":21,"bs":24},"stattrak":{"fn":78,"mw":36,"ft":29,"ww":27,"bs":29}},"images":{"fn":"/img/skins/ump-45/oscillator-factory-new.webp","mw":"/img/skins/ump-45/oscillator-factory-new.webp","ft":"/img/skins/ump-45/oscillator-field-tested.webp","ww":"/img/skins/ump-45/oscillator-field-tested.webp","bs":"/img/skins/ump-45/oscillator-battle-scarred.webp"},"colors":["orange"],"min":21},"m249-o-s-i-p-r":{"id":"O.S.I.P.R.","weapon":"m249","grade":"blue","market":"M249 | O.S.I.P.R.","image":"/img/skins/m249/osipr.webp","name":"O.S.I.P.R.","en":"O.S.I.P.R.","sub":"M249","subEn":"M249","offers":{"normal":{"fn":47,"mw":25,"ft":23,"ww":23,"bs":22},"stattrak":{"fn":107,"mw":45,"ft":26,"ww":25,"bs":23}},"images":{"fn":"/img/skins/m249/osipr-factory-new.webp","mw":"/img/skins/m249/osipr-factory-new.webp","ft":"/img/skins/m249/osipr-field-tested.webp","ww":"/img/skins/m249/osipr-field-tested.webp","bs":"/img/skins/m249/osipr-battle-scarred.webp"},"colors":["blue"],"min":22}}</script>
+              <template id="wc-rare" data-category="Gloves">
+                <div class="wc-pickers" data-count="5">
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">По умолчанию</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+              <select hidden data-kc="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
             </div>
-            <div class="skin purple" skin-id="dev_texture" weapon="negev">
-              <img src="/img/skins/negev/dev-texture.webp" draggable="false" alt="Negev | dev_texture">
-              <div class="skin-desc-name">Negev | dev_texture</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Максимальная цена" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Максимальная цена" id="kc-list-max" hidden></div>
+              <select hidden data-kc="max" aria-label="Максимальная цена"><option value="">Любая цена</option><option value="50">До $50</option><option value="100">До $100</option><option value="150">До $150</option><option value="250">До $250</option><option value="500">До $500</option><option value="1000">До $1000</option><option value="2500">До $2500</option><option value="5000">До $5000</option></select>
             </div>
-            <div class="skin purple" skin-id="Button Masher" weapon="mac-10">
-              <img src="/img/skins/mac-10/button-masher.webp" draggable="false" alt="MAC-10 | Button Masher">
-              <div class="skin-desc-name">MAC-10 | Button Masher</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-weapon" aria-label="Модель" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все модели</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Модель" id="kc-list-weapon" hidden></div>
+              <select hidden data-kc="weapon" aria-label="Модель"><option value="">Все модели</option><option value="driver-gloves">Водительские перчатки</option><option value="moto-gloves">Мотоциклетные перчатки</option><option value="hand-wraps">Обмотки рук</option><option value="broken-fang-gloves">Перчатки «Сломанный клык»</option><option value="specialist-gloves">Перчатки спецназа</option><option value="sport-gloves">Спортивные перчатки</option></select>
             </div>
-            <div class="skin blue" skin-id="Clear Polymer" weapon="glock-18">
-              <img src="/img/skins/glock-18/clear-polymer.webp" draggable="false" alt="Glock-18 | Clear Polymer">
-              <div class="skin-desc-name">Glock-18 | Clear Polymer</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-wear" aria-label="Износ" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 6v1M6.5 8.5l.8.8M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg><span class="kc-current">Любой износ</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Износ" id="kc-list-wear" hidden></div>
+              <select hidden data-kc="wear" aria-label="Износ"><option value="">Любой износ</option><option value="fn">FN · Прямо с завода</option><option value="mw">MW · Немного поношенное</option><option value="ft">FT · После полевых испытаний</option><option value="ww">WW · Поношенное</option><option value="bs">BS · Закалённое в боях</option></select>
             </div>
-            <div class="skin blue" skin-id="Circaetus" weapon="cz75-auto">
-              <img src="/img/skins/cz75-auto/circaetus.webp" draggable="false" alt="CZ75-Auto | Circaetus">
-              <div class="skin-desc-name">CZ75-Auto | Circaetus</div>
-              <div class="skin-price-info loading"></div>
+                  <div class="kc-picker">
+              <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-color" aria-label="Цвет скина" aria-expanded="false">
+                <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Все цвета</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kc-list" role="listbox" aria-label="Цвет скина" id="kc-list-color" hidden></div>
+              <select hidden data-kc="color" aria-label="Цвет скина"><option value="">Все цвета</option><option value="red" data-tint="#ef4552">Красные</option><option value="orange" data-tint="#fc8a3d">Оранжевые</option><option value="yellow" data-tint="#ffda41">Жёлтые</option><option value="green" data-tint="#67d765">Зелёные</option><option value="blue" data-tint="#4080ff">Синие</option><option value="brown" data-tint="#9d6841">Коричневые</option><option value="black" data-tint="#424248">Чёрные</option><option value="gray" data-tint="#858795">Серые</option><option value="white" data-tint="#f2f1f0">Белые</option></select>
             </div>
-            <div class="skin blue" skin-id="Windblown" weapon="nova">
-              <img src="/img/skins/nova/windblown.webp" draggable="false" alt="Nova | Windblown">
-              <div class="skin-desc-name">Nova | Windblown</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Heavy Metal" weapon="sg-553">
-              <img src="/img/skins/sg-553/heavy-metal.webp" draggable="false" alt="SG 553 | Heavy Metal">
-              <div class="skin-desc-name">SG 553 | Heavy Metal</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Junk Yard" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/junk-yard.webp" draggable="false" alt="R8 Revolver | Junk Yard">
-              <div class="skin-desc-name">R8 Revolver | Junk Yard</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Oscillator" weapon="ump-45">
-              <img src="/img/skins/ump-45/oscillator.webp" draggable="false" alt="UMP-45 | Oscillator">
-              <div class="skin-desc-name">UMP-45 | Oscillator</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="O.S.I.P.R." weapon="m249">
-              <img src="/img/skins/m249/osipr.webp" draggable="false" alt="M249 | O.S.I.P.R.">
-              <div class="skin-desc-name">M249 | O.S.I.P.R.</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-</div>
+                </div>
+                <a class="kc-card wc-pool" href="/ru/topic/cases/snakebite-case.html" aria-label="Скины · 17">
+              <span class="wc-four"><img src="/img/skins/usp-s/traitor.webp" alt="USP-S | The Traitor" draggable="false" decoding="async"><img src="/img/skins/m4a4/in-living-color.webp" alt="M4A4 | In Living Color" draggable="false" decoding="async"><img src="/img/skins/ak-47/slate.webp" alt="AK-47 | Slate" draggable="false" decoding="async"><img src="/img/skins/galil-ar/chromatic-aberration.webp" alt="Galil AR | Chromatic Aberration" draggable="false" decoding="async"></span>
+              <strong>Скины<svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></strong>
+              <span><svg class="wh-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>17</span>
+            </a>
+                <article class="kc-card wc-skin" data-slug="sport-gloves-nocts" data-rarity="red" style="--grade:#eb4b4b" weapon="sport-gloves" skin-id="Nocts">
+                <div class="kc-art"><img alt="★ Sport Gloves | Nocts" src="/img/skins/gloves/nocts.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Nocts" title="★ Sport Gloves | Nocts" href="/ru/topic/skin/sport-gloves-nocts.html"><strong>Ноктс</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sport Gloves">Спортивные перчатки</span><span class="kc-price"><small>от</small> $387,43</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Ноктс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="driver-gloves-snow-leopard" data-rarity="red" style="--grade:#eb4b4b" weapon="driver-gloves" skin-id="Snow Leopard">
+                <div class="kc-art"><img alt="★ Driver Gloves | Snow Leopard" src="/img/skins/gloves/snow-leopard.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Snow Leopard" title="★ Driver Gloves | Snow Leopard" href="/ru/topic/skin/driver-gloves-snow-leopard.html"><strong>Снежный барс</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Driver Gloves">Водительские перчатки</span><span class="kc-price"><small>от</small> $191,93</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Снежный барс"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sport-gloves-slingshot" data-rarity="red" style="--grade:#eb4b4b" weapon="sport-gloves" skin-id="Slingshot">
+                <div class="kc-art"><img alt="★ Sport Gloves | Slingshot" src="/img/skins/gloves/slingshot.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Slingshot" title="★ Sport Gloves | Slingshot" href="/ru/topic/skin/sport-gloves-slingshot.html"><strong>Мясник</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sport Gloves">Спортивные перчатки</span><span class="kc-price"><small>от</small> $157,80</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мясник"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sport-gloves-scarlet-shamagh" data-rarity="red" style="--grade:#eb4b4b" weapon="sport-gloves" skin-id="Scarlet Shamagh">
+                <div class="kc-art"><img alt="★ Sport Gloves | Scarlet Shamagh" src="/img/skins/gloves/scarlet-shamagh.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Scarlet Shamagh" title="★ Sport Gloves | Scarlet Shamagh" href="/ru/topic/skin/sport-gloves-scarlet-shamagh.html"><strong>Кровавый шемах</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sport Gloves">Спортивные перчатки</span><span class="kc-price"><small>от</small> $119,40</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровавый шемах"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="sport-gloves-big-game" data-rarity="red" style="--grade:#eb4b4b" weapon="sport-gloves" skin-id="Big Game">
+                <div class="kc-art"><img alt="★ Sport Gloves | Big Game" src="/img/skins/gloves/big-game.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Big Game" title="★ Sport Gloves | Big Game" href="/ru/topic/skin/sport-gloves-big-game.html"><strong>Крупная добыча</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Sport Gloves">Спортивные перчатки</span><span class="kc-price"><small>от</small> $92,62</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Крупная добыча"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="hand-wraps-caution" data-rarity="red" style="--grade:#eb4b4b" weapon="hand-wraps" skin-id="CAUTION!">
+                <div class="kc-art"><img alt="★ Hand Wraps | CAUTION!" src="/img/skins/gloves/caution.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="CAUTION!" title="★ Hand Wraps | CAUTION!" href="/ru/topic/skin/hand-wraps-caution.html"><strong>ОСТОРОЖНО!</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Hand Wraps">Обмотки рук</span><span class="kc-price"><small>от</small> $91,38</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть ОСТОРОЖНО!"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="specialist-gloves-marble-fade" data-rarity="red" style="--grade:#eb4b4b" weapon="specialist-gloves" skin-id="Marble Fade">
+                <div class="kc-art"><img alt="★ Specialist Gloves | Marble Fade" src="/img/skins/gloves/marble-fade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Marble Fade" title="★ Specialist Gloves | Marble Fade" href="/ru/topic/skin/specialist-gloves-marble-fade.html"><strong>Мраморный градиент</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Specialist Gloves">Перчатки спецназа</span><span class="kc-price"><small>от</small> $82,99</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Мраморный градиент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="driver-gloves-black-tie" data-rarity="red" style="--grade:#eb4b4b" weapon="driver-gloves" skin-id="Black Tie">
+                <div class="kc-art"><img alt="★ Driver Gloves | Black Tie" src="/img/skins/gloves/black-tie.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Black Tie" title="★ Driver Gloves | Black Tie" href="/ru/topic/skin/driver-gloves-black-tie.html"><strong>Чёрный галстук</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Driver Gloves">Водительские перчатки</span><span class="kc-price"><small>от</small> $81,78</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Чёрный галстук"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="specialist-gloves-tiger-strike" data-rarity="red" style="--grade:#eb4b4b" weapon="specialist-gloves" skin-id="Tiger Strike">
+                <div class="kc-art"><img alt="★ Specialist Gloves | Tiger Strike" src="/img/skins/gloves/tiger-strike.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Tiger Strike" title="★ Specialist Gloves | Tiger Strike" href="/ru/topic/skin/specialist-gloves-tiger-strike.html"><strong>Удар тигра</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Specialist Gloves">Перчатки спецназа</span><span class="kc-price"><small>от</small> $78,17</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Удар тигра"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="specialist-gloves-field-agent" data-rarity="red" style="--grade:#eb4b4b" weapon="specialist-gloves" skin-id="Field Agent">
+                <div class="kc-art"><img alt="★ Specialist Gloves | Field Agent" src="/img/skins/gloves/field-agent.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Field Agent" title="★ Specialist Gloves | Field Agent" href="/ru/topic/skin/specialist-gloves-field-agent.html"><strong>Полевой агент</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Specialist Gloves">Перчатки спецназа</span><span class="kc-price"><small>от</small> $73,28</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Полевой агент"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="moto-gloves-smoke-out" data-rarity="red" style="--grade:#eb4b4b" weapon="moto-gloves" skin-id="Smoke Out">
+                <div class="kc-art"><img alt="★ Moto Gloves | Smoke Out" src="/img/skins/gloves/smoke-out.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Smoke Out" title="★ Moto Gloves | Smoke Out" href="/ru/topic/skin/moto-gloves-smoke-out.html"><strong>Бросаю дымовую</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Moto Gloves">Мотоциклетные перчатки</span><span class="kc-price"><small>от</small> $66,35</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Бросаю дымовую"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="moto-gloves-blood-pressure" data-rarity="red" style="--grade:#eb4b4b" weapon="moto-gloves" skin-id="Blood Pressure">
+                <div class="kc-art"><img alt="★ Moto Gloves | Blood Pressure" src="/img/skins/gloves/blood-pressure.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Blood Pressure" title="★ Moto Gloves | Blood Pressure" href="/ru/topic/skin/moto-gloves-blood-pressure.html"><strong>Кровяное давление</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Moto Gloves">Мотоциклетные перчатки</span><span class="kc-price"><small>от</small> $65,32</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Кровяное давление"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="specialist-gloves-lt-commander" data-rarity="red" style="--grade:#eb4b4b" weapon="specialist-gloves" skin-id="Lt. Commander">
+                <div class="kc-art"><img alt="★ Specialist Gloves | Lt. Commander" src="/img/skins/gloves/lt-commander.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Lt. Commander" title="★ Specialist Gloves | Lt. Commander" href="/ru/topic/skin/specialist-gloves-lt-commander.html"><strong>Капитан 3-го ранга</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Specialist Gloves">Перчатки спецназа</span><span class="kc-price"><small>от</small> $64,94</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Капитан 3-го ранга"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="broken-fang-gloves-jade" data-rarity="red" style="--grade:#eb4b4b" weapon="broken-fang-gloves" skin-id="Jade">
+                <div class="kc-art"><img alt="★ Broken Fang Gloves | Jade" src="/img/skins/gloves/jade.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Jade" title="★ Broken Fang Gloves | Jade" href="/ru/topic/skin/broken-fang-gloves-jade.html"><strong>Нефрит</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Broken Fang Gloves">Перчатки «Сломанный клык»</span><span class="kc-price"><small>от</small> $60,02</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Нефрит"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="driver-gloves-rezan-the-red" data-rarity="red" style="--grade:#eb4b4b" weapon="driver-gloves" skin-id="Rezan the Red">
+                <div class="kc-art"><img alt="★ Driver Gloves | Rezan the Red" src="/img/skins/gloves/rezan-the-red.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Rezan the Red" title="★ Driver Gloves | Rezan the Red" href="/ru/topic/skin/driver-gloves-rezan-the-red.html"><strong>Резан Красный</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Driver Gloves">Водительские перчатки</span><span class="kc-price"><small>от</small> $53,15</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Резан Красный"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="moto-gloves-finish-line" data-rarity="red" style="--grade:#eb4b4b" weapon="moto-gloves" skin-id="Finish Line">
+                <div class="kc-art"><img alt="★ Moto Gloves | Finish Line" src="/img/skins/gloves/finish-line.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Finish Line" title="★ Moto Gloves | Finish Line" href="/ru/topic/skin/moto-gloves-finish-line.html"><strong>Финишная линия</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Moto Gloves">Мотоциклетные перчатки</span><span class="kc-price"><small>от</small> $42,99</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Финишная линия"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="broken-fang-gloves-unhinged" data-rarity="red" style="--grade:#eb4b4b" weapon="broken-fang-gloves" skin-id="Unhinged">
+                <div class="kc-art"><img alt="★ Broken Fang Gloves | Unhinged" src="/img/skins/gloves/unhinged.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Unhinged" title="★ Broken Fang Gloves | Unhinged" href="/ru/topic/skin/broken-fang-gloves-unhinged.html"><strong>Без тормозов</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Broken Fang Gloves">Перчатки «Сломанный клык»</span><span class="kc-price"><small>от</small> $42,87</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Без тормозов"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="driver-gloves-queen-jaguar" data-rarity="red" style="--grade:#eb4b4b" weapon="driver-gloves" skin-id="Queen Jaguar">
+                <div class="kc-art"><img alt="★ Driver Gloves | Queen Jaguar" src="/img/skins/gloves/queen-jaguar.webp" draggable="false" decoding="async"></div>
+                <a class="wc-name" data-en="Queen Jaguar" title="★ Driver Gloves | Queen Jaguar" href="/ru/topic/skin/driver-gloves-queen-jaguar.html"><strong>Королева ягуаров</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Driver Gloves">Водительские перчатки</span><span class="kc-price"><small>от</small> $42,10</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Королева ягуаров"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="broken-fang-gloves-needle-point" data-rarity="red" style="--grade:#eb4b4b" weapon="broken-fang-gloves" skin-id="Needle Point">
+                <div class="kc-art"><img alt="★ Broken Fang Gloves | Needle Point" src="/img/skins/gloves/needle-point.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Needle Point" title="★ Broken Fang Gloves | Needle Point" href="/ru/topic/skin/broken-fang-gloves-needle-point.html"><strong>Остриё иглы</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Broken Fang Gloves">Перчатки «Сломанный клык»</span><span class="kc-price"><small>от</small> $40,93</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Остриё иглы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="broken-fang-gloves-yellow-banded" data-rarity="red" style="--grade:#eb4b4b" weapon="broken-fang-gloves" skin-id="Yellow-banded">
+                <div class="kc-art"><img alt="★ Broken Fang Gloves | Yellow-banded" src="/img/skins/gloves/yellow-banded.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Yellow-banded" title="★ Broken Fang Gloves | Yellow-banded" href="/ru/topic/skin/broken-fang-gloves-yellow-banded.html"><strong>Жёлтые полосы</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Broken Fang Gloves">Перчатки «Сломанный клык»</span><span class="kc-price"><small>от</small> $39,07</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Жёлтые полосы"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="hand-wraps-constrictor" data-rarity="red" style="--grade:#eb4b4b" weapon="hand-wraps" skin-id="Constrictor">
+                <div class="kc-art"><img alt="★ Hand Wraps | Constrictor" src="/img/skins/gloves/constrictor.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Constrictor" title="★ Hand Wraps | Constrictor" href="/ru/topic/skin/hand-wraps-constrictor.html"><strong>Удав</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Hand Wraps">Обмотки рук</span><span class="kc-price"><small>от</small> $34,43</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Удав"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="hand-wraps-giraffe" data-rarity="red" style="--grade:#eb4b4b" weapon="hand-wraps" skin-id="Giraffe">
+                <div class="kc-art"><img alt="★ Hand Wraps | Giraffe" src="/img/skins/gloves/giraffe.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Giraffe" title="★ Hand Wraps | Giraffe" href="/ru/topic/skin/hand-wraps-giraffe.html"><strong>Жираф</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Hand Wraps">Обмотки рук</span><span class="kc-price"><small>от</small> $33,12</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Жираф"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="hand-wraps-desert-shamagh" data-rarity="red" style="--grade:#eb4b4b" weapon="hand-wraps" skin-id="Desert Shamagh">
+                <div class="kc-art"><img alt="★ Hand Wraps | Desert Shamagh" src="/img/skins/gloves/desert-shamagh.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="Desert Shamagh" title="★ Hand Wraps | Desert Shamagh" href="/ru/topic/skin/hand-wraps-desert-shamagh.html"><strong>Пустынный шемах</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Hand Wraps">Обмотки рук</span><span class="kc-price"><small>от</small> $32,47</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Пустынный шемах"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+          <article class="kc-card wc-skin" data-slug="moto-gloves-3rd-commando-company" data-rarity="red" style="--grade:#eb4b4b" weapon="moto-gloves" skin-id="3rd Commando Company">
+                <div class="kc-art"><img alt="★ Moto Gloves | 3rd Commando Company" src="/img/skins/gloves/3rd-commando-company.webp" draggable="false" decoding="async" loading="lazy"></div>
+                <a class="wc-name" data-en="3rd Commando Company" title="★ Moto Gloves | 3rd Commando Company" href="/ru/topic/skin/moto-gloves-3rd-commando-company.html"><strong>Третья рота коммандо</strong></a>
+                <div class="wc-meta"><span class="wc-sub" data-en="Moto Gloves">Мотоциклетные перчатки</span><span class="kc-price"><small>от</small> $32,04</span></div>
+                <span class="wc-grade" title="Тайное" aria-label="Тайное"></span>
+                <button type="button" class="wc-inspect" title="Осмотреть" aria-label="Осмотреть Третья рота коммандо"><svg class="wh-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"/></svg></button>
+              </article>
+                <script type="application/json" id="wc-rare-data">{"sport-gloves-nocts":{"id":"Nocts","weapon":"sport-gloves","grade":"red","market":"★ Sport Gloves | Nocts","image":"/img/skins/gloves/nocts.webp","name":"Ноктс","en":"Nocts","sub":"Спортивные перчатки","subEn":"Sport Gloves","offers":{"normal":{"fn":247203,"mw":77200,"ft":51369,"ww":48461,"bs":38743}},"images":{"fn":"/img/skins/gloves/nocts-factory-new.webp","mw":"/img/skins/gloves/nocts-factory-new.webp","ft":"/img/skins/gloves/nocts-field-tested.webp","ww":"/img/skins/gloves/nocts-field-tested.webp","bs":"/img/skins/gloves/nocts-battle-scarred.webp"},"colors":["black"],"min":38743},"driver-gloves-snow-leopard":{"id":"Snow Leopard","weapon":"driver-gloves","grade":"red","market":"★ Driver Gloves | Snow Leopard","image":"/img/skins/gloves/snow-leopard.webp","name":"Снежный барс","en":"Snow Leopard","sub":"Водительские перчатки","subEn":"Driver Gloves","offers":{"normal":{"fn":152248,"mw":46412,"ft":23999,"ww":22045,"bs":19193}},"images":{"fn":"/img/skins/gloves/snow-leopard-factory-new.webp","mw":"/img/skins/gloves/snow-leopard-factory-new.webp","ft":"/img/skins/gloves/snow-leopard-field-tested.webp","ww":"/img/skins/gloves/snow-leopard-field-tested.webp","bs":"/img/skins/gloves/snow-leopard-battle-scarred.webp"},"colors":["white"],"min":19193},"sport-gloves-slingshot":{"id":"Slingshot","weapon":"sport-gloves","grade":"red","market":"★ Sport Gloves | Slingshot","image":"/img/skins/gloves/slingshot.webp","name":"Мясник","en":"Slingshot","sub":"Спортивные перчатки","subEn":"Sport Gloves","offers":{"normal":{"fn":242616,"mw":71861,"ft":28113,"ww":22901,"bs":15780}},"images":{"fn":"/img/skins/gloves/slingshot-factory-new.webp","mw":"/img/skins/gloves/slingshot-factory-new.webp","ft":"/img/skins/gloves/slingshot-field-tested.webp","ww":"/img/skins/gloves/slingshot-field-tested.webp","bs":"/img/skins/gloves/slingshot-battle-scarred.webp"},"colors":["red"],"min":15780},"sport-gloves-scarlet-shamagh":{"id":"Scarlet Shamagh","weapon":"sport-gloves","grade":"red","market":"★ Sport Gloves | Scarlet Shamagh","image":"/img/skins/gloves/scarlet-shamagh.webp","name":"Кровавый шемах","en":"Scarlet Shamagh","sub":"Спортивные перчатки","subEn":"Sport Gloves","offers":{"normal":{"fn":79612,"mw":26930,"ft":15237,"ww":13871,"bs":11940}},"images":{"fn":"/img/skins/gloves/scarlet-shamagh-factory-new.webp","mw":"/img/skins/gloves/scarlet-shamagh-factory-new.webp","ft":"/img/skins/gloves/scarlet-shamagh-field-tested.webp","ww":"/img/skins/gloves/scarlet-shamagh-field-tested.webp","bs":"/img/skins/gloves/scarlet-shamagh-battle-scarred.webp"},"colors":["red"],"min":11940},"sport-gloves-big-game":{"id":"Big Game","weapon":"sport-gloves","grade":"red","market":"★ Sport Gloves | Big Game","image":"/img/skins/gloves/big-game.webp","name":"Крупная добыча","en":"Big Game","sub":"Спортивные перчатки","subEn":"Sport Gloves","offers":{"normal":{"fn":56646,"mw":17758,"ft":10635,"ww":10200,"bs":9262}},"images":{"fn":"/img/skins/gloves/big-game-factory-new.webp","mw":"/img/skins/gloves/big-game-factory-new.webp","ft":"/img/skins/gloves/big-game-field-tested.webp","ww":"/img/skins/gloves/big-game-field-tested.webp","bs":"/img/skins/gloves/big-game-battle-scarred.webp"},"colors":["brown","orange"],"min":9262},"hand-wraps-caution":{"id":"CAUTION!","weapon":"hand-wraps","grade":"red","market":"★ Hand Wraps | CAUTION!","image":"/img/skins/gloves/caution.webp","name":"ОСТОРОЖНО!","en":"CAUTION!","sub":"Обмотки рук","subEn":"Hand Wraps","offers":{"normal":{"fn":45644,"mw":15716,"ft":10009,"ww":9705,"bs":9138}},"images":{"fn":"/img/skins/gloves/caution-factory-new.webp","mw":"/img/skins/gloves/caution-factory-new.webp","ft":"/img/skins/gloves/caution-field-tested.webp","ww":"/img/skins/gloves/caution-field-tested.webp","bs":"/img/skins/gloves/caution-battle-scarred.webp"},"colors":["yellow"],"min":9138},"specialist-gloves-marble-fade":{"id":"Marble Fade","weapon":"specialist-gloves","grade":"red","market":"★ Specialist Gloves | Marble Fade","image":"/img/skins/gloves/marble-fade.webp","name":"Мраморный градиент","en":"Marble Fade","sub":"Перчатки спецназа","subEn":"Specialist Gloves","offers":{"normal":{"fn":127990,"mw":30478,"ft":11674,"ww":10299,"bs":8299}},"images":{"fn":"/img/skins/gloves/marble-fade-factory-new.webp","mw":"/img/skins/gloves/marble-fade-factory-new.webp","ft":"/img/skins/gloves/marble-fade-field-tested.webp","ww":"/img/skins/gloves/marble-fade-field-tested.webp","bs":"/img/skins/gloves/marble-fade-battle-scarred.webp"},"colors":["blue"],"min":8299},"driver-gloves-black-tie":{"id":"Black Tie","weapon":"driver-gloves","grade":"red","market":"★ Driver Gloves | Black Tie","image":"/img/skins/gloves/black-tie.webp","name":"Чёрный галстук","en":"Black Tie","sub":"Водительские перчатки","subEn":"Driver Gloves","offers":{"normal":{"fn":91399,"mw":25605,"ft":10337,"ww":9819,"bs":8178}},"images":{"fn":"/img/skins/gloves/black-tie-factory-new.webp","mw":"/img/skins/gloves/black-tie-factory-new.webp","ft":"/img/skins/gloves/black-tie-field-tested.webp","ww":"/img/skins/gloves/black-tie-field-tested.webp","bs":"/img/skins/gloves/black-tie-battle-scarred.webp"},"colors":["black","white"],"min":8178},"specialist-gloves-tiger-strike":{"id":"Tiger Strike","weapon":"specialist-gloves","grade":"red","market":"★ Specialist Gloves | Tiger Strike","image":"/img/skins/gloves/tiger-strike.webp","name":"Удар тигра","en":"Tiger Strike","sub":"Перчатки спецназа","subEn":"Specialist Gloves","offers":{"normal":{"fn":94247,"mw":27510,"ft":12788,"ww":10289,"bs":7817}},"images":{"fn":"/img/skins/gloves/tiger-strike-factory-new.webp","mw":"/img/skins/gloves/tiger-strike-factory-new.webp","ft":"/img/skins/gloves/tiger-strike-field-tested.webp","ww":"/img/skins/gloves/tiger-strike-field-tested.webp","bs":"/img/skins/gloves/tiger-strike-battle-scarred.webp"},"colors":["orange"],"min":7817},"specialist-gloves-field-agent":{"id":"Field Agent","weapon":"specialist-gloves","grade":"red","market":"★ Specialist Gloves | Field Agent","image":"/img/skins/gloves/field-agent.webp","name":"Полевой агент","en":"Field Agent","sub":"Перчатки спецназа","subEn":"Specialist Gloves","offers":{"normal":{"fn":67862,"mw":22412,"ft":9909,"ww":9191,"bs":7328}},"images":{"fn":"/img/skins/gloves/field-agent-factory-new.webp","mw":"/img/skins/gloves/field-agent-factory-new.webp","ft":"/img/skins/gloves/field-agent-field-tested.webp","ww":"/img/skins/gloves/field-agent-field-tested.webp","bs":"/img/skins/gloves/field-agent-battle-scarred.webp"},"colors":["blue","yellow"],"min":7328},"moto-gloves-smoke-out":{"id":"Smoke Out","weapon":"moto-gloves","grade":"red","market":"★ Moto Gloves | Smoke Out","image":"/img/skins/gloves/smoke-out.webp","name":"Бросаю дымовую","en":"Smoke Out","sub":"Мотоциклетные перчатки","subEn":"Moto Gloves","offers":{"normal":{"fn":51407,"mw":15460,"ft":8729,"ww":7410,"bs":6635}},"images":{"fn":"/img/skins/gloves/smoke-out-factory-new.webp","mw":"/img/skins/gloves/smoke-out-factory-new.webp","ft":"/img/skins/gloves/smoke-out-field-tested.webp","ww":"/img/skins/gloves/smoke-out-field-tested.webp","bs":"/img/skins/gloves/smoke-out-battle-scarred.webp"},"colors":["black","gray","white"],"min":6635},"moto-gloves-blood-pressure":{"id":"Blood Pressure","weapon":"moto-gloves","grade":"red","market":"★ Moto Gloves | Blood Pressure","image":"/img/skins/gloves/blood-pressure.webp","name":"Кровяное давление","en":"Blood Pressure","sub":"Мотоциклетные перчатки","subEn":"Moto Gloves","offers":{"normal":{"fn":57859,"mw":17453,"ft":9682,"ww":9723,"bs":6532}},"images":{"fn":"/img/skins/gloves/blood-pressure-factory-new.webp","mw":"/img/skins/gloves/blood-pressure-factory-new.webp","ft":"/img/skins/gloves/blood-pressure-field-tested.webp","ww":"/img/skins/gloves/blood-pressure-field-tested.webp","bs":"/img/skins/gloves/blood-pressure-battle-scarred.webp"},"colors":["red"],"min":6532},"specialist-gloves-lt-commander":{"id":"Lt. Commander","weapon":"specialist-gloves","grade":"red","market":"★ Specialist Gloves | Lt. Commander","image":"/img/skins/gloves/lt-commander.webp","name":"Капитан 3-го ранга","en":"Lt. Commander","sub":"Перчатки спецназа","subEn":"Specialist Gloves","offers":{"normal":{"fn":45399,"mw":14421,"ft":7639,"ww":7391,"bs":6494}},"images":{"fn":"/img/skins/gloves/lt-commander-factory-new.webp","mw":"/img/skins/gloves/lt-commander-factory-new.webp","ft":"/img/skins/gloves/lt-commander-field-tested.webp","ww":"/img/skins/gloves/lt-commander-field-tested.webp","bs":"/img/skins/gloves/lt-commander-battle-scarred.webp"},"colors":["gray"],"min":6494},"broken-fang-gloves-jade":{"id":"Jade","weapon":"broken-fang-gloves","grade":"red","market":"★ Broken Fang Gloves | Jade","image":"/img/skins/gloves/jade.webp","name":"Нефрит","en":"Jade","sub":"Перчатки «Сломанный клык»","subEn":"Broken Fang Gloves","offers":{"normal":{"fn":46122,"mw":10148,"ft":6193,"ww":6002,"bs":6197}},"images":{"fn":"/img/skins/gloves/jade-factory-new.webp","mw":"/img/skins/gloves/jade-factory-new.webp","ft":"/img/skins/gloves/jade-field-tested.webp","ww":"/img/skins/gloves/jade-field-tested.webp","bs":"/img/skins/gloves/jade-battle-scarred.webp"},"colors":["green"],"min":6002},"driver-gloves-rezan-the-red":{"id":"Rezan the Red","weapon":"driver-gloves","grade":"red","market":"★ Driver Gloves | Rezan the Red","image":"/img/skins/gloves/rezan-the-red.webp","name":"Резан Красный","en":"Rezan the Red","sub":"Водительские перчатки","subEn":"Driver Gloves","offers":{"normal":{"fn":47234,"mw":11192,"ft":5951,"ww":5549,"bs":5315}},"images":{"fn":"/img/skins/gloves/rezan-the-red-factory-new.webp","mw":"/img/skins/gloves/rezan-the-red-factory-new.webp","ft":"/img/skins/gloves/rezan-the-red-field-tested.webp","ww":"/img/skins/gloves/rezan-the-red-field-tested.webp","bs":"/img/skins/gloves/rezan-the-red-battle-scarred.webp"},"colors":["red"],"min":5315},"moto-gloves-finish-line":{"id":"Finish Line","weapon":"moto-gloves","grade":"red","market":"★ Moto Gloves | Finish Line","image":"/img/skins/gloves/finish-line.webp","name":"Финишная линия","en":"Finish Line","sub":"Мотоциклетные перчатки","subEn":"Moto Gloves","offers":{"normal":{"fn":35552,"mw":12335,"ft":6149,"ww":5316,"bs":4299}},"images":{"fn":"/img/skins/gloves/finish-line-factory-new.webp","mw":"/img/skins/gloves/finish-line-factory-new.webp","ft":"/img/skins/gloves/finish-line-field-tested.webp","ww":"/img/skins/gloves/finish-line-field-tested.webp","bs":"/img/skins/gloves/finish-line-battle-scarred.webp"},"colors":["green"],"min":4299},"broken-fang-gloves-unhinged":{"id":"Unhinged","weapon":"broken-fang-gloves","grade":"red","market":"★ Broken Fang Gloves | Unhinged","image":"/img/skins/gloves/unhinged.webp","name":"Без тормозов","en":"Unhinged","sub":"Перчатки «Сломанный клык»","subEn":"Broken Fang Gloves","offers":{"normal":{"fn":24279,"mw":6725,"ft":4546,"ww":4512,"bs":4287}},"images":{"fn":"/img/skins/gloves/unhinged-factory-new.webp","mw":"/img/skins/gloves/unhinged-factory-new.webp","ft":"/img/skins/gloves/unhinged-field-tested.webp","ww":"/img/skins/gloves/unhinged-field-tested.webp","bs":"/img/skins/gloves/unhinged-battle-scarred.webp"},"colors":["black","gray"],"min":4287},"driver-gloves-queen-jaguar":{"id":"Queen Jaguar","weapon":"driver-gloves","grade":"red","market":"★ Driver Gloves | Queen Jaguar","image":"/img/skins/gloves/queen-jaguar.webp","name":"Королева ягуаров","en":"Queen Jaguar","sub":"Водительские перчатки","subEn":"Driver Gloves","offers":{"normal":{"fn":33923,"mw":8665,"ft":4429,"ww":4424,"bs":4210}},"images":{"fn":"/img/skins/gloves/queen-jaguar-factory-new.webp","mw":"/img/skins/gloves/queen-jaguar-factory-new.webp","ft":"/img/skins/gloves/queen-jaguar-field-tested.webp","ww":"/img/skins/gloves/queen-jaguar-field-tested.webp","bs":"/img/skins/gloves/queen-jaguar-battle-scarred.webp"},"colors":["brown"],"min":4210},"broken-fang-gloves-needle-point":{"id":"Needle Point","weapon":"broken-fang-gloves","grade":"red","market":"★ Broken Fang Gloves | Needle Point","image":"/img/skins/gloves/needle-point.webp","name":"Остриё иглы","en":"Needle Point","sub":"Перчатки «Сломанный клык»","subEn":"Broken Fang Gloves","offers":{"normal":{"fn":15902,"mw":5776,"ft":4270,"ww":4563,"bs":4093}},"images":{"fn":"/img/skins/gloves/needle-point-factory-new.webp","mw":"/img/skins/gloves/needle-point-factory-new.webp","ft":"/img/skins/gloves/needle-point-field-tested.webp","ww":"/img/skins/gloves/needle-point-field-tested.webp","bs":"/img/skins/gloves/needle-point-battle-scarred.webp"},"colors":["red"],"min":4093},"broken-fang-gloves-yellow-banded":{"id":"Yellow-banded","weapon":"broken-fang-gloves","grade":"red","market":"★ Broken Fang Gloves | Yellow-banded","image":"/img/skins/gloves/yellow-banded.webp","name":"Жёлтые полосы","en":"Yellow-banded","sub":"Перчатки «Сломанный клык»","subEn":"Broken Fang Gloves","offers":{"normal":{"fn":21148,"mw":6270,"ft":4039,"ww":3998,"bs":3907}},"images":{"fn":"/img/skins/gloves/yellow-banded-factory-new.webp","mw":"/img/skins/gloves/yellow-banded-factory-new.webp","ft":"/img/skins/gloves/yellow-banded-field-tested.webp","ww":"/img/skins/gloves/yellow-banded-field-tested.webp","bs":"/img/skins/gloves/yellow-banded-battle-scarred.webp"},"colors":["yellow"],"min":3907},"hand-wraps-constrictor":{"id":"Constrictor","weapon":"hand-wraps","grade":"red","market":"★ Hand Wraps | Constrictor","image":"/img/skins/gloves/constrictor.webp","name":"Удав","en":"Constrictor","sub":"Обмотки рук","subEn":"Hand Wraps","offers":{"normal":{"fn":20497,"mw":8007,"ft":3753,"ww":3733,"bs":3443}},"images":{"fn":"/img/skins/gloves/constrictor-factory-new.webp","mw":"/img/skins/gloves/constrictor-factory-new.webp","ft":"/img/skins/gloves/constrictor-field-tested.webp","ww":"/img/skins/gloves/constrictor-field-tested.webp","bs":"/img/skins/gloves/constrictor-battle-scarred.webp"},"colors":["brown"],"min":3443},"hand-wraps-giraffe":{"id":"Giraffe","weapon":"hand-wraps","grade":"red","market":"★ Hand Wraps | Giraffe","image":"/img/skins/gloves/giraffe.webp","name":"Жираф","en":"Giraffe","sub":"Обмотки рук","subEn":"Hand Wraps","offers":{"normal":{"fn":20464,"mw":6070,"ft":3525,"ww":3519,"bs":3312}},"images":{"fn":"/img/skins/gloves/giraffe-factory-new.webp","mw":"/img/skins/gloves/giraffe-factory-new.webp","ft":"/img/skins/gloves/giraffe-field-tested.webp","ww":"/img/skins/gloves/giraffe-field-tested.webp","bs":"/img/skins/gloves/giraffe-battle-scarred.webp"},"colors":["orange"],"min":3312},"hand-wraps-desert-shamagh":{"id":"Desert Shamagh","weapon":"hand-wraps","grade":"red","market":"★ Hand Wraps | Desert Shamagh","image":"/img/skins/gloves/desert-shamagh.webp","name":"Пустынный шемах","en":"Desert Shamagh","sub":"Обмотки рук","subEn":"Hand Wraps","offers":{"normal":{"fn":13997,"mw":5442,"ft":3247,"ww":3549,"bs":3556}},"images":{"fn":"/img/skins/gloves/desert-shamagh-factory-new.webp","mw":"/img/skins/gloves/desert-shamagh-factory-new.webp","ft":"/img/skins/gloves/desert-shamagh-field-tested.webp","ww":"/img/skins/gloves/desert-shamagh-field-tested.webp","bs":"/img/skins/gloves/desert-shamagh-battle-scarred.webp"},"colors":["brown"],"min":3247},"moto-gloves-3rd-commando-company":{"id":"3rd Commando Company","weapon":"moto-gloves","grade":"red","market":"★ Moto Gloves | 3rd Commando Company","image":"/img/skins/gloves/3rd-commando-company.webp","name":"Третья рота коммандо","en":"3rd Commando Company","sub":"Мотоциклетные перчатки","subEn":"Moto Gloves","offers":{"normal":{"fn":17511,"mw":9098,"ft":3204,"ww":3431,"bs":3273}},"images":{"fn":"/img/skins/gloves/3rd-commando-company-factory-new.webp","mw":"/img/skins/gloves/3rd-commando-company-factory-new.webp","ft":"/img/skins/gloves/3rd-commando-company-field-tested.webp","ww":"/img/skins/gloves/3rd-commando-company-field-tested.webp","bs":"/img/skins/gloves/3rd-commando-company-battle-scarred.webp"},"colors":["green"],"min":3204}}</script>
+              </template>
+              <script>
+                // Choose the correct pool before the deferred catalog and image handlers run.
+                (() => {
+                  const root = document.currentScript.parentElement;
+                  const alternate = root.querySelector("#wc-rare");
+                  if (new URLSearchParams(location.search).get("pool") === "rare") {
+                    const view = alternate.content;
+                    root.dataset.group = alternate.dataset.category;
+                    root.querySelector(".wc-pickers").replaceWith(view.querySelector(".wc-pickers"));
+                    const payload = view.querySelector("#wc-rare-data");
+                    payload.id = "kc-data";
+                    root.querySelector("#kc-data").replaceWith(payload);
+                    root.querySelector(".kc-grid").replaceChildren(view);
+                    document.querySelector(".wc-count .kc-total").textContent = "24";
+                  }
+                  alternate.remove();
+                })();
+              </script>
+            </section>
+            <script defer src="/code-parts/topics/item-catalog.js"></script>
         </div>
       </div>
     <div class="slider-container">
