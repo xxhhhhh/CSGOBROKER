@@ -1,7 +1,8 @@
 // The EN and RU catalog share the same static layout, data and client controls.
 const { existsSync } = require("node:fs");
 const path = require("node:path");
-const icon = require("./wiki-icons.cjs");
+const renderIcon = require("./wiki-icons.cjs");
+const icon = key => renderIcon(key, 19);
 function language(isRu) {
   const locale = isRu ? "ru-RU" : "en-US";
   const count = new Intl.NumberFormat(locale);
@@ -314,8 +315,7 @@ module.exports = async function renderWiki({
   const lang = language(isRu);
   const popular = await popularSkins(root, offers, getWeapon, index, sampleSize, lang);
   const search = `<button type="button" class="singlemod-box topic-filter-tab wh-search" data-wiki-search aria-label="${lang.text("Открыть поиск", "Open search")}" aria-keyshortcuts="/">${icon("search")}</button>`;
-  return `<link rel="stylesheet" href="/code-parts/topics/wiki-home.css">
-${renderFilter(search)}
+  return `${renderFilter(search)}
 <main class="wiki-home">
   <div class="wh-featured" data-topic-home-line="showcase" data-player-interval="${config.playerIntervalMs}" data-craft-interval="${config.craftIntervalMs}">
     ${inventories(players, config.inventoryLimit, index, parse, lang)}

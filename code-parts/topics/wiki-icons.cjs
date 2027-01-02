@@ -18,8 +18,9 @@ const icons = {
   down: '<path d="m6 9 6 6 6-6"/>',
 };
 
-function icon(key) {
-  return `<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+function icon(key, size) {
+  const dimensions = size ? ` width="${size}" height="${size}"` : "";
+  return `<svg class="wh-icon" aria-hidden="true"${dimensions} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
 }
 
 module.exports = icon;

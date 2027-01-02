@@ -3948,6 +3948,15 @@ async function accessoryEntries(root, category, ru) {
     return { ...item, id:record.id, date:record.date, items };
   }));
 }
+// Load page styles after the shared theme, before the browser paints the catalog.
+function withTopicStylesheet(html, file, nl) {
+  const style = '<link rel="stylesheet" href="/code-parts/topics/' + file + '">';
+  if (html.includes(style)) return html;
+  const theme = /^([ \t]*)<link\b[^>]*href="\/style_main\.css"[^>]*>/m;
+  if (theme.test(html)) return html.replace(theme, (tag, pad) => tag + nl + pad + style);
+  return html.replace(/<\/head>/i, style + nl + "$&");
+}
+
 async function processItemCatalogCtx(ctx){
   const category = ITEM_CATALOGS.get(ctx.urlPath);
   const ru = ctx.flags.isRu;
@@ -4019,10 +4028,7 @@ async function processItemCatalogCtx(ctx){
   ].join("\n"), indent + "  ", ctx.nl);
   const html = ctx.html.slice(0, holder.openEnd) + ctx.nl + inner + ctx.nl +
     indent + ctx.html.slice(holder.closeStart);
-  const style = '<link rel="stylesheet" href="/code-parts/topics/item-catalog.css">';
-  if (html.includes(style)) return ctx.replaceHtml(html);
-  return ctx.replaceHtml(html.replace(/^([ \t]*)<link\b[^>]*href="\/style_main\.css"[^>]*>/m,
-    (tag, pad) => tag + ctx.nl + pad + style));
+  return ctx.replaceHtml(withTopicStylesheet(html, "item-catalog.css", ctx.nl));
 }
 
 async function processTopicLandingBoxesCtx(ctx){
@@ -4065,9 +4071,8 @@ async function processTopicLandingBoxesCtx(ctx){
     ? (ctx.nl + content + ctx.nl + baseIndent)
     : (ctx.nl + baseIndent);
 
-  const changed = ctx.replaceHtml(
-    html.slice(0, h.openEnd) + replacementInner + html.slice(h.closeStart)
-  );
+  const rebuilt = html.slice(0, h.openEnd) + replacementInner + html.slice(h.closeStart);
+  const changed = ctx.replaceHtml(withTopicStylesheet(rebuilt, "wiki-home.css", ctx.nl));
 
   if (changed && ctx.verbose){
     console.log(

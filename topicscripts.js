@@ -5213,10 +5213,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const names = sticker ? [marketName, sticker] : labels.flatMap((p) => variants.map((v) =>
     (knife ? '★ ' + p + marketName.slice(2) : p + marketName) + (v[2] ? ' (' + v[2] + ')' : '')
   ));
-  // A color-filtered result can refer to a particular exterior on the same skin page.
-  const requestedWear = location.hash.match(/^#wear-(fn|mw|ft|ww|bs)$/i)?.[1]?.toUpperCase();
-  let wear = requestedWear ? Math.max(0, variants.findIndex(([code]) => code === requestedWear)) : 0,
-    st = sticker && location.hash === '#slab' ? 1 : 0,
+  // Keep the #wear-ft links used by the color catalog and #slab for stickers.
+  const versionKeys = sticker ? ['', 'slab'] : ['wear', 'stattrak', 'souvenir'];
+  let wear = 0,
+    st = 0,
     days = 7,
     fullName,
     itemStats = {},
@@ -5229,6 +5229,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     historyData = data.history;
     itemStats = data.stats || {};
     showUpdateTime(data.generated_at);
+    const firstLoad = !quotes.length;
     quotes = names.map((name) => {
       const list = Object.entries(data.prices[name] || {})
         .filter(
@@ -5245,12 +5246,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         stats: data.stats?.[name],
       };
     });
-    if (!sticker && !st && !quotes.slice(0, variants.length).some(Boolean)) {
-      const first = quotes.findIndex(Boolean);
-      if (first >= 0) st = Math.floor(first / variants.length);
-    }
     if (!fixedVersions && labels.length > 1) showWeaponVersions();
-    render();
+    // A later response adds the chart history. Keep any selection made in the meantime.
+    if (firstLoad) restoreSelection(true);
+    else render();
   }
   function shopUrl(id) {
     const q = encodeURIComponent(fullName);
@@ -5497,11 +5496,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     wearList.before(bar);
   }
-  function render() {
+  function restoreSelection(initial = false) {
+    if (!quotes.length) return;
+    const hash = location.hash.toLowerCase();
+    const match = sticker ? hash.match(/^#(slab)$/)
+      : hash.match(/^#(wear|stattrak|souvenir)(?:-(fn|mw|ft|ww|bs))?$/);
+    if (!initial && hash && !match) return; // Leave unrelated anchors alone.
+    const requested = versionKeys.indexOf(match?.[1]);
+    const first = quotes.findIndex(Boolean);
+    const fallback = sticker || first < 0 ? 0 : Math.floor(first / variants.length);
+    st = requested > 0 && root.querySelector('.rd-versions button[data-version="' + requested + '"]')
+      ? requested : fallback;
+    const exterior = match?.[2]?.toUpperCase();
+    wear = Math.max(0, variants.findIndex(([code]) => code === exterior));
+    render(Boolean(match));
+  }
+  window.addEventListener('hashchange', () => restoreSelection());
+
+  function saveSelection() {
+    const code = variants[wear][0].toLowerCase();
+    const url = new URL(location.href);
+    url.hash = code ? versionKeys[st] + '-' + code : st ? versionKeys[st] : '';
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function render(syncHash = false) {
     const order = variants.map((_, i) => i);
     if (!quotes[st * variants.length + wear]) {
       wear = order.find((i) => quotes[st * variants.length + i]) ?? order[0];
     }
+    if (syncHash) saveSelection();
     const idx = wear + variants.length * st,
       v = variants[wear],
       quote = quotes[idx];
@@ -5571,8 +5595,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const button = event.target.closest('.rd-versions button');
     if (!button || !quotes.length) return;
     st = Number(button.dataset.version);
-    if (sticker) history.replaceState(null, '', location.pathname + location.search + (st ? '#slab' : ''));
-    render();
+    render(true);
   });
   group('.period button', (i) => {
     days = [7, 14, 30, 90, 0][i];
@@ -5621,7 +5644,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const button = event.target.closest('button[data-wear]');
     if (!button || button.disabled) return;
     wear = Number(button.dataset.wear);
-    render();
+    render(true);
     $('#wears .active').focus({ preventScroll: true });
   });
   new ResizeObserver(chart).observe($('.chart'));

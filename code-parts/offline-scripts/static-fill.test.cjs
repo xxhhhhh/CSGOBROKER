@@ -96,7 +96,9 @@ test('wiki homepages refresh top 14 from localized inventories, including souven
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, value);
   };
-  const page = '<div class="topic-boxes-holder no-pagination">\n  <div class="topic-filter">\n    <input>\n  </div>\n</div>';
+  const page = '<html><head>\n  <link id="main-style" rel="stylesheet" href="/style_main.css">\n</head><body>\n' +
+    '<div class="topic-boxes-holder no-pagination">\n  <link rel="stylesheet" href="/code-parts/topics/wiki-home.css">\n' +
+    '  <div class="topic-filter">\n    <input>\n  </div>\n</div>\n</body></html>';
   write('code-parts/topics/topics-nav.json', JSON.stringify([
     {href:'/topic/items', img:'/items.svg', 'data-title-ru':'Все предметы', alt:'All items'}
   ]));
@@ -146,6 +148,9 @@ test('wiki homepages refresh top 14 from localized inventories, including souven
   // updateURLs prefixes relative links with /ru/ unless the anchor is marked notupdt.
   assert.match(ru, /class="wh-estimate notupdt" href="#wiki-valuation"/);
   for (const [index, html] of updated.entries()) {
+    assert.equal(html.split('href="/code-parts/topics/wiki-home.css"').length - 1, 1);
+    assert.match(html, /href="\/style_main\.css">\s*<link rel="stylesheet" href="\/code-parts\/topics\/wiki-home\.css">\s*<\/head>/);
+    assert.match(html, /<svg class="wh-icon"[^>]* width="19" height="19"/);
     const slides = [0,1,2,3,4,5];
     assert.deepEqual([...html.matchAll(/data-home-craft-index="(\d+)"/g)].map(m => Number(m[1])), slides);
     assert.deepEqual([...html.matchAll(/data-home-craft-switch="(\d+)"/g)].map(m => Number(m[1])), slides);
