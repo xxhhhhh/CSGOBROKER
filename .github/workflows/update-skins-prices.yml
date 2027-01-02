@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       WIKI_PAGES: >-
-        topic.html ru/topic.html ru/topic/items-type/knives.html ru/topic/items-type/gloves.html
+        topic.html ru/topic.html ru/topic/items.html ru/topic/items-type/knives.html ru/topic/items-type/gloves.html
         ru/topic/items-type/pistols.html ru/topic/items-type/smgs.html ru/topic/items-type/rifles.html
         ru/topic/items-type/sniper-rifles.html ru/topic/items-type/shotguns.html ru/topic/items-type/machineguns.html
         ru/topic/items-type/cases.html ru/topic/items-type/collections.html
@@ -44,7 +44,7 @@ jobs:
           node-version: 20
 
       - name: Test price calculation
-        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/topics/skins-data/pages/skin-wear.test.cjs code-parts/topics/skins-data/pages/case-pages.test.mjs
+        run: node --test code-parts/topics/skins-data/build-skins-prices.test.mjs code-parts/topics/skins-data/pages/skin-wear.test.cjs code-parts/topics/skins-data/pages/case-pages.test.mjs code-parts/topics/skins-data/pages/capsule-pages.test.mjs
 
       - name: Enable initial or requested wear import
         if: inputs.import_wear || hashFiles('code-parts/topics/skins-data/wear-images.meta.json') == ''

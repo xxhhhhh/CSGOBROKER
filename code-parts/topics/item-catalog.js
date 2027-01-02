@@ -5,7 +5,8 @@
   if (!root) return;
   const grid = root.querySelector(".kc-grid");
   const input = root.closest(".topic-boxes-holder").querySelector(".kc-search");
-  const data = JSON.parse(root.querySelector("#kc-data").textContent);
+  const directory = root.classList.contains("kc-directory");
+  const data = directory ? null : JSON.parse(root.querySelector("#kc-data").textContent);
   const fields = [...root.querySelectorAll("select[data-kc]")];
   const { finish, sort, max, color, kind, weapon, year, grade, effect, collection } = Object.fromEntries(fields.map(el => [el.dataset.kc, el]));
   const tiles = [...root.querySelectorAll("[data-finish]")];
@@ -16,10 +17,11 @@
   const modelHeading = heading.textContent;
   const firearm = root.classList.contains("kc-firearms");
   const pages = root.querySelector(".kc-pages");
-  const numbers = pages.querySelector(".kc-numbers");
+  const numbers = pages?.querySelector(".kc-numbers");
   const ru = document.documentElement.lang === "ru";
   const isSetCatalog = root.classList.contains("kc-sets");
   const accessories = root.classList.contains("kc-accessories");
+  const capsuleList = root.classList.contains("kc-capsules");
   const allLabel = switchView?.querySelector("span")?.textContent;
   const skinPath = (ru ? "/ru" : "") + "/topic/skin/";
   const priceLabel = ru ? "Минимальная цена · " : "Lowest price · ";
@@ -33,7 +35,7 @@
   const usd = new Intl.NumberFormat(ru ? "ru-RU" : "en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
   const aliases = { "AK-47":"АК-47", "AWP":"АВП", "M4A1-S":"М4А1-С", "M4A4":"М4А4", "Glock-18":"Глок-18", "Desert Eagle":"Дигл" };
   const sets = isSetCatalog ? [...grid.children].map(accessories ? readAccessories : readSet) : null;
-  const models = sets ? [] : [...grid.children].map(card => {
+  const models = sets || directory ? [] : [...grid.children].map(card => {
     const image = card.querySelector("img");
     const name = card.querySelector("strong").textContent;
     const alias = card.dataset.alias || card.querySelector(".kc-en")?.textContent || "";
@@ -71,11 +73,14 @@
     let buffer = "", typedAt = 0;
     const picker = { box, close, sync, place };
 
-    // The count sort is the last option and only applies to models.
-    const countOption = field.lastElementChild.value === "count" ? items.at(-1) : null;
-    const lastIndex = () => items.length - 1 - Number(!!countOption?.hidden);
+    // Model-only sort options come last so keyboard navigation can skip them.
+    const modelSorts = directory ? ["asc", "desc"] : ["count"];
+    const modelOptions = field === sort ? items.filter((_, i) => modelSorts.includes(field.options[i].value)) : [];
+    const lastIndex = () => items.length - 1 - (modelOptions[0]?.hidden ? modelOptions.length : 0);
     function sync() {
-      if (countOption) countOption.hidden = root.classList.contains("kc-skins");
+      for (const option of modelOptions) {
+        option.hidden = directory ? !grid.hidden : root.classList.contains("kc-skins");
+      }
       const selected = field.selectedIndex;
       if (items[selected].getAttribute("aria-selected") === "true") return;
       current.textContent = items[selected].textContent;
@@ -137,7 +142,7 @@
     function commit(index) {
       close();
       field.selectedIndex = index;
-      change();
+      field.dispatchEvent(new Event("change"));
       trigger.focus({preventScroll: true});
     }
 
@@ -181,6 +186,95 @@
   document.addEventListener("pointerdown", outside, true);
   document.addEventListener("focusin", outside);
   window.addEventListener("resize", () => opened?.place());
+
+  if (directory) return initDirectory();
+
+  function initDirectory() {
+    const modelGrid = root.querySelector("#kc-models");
+    const secondary = root.querySelector(".kc-other");
+    const describe = card => {
+      const name = card.querySelector("strong").textContent;
+      const terms = [name, card.dataset.alias, aliases[name]].filter(Boolean)
+        .flatMap(value => [value, ...value.split(/\s+/)]).map(normalize);
+      return { card, name, terms, count:Number(card.dataset.count), cents:Number(card.dataset.cents) || null };
+    };
+    const types = [...grid.children].map(describe);
+    const models = [...modelGrid.children].map(describe);
+    const other = [...secondary.querySelectorAll(".kc-card")].map(describe);
+    let allModels = false;
+
+    function display() {
+      const query = normalize(input.value);
+      const matches = row => row.terms.some(term => query.length < 3 ? term.startsWith(query) : term.includes(query));
+      const categories = types.filter(matches);
+      const related = new Set(categories.map(row => row.card.dataset.group));
+      const found = models.filter(row => matches(row) || related.has(row.card.dataset.group));
+      const direct = found.length > 0 && (allModels || !categories.length);
+      const results = direct ? found : categories;
+      const target = direct ? modelGrid : grid;
+      const extras = other.filter(matches);
+      for (const row of other) row.card.hidden = !extras.includes(row);
+      secondary.hidden = !extras.length;
+      switchView.hidden = !found.length;
+      sort.closest(".kc-tools").hidden = !results.length;
+      grid.hidden = direct || !results.length;
+      modelGrid.hidden = !direct || !results.length;
+      if (sort.value === "name") results.sort((a,b) => a.name.localeCompare(b.name, "ru"));
+      if (sort.value === "count") results.sort((a,b) => b.count - a.count);
+      if (sort.value === "asc" || sort.value === "desc") {
+        if (direct) results.sort(comparePrice);
+        else if (categories.length) sort.value = "";
+      }
+      if (target.children.length !== results.length || results.some((row, i) => row.card !== target.children[i])) {
+        target.replaceChildren(...results.map(row => row.card));
+      }
+      heading.textContent = direct ? "Модели" : query ? "Результаты" : modelHeading;
+      total.hidden = !direct && !query;
+      total.textContent = results.length + (query ? extras.length : 0);
+      switchView.querySelector("span").textContent = direct ? "К категориям" : allLabel;
+      switchView.setAttribute("aria-expanded", String(direct));
+      empty.hidden = !!(results.length || extras.length);
+      resetFilters.disabled = !input.value && !allModels && !sort.value;
+      pickers.forEach(picker => picker.sync());
+      sort.parentElement.querySelector(".kc-trigger").title = sort.selectedOptions[0].textContent;
+    }
+
+    function sync(push) {
+      display();
+      const url = new URL(location.href);
+      url.searchParams.delete("page");
+      for (const [key, value] of [["search",input.value.trim()],["view",allModels ? "models" : ""],["sort",sort.value]]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history[push ? "pushState" : "replaceState"](history.state, "", url);
+    }
+
+    function restoreDirectory() {
+      opened?.close();
+      const params = new URLSearchParams(location.search);
+      input.value = params.get("search") || "";
+      allModels = params.get("view") === "models";
+      sort.value = params.get("sort") || "";
+      if (sort.selectedIndex < 0) sort.selectedIndex = 0;
+      display();
+    }
+    input.addEventListener("input", () => sync(false));
+    sort.addEventListener("change", () => sync(true));
+    switchView.addEventListener("click", () => {
+      allModels = switchView.getAttribute("aria-expanded") !== "true";
+      if (!allModels) input.value = "";
+      sync(true);
+    });
+    for (const reset of root.querySelectorAll("[data-reset]")) reset.addEventListener("click", () => {
+      allModels = false;
+      input.value = sort.value = "";
+      sync(true);
+      if (reset.closest(".kc-empty")) input.focus();
+    });
+    window.addEventListener("popstate", restoreDirectory);
+    restoreDirectory();
+  }
 
   function preview(row, variant) {
     const { card, image, price, original } = row;
@@ -308,7 +402,7 @@
       const finish = match ? match[1].toLowerCase() : "paper";
       return {en, ru:local || en, slug, grade, cents, finish, image:base + image};
     });
-    return {id, card, title, year, search, items};
+    return {id, card, title, year, search, items, capsules:data[id].capsules, cents:Number(card.dataset.cents) || null};
   }
 
   function accessoryCard(row, item) {
@@ -326,7 +420,12 @@
     return card;
   }
 
-  function updateGroup({row, matches, cheapest}) {
+  function updateGroup({row, matches, cheapest, samples}) {
+    // A container's offer never changes when the user filters its contents.
+    if (row.card.hasAttribute("data-cents")) {
+      showSamples(row, matches);
+      return row.card;
+    }
     const quote = row.card.querySelector(".kc-quote");
     quote.hidden = !cheapest?.slug;
     if (!quote.hidden) {
@@ -335,7 +434,7 @@
       quote.title = ru ? cheapest.ru : cheapest.en;
       quote.setAttribute("aria-label", quote.title + " · " + quote.textContent.trim());
     }
-    showSamples(row, matches);
+    showSamples(row, matches, samples);
     return row.card;
   }
 
@@ -346,6 +445,11 @@
     switchView.querySelector("span").textContent = showSkins ? modelHeading : allLabel;
     pickers.forEach(picker => picker.sync());
     const limit = Number(max.value) * 100;
+    const priceContainers = capsuleList && !showSkins;
+    if (capsuleList) {
+      const label = priceContainers ? (ru ? "Цена капсулы" : "Capsule price") : (ru ? "Цена наклейки" : "Sticker price");
+      for (const el of max.parentElement.querySelectorAll(".kc-trigger, .kc-list, select")) el.setAttribute("aria-label", label);
+    }
     const results = [];
     const seen = new Set();
     const byPrice = sort.value === "asc" || sort.value === "desc";
@@ -354,13 +458,14 @@
     for (const row of sets) {
       if (year?.value && row.year !== year.value) continue;
       if (collection?.value && row.id !== collection.value) continue;
+      if (priceContainers && limit && (!row.cents || row.cents > limit)) continue;
       const remaining = terms.filter(term => !row.search.includes(term));
       const matches = [];
       let cheapest;
       for (const item of row.items) {
         if (effect?.value && item.finish !== effect.value) continue;
         if (grade?.value && item.grade !== grade.value) continue;
-        if (limit && (!item.cents || item.cents > limit)) continue;
+        if (!priceContainers && limit && (!item.cents || item.cents > limit)) continue;
         if (remaining.length) {
           item.search ??= normalize(item.en) + " " + normalize(item.ru);
           if (!remaining.every(term => item.search.includes(term))) continue;
@@ -375,7 +480,10 @@
           if (item.cents && (!cheapest || item.cents < cheapest.cents)) cheapest = item;
         }
       }
-      if (matches.length) results.push({row, matches, cheapest, cents:cheapest?.cents, title:row.title});
+      // Capsule previews are shortcuts, not extra stickers in the count or results.
+      const samples = !remaining.length && !effect?.value && !limit ? row.capsules : null;
+      if (matches.length) results.push({row, matches, cheapest, samples,
+        cents:priceContainers ? row.cents : cheapest?.cents, title:row.title});
     }
     if (sort.value === "old") results.reverse();
     if (byTitle) results.sort((a,b) => collator.compare(a.title, b.title));
@@ -406,15 +514,15 @@
   }
 
   // Draw only the visible page. The cover and price links remain usable without JS.
-  function showSamples(row, matches) {
+  function showSamples(row, matches, samples) {
     const count = row.card.querySelector(".kc-count");
     const number = matches.length === row.items.length ? String(matches.length) : matches.length + "/" + row.items.length;
     count.lastChild.textContent = number;
     count.setAttribute("aria-label", (ru ? "Найдено " : "Matched ") + number);
 
     const strip = row.card.querySelector(".kc-samples");
-    const selection = matches.slice(0,4);
-    const key = selection.map(s => s.en).join("\n");
+    const selection = samples ? samples.concat(matches.slice(0,4 - samples.length)) : matches.slice(0,4);
+    const key = selection.map(s => s.slug || s.en).join("\n");
     if (row.preview === key) return;
     row.preview = key;
     strip.replaceChildren(...selection.map(skin => {
@@ -520,6 +628,7 @@
     if (clear) clear.hidden = !id;
     const visible = [];
     const budget = Number(max.value) * 100;
+    if (firearm) root.classList.toggle("kc-compare-prices", !!budget || sort.value === "asc" || sort.value === "desc");
     if (skins) skinRows ??= listSkins();
     for (const row of skins ? skinRows : models) {
       let result = row;

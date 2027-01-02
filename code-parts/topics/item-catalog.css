@@ -249,6 +249,7 @@
 /* English knife and glove models have no translated second label. */
 .kc:lang(en):not(.kc-sets, .kc-firearms, .kc-skins) .kc-price { grid-column: 1 / -1; text-align: left }
 .kc-firearms:not(.kc-skins) .kc-meta strong { grid-column: auto }
+.kc-firearms:not(.kc-skins, .kc-compare-prices) .kc-price { display: none }
 .kc-firearms:not(.kc-skins) .kc-art img { width: 80%; height: 77% }
 .kc-gloves .kc-art { height: clamp(148px, 12.5vw, 184px) }
 .kc-gloves .kc-art img { height: 80% }
@@ -637,4 +638,99 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .kc-accessories .kc-piece:hover img { transform: none }
+}
+
+/* Item directory uses the same cards, toolbar and responsive controls as type pages. */
+.kc-directory .kc-types, .kc-directory .kc-other .kc-grid { --columns: 4 }
+.kc-directory .kc-types .kc-art {
+    height: clamp(121px, 10.1vw, 156px);
+}
+.kc-directory .kc-types .kc-art img { width: 83%; height: 85%; top: 10% }
+.kc-directory .kc-types .kc-meta { padding: 8px 14px 12px }
+.kc-directory .kc-types .kc-meta strong { font-size: 17px }
+.kc-directory .kc-other { margin-top: 6px }
+.kc-other .kc-head a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .18s;
+}
+.kc-other .kc-head a:hover { color: var(--white) }
+.kc-other .kc-head a svg { width: 16px; height: 16px }
+.kc-other .kc-head a svg:last-child, .kc-other .kc-card svg { width: 14px; height: 14px }
+.kc-other .kc-card {
+    display: grid;
+    grid-template-columns: 31% minmax(0,1fr) 14px;
+    padding-right: 14px;
+    gap: 12px;
+    align-items: center;
+    color: var(--gray);
+}
+.kc-other .kc-art { height: 83px; border-radius: inherit }
+.kc-other .kc-art img { height: 78%; width: 84% }
+.kc-other strong {
+    color: var(--white);
+    display: block;
+    font-size: 15px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -.15px;
+    text-wrap: balance;
+    transition: color .18s;
+}
+.kc-other .kc-en { display: block; margin-top: 5px }
+.kc-directory .kc-meta strong { text-wrap: balance; white-space: normal }
+.kc-directory .kc-meta .kc-price { grid-column: 2; grid-row: 2; text-align: right }
+.kc-directory .kc-meta .kc-en { grid-column: 1; grid-row: 2 }
+@media (max-width: 1080px) {
+    .kc-other .kc-card { grid-template-columns: 33% minmax(0,1fr); gap: 8px; padding-right: 9px }
+    .kc-other .kc-card svg { display: none }
+    .kc-other strong { font-size: 14px }
+    .kc-directory .kc-types .kc-meta { padding-inline: 9px }
+    .kc-directory .kc-types .kc-meta strong { font-size: 15px }
+}
+@media (max-width: 840px) {
+    .kc-directory .kc-types, .kc-directory .kc-other .kc-grid { --columns: 2 }
+    .kc-directory .kc-types .kc-art { height: clamp(100px, 24vw, 136px) }
+}
+@media (max-width: 760px) {
+    .kc-directory .kc-controls { flex-wrap: nowrap; gap: 5px; padding-right: var(--kc-pad) }
+    .kc-directory .kc-view { flex: 1; min-width: 0; padding-right: 0 }
+    .kc-directory .kc-view h2 { padding-right: 0; margin: 0 }
+    .kc-directory .kc-reset:disabled { display: none }
+    .kc-directory .kc-tools { width: auto; flex: none }
+    .kc-directory .kc-tools .kc-trigger { min-height: 34px; width: 35px; padding: 0 }
+    .kc-directory .kc-tools .kc-trigger .wh-icon:first-child { display: block; width: 17px; height: 17px }
+    .kc-directory .kc-trigger :is(.kc-current, .wh-icon:last-child) { display: none }
+    .kc-directory .kc-active .kc-trigger { color: var(--main-color) }
+    .kc-directory .kc-other .kc-head { flex-wrap: wrap }
+    .kc-directory .kc-other .kc-head a { font-size: 12px }
+}
+@media (max-width: 540px) {
+    .kc-directory .kc-types .kc-art img { top: 20%; width: 88%; height: 72% }
+    .kc-directory .kc-types .kc-meta { padding: 8px 7px 10px }
+    .kc-directory .kc-types .kc-meta strong { font-size: 14px }
+    .kc-directory .kc-meta { grid-template-columns: minmax(0,1fr) auto; gap: 4px }
+    .kc-directory .kc-types .kc-meta { align-content: end }
+    .kc-directory .kc-other .kc-card { grid-template-columns: 31% minmax(0,1fr); gap: 6px; min-height: 77px }
+    .kc-other .kc-art { height: 64px }
+    .kc-other .kc-art img { width: 96%; height: 81%; top: 10% }
+    .kc-other strong { font-size: 13px }
+    .kc-other .kc-en { font-size: 11px }
+    .kc-directory .kc-other .kc-head a svg:first-child { display: none }
+}
+@media (max-width: 410px) {
+    .kc-directory .kc-view .kc-switch svg { display: none }
+    .kc-directory .kc-view .kc-switch { padding-inline: 8px }
+}
+@media (max-width: 380px) {
+    .kc-directory .kc-other .kc-card { grid-template-columns: 1fr; gap: 4px; padding: 5px 8px 12px; text-align: center; grid-template-rows: 64px 1fr }
+    .kc-directory #kc-models .kc-meta .kc-price { grid-row: 3; grid-column: 1; text-align: left }
+    .kc-directory #kc-models .kc-meta { grid-template-columns: 1fr }
+    .kc-directory .kc-view h2 .wh-icon { display: none }
+    .kc-directory .kc-other .kc-head a { font-size: 11px }
 }

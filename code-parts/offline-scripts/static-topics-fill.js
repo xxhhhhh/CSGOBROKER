@@ -3927,6 +3927,7 @@ const ITEM_CATALOGS = new Map(Object.entries({
   pistols:"Pistols", smgs:"SMGs", rifles:"Rifles", "sniper-rifles":"Sniper Rifles",
   shotguns:"Shotguns", machineguns:"Machineguns",
 }).flatMap(([id, category]) => ["", "/ru"].map(prefix => [prefix + "/topic/items-type/" + id, category])));
+ITEM_CATALOGS.set("/ru/topic/items", "directory");
 let catalogNames, standardOffers, gloveOffers, accessoryNames, accessoryPrices;
 
 async function accessoryEntries(root, category, ru) {
@@ -3974,15 +3975,36 @@ async function processItemCatalogCtx(ctx){
   const render = require("../topics/item-catalog.cjs");
   const sets = category === "cases" || category === "collections";
   let content, search;
-  if (ACCESSORY_INDEXES.includes(category)) {
+  if (category === "directory") {
+    homeCovers ??= loadTopicHomeCovers(ctx.root);
+    const categories = nav.filter(x => /^\/topic\/items(?:-type)?\//.test(x.href));
+    const entries = await Promise.all(categories.map(async ({ href, img }) => {
+      const id = href.split("/").pop();
+      const name = ITEM_CATALOGS.get("/ru" + href);
+      const group = groups.find(g => g.name === name);
+      if (group?.items) return { id, href, img, category: name, models: group.items };
+      const records = name ? await loadItemsTypeTopics(ctx.root, id)
+        : await collectSkinsForTopic(ctx.root, {section:"items", topicId:id, mode:2});
+      return { id, href, img, count: records.length };
+    }));
+    const keys = new Set(entries.flatMap(e => (e.models || []).map(m => m.link.split("/").pop())));
+    content = await render.renderDirectory({
+      entries, covers: await homeCovers, index, names: catalogNames,
+      offers: weaponOffers(homePrices, index, keys), wearPrices: homePrices,
+      weapon: key => loadWeaponJson(ctx.root, key),
+    });
+    search = "Тип или модель";
+  } else if (ACCESSORY_INDEXES.includes(category)) {
     accessoryNames ??= new Map([...catalog.pages, ...originals].map(p => [p.slug, p.en?.name]));
     // The general price index folds case. Autographs like niko and NiKo are separate items.
     if (!accessoryPrices) {
       const feed = await safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/skins-prices.json"));
-      accessoryPrices = new Map((feed || []).filter(p => /^(Sticker|Charm) \| /.test(p.name)).map(p => [p.name, p]));
+      accessoryPrices = new Map((feed || []).filter(p => /^(Sticker|Charm) \| /.test(p.name) ||
+        Object.hasOwn(index.capsules || {}, p.name)).map(p => [p.name, p]));
     }
     const entries = await accessoryEntries(ctx.root, category, ru);
-    content = render.renderAccessories({section:category, entries, index, names:catalogNames, marketNames:accessoryNames, prices:accessoryPrices, ru});
+    const capsules = await safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-list/capsules.json"));
+    content = render.renderAccessories({section:category, entries, index, names:catalogNames, marketNames:accessoryNames, prices:accessoryPrices, capsules, ru});
     const hints = {
       "sticker-capsules":["Капсула или наклейка", "Capsule or sticker"],
       "autograph-capsules":["Игрок или турнир", "Player or event"],

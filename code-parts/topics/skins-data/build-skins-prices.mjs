@@ -164,7 +164,8 @@ function sorted(items) {
   return items.sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
-export function accessoryGroup(name, cases) {
+export function accessoryGroup(name, cases, capsules) {
+  if (capsules?.has(name)) return "capsules";
   if (cases?.has(name)) return "cases";
   if (name === "Sticker Slab" || name.startsWith("Sticker Slab | ")) return "sticker-slabs";
   if (name.startsWith("Sticker | ")) return "stickers";
@@ -205,7 +206,8 @@ export async function fillSteamGaps(offers, catalog, previous, now, request = fe
   const checks = {};
   const recent = [], older = [];
   for (const name of catalog) {
-    if (offers.has(name) || !accessoryGroup(name)) continue;
+    // The catalog already restricts eligible names to accessories and verified capsules.
+    if (!name || offers.has(name)) continue;
     const checked = previous?.[name];
     if (Number.isFinite(checked) && checked <= now && checked > 0) checks[name] = checked;
     const year = Number(/ (20\d\d)$/.exec(name)?.[1]);
@@ -237,7 +239,7 @@ export async function fillSteamGaps(offers, catalog, previous, now, request = fe
 }
 
 // Compare direct offers too. Public feeds never receive the paid API key.
-export async function fillAccessories(offers, counts, request = fetch, agents = new Set(), cases) {
+export async function fillAccessories(offers, counts, request = fetch, agents = new Set(), cases, capsules) {
   const sources = {
     lisskins: "https://lis-skins.com/market_export_json/csgo.json",
     marketcsgo: "https://market.csgo.com/api/v2/prices/USD.json",
@@ -254,7 +256,7 @@ export async function fillAccessories(offers, counts, request = fetch, agents = 
       if (!Array.isArray(entries) || !entries.length) throw new Error("Invalid catalog");
       for (const row of entries) {
         const name = normalizeName(lis ? row?.name : row?.market_hash_name).replace(/\s+/g," ");
-        if (!accessoryGroup(name, cases) && !agents.has(name)) continue;
+        if (!accessoryGroup(name, cases, capsules) && !agents.has(name)) continue;
         const count = Number(lis ? row.count : row.volume);
         const value = Number(row.price);
         if (!Number.isInteger(count) || count < 1 || !Number.isFinite(value) || roundUsd(value) <= 0) continue;
@@ -273,18 +275,18 @@ export async function fillAccessories(offers, counts, request = fetch, agents = 
 }
 
 // Prices are grouped by the same slugs as skins-list. No page registry.
-export function groupWeapons(offers, slugs, agents = new Set(), cases) {
+export function groupWeapons(offers, slugs, agents = new Set(), cases, capsules) {
   const groups = new Map();
   for (const [name, markets] of offers) {
     const plain = name.replace(/^(?:★ )?(?:StatTrak™ |Souvenir )?/, "");
     const weapon = plain.split(" | ")[0];
     const canonical = name.replace(/\s+/g," ");
-    const accessory = agents.has(canonical) ? "agents" : accessoryGroup(canonical, cases);
+    const accessory = agents.has(canonical) ? "agents" : accessoryGroup(canonical, cases, capsules);
     if (!accessory && !name.startsWith("★ ") && !/ \((Battle-Scarred|Well-Worn|Field-Tested|Minimal Wear|Factory New)\)$/.test(name)) continue;
     const slug = accessory || weapon.toLowerCase().replaceAll(" ", "-");
     if ((!accessory && !slugs.has(slug)) || !markets.size) continue;
     if (!groups.has(slug)) groups.set(slug, {});
-    groups.get(slug)[slug === "agents" || slug === "cases" ? canonical : name] = Object.fromEntries([...markets]
+    groups.get(slug)[slug === "agents" || slug === "cases" || slug === "capsules" ? canonical : name] = Object.fromEntries([...markets]
       .sort(([a,x],[b,y]) => x-y || a.localeCompare(b))
       .map(([id,value]) => [id, roundUsd(value)]));
   }
@@ -390,15 +392,19 @@ export async function inventoryVariants(offers, dir = "topic/players/inventories
 }
 
 async function namedItems(list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list") {
-  const [agents, cases] = await Promise.all([agentNames(list), caseNames(list)]);
-  return { agents, cases };
+  const [agents, cases, catalog] = await Promise.all([
+    agentNames(list), caseNames(list), readJson(path.join(list, "capsules.json"), true),
+  ]);
+  // Only actual market containers. Named sticker collections have no standalone offer.
+  const capsules = new Set(Object.keys(catalog));
+  return { agents, cases, capsules };
 }
 
 export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null, stats = null, listed = null) {
   const list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list";
   const slugs = new Set((await fs.readdir(list)).filter(f => f.endsWith(".json")).map(f => f.slice(0,-5)));
-  const { agents, cases } = listed ?? await namedItems(list);
-  const groups = groupWeapons(offers, slugs, agents, cases);
+  const { agents, cases, capsules } = listed ?? await namedItems(list);
+  const groups = groupWeapons(offers, slugs, agents, cases, capsules);
   const current = path.join(root, "prices"), archive = path.join(root, "history");
   await fs.mkdir(current, {recursive:true});
   await fs.mkdir(archive, {recursive:true});
@@ -408,7 +414,7 @@ export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial
   // Items without wear can have liquidity even without a supported offer.
   const activity = new Map();
   if (stats) for (const [name, metrics] of stats) {
-    const group = agents.has(name) ? "agents" : accessoryGroup(name, cases);
+    const group = agents.has(name) ? "agents" : accessoryGroup(name, cases, capsules);
     if (!group) continue;
     if (!groups.has(group)) groups.set(group, {});
     if (!activity.has(group)) activity.set(group, {});
@@ -477,9 +483,11 @@ async function main(request = fetch) {
   }
   const listed = await namedItems();
   listed.inventory = await inventoryVariants(offers);
-  const supplemental = await fillAccessories(offers, counts, request, listed.agents, listed.cases);
+  const supplemental = await fillAccessories(offers, counts, request, listed.agents, listed.cases, listed.capsules);
   const priorMeta = await readJson(META_FILE, true);
-  const steam = await fillSteamGaps(offers, await accessoryCatalog(), priorMeta.steam?.checks, now.getTime(), request);
+  const eligible = await accessoryCatalog();
+  for (const name of listed.capsules) eligible.add(name);
+  const steam = await fillSteamGaps(offers, eligible, priorMeta.steam?.checks, now.getTime(), request);
   const active = Object.fromEntries(PROVIDERS.map(p => [p, 0]));
   for (const markets of offers.values()) for (const p of markets.keys()) active[p]++;
   const fallbackMap = parseFallback(fallbackRaw, now.getTime());

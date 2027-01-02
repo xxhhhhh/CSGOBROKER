@@ -358,3 +358,20 @@ test("Same UTC day fills late quotes and new names, keeping the first observatio
   assert.deepEqual(appendDay(next, {"Gallery Case":{steam:0.77}}, "2027-01-02").rows.at(-1),
     ["2027-01-02",null,null,0.77]);
 });
+
+test("Only registered capsules get quotes, including older names without Capsule", async () => {
+  const name = "Berlin 2019 Legends (Holo-Foil)";
+  const capsules = new Set([name, "Paris 2023 Champions Autograph Capsule"]);
+  const offers = new Map(), counts = new Map();
+  await fillAccessories(offers, counts, async url => ({
+    ok:true, json:async () => url.includes("lis-skins")
+      ? [{name,price:8,count:2}, {name:"Broken Fang Sticker Collection",price:1,count:9}]
+      : {success:true,currency:"USD",items:[{market_hash_name:name,price:7,volume:4}]}
+  }), new Set(), new Set(), capsules);
+  assert.equal(offers.size, 1);
+  assert.deepEqual(counts.get(name), {lisskins:2,marketcsgo:4});
+  const groups = groupWeapons(offers, new Set(), new Set(), new Set(), capsules);
+  assert.deepEqual(groups.get("capsules"), {[name]: {marketcsgo:7,lisskins:8}});
+  assert.equal(groups.has("cases"), false);
+  assert.deepEqual(appendDay({}, groups.get("capsules"), "2026-12-26").rows, [["2026-12-26",7]]);
+});

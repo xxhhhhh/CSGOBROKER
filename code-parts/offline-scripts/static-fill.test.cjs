@@ -88,7 +88,7 @@ test('fullfill runs producers before their consumers and propagates errors', t =
   for (const name of scripts) {
     const file = path.join(name.endsWith('.mjs') ? path.dirname(craft) : dir, name);
     if (name === 'build-skin-pages.mjs') {
-      fs.writeFileSync(file, 'if (process.argv.slice(2).join() !== "cases") throw Error("case scope"); console.log("ran build-skin-pages.mjs");');
+      fs.writeFileSync(file, 'if (process.argv.slice(2).join() !== "--containers") throw Error("container scope"); console.log("ran build-skin-pages.mjs");');
       continue;
     }
     fs.writeFileSync(file, 'console.log("ran ' + name + '");');
@@ -692,4 +692,79 @@ test('English collections use skin rarity, Souvenir filters and the collection g
   assert.match(html, /May 2, 2024/);
   assert.match(html, /href="\/topic\/collections\/the-cobblestone-collection"/);
   assert.doesNotMatch(html, /href="\/ru\/|data-kc="max"|\/topic\/cases\/|[\u0400-\u04ff]/);
+});
+
+test('item directory links categories and models and counts variant pages just once', async () => {
+  const {renderDirectory} = require('../topics/item-catalog.cjs');
+  const models = [
+    {name:'Bayonet',link:'/topic/items/bayonet',image:'/bayonet.webp'},
+    {name:'Karambit',link:'/topic/items/karambit',image:'/karambit.webp'},
+  ];
+  const entries = [
+    {id:'knives',category:'Knives',href:'/topic/items-type/knives',models},
+    {id:'gloves',category:'Gloves',href:'/topic/items-type/gloves',models:[
+      {name:'Sport Gloves',link:'/topic/items/sport-gloves',image:'/gloves.webp'},
+    ]},
+    {id:'pistols',category:'Pistols',href:'/topic/items-type/pistols',models:[
+      {name:'Desert Eagle',link:'/topic/items/desert-eagle',image:'/pistol.webp'},
+    ]},
+    {id:'cases',href:'/topic/items-type/cases',count:22,img:'/default.webp'},
+    {id:'agents',href:'/topic/items/agents',count:11,img:'/default.webp'},
+  ];
+  const index = {
+    bayonet: {Vanilla:'plain', 'Rust Coat':'rust', 'Rust Coat BS':'rust', Doppler:'all', 'Doppler Ruby':'ruby'},
+    karambit: {Vanilla:'vanilla'},
+    'sport-gloves': {Vice:'vice'},
+    'desert-eagle': {Bronze:'bronze'},
+  };
+  const names = new Map([['plain','★ Штык-нож'], ['vanilla','★ Керамбит']]);
+  const weapon = async () => ({Doppler:{aggregate:true}, Vanilla:{image:'/vanilla.webp'}});
+  const offers = [
+    {key:'bayonet',id:'Vanilla',cents:5100}, {key:'bayonet',id:'Rust Coat',cents:3100},
+    {key:'bayonet',id:'Doppler',cents:100},
+    {key:'sport-gloves',id:'Vice',cents:2450},
+    {key:'desert-eagle',id:'Bronze',cents:5},
+  ];
+  const html = await renderDirectory({entries,index,names,weapon,offers,wearPrices:new Map(),covers:{cases:'/latest.webp'}});
+  assert.match(html, /href="\/ru\/topic\/items-type\/knives".*data-cents="3100" data-count="4"/);
+  assert.match(html, /href="\/ru\/topic\/items\/karambit".*data-cents="" data-count="1"/);
+  const card = path => html.split('href="/ru/topic/' + path + '"')[1].split('</a>')[0];
+  assert.match(card('items-type/knives'), /class="kc-price"/);
+  assert.match(card('items-type/gloves'), /class="kc-price"/);
+  assert.doesNotMatch(card('items-type/pistols'), /class="kc-price"/);
+  assert.match(card('items/desert-eagle'), /class="kc-price"/);
+  assert.match(html, /data-alias="Karambit"/);
+  assert.match(html, /2 модели/);
+  assert.match(html, /22 контейнера/);
+  assert.match(html, /11 агентов/);
+  assert.match(html, /src="\/latest.webp"/);
+  assert.doesNotMatch(html, /href="\/topic\/|class="topic-box |<section class="main-guide"|undefined/);
+  offers[1].cents = 6500;
+  const updated = await renderDirectory({entries,index,names,weapon,offers,wearPrices:new Map(),covers:{}});
+  assert.match(updated, /href="\/ru\/topic\/items-type\/knives".*data-cents="5100"/);
+  assert.match(updated, /src="\/default.webp"/);
+});
+
+test('capsule quotes and tournament previews are separate from sticker data', () => {
+  const {renderAccessories} = require('../topics/item-catalog.cjs');
+  const capsule = {name:'Test Capsule', slug:'test', image:'/capsule.webp', event:'major', class:'blue'};
+  const item = {weapon:'major', skinId:'Logo', skinData:{image:'/logo.webp', class:'red', name:'Sticker | Logo'}};
+  const entry = {id:'test', date:'02.05.25', title:'Test', href:'/topic/stickers/test', img:capsule.image, items:[item]};
+  const options = {entries:[entry], section:'sticker-capsules', ru:false, names:new Map(), marketNames:new Map(),
+    capsules:{'Test Capsule':capsule}, index:{major:{Logo:'sticker-logo'}, capsules:{'Test Capsule':'test'}},
+    prices:new Map([['Sticker | Logo',{price_status:'live',min_price:0.01}], ['Test Capsule',{price_status:'live',min_price:2.13}]])};
+  const html = renderAccessories(options);
+  assert.ok(html.includes('data-set="test" data-cents="213"'));
+  assert.ok(html.includes('href="/topic/skin/test"'));
+  assert.ok(html.includes('Capsule from</small> <b>$2.13'));
+  options.prices.delete('Test Capsule');
+  const missing = renderAccessories(options);
+  assert.ok(missing.includes('href="/topic/skin/test"') && missing.includes('>Prices<'));
+  assert.ok(!missing.includes('Sticker from</small>'));
+  const event = renderAccessories({...options,section:'tournament-stickers',entries:[{...entry,id:'major'}]});
+  const data = JSON.parse(event.match(/id="kc-data">([^<]+)<\/script>/)[1]).major;
+  assert.equal(data.capsules[0].slug,'test');
+  assert.equal(data.rows.length,1);
+  assert.equal(data.rows[0][5],1);
+  assert.ok(event.includes('Sticker from</small> <b>$0.01'));
 });

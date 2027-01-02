@@ -325,3 +325,6 @@ module.exports = async function renderWiki({
   ${help(lang, lang.count.format(sampleSize), popular)}
 </main>`;
 };
+
+// Shared labels and illustrations for the items directory.
+module.exports.itemArt = art;

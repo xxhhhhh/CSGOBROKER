@@ -191,7 +191,7 @@ function englishModelGuide(group, gloves) {
   if (group) return guideMarkup(group.guide, [
     [group.question, group.answer],
     [group.detail, group.example],
-    ["What does the starting price cover?", "A model card shows the base weapon and the lowest price among its skins. Select All skins for the lowest available price of each finish across wear levels. These prices exclude StatTrak™."],
+    ["What does the starting price cover?", "Sort by price or set a budget to see the lowest skin price for each weapon model. Select All skins for the lowest available price of each finish across wear levels. These prices exclude StatTrak™."],
     ["Can a skin appear under several colors?", "Yes. A multicolored skin appears under each matching color. Choose All colors to include skins without color tags."],
   ]);
   if (gloves) return guideMarkup("Choosing CS2 gloves", [
@@ -213,7 +213,7 @@ function firearmGuide(group) {
   const entries = [
     [group.question, group.answer],
     [group.detail, group.example],
-    ["Что означает цена «от»?", "На карточке модели показан базовый вид оружия и минимальная цена среди его скинов. В списке «Все скины» у каждой расцветки свой минимум по доступным степеням износа. Цены StatTrak™ в расчёт не входят."],
+    ["Что означает цена «от»?", "Выберите сортировку по цене или задайте бюджет, чтобы увидеть минимальную цену скина для каждой модели. В режиме «Все скины» у каждой расцветки свой минимум по доступным степеням износа. Цены StatTrak™ в расчёт не входят."],
     ["Как подобрать цвет скина?", "Выберите цвет, затем ограничьте цену или введите название оружия. Скин с несколькими цветами доступен в каждой подходящей подборке. Расцветки без цветовых меток видны в списке «Все цвета»."],
   ];
   return guideMarkup(group.guide + " в CS2", entries);
@@ -236,13 +236,10 @@ function souvenirMin(prices, name) {
   return values.length ? Math.min(...values) : null;
 }
 
-module.exports = async function itemCatalog({ ru = true, category = "Knives", models, index, offers, names, weapon, wearPrices = new Map() }) {
+// The directory and the type pages must agree on unique finishes and current prices.
+async function catalogModels({ru, category, models, index, offers, names, weapon, wearPrices}) {
   const knives = category === "Knives", gloves = category === "Gloves";
-  const t = (r, e) => ru ? r : e;
   const group = (ru ? firearms : englishFirearms)[category];
-  const itemName = group?.items || (gloves ? t("перчаток","gloves") : t("ножей","knives"));
-  const typeLabel = group?.types || t("Типы " + itemName, gloves ? "Glove types" : "Knife types");
-  const budgets = group ? [0.1, 0.5, 1, 2, 5, 10, 20, 50, 100, 500] : [50,100,200,500,1000,2000];
   const modelKeys = new Set(models.map(model => model.link.split("/").pop()));
   const colors = new Set();
   const finishes = new Map();
@@ -303,6 +300,17 @@ module.exports = async function itemCatalog({ ru = true, category = "Knives", mo
     return { model, key, label, cover: cover || model.image, variants, count: bySlug.size, cents: values.length ? Math.min(...values) : null };
   }));
   if (!rows.length) throw Error(category + " catalog missing model data");
+  return { rows, colors, finishes };
+}
+
+module.exports = async function itemCatalog({ ru = true, category = "Knives", models, index, offers, names, weapon, wearPrices = new Map() }) {
+  const knives = category === "Knives", gloves = category === "Gloves";
+  const t = (r, e) => ru ? r : e;
+  const group = (ru ? firearms : englishFirearms)[category];
+  const itemName = group?.items || (gloves ? t("перчаток","gloves") : t("ножей","knives"));
+  const typeLabel = group?.types || t("Типы " + itemName, gloves ? "Glove types" : "Knife types");
+  const budgets = group ? [0.1, 0.5, 1, 2, 5, 10, 20, 50, 100, 500] : [50,100,200,500,1000,2000];
+  const { rows, colors, finishes } = await catalogModels({ru, category, models, index, offers, names, weapon, wearPrices});
   const colorOptions = palettes.filter(([key]) => colors.has(key)).map(([key, name, tint]) =>
     [key, t(name, key === "golden" ? "Gold" : key[0].toUpperCase()+key.slice(1)), tint]);
   const order = [["", t("По умолчанию","Default")],["asc",t("Сначала дешевле","Lowest price")],
@@ -513,9 +521,11 @@ function accessoryGuide(section, ru) {
         ["How do I filter by rarity?", "Choose a rarity and set a maximum price. The line under a thumbnail indicates its rarity. Select a thumbnail to compare offers for that charm."]),
     ],
   }[section];
-  const price = charms
+  const price = section.endsWith("-capsules")
+    ? t("Обложка открывает список наклеек. Ссылка «Капсула от» ведёт к предложениям за запечатанную капсулу. Для наборов без отдельной капсулы указана цена одной наклейки. Фильтр цены в списке капсул учитывает только капсулы, а в полном списке наклеек — отдельные предметы.", "Open the cover to see the stickers. The capsule price links to offers for the unopened capsule. Sets without a tradable capsule show a sticker price instead. The budget filter applies to capsules in this view and individual stickers in the full list.")
+    : charms
     ? t("Указана минимальная цена одного подходящего брелока. При изменении фильтров минимум пересчитывается.", "The price is the lowest offer for one matching charm. It updates as you change filters.")
-    : t("Под обложкой показана минимальная цена одной подходящей наклейки. Стоимость всей капсулы в расчёт не входит. Варианты Sticker Slab считаются отдельно и в список не включены.", "The price is the lowest offer for one matching sticker. It excludes the cost of the capsule and Sticker Slab variants.");
+    : t("Цена относится к одной подходящей наклейке. В миниатюрах турнира сначала показаны доступные капсулы, затем наклейки. Чтобы посмотреть наклейки определённого типа, выберите эффект.", "The price is for one matching sticker. Event previews show available capsules first, then stickers. Select a finish to preview matching stickers.");
   return guideMarkup(title, [example, second, [t("Что означает цена под обложкой?", "What does the price below the cover mean?"), price]]);
 }
 
@@ -536,10 +546,23 @@ function compactItems(items) {
   return {base, event, localEvent, rows};
 }
 
-module.exports.renderAccessories = function renderAccessories({ section, entries, index, names, marketNames, prices, ru }) {
+module.exports.renderAccessories = function renderAccessories({ section, entries, index, names, marketNames, prices, capsules = {}, ru }) {
   const t = (r, e) => ru ? r : e;
   const charms = section === "charms", events = section === "tournament-stickers";
   const autographs = section === "autograph-capsules";
+  const capsuleList = section.endsWith("-capsules");
+  const containers = new Map();
+  const previews = new Map();
+  for (const item of Object.values(capsules || {})) {
+    if (index.capsules?.[item.name] !== item.slug) continue;
+    if (capsuleList) containers.set(item.slug, item);
+    if (!events || !item.event) continue;
+    if (!previews.has(item.event)) previews.set(item.event, []);
+    const samples = previews.get(item.event);
+    if (samples.length < 4) samples.push({slug:item.slug, en:item.name, ru:item.name, image:item.image, grade:item.class});
+  }
+  const liveCents = quote => quote?.price_status === "live" && Number.isFinite(quote.min_price) && quote.min_price > 0
+    ? Math.round(quote.min_price * 100) : null;
   const unit = charms ? t("брелоков", "charms") : autographs ? t("автографов", "autographs") : t("наклеек", "stickers");
   const label = events ? t("Турниры","Events") : charms ? t("Коллекции","Collections") : t("Капсулы","Capsules");
   const itemName = events ? t("турниров","events") : charms ? t("коллекций","collections") : t("капсул","capsules");
@@ -563,8 +586,7 @@ module.exports.renderAccessories = function renderAccessories({ section, entries
       const key = slab ? "slab:" + slab : slug || market;
       const en = market.replace(/^(Sticker|Charm) \| /, "").replace(/ \| Sticker$/, "");
       const local = names.get(slug)?.replace(/^(Наклейка|Брелок) \| /, "") || en;
-      const quote = prices.get(market);
-      const cents = quote?.price_status === "live" && Number.isFinite(quote.min_price) && quote.min_price > 0 ? Math.round(quote.min_price * 100) : null;
+      const cents = liveCents(prices.get(market));
       if (contents.has(key) && (contents.get(key).cents || !cents)) continue;
       const grade = skinData.class;
       grades.add(grade);
@@ -574,15 +596,22 @@ module.exports.renderAccessories = function renderAccessories({ section, entries
     if (!contents.size) throw Error("Empty " + section + " entry: " + id);
     const parts = [...contents.values()];
     data[id] = {title, ...compactItems(parts)};
+    if (previews.has(id)) data[id].capsules = previews.get(id);
+    const capsule = containers.get(id);
     const best = parts.reduce((min, part) => part.slug && part.cents && (!min || part.cents < min.cents) ? part : min, null);
-    const price = best ? "$" + currency.format(best.cents / 100) : "";
-    const link = best ? `href="${ru ? "/ru" : ""}/topic/skin/${esc(best.slug)}" title="${esc(ru ? best.ru : best.en)}"` : "hidden";
+    const cents = capsule ? liveCents(prices.get(capsule.name)) : best?.cents;
+    const slug = capsule?.slug || best?.slug;
+    const text = capsule ? t("Капсула от","Capsule from") : unitPrice;
+    const titleText = capsule?.name || (ru ? best?.ru : best?.en);
+    const link = slug ? `href="${ru ? "/ru" : ""}/topic/skin/${esc(slug)}" title="${esc(titleText)}"` : "hidden";
+    const quote = cents ? `<small>${text}</small> <b>$${currency.format(cents / 100)}</b>` : capsule ? t("Цены","Prices") : "";
+    const attrs = capsule ? ` data-cents="${cents ?? ""}"` : "";
     const shown = ru ? day+"."+month+"."+year : new Date(iso).toLocaleDateString("en-US", {month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
-    return {id,title,href,img,iso,shown,year,count:contents.size,link,price};
+    return {id,title,href,img,iso,shown,year,count:contents.size,link,quote,attrs};
   }).sort((a,b) => b.iso.localeCompare(a.iso));
 
-  const cards = groups.map(({id,title,href,img,iso,shown,year,count,link,price}, i) =>
-    `<article class="kc-card" data-set="${esc(id)}">
+  const cards = groups.map(({id,title,href,img,iso,shown,year,count,link,quote,attrs}, i) =>
+    `<article class="kc-card" data-set="${esc(id)}"${attrs}>
       <a class="kc-cover" href="${esc(href)}" title="${esc(title)}">
         <div class="kc-art">
           <span class="kc-count" title="${count} · ${unit}" aria-label="${unit} · ${count}">${icon("layers")}${count}</span>
@@ -590,7 +619,7 @@ module.exports.renderAccessories = function renderAccessories({ section, entries
         </div>
         <div class="kc-meta"><strong>${esc(title)}</strong></div>
       </a>
-      <div class="kc-set-info"><time datetime="${iso}" title="${shown}" data-year="${year}">${shown}</time><a class="kc-price kc-quote" ${link}><small>${unitPrice}</small> <b>${price}</b>${icon("open")}</a></div>
+      <div class="kc-set-info"><time datetime="${iso}" title="${shown}" data-year="${year}">${shown}</time><a class="kc-price kc-quote" ${link}>${quote}${icon("open")}</a></div>
       <div class="kc-samples"></div>
     </article>`).join("\n");
   const finishes = [
@@ -609,13 +638,101 @@ module.exports.renderAccessories = function renderAccessories({ section, entries
       : picker("year", t("Год выхода","Release year"), [["",t("Все годы","All years")], ...[...years].sort().reverse().map(y=>[y,y])], "calendar"),
     charms ? picker("grade",t("Редкость брелока","Charm rarity"),[["",t("Редкость","Rarity")],...rarity.filter(([key])=>grades.has(key))],"palette")
       : picker("effect", t("Эффект наклейки","Sticker finish"), [["",t("Все эффекты","All finishes")], ...finishes.filter(([key])=>effects.has(key))], "sticker"),
-    picker("max", charms ? t("Цена брелока","Charm price") : t("Цена наклейки","Sticker price"),
+    picker("max", charms ? t("Цена брелока","Charm price") : capsuleList ? t("Цена капсулы","Capsule price") : t("Цена наклейки","Sticker price"),
       [["",t("Любая цена","Any price")], ...[0.1,0.5,1,2,5,10,20,50,100].map(n=>[n,t("До $","Up to $")+(ru ? String(n).replace(".",",") : n)])], "price"),
     picker("sort", t("Сортировка","Sort by"), order, "sort"),
   ];
   return catalogFrame({
-    ru, className:" kc-sets kc-accessories", itemName, label, count:groups.length,
+    ru, className:" kc-sets kc-accessories" + (capsuleList ? " kc-capsules" : ""), itemName, label, count:groups.length,
     view:`<button type="button" class="kc-switch" aria-controls="kc-results">${icon("layers")}<span>${viewLabel}</span></button>`,
     cards, tools:tools.join("\n        "), guide:accessoryGuide(section,ru), variants:data,
   });
+};
+
+const forms = new Intl.PluralRules("ru");
+function quantity(n, words) {
+  return n + " " + words[({one:0, few:1})[forms.select(n)] ?? 2];
+}
+
+module.exports.renderDirectory = async function renderDirectory({entries, covers, ...data}) {
+  const art = require("./wiki-home.cjs").itemArt;
+  const models = ["модель", "модели", "моделей"];
+  const units = {
+    cases: ["контейнер", "контейнера", "контейнеров"],
+    collections: ["коллекция", "коллекции", "коллекций"],
+    charms: ["набор", "набора", "наборов"],
+    "tournament-stickers": ["турнир", "турнира", "турниров"],
+    "sticker-capsules": ["капсула", "капсулы", "капсул"],
+    "autograph-capsules": ["капсула", "капсулы", "капсул"],
+    agents: ["агент", "агента", "агентов"], pets: ["питомец", "питомца", "питомцев"],
+  };
+  const keywords = {smgs:"пп", knives:"нож", gloves:"перчатки", cases:"кейс терминал контейнер",
+    "sticker-capsules":"стикеры", "tournament-stickers":"турнирные стикеры", "autograph-capsules":"подписи игроков"};
+  const types = [], other = [], links = [];
+  const card = (href, key, title, alias, image, count, detail, cents, model = false) =>
+    `<a class="kc-card" href="/ru${esc(href)}" data-group="${esc(key)}" data-alias="${esc(alias)}" data-cents="${cents ?? ""}" data-count="${count}">
+      <div class="kc-art">
+        <span class="kc-count" title="Количество скинов" aria-label="Скинов: ${count}">${icon("layers")}${count}</span>
+        <img src="${esc(image)}" alt="" draggable="false" decoding="async"${model ? ' loading="lazy"' : ''}>
+      </div>
+      <div class="kc-meta"><strong>${esc(title)}</strong>
+        <span class="kc-en">${esc(detail)}</span>
+        ${cents && (model || key === "knives" || key === "gloves") ? `<span class="kc-price" title="Минимальная цена скина"><small>от</small> ${usd(cents)}</span>` : ""}
+      </div>
+    </a>`;
+  for (const entry of entries) {
+    const {id, href, category} = entry;
+    const [label, en, picture] = art[id];
+    const image = picture ? "/img/skins/" + picture + ".webp" : covers[id] || entry.img;
+    const alias = [en, keywords[id]].filter(Boolean).join(" ");
+    if (entry.models) {
+      const {rows} = await catalogModels({...data, ...entry, ru:true});
+      const prices = rows.map(r => r.cents).filter(Number.isFinite);
+      types.push(card(href, id, label, alias, image, rows.reduce((n,r) => n + r.count, 0),
+        quantity(rows.length, models), prices.length ? Math.min(...prices) : null));
+      for (const row of rows) {
+        const name = category === "Knives" || category === "Gloves" ? row.label : row.model.name;
+        const alt = name === row.model.name ? row.label : row.model.name;
+        links.push(card(row.model.link, id, name, alt, row.cover, row.count, alt !== name ? alt : label, row.cents, true));
+      }
+    } else {
+      other.push(`<a class="kc-card" href="/ru${esc(href)}" data-alias="${esc(alias)}">
+        <div class="kc-art"><img src="${esc(image)}" alt="" draggable="false" loading="lazy" decoding="async"></div>
+        <div><strong>${esc(id === "cases" ? "Кейсы и терминалы" : label)}</strong><span class="kc-en">${quantity(entry.count, units[id])}</span></div>
+        ${icon("arrow")}
+      </a>`);
+    }
+  }
+  const order = [["", "По умолчанию"], ["name","По названию"], ["count","По числу скинов"],
+    ["asc","Сначала дешевле"], ["desc","Сначала дороже"]];
+  const guide = guideMarkup("Как выбрать предмет в CS2", [
+    ["Как найти скины для конкретного оружия?", "Введите в поиск AK-47, AWP или «Керамбит» и откройте карточку модели. Если хотите сравнить несколько моделей по цене, нажмите «Все модели» и выберите «Сначала дешевле»."],
+    ["Что означают число и цена на карточке?", "Число в углу показывает количество скинов. Разные степени износа одного скина считаются вместе. У ножей и перчаток цена «от» относится к самому доступному скину в категории. Предмет на обложке может стоить дороже. В режиме «Все модели» можно сравнить начальные цены для каждой модели оружия."],
+    ["Чем кейс отличается от коллекции?", "У кейса есть свой набор предметов, которые могут выпасть при открытии. Коллекция объединяет скины по теме или карте. В обоих разделах можно выбрать тип оружия и посмотреть, в каких наборах он встречается."],
+  ]);
+  return `<main class="kc kc-directory" aria-label="Каталог предметов CS2">
+  <section aria-labelledby="kc-heading">
+    <div class="kc-head kc-controls">
+      <div class="kc-view">
+        <h2 id="kc-heading">${icon("grid")}<span class="kc-label">Оружие и перчатки</span><span class="kc-total" aria-live="polite" hidden></span></h2>
+        <button type="button" class="kc-switch" aria-controls="kc-models" aria-expanded="false">${icon("layers")}<span>Все модели</span></button>
+        <button type="button" class="kc-reset" data-reset disabled title="Сбросить фильтры" aria-label="Сбросить фильтры">${icon("reset")}</button>
+      </div>
+      <div class="kc-tools">${picker("sort", "Сортировка оружия и перчаток", order, "sort")}</div>
+    </div>
+    <div class="kc-grid kc-types">${types.join("\n")}</div>
+    <div class="kc-grid" id="kc-models" hidden>${links.join("\n")}</div>
+    <div class="kc-empty" hidden><strong>Ничего не найдено</strong><button type="button" data-reset>Сбросить поиск</button></div>
+  </section>
+  <section class="kc-other" aria-labelledby="kc-secondary">
+    <div class="kc-head">
+      <h2 id="kc-secondary">${icon("layers")}Предметы и коллекции</h2>
+      <a href="/ru/topic/skins">${icon("palette")}Скины по цвету${icon("arrow")}</a>
+    </div>
+    <div class="kc-grid">${other.join("\n")}</div>
+  </section>
+  <div class="main-guide" role="region" aria-labelledby="kc-guide">
+    <div class="main-guide-section main-guide-faq">${guide}</div></div>
+  </div>
+</main>`;
 };

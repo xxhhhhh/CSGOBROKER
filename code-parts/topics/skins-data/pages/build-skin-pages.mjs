@@ -1,6 +1,7 @@
 import {sources} from './sticker-sources.mjs';
 import { caseCatalog, caseDescription } from './case-pages.mjs';
 import topics from '../../../offline-scripts/static-topics-fill.js';
+import { capsuleCatalog, capsuleDescription } from './capsule-pages.mjs';
 // Run from the repository root: node code-parts/topics/skins-data/pages/build-skin-pages.mjs [slug or weapon] [--doppler-only]
 import fs from 'node:fs';
 import { populateSkinOwners } from './skin-owner-names.mjs';
@@ -27,7 +28,10 @@ const charmSets=new Map(json(base+'charms.json').items.map(x=>[x.id,x]));
 const pilot=seed.find(p=>p.kind==='sticker');
 const originals = [...seed, ...imported.pages];
 const cases = caseCatalog(json(base + 'cases.json').items, originals);
-const allPages = [...originals, ...cases.pages];
+const capsules = capsuleCatalog(json(base + 'skins-list/capsules.json'),
+  ['sticker', 'autograph'].map(kind => json(base + kind + '-capsules.json')),
+  json(base + 'tournament-stickers.json'), [...originals, ...cases.pages]);
+const allPages = [...originals, ...cases.pages, ...capsules];
 for(const p of imported.pages) if(p.kind==='sticker')
  for(const lang of ['en','ru']) Object.assign(p[lang],{description:pilot[lang].description,slabDescription:pilot[lang].slabDescription});
 // Use both page manifests, including when rebuilding only one knife or slug.
@@ -38,7 +42,9 @@ function dopplerFamily(page) {
 const dopplerPages = new Map(allPages.filter(dopplerFamily).map(p => [p.weapon + '/' + p.id, p]));
 const dopplerOnly = process.argv.includes('--doppler-only');
 const slug = process.argv.slice(2).find(arg => !arg.startsWith('--'));
-const pages = allPages.filter(p => (!dopplerOnly || dopplerFamily(p)) &&
+const containersOnly = process.argv.includes('--containers');
+const pages = allPages.filter(p => (!containersOnly || p.kind === 'case' || p.kind === 'capsule') &&
+  (!dopplerOnly || dopplerFamily(p)) &&
   (!slug || p.slug === slug || p.weapon === slug || (slug === 'agents' && p.kind === 'agent') || (slug === 'charms' && p.kind === 'charm')));
 if (!pages.length) throw Error('Unknown skin');
 if (new Set(pages.map(p => p.slug)).size !== pages.length) throw Error('Duplicate skin slug');
@@ -72,6 +78,49 @@ if (casePages.length) {
   const file = base + 'skins-list/cases.json';
   const data = JSON.stringify(cases.items, null, 2) + '\n';
   if (!fs.existsSync(file) || read(file) !== data) fs.writeFileSync(file, data);
+}
+const capsulePages = pages.filter(p => p.kind === 'capsule');
+if (capsulePages.length) {
+  const stickers = new Map(originals.filter(p => p.kind === 'sticker').map(p => [p.weapon + ':' + p.id, p]));
+  // Many event presets use the same sticker under the individual capsule key.
+  const bySlug = new Map([...stickers.values()].map(p => [p.slug, p]));
+  for (const [weapon, aliases] of Object.entries(imported.aliases)) {
+    for (const [id, slug] of Object.entries(aliases)) {
+      if (bySlug.has(slug)) stickers.set(weapon + ':' + id, bySlug.get(slug));
+    }
+  }
+  const archive = json(here + 'sticker-crates.json');
+  const byImage = new Map(Object.values(archive.groups).map(g => [g.img, g.id]));
+  const examples = new Map();
+  for (const [key, ids] of Object.entries(archive.links)) {
+    for (const id of ids) {
+      if (!examples.has(id)) examples.set(id, []);
+      examples.get(id).push(stickers.get(key));
+    }
+  }
+  const catalog = json(base + 'skins-list/capsules.json');
+  for (const page of capsulePages) {
+    const {image, archive:legacy} = catalog[page.id];
+    if (!fs.existsSync('.' + image)) throw Error('Missing capsule image: ' + image);
+    for (const prefix of ['', 'ru/']) {
+      const file = prefix + 'topic/skin/' + page.slug + '.html';
+      if (fs.existsSync(file) && !read(file).includes('data-weapon="capsules" data-case="1"'))
+        throw Error('Capsule route already in use: ' + file);
+      if (!fs.existsSync(prefix + 'topic/' + page.section + '.html'))
+        throw Error('Missing capsule contents: ' + page.section);
+    }
+    let candidates = legacy && examples.get(byImage.get(image));
+    if (!candidates) {
+      const preset = [page.slug, page.slug.replace(/-sticker-capsule$/, '')]
+        .find(id => fs.existsSync(base + 'skins-list/presets/' + id + '.json'));
+      const contents = await topics.collectSkinsForTopic(process.cwd(), {
+        mode: preset ? 2 : 1, section: 'stickers', topicId: preset || page.slug,
+      });
+      candidates = contents.map(({weapon, skinId}) => stickers.get(weapon + ':' + skinId));
+    }
+    page.examples = [...new Set(candidates)].filter(s => s &&
+      fs.existsSync('topic/skin/' + s.slug + '.html') && fs.existsSync('ru/topic/skin/' + s.slug + '.html')).slice(0, 2);
+  }
 }
 const before = JSON.stringify(allPages);
 let requests = 0;
@@ -158,7 +207,7 @@ const palette = {
   cyan: 'Голубой',
 };
 
-function similarSkins(catalog, current, limit = 10) {
+function similarSkins(catalog, current, isCapsule, limit = 10) {
   const colors = (item) => new Set((item.color || []).map((c) => c.trim().toLowerCase()).filter(Boolean));
   const target = colors(catalog[current]);
   return Object.entries(catalog)
@@ -176,6 +225,12 @@ function similarSkins(catalog, current, limit = 10) {
       const matches = [...palette].filter((c) => target.has(c)).length;
       const extra = palette.size - matches;
       const rank = !matches ? 3 : extra ? 2 : matches === target.size ? 0 : 1;
+      // Prefer other capsules from the same tournament, then the same kind.
+      if (isCapsule) {
+        const sameKind = catalog[current].kind === item.kind;
+        const sameEvent = item.event && catalog[current].event === item.event;
+        return {id, item, rank: sameEvent ? (sameKind ? 0 : 1) : sameKind ? 2 : 3, matches, extra};
+      }
       return { id, item, rank, matches, extra };
     })
     .sort((a, b) => a.rank - b.rank || b.matches - a.matches || a.extra - b.extra)
@@ -341,9 +396,13 @@ function build(page, lang, catalog, shell) {
     ' - CSGOBROKER';
   const charm=page.kind==='charm';
   const isCase = page.kind === 'case';
+  const isCapsule = page.kind === 'capsule';
   const desc = item.aggregate ? (ru
     ? `Сравните цены на ${name} в CS2 по всем фазам, степени износа и торговым площадкам. Выберите фазу, чтобы посмотреть её предложения и график цен.`
     : `Compare ${name} prices in CS2 across all phases, wear levels and marketplaces. Select a phase to see its offers and price chart.`)
+    : isCapsule ? (ru
+    ? 'Сравните цены на капсулу ' + name + ' в CS2. Предложения торговых площадок, история цен и наклейки из капсулы.'
+    : 'Compare ' + name + ' prices across CS2 marketplaces, check price history and see which stickers can drop.')
     : isCase ? (ru
     ? 'Сравните цены на ' + name + ' в CS2. Посмотрите историю цен, предложения торговых площадок и скины из этого кейса.'
     : 'Compare ' + name + ' prices across CS2 marketplaces, check price history and explore the skins in this case.')
@@ -366,9 +425,9 @@ function build(page, lang, catalog, shell) {
 
   const agent=page.kind==='agent';
   const fallback=sticker?'items-type/sticker-capsules':agent?'items/agents':'items';
-  const section=isCase?['cases/'+page.slug]:charm?['charms/'+page.weapon]:sticker?['stickers/'+page.weapon,'tournament-stickers/'+page.weapon]:agent?['items/agents']:['items/'+page.weapon];
+  const section=isCapsule?[page.section]:isCase?['cases/'+page.slug]:charm?['charms/'+page.weapon]:sticker?['stickers/'+page.weapon,'tournament-stickers/'+page.weapon]:agent?['items/agents']:['items/'+page.weapon];
   const target=prefix+'/topic/'+(section.find(x=>exists(prefix+'/topic/'+x+'.html'))||fallback);
-  const similar = similarSkins(catalog, page.id)
+  const similar = similarSkins(catalog, page.id, isCapsule)
     .map(
       ({
         id,
@@ -449,20 +508,27 @@ function build(page, lang, catalog, shell) {
       .replace(/<section class="rd-box rd-prices"[\s\S]*?<\/section>/, sticker ? stickerPanel : '');
     if (!sticker && versions) markup = markup.replace('<div id="offers">', '{{VERSIONS}}<div id="offers">');
   }
-  if (isCase) {
+  if (isCase || isCapsule) {
     const release = new Date(page.released).toLocaleDateString(ru ? 'ru-RU' : 'en-US', {
       timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
     });
-    fields.CAPTION = name + '<span class="rd-name-detail">' + (ru ? 'Оружейный кейс' : 'Weapon case') + '</span>';
+    const t = (a,b) => ru ? a : b;
+    const kind = isCase ? t('Оружейный кейс','Weapon case') : item.kind === 'autograph'
+      ? t('Капсула с автографами','Autograph capsule') : t('Капсула с наклейками','Sticker capsule');
+    const contents = isCase ? t('Содержимое кейса','Case contents') : item.archive
+      ? t('Наклейки турнира','Tournament stickers') : t('Содержимое капсулы','Capsule contents');
+    fields.CAPTION = name + '<span class="rd-name-detail">' + kind + '</span>';
     fields.CASE = '<a class="rd-link" href="' + target + '"><img src="' + item.image + '" alt=""><span>' +
-      (ru ? 'Содержимое кейса' : 'Case contents') + '</span></a>';
-    fields.DESCRIPTION = caseDescription(page, ru, esc);
+      contents + '</span></a>';
+    fields.DESCRIPTION = (isCapsule ? capsuleDescription : caseDescription)(page, ru, esc);
     fields.RARITY = '<time datetime="' + page.released + '">' + release + '</time>';
-    markup = markup.replace('data-weapon="{{WEAPON}}"', 'data-weapon="cases" data-case="1"')
+    markup = markup.replace('data-weapon="{{WEAPON}}"', 'data-weapon="{{WEAPON}}" data-case="1"')
       .replace('<small>Редкость</small><span class="rd-rarity">', '<small>' + (ru ? 'Дата выхода' : 'Release date') + '</small><span>')
-      .replace('Похожие скины', ru ? 'Другие кейсы' : 'Other cases')
-      .replace('Все скины {{GUN}}', ru ? 'Все кейсы' : 'All cases')
-      .replace(prefix + '/topic/items/{{WEAPON}}', prefix + '/topic/items-type/cases');
+      .replace('Похожие скины', isCase ? t('Другие кейсы','Other cases') : t('Другие капсулы','Other capsules'))
+      .replace('Все скины {{GUN}}', isCase ? t('Все кейсы','All cases') : item.archive
+        ? t('Все турниры','All tournaments') : item.kind === 'autograph'
+        ? t('Капсулы с автографами','Autograph capsules') : t('Капсулы с наклейками','Sticker capsules'))
+      .replace(prefix + '/topic/items/{{WEAPON}}', prefix + '/topic/items-type/' + (page.directory || 'cases'));
   }
   if(agent || charm){
     fields.CASE = '<a class="rd-link" href="'+target+'.html"><img src="/img/icons/gamemodes/agents.webp" alt=""><span>'+(ru?"Все Агенты":"All Agents")+'</span></a>';

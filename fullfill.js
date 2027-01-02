@@ -22,7 +22,7 @@ const { spawn } = require("child_process");
 const ORDER = [
   "static-players-fill.js", // /topic reads these inventories
   "build-craft-totals.mjs", // refresh both sticker catalogs before rendering the wiki
-  "build-skin-pages.mjs", // only cases, for catalog links and prices
+  "build-skin-pages.mjs", // tradable cases and capsules, before catalog links and prices
   "static-topics-fill.js",
   "freebies-fill.js",
   "generate-go-redirects.js",
@@ -202,7 +202,7 @@ async function main() {
     const { code, signal, durationMs, error } = await runNodeScript(
       abs,
       timeoutMs,
-      name === "build-skin-pages.mjs" ? ["cases"] : []
+      name === "build-skin-pages.mjs" ? ["--containers"] : []
     );
 
     if (error) {
